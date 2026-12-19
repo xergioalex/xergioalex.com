@@ -654,96 +654,13 @@ Note: That line is Zeryn's. I asked it what it thought I'd forget to mention, an
 
 ---
 
-<!-- Z42 · brillo -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z42" -->
-
-<p class="aod-kicker">Act 2 · A personality</p>
-<p class="zry-quote">Brilliance, judgment and warmth.</p>
-<p class="zry-by">Persona v1.0, October 31 («Brillo, criterio y calidez»)</p>
-
-Note: The first personality had this guiding line: brilliance, judgment and warmth. Elegant, curious, precise. It sounded great on paper.
-
----
-
-<!-- Z43 · dials -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z43" -->
-
-<p class="aod-kicker">The v1.0 dials</p>
-<div class="aod-sliders"><div class="aod-slider"><span>Closeness 8</span><div class="aod-slider__track" style="--v: 80"></div></div><div class="aod-slider"><span>Elegance 8</span><div class="aod-slider__track" style="--v: 80"></div></div><div class="aod-slider"><span>Curiosity 9</span><div class="aod-slider__track" style="--v: 90"></div></div><div class="aod-slider"><span>Precision 10</span><div class="aod-slider__track" style="--v: 100"></div></div><div class="aod-slider"><span>Humor 4</span><div class="aod-slider__track" style="--v: 40"></div></div><div class="aod-slider"><span>Arrogance 0</span><div class="aod-slider__track" style="--v: 0"></div></div></div>
-
-Note: The personality was defined as dials: closeness 8, elegance 8, curiosity 9, precision 10, humor 4, arrogance 0. Plus a Jarvis-inspired layer, with one rule: inspired, never copied, and it never claims to be Jarvis.
-
----
-
-<!-- Z45 · a-face-for-each-moment -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z45" -->
-
-<p class="aod-kicker">Every face has its moment</p>
-<div class="aod-grid aod-grid--2"><div class="aod-box"><img class="zry-face zry-face--s" src="/images/slides/how-i-built-zeryn/expressions/07-analyzing.webp" width="400" height="400" alt="Zeryn analyzing"><b>07 · analyzing</b>Reviewing code, an error or a log, lightly</div><div class="aod-box"><img class="zry-face zry-face--s" src="/images/slides/how-i-built-zeryn/expressions/11-angry.webp" width="400" height="400" alt="Zeryn angry, in red"><b>11 · angry</b>Only in jest. Never at a person</div><div class="aod-box"><img class="zry-face zry-face--s" src="/images/slides/how-i-built-zeryn/expressions/15-sleeping.webp" width="400" height="400" alt="Zeryn sleeping"><b>15 · sleeping</b>A message at 3 a.m.</div><div class="aod-box"><img class="zry-face zry-face--s" src="/images/slides/how-i-built-zeryn/expressions/19-processing.webp" width="400" height="400" alt="Zeryn processing"><b>19 · processing</b>A file that's still on its way</div></div>
-
-Note: The personality pack defines when to use each sticker. One at most, always after the text and never chained. The angry one is only for jest, in answer to a playful provocation, and never aimed at anyone.
-
----
-
-<!-- Z46 · an-accent -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z46" -->
-
-<p class="aod-punch aod-punch--s">An emoji is <span class="aod-accent">an accent</span>, not the message.</p>
-<p class="aod-sub">One at most. Never on errors, alerts or formal requests. And it never narrates what it "feels".</p>
-
-Note: Same with emojis: one per message at most, only in light moments. And a rule I love: Zeryn never narrates its emotions. No "I'm so excited to help you". The tone shows in the words. Humor was rationed too: one reply in every four or five. Wit, not habit.
-
----
-
-<!-- Z47 · feels-dumb -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z47" -->
-
-<p class="zry-date">8 DEC 2026</p>
-<p class="zry-quote">It has too many restrictions and it feels dumb.</p>
-<p class="zry-by">Me, about Zeryn (translated)</p>
-
-Note: And still, on December 8 I wrote this. After a conversation in the organizers' group, Zeryn felt dumb. Polite, but distant and limited. I asked for conversations that felt smoother and more powerful.
-
----
-
-<!-- Z48 · three-of-three -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z48" -->
-
-<div class="zry-chat">
-<div class="zry-bubble zry-bubble--bad"><small>Zeryn, before</small>I'm not authorized to answer this kind of message.</div>
-<div class="zry-bubble zry-bubble--bad"><small>Zeryn, before</small>I don't have the group's member list.</div>
-<div class="zry-bubble zry-bubble--bad"><small>Zeryn, before</small>Official flyers have to be requested by the organizers.</div>
-</div>
-<p class="aod-sub">That day's audit: 3 of 3 weak activations in the organizers' group.</p>
-
-Note: We audited that same day. Three of three activations in the organizers' group were weak. My favorite: asking an organizer for the organizers' permission, inside the organizers' group. And the robotic "I'm not authorized", which sounded like a bank's phone menu.
-
----
-
-<!-- Z49 · half-and-half -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z49" -->
-
-<div class="aod-split"><div class="aod-box aod-box--warn"><b>Half: missing tools</b>No people roster, no real mentions, no group context.</div><div class="aod-box aod-box--warn"><b>Half: over-broad rules</b>"Be neutral", "you don't have a member list", "I'm not authorized".</div></div>
-<p class="aod-idea aod-idea--s">A "dumb" assistant is rarely the model.</p>
-
-Note: The diagnosis split in two. Half was tools and context it didn't have. The other half was safety rules so broad they made it useless. Same model. That same afternoon, at 4:20, the people roster and real mentions were deployed.
-
----
-
 <!-- Z50 · parcero -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z50" -->
 
-<div class="zry-act"><div><img class="zry-pic" src="/images/slides/how-i-built-zeryn/parcero.webp" width="1200" height="800" alt="A smiling Zeryn wearing a sombrero vueltiao and a carriel bag, floating over coffee fields at night"><p class="zry-credit">Illustration: Zeryn</p></div><div><p class="aod-kicker">The digital parcero is born</p><p class="aod-idea aod-idea--s">"The digital parcero of Pereira Tech Talks: <span class="aod-accent">sharp, quick, with judgment and good humor</span>."</p></div></div>
+<div class="zry-act"><div><img class="zry-pic" src="/images/slides/how-i-built-zeryn/parcero.webp" width="1200" height="800" alt="A smiling Zeryn wearing a sombrero vueltiao and a carriel bag, floating over coffee fields at night"><p class="zry-credit">Illustration: Zeryn</p></div><div><p class="aod-kicker">Act 2 · The digital parcero is born</p><p class="aod-idea aod-idea--s">"The digital parcero of Pereira Tech Talks: <span class="aod-accent">sharp, quick, with judgment and good humor</span>."</p></div></div>
 
-Note: And the digital parcero was born, parcero being Colombian for buddy. Coffee-region Spanish, real opinions instead of lukewarm answers, fewer disclaimers, and the permanent retirement of "I'm not authorized". Zeryn drew itself like this for the occasion: sombrero vueltiao, carriel and coffee fields.
+Note: That personality had to evolve too. The first version, from October, was elegant and correct, but by December it felt distant and limited. So we rewrote it, and the digital parcero was born, parcero being Colombian for buddy. Coffee-region Spanish, real opinions instead of lukewarm answers, fewer disclaimers, and the permanent retirement of "I'm not authorized", which sounded like a bank's phone menu. Zeryn drew itself like this for the occasion: sombrero vueltiao, carriel and coffee fields.
 
 ---
 

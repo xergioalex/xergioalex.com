@@ -654,96 +654,13 @@ Note: Esta frase es de Zeryn. Le pregunté qué creía que se me iba a olvidar c
 
 ---
 
-<!-- Z42 · brillo -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z42" -->
-
-<p class="aod-kicker">Acto 2 · Una personalidad</p>
-<p class="zry-quote">Brillo, criterio y calidez.</p>
-<p class="zry-by">Personalidad v1.0, 31 de octubre</p>
-
-Note: La primera personalidad tenía esta frase guía: brillo, criterio y calidez. Elegante, curioso, preciso. Sonaba bien en el papel.
-
----
-
-<!-- Z43 · perillas -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z43" -->
-
-<p class="aod-kicker">Las perillas de la v1.0</p>
-<div class="aod-sliders"><div class="aod-slider"><span>Cercanía 8</span><div class="aod-slider__track" style="--v: 80"></div></div><div class="aod-slider"><span>Elegancia 8</span><div class="aod-slider__track" style="--v: 80"></div></div><div class="aod-slider"><span>Curiosidad 9</span><div class="aod-slider__track" style="--v: 90"></div></div><div class="aod-slider"><span>Precisión 10</span><div class="aod-slider__track" style="--v: 100"></div></div><div class="aod-slider"><span>Humor 4</span><div class="aod-slider__track" style="--v: 40"></div></div><div class="aod-slider"><span>Arrogancia 0</span><div class="aod-slider__track" style="--v: 0"></div></div></div>
-
-Note: La personalidad estaba definida como perillas: cercanía 8, elegancia 8, curiosidad 9, precisión 10, humor 4, arrogancia 0. Y una capa inspirada en Jarvis, con una regla: inspirado, nunca copiado, y nunca dice ser Jarvis.
-
----
-
-<!-- Z45 · cada-cara-un-momento -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z45" -->
-
-<p class="aod-kicker">Cada cara tiene su momento</p>
-<div class="aod-grid aod-grid--2"><div class="aod-box"><img class="zry-face zry-face--s" src="/images/slides/how-i-built-zeryn/expressions/07-analyzing.webp" width="400" height="400" alt="Zeryn analizando"><b>07 · analizando</b>Revisar código, un error o un log, en tono ligero</div><div class="aod-box"><img class="zry-face zry-face--s" src="/images/slides/how-i-built-zeryn/expressions/11-angry.webp" width="400" height="400" alt="Zeryn enojado en rojo"><b>11 · enojado</b>Solo en broma. Nunca contra una persona</div><div class="aod-box"><img class="zry-face zry-face--s" src="/images/slides/how-i-built-zeryn/expressions/15-sleeping.webp" width="400" height="400" alt="Zeryn durmiendo"><b>15 · durmiendo</b>Un mensaje de madrugada</div><div class="aod-box"><img class="zry-face zry-face--s" src="/images/slides/how-i-built-zeryn/expressions/19-processing.webp" width="400" height="400" alt="Zeryn procesando"><b>19 · procesando</b>Un archivo que todavía va en camino</div></div>
-
-Note: El paquete de personalidad define cuándo usar cada sticker. Como máximo uno, siempre después del texto y nunca en cadena. El de enojo es solo en broma, ante una provocación juguetona, y nunca contra alguien.
-
----
-
-<!-- Z46 · un-acento -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z46" -->
-
-<p class="aod-punch aod-punch--s">Un emoji es <span class="aod-accent">un acento</span>, no el mensaje.</p>
-<p class="aod-sub">Máximo uno. Nunca en errores, alertas ni pedidos formales. Y nunca narra lo que «siente».</p>
-
-Note: Lo mismo con los emojis: máximo uno por mensaje, solo en momentos ligeros. Y una regla que me encanta: Zeryn nunca narra sus emociones. Nada de «estoy muy emocionado de ayudarte». El tono se nota en las palabras. El humor también estaba racionado: una de cada cuatro o cinco respuestas. Ingenio, no costumbre.
-
----
-
-<!-- Z47 · se-siente-tonto -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z47" -->
-
-<p class="zry-date">8 DIC 2026</p>
-<p class="zry-quote">Tiene muchas restricciones y se siente tonto.</p>
-<p class="zry-by">Yo, sobre Zeryn</p>
-
-Note: Y aun así, el 8 de diciembre escribí esto. Después de una conversación en el grupo de logística, Zeryn se sentía tonto. Educado, pero distante y limitado. Le pedí que la conversación se sintiera más fluida y potente.
-
----
-
-<!-- Z48 · tres-de-tres -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z48" -->
-
-<div class="zry-chat">
-<div class="zry-bubble zry-bubble--bad"><small>Zeryn, antes</small>No estoy autorizado para responder este tipo de mensajes.</div>
-<div class="zry-bubble zry-bubble--bad"><small>Zeryn, antes</small>No tengo la lista de miembros del grupo.</div>
-<div class="zry-bubble zry-bubble--bad"><small>Zeryn, antes</small>Los flyers oficiales los piden los organizadores.</div>
-</div>
-<p class="aod-sub">La auditoría de ese día: 3 de 3 activaciones flojas en el grupo de organizadores.</p>
-
-Note: Hicimos una auditoría de ese mismo día. Tres de tres activaciones en el grupo de organizadores fueron flojas. Mi favorita: pedirle a un organizador permiso de los organizadores, dentro del grupo de organizadores. Y la frase robótica de «no estoy autorizado», que sonaba a menú telefónico de banco.
-
----
-
-<!-- Z49 · mitad-y-mitad -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z49" -->
-
-<div class="aod-split"><div class="aod-box aod-box--warn"><b>Mitad: le faltaban herramientas</b>Sin lista de personas, sin menciones reales, sin contexto del grupo.</div><div class="aod-box aod-box--warn"><b>Mitad: reglas demasiado amplias</b>«Sé neutral», «no tienes lista de miembros», «no estoy autorizado».</div></div>
-<p class="aod-idea aod-idea--s">Un asistente «tonto» casi nunca es el modelo.</p>
-
-Note: El diagnóstico se partió en dos. La mitad eran herramientas y contexto que no tenía. La otra mitad eran reglas de seguridad tan amplias que lo volvían inútil. El modelo era el mismo. Esa misma tarde, a las 4:20, ya estaba desplegada la lista de personas y las menciones reales.
-
----
-
 <!-- Z50 · el-parcero -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z50" -->
 
-<div class="zry-act"><div><img class="zry-pic" src="/images/slides/how-i-built-zeryn/parcero.webp" width="1200" height="800" alt="Zeryn sonriente con sombrero vueltiao y carriel, flotando sobre cafetales de noche"><p class="zry-credit">Ilustración: Zeryn</p></div><div><p class="aod-kicker">Nace el parcero digital</p><p class="aod-idea aod-idea--s">«El parcero digital de Pereira Tech Talks: <span class="aod-accent">pilo, rápido, con criterio y buen humor</span>».</p></div></div>
+<div class="zry-act"><div><img class="zry-pic" src="/images/slides/how-i-built-zeryn/parcero.webp" width="1200" height="800" alt="Zeryn sonriente con sombrero vueltiao y carriel, flotando sobre cafetales de noche"><p class="zry-credit">Ilustración: Zeryn</p></div><div><p class="aod-kicker">Acto 2 · Nace el parcero digital</p><p class="aod-idea aod-idea--s">«El parcero digital de Pereira Tech Talks: <span class="aod-accent">pilo, rápido, con criterio y buen humor</span>».</p></div></div>
 
-Note: Y nació el parcero digital. Español del Eje Cafetero, opiniones reales en vez de respuestas tibias, menos advertencias, y la jubilación definitiva de «no estoy autorizado». Zeryn se dibujó así para la ocasión: sombrero vueltiao, carriel y cafetales.
+Note: Esa personalidad también tuvo que evolucionar. La primera versión, la de octubre, era elegante y correcta, pero en diciembre se sentía distante y limitada. Así que la reescribimos, y nació el parcero digital. Español del Eje Cafetero, opiniones reales en vez de respuestas tibias, menos advertencias, y la jubilación definitiva de «no estoy autorizado», que sonaba a menú telefónico de banco. Zeryn se dibujó así para la ocasión: sombrero vueltiao, carriel y cafetales.
 
 ---
 
