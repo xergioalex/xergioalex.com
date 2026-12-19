@@ -2184,6 +2184,11 @@ body.reveal-theme-dark {
   display: block;
   margin: 0 auto 0.5em;
 }
+/* Centered speaker photo that keeps the deck's own accent border. */
+.reveal .aod-photo--center {
+  display: block;
+  margin: 0 auto 0.5em;
+}
 .reveal .slides section.aod .aod-thanks-title {
   color: var(--aod-accent);
   margin: 0.2em 0 0;
@@ -2863,4 +2868,42 @@ body.reveal-theme-dark {
 }
 .slide-toolbar__toast[hidden] {
   display: none;
+}
+
+/* Closing contact card: a dark panel so the contacts read over a busy
+ * background image, with the site and the handle as the protagonists. */
+.reveal .slides section.aod.zry .zry-contact {
+  width: fit-content;
+  max-width: 92%;
+  margin: 0 auto;
+  padding: 0.7em 2.2em 0.9em;
+  background: rgba(4, 7, 12, 0.86);
+  border: 1px solid var(--aod-line);
+  border-radius: 1em;
+  box-shadow: 0 0 3em rgba(0, 0, 0, 0.7);
+}
+.reveal .slides section.aod.zry p.zry-contact__name {
+  margin: 0.1em 0 0.5em;
+  font-size: 0.75em;
+  color: var(--aod-ink);
+}
+.reveal .slides section.aod.zry p.zry-contact__big {
+  margin: 0.05em 0;
+  font-size: 1.35em;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.reveal .slides section.aod.zry a.zry-contact__link {
+  color: var(--aod-accent);
+  text-decoration: none;
+}
+.reveal .slides section.aod.zry p.zry-contact__hint {
+  margin: 0.15em 0 0.6em;
+  font-size: 0.62em;
+  color: var(--aod-ink);
+}
+.reveal .slides section.aod.zry p.zry-contact__more {
+  margin: 0;
+  font-size: 0.6em;
+  color: var(--aod-muted);
 }

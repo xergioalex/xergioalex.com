@@ -829,12 +829,16 @@ Note: And three more bets. Six: anyone will be able to build software; you've se
 
 <!-- Z72 · close -->
 
-<!-- .slide: class="aod zry" data-background-image="/images/slides/how-i-built-zeryn/community.webp" data-background-size="cover" data-background-position="center" data-background-color="#04070C" data-background-opacity="0.45" data-aod-id="Z72" -->
+<!-- .slide: class="aod zry" data-background-image="/images/slides/how-i-built-zeryn/community.webp" data-background-size="cover" data-background-position="center" data-background-color="#04070C" data-background-opacity="0.25" data-aod-id="Z72" -->
 
-<p class="aod-punch aod-punch--s">Keep <span class="aod-accent">building</span>.</p>
-<div class="aod-ptt">
-<div class="aod-col"><p class="aod-link"><a href="https://pereiratechtalks.org">pereiratechtalks.org</a></p></div>
-<img class="aod-qr" src="/images/slides/the-art-of-directing-agents/community/qr-pereira-tech-talks.webp" width="797" height="797" alt="QR code for the Pereira Tech Talks WhatsApp community">
+<div class="zry-contact">
+<img class="aod-photo aod-photo--m aod-photo--center" src="/images/authors/sergio-florez.webp" width="400" height="400" alt="Sergio Alexander Flórez">
+<h2 class="aod-thanks-title">Thank you!</h2>
+<p class="zry-contact__name">Sergio Alexander Flórez Galeano</p>
+<p class="zry-contact__big"><a class="zry-contact__link" href="https://xergioalex.com" target="_blank">xergioalex.com</a></p>
+<p class="zry-contact__big"><a class="zry-contact__link" href="https://x.com/xergioalex" target="_blank">@xergioalex</a></p>
+<p class="zry-contact__hint">on X, GitHub, LinkedIn and Instagram</p>
+<p class="zry-contact__more">🎙️ <a class="zry-contact__link" href="https://pereiratechtalks.org" target="_blank">pereiratechtalks.org</a> · 🤖 Zeryn: <a class="zry-contact__link" href="https://x.com/ZerynPTT" target="_blank">@ZerynPTT</a></p>
 </div>
 
-Note: Thank you. And if you want to meet Zeryn, the QR code takes you to the community group. It's there, awake, as long as there's quota.
+Note: Thank you. You can find me at xergioalex.com and as @xergioalex everywhere. And Zeryn has its own X account too. If anything I shared helps you build your own assistant, I'd love to hear how it goes.

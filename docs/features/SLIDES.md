@@ -469,7 +469,7 @@ deck is affected (rules: never edit or delete existing rules; add new ones insid
 | Type | `.aod-punch` (`--s`, `--xs`, `--l`, `--xl`), `.aod-idea` (`--s`, `--xs`, `--m`), `.aod-kicker`, `.aod-sub`, `.aod-accent`, `.aod-warn`, `.aod-muted`, `.aod-sr` (visually hidden text kept for accessibility and the Markdown twin) |
 | Layout | `.aod-stage`, `.aod-row`, `.aod-col`, `.aod-split`, `.aod-grid` (`--2`, `--3`, `--4`, `--skills`), `.aod-box` (`--hot`, `--warn`, `--locked`, `--dim`, `--skill`), `.aod-airy` (slide-level class: more space between statement and diagram) |
 | Atoms | `.aod-chip`, `.aod-pill`, `.aod-node`, `.aod-arrow`, `.aod-chain`, `.aod-check`, `.aod-terminal`, `.aod-card`, `.aod-doc`, `.aod-tree`, `.aod-timeline`, `.aod-ladder`, `.aod-board`, `.aod-loop` |
-| Images | `.aod-art` (`--s`, `--m`, `--l`, `--xxl`, `--hub`, `--framed`), `.aod-photo`, `.aod-act` (image + text), `.aod-chapter`, `.aod-panels` |
+| Images | `.aod-art` (`--s`, `--m`, `--l`, `--xxl`, `--hub`, `--framed`), `.aod-photo` (`--m`, `--red`, `--center`: centered with the deck's accent border), `.aod-act` (image + text), `.aod-chapter`, `.aod-panels` |
 
 Conventions: first line of each slide is `<!-- ID · slug -->` and the attribute comment carries `data-aod-id="ID"`
 (used by the dev-only slide reference below); one slide per click-through step (never collapse a sequence into
@@ -496,6 +496,7 @@ and a second append-only block after `/* ===== end aod ===== */` adds:
 | Screenshots and links | `.zry-shot` (centered screenshot or chart; `--xl` and `--full` read larger), `.zry-url` (full visible URL under a blog teaser) |
 | Sensitivity ladder | `.zry-ladder` (`<ol>` of numbered steps in three columns of four; `li.zry-ladder--mid` amber and `li.zry-ladder--hot` coral; add `fragment fade-up` to reveal one at a time) |
 | Picture pair | `.zry-pair` (two `.zry-pic` side by side under a statement) |
+| Contact card | `.zry-contact` (dark panel for a closing slide over a busy background) with `p.zry-contact__name`, `p.zry-contact__big` (site and handle, large), `p.zry-contact__hint`, `p.zry-contact__more` and `a.zry-contact__link` |
 | Year hero | `.zry-year` (one huge amber year, e.g. `<p class="zry-year">2027</p>`) |
 | Logo wall | `.zry-logos` (6 columns; `--2` for two big protagonist tiles, `--3` for wider tiles with a one-line description). Each `<li>` holds a monochrome `<img>` (or `.zry-logos__mono` for a letter mark), `<b>` name and `<span>` maker; `.zry-logos__hot` highlights one tile. Add `.zry-brands` for real wordmarks: wrap the image(s) in `<span class="zry-brands__art">`, and give wide wordmarks `class="zry-brands__wordmark"` |
 
