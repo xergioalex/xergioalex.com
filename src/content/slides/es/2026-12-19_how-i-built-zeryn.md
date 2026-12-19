@@ -740,7 +740,7 @@ Note: La segunda: una trivia. Zeryn arma diez preguntas sobre la comunidad, tecn
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z64F" -->
 
-<p class="aod-kicker">App 3 · Un juego</p><p class="aod-idea aod-idea--s">Zeryn contra los bugs, con <span class="aod-accent">el top 10 del parche</span>.</p><div class="zry-pair"><a href="https://zeryn-meetup.apps.grok.bot/"><img class="zry-shot" src="/images/slides/how-i-built-zeryn/app-game.webp" width="1586" height="725" alt="Juego de Zeryn: Zeryn con cara de enojo dispara contra bugs, nubes de lluvia y señales de wifi caídas, sobre un paisaje nocturno de montañas y edificios"></a><a href="https://zeryn-meetup.apps.grok.bot/"><img class="zry-shot" src="/images/slides/how-i-built-zeryn/app-game-ranking.webp" width="1170" height="1100" alt="Ranking del juego: el top 10 del parche con los puntajes de los mejores jugadores de la comunidad"></a></div><p class="zry-url"><a href="https://zeryn-meetup.apps.grok.bot/">zeryn-meetup.apps.grok.bot</a></p>
+<p class="aod-kicker">App 3 · Un juego</p><p class="aod-idea aod-idea--s">Zeryn contra los bugs, con <span class="aod-accent">el top 10 del parche</span>.</p><a href="https://zeryn-meetup.apps.grok.bot/"><img class="zry-shot zry-shot--xl" src="/images/slides/how-i-built-zeryn/app-game.webp" width="1586" height="725" alt="Juego de Zeryn: Zeryn con cara de enojo dispara contra bugs, nubes de lluvia y señales de wifi caídas, sobre un paisaje nocturno de montañas y edificios"></a><p class="zry-url"><a href="https://zeryn-meetup.apps.grok.bot/">zeryn-meetup.apps.grok.bot</a></p>
 
 Note: Y la tercera, mi favorita: un juego. Zeryn, con su cara de enojo, se enfrenta a bugs, a la lluvia y al wifi caído. Y por supuesto tiene ranking: el top 10 del parche. La comunidad se picó de verdad.
 
@@ -781,7 +781,7 @@ Note: El cerebro corre con una cuota semanal. Si se acaba, la rutina deja de res
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z68" -->
 
 <p class="aod-kicker">Acto 4 · Lo que te diría</p>
-<div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>1 · Aleja al modelo de los controles</b>Manos deterministas, cerebro sin permisos.</div><div class="aod-box aod-box--hot"><b>2 · La seguridad no es el tono</b>Límites en el código, voz en el prompt.</div><div class="aod-box aod-box--hot"><b>3 · Un bot «tonto» casi nunca es el modelo</b>Faltan herramientas o sobran reglas.</div><div class="aod-box aod-box--hot"><b>4 · Nunca uses nombres como clave</b>Dos personas pueden llamarse igual.</div></div>
+<div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>1 · Aleja al modelo de los controles</b>El modelo propone; el código decide.</div><div class="aod-box aod-box--hot"><b>2 · La seguridad no es el tono</b>Límites en el código, voz en el prompt.</div><div class="aod-box aod-box--hot"><b>3 · Un bot «tonto» casi nunca es el modelo</b>Faltan herramientas o sobran reglas.</div><div class="aod-box aod-box--hot"><b>4 · Nunca uses nombres como clave</b>Dos personas pueden llamarse igual.</div></div>
 
 Note: Si van a construir uno, esto es lo que les diría. Alejen al modelo de los controles. No confundan seguridad con tono robótico. Si se siente tonto, revisen herramientas y reglas antes de culpar al modelo. Y nunca usen el nombre de pila como identificador.
 

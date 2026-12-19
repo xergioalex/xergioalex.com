@@ -740,7 +740,7 @@ Note: The second: a trivia game. Zeryn puts together ten questions about the com
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z64F" -->
 
-<p class="aod-kicker">App 3 · A game</p><p class="aod-idea aod-idea--s">Zeryn versus the bugs, with <span class="aod-accent">the crew's top 10</span>.</p><div class="zry-pair"><a href="https://zeryn-meetup.apps.grok.bot/"><img class="zry-shot" src="/images/slides/how-i-built-zeryn/app-game.webp" width="1586" height="725" alt="Zeryn's game: an angry-faced Zeryn fires at bugs, rain clouds and broken wifi signals over a night landscape of mountains and buildings"></a><a href="https://zeryn-meetup.apps.grok.bot/"><img class="zry-shot" src="/images/slides/how-i-built-zeryn/app-game-ranking.webp" width="1170" height="1100" alt="The game's leaderboard, in Spanish: the crew's top 10 with the best players' scores from the community"></a></div><p class="zry-url"><a href="https://zeryn-meetup.apps.grok.bot/">zeryn-meetup.apps.grok.bot</a></p>
+<p class="aod-kicker">App 3 · A game</p><p class="aod-idea aod-idea--s">Zeryn versus the bugs, with <span class="aod-accent">the crew's top 10</span>.</p><a href="https://zeryn-meetup.apps.grok.bot/"><img class="zry-shot zry-shot--xl" src="/images/slides/how-i-built-zeryn/app-game.webp" width="1586" height="725" alt="Zeryn's game: an angry-faced Zeryn fires at bugs, rain clouds and broken wifi signals over a night landscape of mountains and buildings"></a><p class="zry-url"><a href="https://zeryn-meetup.apps.grok.bot/">zeryn-meetup.apps.grok.bot</a></p>
 
 Note: And the third, my favorite: a game. Zeryn, with its angry face, takes on bugs, rain and dead wifi. And of course it has a leaderboard: the crew's top 10. The community got really competitive.
 
@@ -781,7 +781,7 @@ Note: The brain runs on a weekly quota. When it runs out, the routine stops answ
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z68" -->
 
 <p class="aod-kicker">Act 4 · What I'd tell you</p>
-<div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>1 · Keep the model away from the controls</b>Deterministic hands, a brain with no permissions.</div><div class="aod-box aod-box--hot"><b>2 · Security is not the tone</b>Limits in code, voice in the prompt.</div><div class="aod-box aod-box--hot"><b>3 · A "dumb" bot is rarely the model</b>Missing tools or too many rules.</div><div class="aod-box aod-box--hot"><b>4 · Never key on names</b>Two people can share a name.</div></div>
+<div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>1 · Keep the model away from the controls</b>The model proposes; the code decides.</div><div class="aod-box aod-box--hot"><b>2 · Security is not the tone</b>Limits in code, voice in the prompt.</div><div class="aod-box aod-box--hot"><b>3 · A "dumb" bot is rarely the model</b>Missing tools or too many rules.</div><div class="aod-box aod-box--hot"><b>4 · Never key on names</b>Two people can share a name.</div></div>
 
 Note: If you're building one, this is what I'd tell you. Keep the model away from the controls. Don't confuse security with a robotic tone. If it feels dumb, check tools and rules before blaming the model. And never use a first name as an identifier.
 
