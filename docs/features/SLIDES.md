@@ -467,7 +467,7 @@ deck is affected (rules: never edit or delete existing rules; add new ones insid
 |---|---|
 | Scope and tokens | `section.aod` (put on every slide: `<!-- .slide: class="aod" data-background-color="#0f1124" -->`), `--aod-bg/surface/ink/muted/accent(teal)/warn(crimson)/ok` |
 | Type | `.aod-punch` (`--s`, `--xs`, `--l`, `--xl`), `.aod-idea` (`--s`, `--xs`, `--m`), `.aod-kicker`, `.aod-sub`, `.aod-accent`, `.aod-warn`, `.aod-muted`, `.aod-sr` (visually hidden text kept for accessibility and the Markdown twin) |
-| Layout | `.aod-stage`, `.aod-row`, `.aod-col`, `.aod-split`, `.aod-grid` (`--2`, `--3`, `--skills`), `.aod-box` (`--hot`, `--warn`, `--locked`, `--dim`, `--skill`), `.aod-airy` (slide-level class: more space between statement and diagram) |
+| Layout | `.aod-stage`, `.aod-row`, `.aod-col`, `.aod-split`, `.aod-grid` (`--2`, `--3`, `--4`, `--skills`), `.aod-box` (`--hot`, `--warn`, `--locked`, `--dim`, `--skill`), `.aod-airy` (slide-level class: more space between statement and diagram) |
 | Atoms | `.aod-chip`, `.aod-pill`, `.aod-node`, `.aod-arrow`, `.aod-chain`, `.aod-check`, `.aod-terminal`, `.aod-card`, `.aod-doc`, `.aod-tree`, `.aod-timeline`, `.aod-ladder`, `.aod-board`, `.aod-loop` |
 | Images | `.aod-art` (`--s`, `--m`, `--l`, `--xxl`, `--hub`, `--framed`), `.aod-photo`, `.aod-act` (image + text), `.aod-chapter`, `.aod-panels` |
 
