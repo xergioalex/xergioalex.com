@@ -2227,6 +2227,371 @@ body.reveal-theme-dark {
 
 /* ===== end aod ===== */
 
+/* ===== zry: How I Built Zeryn (deck-scoped theme + primitives, append-only) =====
+ * Every slide carries both classes, so the .aod-* primitives are reused under
+ * Zeryn's palette (black core, amber/gold light, cyan accents):
+ *   <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z05" -->
+ * Same rules as aod: text >= 24px canvas (labels >= 18px), motion opacity/transform
+ * only, disabled under prefers-reduced-motion. */
+
+.reveal .slides section.aod.zry {
+  --aod-bg: #04070c;
+  --aod-surface: #0e1520;
+  --aod-surface-2: #1a2330;
+  --aod-line: rgba(248, 181, 62, 0.28);
+  --aod-ink: #f7f1e6;
+  --aod-muted: #d2c3a8;
+  --aod-accent: #f8b53e;
+  --aod-accent-dim: #be5509;
+  --aod-warn: #ff7a5c;
+  --aod-ok: #6fd3f0;
+  --zry-gold: #ffc86b;
+  --zry-glow: rgba(248, 181, 62, 0.45);
+}
+.reveal .zry .aod-box {
+  background: rgba(14, 21, 32, 0.8);
+}
+.reveal .zry .aod-box--hot,
+.reveal .zry .aod-node--hot {
+  background: rgba(248, 181, 62, 0.12);
+}
+.reveal .zry .aod-box--warn,
+.reveal .zry .aod-node--warn {
+  background: rgba(255, 122, 92, 0.12);
+}
+.reveal .zry .aod-node--ok {
+  background: rgba(111, 211, 240, 0.12);
+}
+.reveal .zry .aod-accent {
+  text-shadow: 0 0 0.6em var(--zry-glow);
+}
+.reveal .zry .zry-gold {
+  /* biome-ignore lint/complexity/noImportantStyles: section.aod span/p { color: inherit } outranks a utility class inside a slide */
+  color: var(--zry-gold) !important;
+}
+.reveal .zry .zry-cyan {
+  /* biome-ignore lint/complexity/noImportantStyles: section.aod span/p { color: inherit } outranks a utility class inside a slide */
+  color: var(--aod-ok) !important;
+}
+
+/* Faces (Zeryn's 21 official expressions) ------------------------------- */
+.reveal .zry-face {
+  display: block;
+  width: auto;
+  height: 8em;
+  margin: 0 auto;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 1.2em var(--zry-glow));
+}
+.reveal .zry-face--s {
+  height: 4.6em;
+}
+.reveal .zry-face--l {
+  height: 11em;
+}
+.reveal .zry-face--xl {
+  height: 13.5em;
+}
+.reveal .zry-breathe {
+  animation: zry-breathe 4.2s ease-in-out infinite;
+}
+.reveal .zry-strip {
+  display: flex;
+  justify-content: center;
+  gap: 0.35em;
+  flex-wrap: wrap;
+  margin: 0.4em auto 0;
+}
+.reveal .zry-strip img {
+  height: 2.6em;
+  width: auto;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+.reveal .zry-strip--l img {
+  height: 3.4em;
+}
+
+/* Split: art + text ------------------------------------------------------ */
+.reveal .zry-act {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1.3em;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+}
+.reveal .zry-act--rev {
+  grid-template-columns: 1.1fr 1fr;
+}
+.reveal .zry-act > * {
+  min-width: 0;
+}
+.reveal .zry-act .aod-idea,
+.reveal .zry-act .aod-punch {
+  margin: 0;
+  text-align: left;
+}
+.reveal .zry-pic {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 13em;
+  object-fit: cover;
+  margin: 0;
+  border: 1px solid var(--aod-line);
+  border-radius: 0.6em;
+  box-shadow: 0 0 2.2em rgba(248, 181, 62, 0.18);
+}
+.reveal .zry-pic--wide {
+  max-height: 14.5em;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.reveal .zry-credit {
+  font-size: 0.56em;
+  color: var(--aod-muted);
+  margin: 0.4em 0 0;
+  letter-spacing: 0.04em;
+}
+
+/* Date stamp + quote ----------------------------------------------------- */
+.reveal .zry-date {
+  font-family: var(--r-code-font);
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--zry-gold);
+  margin: 0 0 0.7em;
+}
+.reveal .zry-quote {
+  font-size: 1.55em;
+  font-weight: 600;
+  line-height: 1.3;
+  max-width: 18em;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+.reveal .zry-quote::before {
+  content: "“";
+  color: var(--aod-accent);
+}
+.reveal .zry-quote::after {
+  content: "”";
+  color: var(--aod-accent);
+}
+.reveal .zry-by {
+  font-size: 0.7em;
+  color: var(--aod-muted);
+  margin-top: 0.9em;
+}
+
+/* Big numbers ------------------------------------------------------------ */
+.reveal .zry-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+}
+.reveal .zry-stat b {
+  font-size: 3.2em;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--aod-accent);
+  text-shadow: 0 0 0.5em var(--zry-glow);
+}
+.reveal .zry-stat span {
+  font-size: 0.72em;
+  color: var(--aod-muted);
+  max-width: 12em;
+  text-wrap: balance;
+}
+.reveal .zry-stat--xl b {
+  font-size: 5.4em;
+}
+.reveal .zry-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1em 1.4em;
+  width: 100%;
+  margin: 0.6em auto 0;
+}
+.reveal .zry-stats--2 {
+  grid-template-columns: repeat(2, 1fr);
+  width: 80%;
+}
+.reveal .zry-stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.reveal .zry-stats .zry-stat b {
+  font-size: 2.2em;
+}
+
+/* Chat bubbles (WhatsApp-like, no real names or numbers) ----------------- */
+.reveal .zry-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  width: 74%;
+  margin: 0.4em auto 0;
+  text-align: left;
+}
+.reveal .zry-bubble {
+  max-width: 80%;
+  padding: 0.45em 0.75em;
+  border-radius: 0.7em;
+  font-size: 0.72em;
+  line-height: 1.3;
+  background: var(--aod-surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  align-self: flex-start;
+}
+.reveal .zry-bubble small {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--aod-ok);
+  margin-bottom: 0.15em;
+}
+.reveal .zry-bubble--bot {
+  align-self: flex-end;
+  background: rgba(248, 181, 62, 0.14);
+  border-color: var(--aod-line);
+}
+.reveal .zry-bubble--bot small {
+  color: var(--aod-accent);
+}
+.reveal .zry-bubble--bad {
+  border-color: var(--aod-warn);
+  background: rgba(255, 122, 92, 0.1);
+}
+
+/* Stacks: layers, gate, crossed list -------------------------------------- */
+.reveal .zry-layers {
+  display: grid;
+  gap: 0.35em;
+  width: 78%;
+  margin: 0.5em auto 0;
+}
+.reveal .zry-layer {
+  display: grid;
+  grid-template-columns: 2.6em 1fr;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.4em 0.8em;
+  border-radius: 0.5em;
+  border: 1px solid var(--aod-line);
+  background: linear-gradient(
+    90deg,
+    rgba(248, 181, 62, 0.16),
+    rgba(14, 21, 32, 0.6)
+  );
+  font-size: 0.72em;
+  text-align: left;
+}
+.reveal .zry-layer b {
+  font-family: var(--r-code-font);
+  color: var(--aod-accent);
+}
+.reveal .zry-layer--cool {
+  background: linear-gradient(
+    90deg,
+    rgba(111, 211, 240, 0.16),
+    rgba(14, 21, 32, 0.6)
+  );
+  border-color: rgba(111, 211, 240, 0.35);
+}
+.reveal .zry-layer--cool b {
+  color: var(--aod-ok);
+}
+.reveal .zry-checks {
+  list-style: none;
+  margin: 0.4em auto 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3em;
+  width: 70%;
+  text-align: left;
+}
+.reveal .zry-checks li {
+  font-size: 0.75em;
+  padding-left: 1.6em;
+  position: relative;
+}
+.reveal .zry-checks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--aod-accent);
+  font-weight: 800;
+}
+.reveal .zry-checks--x li::before {
+  content: "✕";
+  color: var(--aod-warn);
+}
+.reveal .zry-checks--2 {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.6em;
+}
+
+/* Hardware card ----------------------------------------------------------- */
+.reveal .zry-spec {
+  font-family: var(--r-code-font);
+  font-size: 0.62em;
+  line-height: 1.55;
+  text-align: left;
+  padding: 0.8em 1em;
+  border-radius: 0.6em;
+  border: 1px solid var(--aod-line);
+  background: rgba(14, 21, 32, 0.85);
+}
+.reveal .zry-spec b {
+  color: var(--aod-accent);
+}
+.reveal .zry-oled {
+  display: inline-block;
+  font-family: var(--r-code-font);
+  font-size: 0.95em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.5em 1em;
+  border-radius: 0.3em;
+  background: #000;
+  border: 0.18em solid #2a2f38;
+  color: #7fd8ff;
+  box-shadow: 0 0 1.4em rgba(111, 211, 240, 0.35);
+}
+.reveal .zry-oled span {
+  display: block;
+  color: #ffd36b;
+  font-size: 0.7em;
+}
+
+@keyframes zry-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 0.92;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal .zry-breathe {
+    animation: none;
+  }
+}
+
+/* ===== end zry ===== */
+
 /* ---------- Dev-only debug button (copy slide reference) ---------- */
 .slide-toolbar__btn--debug {
   color: #f59e0b;

@@ -478,6 +478,25 @@ opacity/transform only and disabled under `prefers-reduced-motion`; text-bearing
 purely graphical art ships as images. Deck images live in `public/images/slides/<slug>/` (`art/`, `community/`,
 `dwp-site/`, `mr-bucket/`). A deck this size exceeds the 400-line guardrail of the `/add-slide-deck` skill on purpose.
 
+### Zeryn theme (`.zry-*`, layered on `.aod-*`)
+
+The deck "How I Built Zeryn" (`src/content/slides/{en,es}/2026-12-20_how-i-built-zeryn.md`) reuses the `.aod-*`
+primitives under its own palette: every slide carries **both** classes,
+`<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z05" -->`. The `section.aod.zry` scope
+re-points the `--aod-*` tokens (black core `#04070C`, amber `#F8B53E` accent, gold `#FFC86B`, cyan `#6FD3F0` as "ok")
+and a second append-only block after `/* ===== end aod ===== */` adds:
+
+| Group | Classes |
+|---|---|
+| Faces | `.zry-face` (`--s`, `--l`, `--xl`; one of the 21 official expressions with an amber glow), `.zry-breathe` (slow pulse, off under reduced motion), `.zry-strip` (`--l`) |
+| Layout | `.zry-act` (`--rev`; art + text), `.zry-pic` (`--wide`), `.zry-credit` |
+| Type | `.zry-date` (mono time stamp), `.zry-quote` + `.zry-by`, `.zry-gold`, `.zry-cyan` |
+| Data | `.zry-stat` (`--xl`), `.zry-stats` (`--2`, `--4`), `.zry-layers` / `.zry-layer` (`--cool`), `.zry-checks` (`--x`, `--2`) |
+| Scenes | `.zry-chat` + `.zry-bubble` (`--bot`, `--bad`; never real names or numbers), `.zry-spec` (hardware card), `.zry-oled` |
+
+Slide ids are `Z01…Z99`. Images live in `public/images/slides/how-i-built-zeryn/` (`expressions/NN-<mood>.webp` for
+the 21 faces at 400×400, plus scene illustrations made by Zeryn).
+
 ## Dev-only slide reference (copy the current slide id)
 
 A **bug button** sits at the left of the top-right toolbar (before the language toggle). It exists **only in
