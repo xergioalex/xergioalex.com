@@ -207,7 +207,7 @@ Note: This is the stack today. Payments with Stripe, Visa and Mastercard. Crypto
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="I03" -->
 
-<div class="zry-act"><div><img class="zry-shot" src="/images/slides/openclaw-your-assistant-your-machine-your-rules/cloudflare-agents-tweet.png" width="822" height="1024" alt="Cloudflare post: agents can now create accounts, buy domains and deploy code"></div><div><p class="zry-date">APR 29, 2026</p><p class="aod-idea">Agents are now <span class="aod-accent">customers</span>.</p><p class="aod-sub">They create accounts, pay for subscriptions, register domains and deploy code.</p></div></div>
+<div class="zry-act"><div><img class="zry-shot zry-shot--full" src="/images/slides/openclaw-your-assistant-your-machine-your-rules/cloudflare-agents-tweet.png" width="822" height="1024" alt="Cloudflare post: agents can now create accounts, buy domains and deploy code"></div><div><p class="zry-date">APR 29, 2026</p><p class="aod-idea">Agents are now <span class="aod-accent">customers</span>.</p><p class="aod-sub">They create accounts, pay for subscriptions, register domains and deploy code.</p></div></div>
 
 Note: On April 29, 2026 Cloudflare said it plainly: agents can create accounts, pay, register domains and deploy code. They are no longer a tool a customer uses. They are the customer.
 

@@ -207,7 +207,7 @@ Note: Así se ve el stack hoy. Pagos con Stripe, Visa y Mastercard. Billeteras c
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="I03" -->
 
-<div class="zry-act"><div><img class="zry-shot" src="/images/slides/openclaw-your-assistant-your-machine-your-rules/cloudflare-agents-tweet.png" width="822" height="1024" alt="Post de Cloudflare: los agentes ahora pueden crear cuentas, comprar dominios y desplegar código"></div><div><p class="zry-date">29 ABR 2026</p><p class="aod-idea">Los agentes ahora son <span class="aod-accent">clientes</span>.</p><p class="aod-sub">Crean cuentas, pagan suscripciones, registran dominios y despliegan código.</p></div></div>
+<div class="zry-act"><div><img class="zry-shot zry-shot--full" src="/images/slides/openclaw-your-assistant-your-machine-your-rules/cloudflare-agents-tweet.png" width="822" height="1024" alt="Post de Cloudflare: los agentes ahora pueden crear cuentas, comprar dominios y desplegar código"></div><div><p class="zry-date">29 ABR 2026</p><p class="aod-idea">Los agentes ahora son <span class="aod-accent">clientes</span>.</p><p class="aod-sub">Crean cuentas, pagan suscripciones, registran dominios y despliegan código.</p></div></div>
 
 Note: El 29 de abril de 2026 Cloudflare lo dijo sin rodeos: los agentes pueden crear cuentas, pagar, registrar dominios y desplegar código. Ya no son una herramienta que usa un cliente. Son el cliente.
 
