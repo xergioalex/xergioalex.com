@@ -664,13 +664,35 @@ Note: Esa personalidad también tuvo que evolucionar. La primera versión, la de
 
 ---
 
-<!-- Z63 · dormido -->
+<!-- Z62B · aprende-cada-dia -->
 
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z63" -->
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z62B" -->
 
-<div class="zry-act"><div><img class="zry-face zry-face--xl" src="/images/slides/how-i-built-zeryn/asleep.webp" width="900" height="900" alt="Zeryn dormido con gorro de dormir"></div><div><p class="aod-kicker">Acto 3 · Lo que se rompió</p><p class="aod-idea aod-idea--s">Cuando se acaba la cuota, la Pi responde sola, <span class="aod-accent">sin LLM</span>.</p><p class="aod-sub">«¡Ey, parce! 😴 Zeryn se quedó dormido recargando energía…» con la cuenta regresiva.</p></div></div>
+<div class="zry-act"><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/21-celebrating.webp" width="400" height="400" alt="Zeryn celebrando, con ojos LED alegres y destellos alrededor"></div><div><p class="aod-kicker">Acto 3 · Cada día aprende algo nuevo</p><p class="aod-punch aod-punch--s">Zeryn no está terminado. <span class="aod-accent">Cada día aprende algo nuevo.</span></p><p class="aod-sub">Y se instala capacidades que antes no tenía.</p></div></div>
 
-Note: El cerebro corre con una cuota semanal. Si se acaba, la rutina deja de responder y la gente le habla a la pared. Así que la Pi, sin modelo, genera una imagen de Zeryn dormido con gorro y la cuenta regresiva hasta que vuelve. Se activa a mano o sola, con un vigilante conservador: dos activaciones fuertes y cinco minutos sin ningún envío.
+Note: Y aquí viene la parte que más me gusta. Zeryn no es un producto terminado. Cada día aprende algo nuevo y se instala capacidades que el día anterior no tenía. A veces porque yo se lo pido, y a veces porque él mismo detecta qué le falta.
+
+---
+
+<!-- Z62C · lo-que-ha-aprendido -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z62C" -->
+
+<p class="aod-kicker">Lo que ha ido aprendiendo</p>
+<div class="zry-layers zry-layers--dates"><div class="zry-layer"><b>31 oct</b>Historial cifrado y el comando /resumen, el mismo día que nació</div><div class="zry-layer"><b>8 dic</b>Conoce a la gente: lista de personas y @menciones reales</div><div class="zry-layer"><b>9 dic</b>Una rutina nocturna para aprender de sus propios errores</div><div class="zry-layer"><b>15 dic</b>Hace canciones con Lyria 4</div><div class="zry-layer zry-layer--cool"><b>15 dic</b>Sabe dormirse cuando se le acaba la cuota</div></div>
+
+Note: Miren el ritmo. El mismo día que nació, alguien le pidió un resumen del grupo y no podía; un par de horas después ya tenía historial cifrado y el comando /resumen. El 8 de diciembre aprendió a reconocer a la gente y a mencionarla de verdad. El 9, empezó a aprender solo, todas las noches. Y el 15, el mismo día que salió Lyria 4, aprendió a hacer canciones, y también a dormirse con dignidad cuando se le acaba la cuota.
+
+---
+
+<!-- Z66 · autoaprendizaje -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z66" -->
+
+<div class="aod-chain"><span class="aod-node">Error real en el chat</span><span class="aod-arrow">→</span><span class="aod-node aod-node--hot">feedback.jsonl</span><span class="aod-arrow">→</span><span class="aod-node">Rutina nocturna 20:00</span><span class="aod-arrow">→</span><span class="aod-node aod-node--ok">Guía, prueba o código</span></div>
+<p class="aod-sub">Los cambios al servidor, a las rutinas o a la seguridad quedan como propuesta para mí.</p>
+
+Note: Desde el 9 de diciembre hay una rutina nocturna de autoaprendizaje. Lee la bitácora de errores y hace commits con mejoras seguras: guías, documentación, scripts. Lo sensible, como el servidor de la Pi o las reglas de seguridad, queda como propuesta para que yo la revise.
 
 ---
 
@@ -684,14 +706,13 @@ Note: El 15 de diciembre salió Lyria 4 y ese mismo día Zeryn empezó a hacer c
 
 ---
 
-<!-- Z66 · autoaprendizaje -->
+<!-- Z63 · dormido -->
 
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z66" -->
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z63" -->
 
-<div class="aod-chain"><span class="aod-node">Error real en el chat</span><span class="aod-arrow">→</span><span class="aod-node aod-node--hot">feedback.jsonl</span><span class="aod-arrow">→</span><span class="aod-node">Rutina nocturna 20:00</span><span class="aod-arrow">→</span><span class="aod-node aod-node--ok">Guía, prueba o código</span></div>
-<p class="aod-sub">Los cambios al servidor, a las rutinas o a la seguridad quedan como propuesta para mí.</p>
+<div class="zry-act"><div><img class="zry-face zry-face--xl" src="/images/slides/how-i-built-zeryn/asleep.webp" width="900" height="900" alt="Zeryn dormido con gorro de dormir"></div><div><p class="aod-kicker">Zeryn dormido</p><p class="aod-idea aod-idea--s">Cuando se acaba la cuota, la Pi responde sola, <span class="aod-accent">sin LLM</span>.</p><p class="aod-sub">«¡Ey, parce! 😴 Zeryn se quedó dormido recargando energía…» con la cuenta regresiva.</p></div></div>
 
-Note: Desde el 9 de diciembre hay una rutina nocturna de autoaprendizaje. Lee la bitácora de errores y hace commits con mejoras seguras: guías, documentación, scripts. Lo sensible, como el servidor de la Pi o las reglas de seguridad, queda como propuesta para que yo la revise.
+Note: El cerebro corre con una cuota semanal. Si se acaba, la rutina deja de responder y la gente le habla a la pared. Así que la Pi, sin modelo, genera una imagen de Zeryn dormido con gorro y la cuenta regresiva hasta que vuelve. Se activa a mano o sola, con un vigilante conservador: dos activaciones fuertes y cinco minutos sin ningún envío.
 
 ---
 

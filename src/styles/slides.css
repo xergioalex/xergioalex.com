@@ -2506,6 +2506,10 @@ body.reveal-theme-dark {
   font-size: 0.78em;
   text-align: left;
 }
+/* Dated rows: a wider first column for labels like "31 oct". */
+.reveal .zry-layers--dates .zry-layer {
+  grid-template-columns: 4.6em 1fr;
+}
 .reveal .zry-layer b {
   font-family: var(--r-code-font);
   color: var(--aod-accent);

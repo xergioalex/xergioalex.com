@@ -664,13 +664,35 @@ Note: That personality had to evolve too. The first version, from October, was e
 
 ---
 
-<!-- Z63 · asleep -->
+<!-- Z62B · learns-every-day -->
 
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z63" -->
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z62B" -->
 
-<div class="zry-act"><div><img class="zry-face zry-face--xl" src="/images/slides/how-i-built-zeryn/asleep.webp" width="900" height="900" alt="Zeryn asleep, wearing a nightcap"></div><div><p class="aod-kicker">Act 3 · What broke</p><p class="aod-idea aod-idea--s">When the quota runs out, the Pi answers on its own, <span class="aod-accent">no LLM</span>.</p><p class="aod-sub">"Hey, parce! 😴 Zeryn fell asleep recharging…" with a countdown.</p></div></div>
+<div class="zry-act"><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/21-celebrating.webp" width="400" height="400" alt="Zeryn celebrating, with happy LED eyes and sparkles around it"></div><div><p class="aod-kicker">Act 3 · It learns something new every day</p><p class="aod-punch aod-punch--s">Zeryn isn't finished. <span class="aod-accent">Every day it learns something new.</span></p><p class="aod-sub">And it installs capabilities it didn't have before.</p></div></div>
 
-Note: The brain runs on a weekly quota. When it runs out, the routine stops answering and people talk to a wall. So the Pi, with no model, renders an image of Zeryn asleep in a nightcap with a countdown to its return. It turns on by hand or by itself, through a conservative watchdog: two strong activations and five minutes with no send at all.
+Note: And here comes the part I like most. Zeryn isn't a finished product. Every day it learns something new and installs capabilities it didn't have the day before. Sometimes because I ask for them, and sometimes because it spots what it's missing on its own.
+
+---
+
+<!-- Z62C · what-it-has-learned -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z62C" -->
+
+<p class="aod-kicker">What it has been learning</p>
+<div class="zry-layers zry-layers--dates"><div class="zry-layer"><b>Oct 31</b>Encrypted history and the /resumen command, the same day it was born</div><div class="zry-layer"><b>Dec 8</b>It knows people: a member list and real @mentions</div><div class="zry-layer"><b>Dec 9</b>A nightly routine to learn from its own mistakes</div><div class="zry-layer"><b>Dec 15</b>It makes songs with Lyria 4</div><div class="zry-layer zry-layer--cool"><b>Dec 15</b>It knows how to fall asleep when its quota runs out</div></div>
+
+Note: Look at the pace. The day it was born, someone asked it for a summary of the group and it couldn't; a couple of hours later it had an encrypted history and the /resumen command. On December 8 it learned to recognize people and actually mention them. On the 9th, it started learning on its own, every night. And on the 15th, the same day Lyria 4 came out, it learned to make songs, and also to fall asleep gracefully when its quota runs out.
+
+---
+
+<!-- Z66 · self-improvement -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z66" -->
+
+<div class="aod-chain"><span class="aod-node">A real mistake in chat</span><span class="aod-arrow">→</span><span class="aod-node aod-node--hot">feedback.jsonl</span><span class="aod-arrow">→</span><span class="aod-node">Nightly routine, 20:00</span><span class="aod-arrow">→</span><span class="aod-node aod-node--ok">Guide, test or code</span></div>
+<p class="aod-sub">Changes to the server, the routines or security stay as proposals for me.</p>
+
+Note: Since December 9 there's a nightly self-improvement routine. It reads the error log and commits safe improvements: guides, docs, scripts. Anything sensitive, like the Pi's server or security rules, stays as a proposal for me to review.
 
 ---
 
@@ -684,14 +706,13 @@ Note: On December 15 Lyria 4 came out and that same day Zeryn started making son
 
 ---
 
-<!-- Z66 · self-improvement -->
+<!-- Z63 · asleep -->
 
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z66" -->
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z63" -->
 
-<div class="aod-chain"><span class="aod-node">A real mistake in chat</span><span class="aod-arrow">→</span><span class="aod-node aod-node--hot">feedback.jsonl</span><span class="aod-arrow">→</span><span class="aod-node">Nightly routine, 20:00</span><span class="aod-arrow">→</span><span class="aod-node aod-node--ok">Guide, test or code</span></div>
-<p class="aod-sub">Changes to the server, the routines or security stay as proposals for me.</p>
+<div class="zry-act"><div><img class="zry-face zry-face--xl" src="/images/slides/how-i-built-zeryn/asleep.webp" width="900" height="900" alt="Zeryn asleep, wearing a nightcap"></div><div><p class="aod-kicker">Zeryn asleep</p><p class="aod-idea aod-idea--s">When the quota runs out, the Pi answers on its own, <span class="aod-accent">no LLM</span>.</p><p class="aod-sub">"Hey, parce! 😴 Zeryn fell asleep recharging…" with a countdown.</p></div></div>
 
-Note: Since December 9 there's a nightly self-improvement routine. It reads the error log and commits safe improvements: guides, docs, scripts. Anything sensitive, like the Pi's server or security rules, stays as a proposal for me to review.
+Note: The brain runs on a weekly quota. When it runs out, the routine stops answering and people talk to a wall. So the Pi, with no model, renders an image of Zeryn asleep in a nightcap with a countdown to its return. It turns on by hand or by itself, through a conservative watchdog: two strong activations and five minutes with no send at all.
 
 ---
 

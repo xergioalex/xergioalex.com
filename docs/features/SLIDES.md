@@ -491,7 +491,7 @@ and a second append-only block after `/* ===== end aod ===== */` adds:
 | Faces | `.zry-face` (`--s`, `--l`, `--xl`; one of the 21 official expressions with an amber glow), `.zry-breathe` (slow pulse, off under reduced motion), `.zry-strip` (`--l`) |
 | Layout | `.zry-act` (`--rev`; art + text), `.zry-pic` (`--wide`), `.zry-credit` |
 | Type | `.zry-date` (mono time stamp), `.zry-quote` + `.zry-by`, `.zry-gold`, `.zry-cyan` |
-| Data | `.zry-stat` (`--xl`, also inside `.zry-stats` rows), `.zry-stats` (`--2`, `--4`), `.zry-layers` / `.zry-layer` (`--cool`), `.zry-checks` (`--x`, `--2`) |
+| Data | `.zry-stat` (`--xl`, also inside `.zry-stats` rows), `.zry-stats` (`--2`, `--4`), `.zry-layers` (`--dates`: wider first column for date labels) / `.zry-layer` (`--cool`), `.zry-checks` (`--x`, `--2`) |
 | Scenes | `.zry-chat` + `.zry-bubble` (`--bot`, `--bad`; never real names or numbers), `.zry-spec` (hardware card), `.zry-oled` |
 | Screenshots and links | `.zry-shot` (centered screenshot or chart; `--xl` and `--full` read larger), `.zry-url` (full visible URL under a blog teaser) |
 | Sensitivity ladder | `.zry-ladder` (`<ol>` of numbered steps in three columns of four; `li.zry-ladder--mid` amber and `li.zry-ladder--hot` coral; add `fragment fade-up` to reveal one at a time) |
