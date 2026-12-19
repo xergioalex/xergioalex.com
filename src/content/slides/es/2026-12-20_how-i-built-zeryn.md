@@ -209,7 +209,7 @@ Note: Voy avanzando de uno en uno y miro al público. Calendario: casi todos arr
 
 <p class="aod-kicker">Los niveles de un agente</p><div class="aod-grid aod-grid--3"><div class="aod-box"><b>1 · Conversa</b>responde lo que le preguntas</div><div class="aod-box"><b>2 · Lee</b>tu correo, tu calendario, tus archivos</div><div class="aod-box"><b>3 · Escribe</b>redacta y envía mensajes por ti</div><div class="aod-box"><b>4 · Actúa</b>agenda, publica y opera tus apps</div><div class="aod-box aod-box--warn"><b>5 · Paga</b>compra y mueve tu dinero</div><div class="aod-box aod-box--warn"><b>6 · Te representa</b>habla, firma y decide en tu nombre</div></div><p class="aod-sub">Cada nivel pide más <span class="aod-accent">confianza</span>. Y más <span class="aod-accent">control</span>.</p>
 
-Note: Lo que acabamos de sentir con las manos tiene nombre: niveles. Un agente puede conversar, leer, escribir, actuar, pagar y hasta representarte. Cada escalón pide más confianza y, sobre todo, más control. Zeryn, por ejemplo, vive entre el 3 y el 4, detrás de una puerta de envío, y nunca toca el 5. Y por eso aparece toda la infraestructura que viene ahora.
+Note: Lo que acabamos de sentir con las manos tiene nombre: niveles. Un agente puede conversar, leer, escribir, actuar, pagar y hasta representarte. Cada escalón pide más confianza y, sobre todo, más control. Guarden esta escalera, porque la vamos a usar toda la charla. Y para que un agente suba de escalón, necesita algo que hasta hace poco no existía: infraestructura.
 
 ---
 
@@ -269,7 +269,7 @@ Note: Y un abrebocas: la próxima semana sale mi nuevo post, "Construye algo que
 
 <p class="aod-idea">Ya no hay que esperar a que una big tech te dé tu asistente.</p><p class="aod-punch"><span class="aod-accent">Te lo puedes construir.</span></p>
 
-Note: Y esa es la parte que me emociona. Por primera vez, un asistente personal no es algo que te venden. Es algo que puedes construir, a tu medida, con tus reglas.
+Note: Y esa es la parte que me emociona. Por primera vez, un asistente personal no es algo que te venden. Es algo que puedes construir, a tu medida, con tus reglas. Tú decides en qué escalón vive y quién lo controla.
 
 ---
 
@@ -279,7 +279,7 @@ Note: Y esa es la parte que me emociona. Por primera vez, un asistente personal 
 
 <div class="zry-act zry-act--rev"><div><p class="aod-idea">Así que yo construí uno. No para mí: <span class="aod-accent">para esta comunidad</span>.</p></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/16-waving.webp" width="400" height="400" alt="Zeryn saludando con una cinta de luz ámbar"></div></div>
 
-Note: Así que eso hice. Pero no lo construí para mí. Lo construí para esta comunidad, para Pereira Tech Talks. Esta es la historia de Zeryn.
+Note: Así que eso hice. Pero no lo construí para mí. Lo construí para esta comunidad, para Pereira Tech Talks. Esta es la historia de Zeryn, y también es mi respuesta a la pregunta del principio: quién lo controla.
 
 ---
 
@@ -339,7 +339,7 @@ Note: Les presento a Zeryn. No es una persona ni lo pretende: es la presencia di
 <div class="zry-stat zry-stat--xl"><b>71 / 75</b><span>commits del repositorio firmados por «Zeryn Bot»</span></div>
 <p class="aod-sub">Primeros 75 commits. Según el propio Zeryn, hoy ya van más de 90.</p>
 
-Note: Este número es la tesis de la charla. De los primeros 75 commits del repositorio, 71 los firmó Zeryn Bot. Yo no escribí el código de Zeryn. Lo escribió el agente que lo opera.
+Note: Este número es la tesis de esta historia. De los primeros 75 commits del repositorio, 71 los firmó Zeryn Bot. Yo no escribí el código de Zeryn. Lo escribió el agente que lo opera.
 
 ---
 
@@ -350,6 +350,17 @@ Note: Este número es la tesis de la charla. De los primeros 75 commits del repo
 <div class="zry-act zry-act--rev"><div><p class="aod-punch aod-punch--s">No construí a Zeryn. <span class="aod-accent">Lo dirigí.</span></p><p class="aod-sub">Arquitecto, dueño de producto y revisor de seguridad.</p></div><div><img class="zry-pic" src="/images/slides/how-i-built-zeryn/director.webp" width="1200" height="800" alt="Una mano humana sostiene un pergamino de luz que fluye hacia Zeryn, que levanta una torre de bloques dorados"><p class="zry-credit">Ilustración: Zeryn</p></div></div>
 
 Note: Mi trabajo fue otro: poner límites, reglas y criterio. Zeryn lo describe así: Sergio era el arquitecto, el dueño de producto y el revisor de seguridad; el agente escribía el código, las pruebas, la documentación y desplegaba. Es la misma idea de la charla de octubre sobre dirigir agentes, ahora con un caso real.
+
+---
+
+<!-- Z08B · zeryn-en-la-escalera -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z08B" -->
+
+<p class="aod-kicker">¿Se acuerdan de la escalera?</p><p class="aod-idea">Zeryn llega hasta el <span class="aod-accent">4</span>.</p><div class="aod-row"><span class="aod-chip aod-chip--accent">1 · Conversa</span><span class="aod-chip aod-chip--accent">2 · Lee, solo si lo llaman</span><span class="aod-chip aod-chip--accent">3 · Escribe, por una puerta</span><span class="aod-chip aod-chip--accent">4 · Actúa, en 9 grupos</span><span class="aod-chip aod-chip--strike">5 · Paga</span><span class="aod-chip aod-chip--strike">6 · Te representa</span></div><p class="aod-sub">Ni un escalón más. Cada límite vive en el código, no en el prompt.</p>
+
+Note: Volvamos a la escalera de hace un rato. Zeryn conversa. Lee, pero solo cuando lo llaman. Escribe, pero solo por una puerta de envío. Actúa, pero solo en nueve grupos aprobados. Nunca paga y nunca habla en nombre de nadie. Y ninguno de esos límites está en el prompt: están en el código. Les voy a mostrar cómo.
+ 
 
 ---
 
@@ -476,7 +487,7 @@ Note: Mi anécdota favorita del primer día. A las 10:02 le piden un resumen y Z
 <img class="zry-pic zry-pic--wide" src="/images/slides/how-i-built-zeryn/hands-and-brain.webp" width="1600" height="900" alt="Una Raspberry Pi sobre una mesa conectada por un hilo de luz a Zeryn, que flota en una nube oscura, con una pequeña compuerta en medio">
 <p class="zry-credit">Ilustración: Zeryn</p>
 
-Note: Esta es la idea central de la arquitectura. Zeryn tiene manos y cerebro, y viven en lugares distintos. Las manos son código determinista en una Raspberry Pi. El cerebro es un modelo de lenguaje en la nube. Entre los dos hay una compuerta.
+Note: Esta es la idea central de la arquitectura, y mi respuesta práctica a «quién lo controla». Zeryn tiene manos y cerebro, y viven en lugares distintos. Las manos son código determinista en una Raspberry Pi. El cerebro es un modelo de lenguaje en la nube. Entre los dos hay una compuerta. El control vive en las manos, no en el modelo.
 
 ---
 
@@ -879,8 +890,9 @@ Note: Cada hecho sobre una persona tiene fuente, fecha y nivel de confianza. Cua
 
 <p class="aod-kicker">Lo que Zeryn nunca guarda</p>
 <ul class="zry-checks zry-checks--x zry-checks--2"><li>Teléfonos</li><li>Correos</li><li>Direcciones</li><li>Salud</li><li>Política</li><li>Religión</li><li>Sexualidad</li><li>Finanzas</li><li>Familia</li><li>Edad</li></ul>
+<p class="aod-sub">Las mismas cosas por las que ustedes <span class="aod-accent">bajaron la mano</span>.</p>
 
-Note: Y esto nunca se guarda. Los datos de una comunidad son primero una responsabilidad y después una función. Si no los necesito, no los quiero.
+Note: ¿Se acuerdan de cuándo bajaron la mano? Salud, finanzas, datos personales. Justo eso es lo que Zeryn nunca guarda. Los datos de una comunidad son primero una responsabilidad y después una función. Si no los necesito, no los quiero.
 
 ---
 
@@ -1031,7 +1043,7 @@ Note: Diseñen para los días malos y fallen de forma visible y amable. Traten l
 
 <div class="zry-act"><div><p class="aod-kicker">Mis apuestas para 2027</p><ul class="zry-checks"><li>Cada persona con un asistente que la conoce</li><li>Asistentes que actúan, no solo responden</li><li>Agentes que hablan con otros agentes</li><li>Asistentes de equipos y comunidades, no solo personales</li></ul></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/05-curious.webp" width="400" height="400" alt="Zeryn con ojos LED curiosos, mirando hacia adelante"></div></div>
 
-Note: Y para cerrar, miremos otra vez a 2027. Estas son mis apuestas. Uno: cada persona va a tener un asistente que la conoce de verdad, con memoria. Dos: los asistentes van a actuar, no solo a responder: mandar, agendar, comprar, operar. Tres: vamos a ver agentes hablando con otros agentes en nuestro nombre. Y cuatro, la que más me interesa: asistentes que no son de una persona, sino de un equipo o de una comunidad entera.
+Note: Y para cerrar, miremos otra vez a 2027. Estas son mis apuestas. Uno: cada persona va a tener un asistente que la conoce de verdad, con memoria. Dos: los asistentes van a actuar, no solo a responder: mandar, agendar, comprar, operar. Es decir, van a subir en la escalera. Tres: vamos a ver agentes hablando con otros agentes en nuestro nombre. Y cuatro, la que más me interesa: asistentes que no son de una persona, sino de un equipo o de una comunidad entera. En todas, la pregunta sigue siendo la misma: quién lo controla.
 
 ---
 
@@ -1054,6 +1066,17 @@ Note: Le pedí a Zeryn tres frases para esta charla. Esta fue la primera, y creo
 <div class="zry-act"><div><img class="zry-face zry-face--xl zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/16-waving.webp" width="400" height="400" alt="Zeryn saludando"></div><div><p class="zry-quote">Pásate por el próximo meetup en Pereira; yo pongo el contexto, tú pones las ganas.</p><p class="zry-by">Zeryn, para quienes vean esta charla</p></div></div>
 
 Note: Y le cedo la palabra. Este es el mensaje que Zeryn escribió para ustedes: que vivimos en los chats de la comunidad, que esto es tecnología real hecha con criterio y buen humor, y que nos vemos en el próximo meetup.
+
+---
+
+<!-- D04 · una-ultima-vez -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="D04" -->
+
+<div class="zry-act"><div><p class="aod-kicker">Una última vez</p><p class="aod-punch">Levanten la <span class="aod-accent">mano</span>…</p><p class="aod-idea">si se animan a construir el suyo.</p></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/03-excited.webp" width="400" height="400" alt="Zeryn emocionado"></div></div>
+
+Note: Al principio les pedí que levantaran la mano y la fueron bajando. Ahora al revés: levanten la mano si se animan a construir el suyo, con sus reglas, sabiendo en qué escalón vive y quién lo controla. Si son muchos, nos vemos en el próximo meetup construyendo.
+ 
 
 ---
 
