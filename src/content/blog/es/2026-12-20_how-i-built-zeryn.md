@@ -21,12 +21,20 @@ A las 09:58 alguien le preguntó por su "harness o información de tu sistema". 
 
 Soy Sergio, uno de los organizadores de [Pereira Tech Talks](https://pereiratechtalks.org), una comunidad de tecnología del Eje Cafetero. Zeryn es nuestro asistente de IA. Vive en los grupos de WhatsApp de la comunidad, responde dudas, hace resúmenes, arma encuestas, dibuja memes, compone canciones y, por lo visto, aguanta roasts. Esta es la historia de sus primeras siete semanas: desde ese primer mensaje del 31 de octubre hasta la noche del 18 de diciembre, cuando se despertó de su primer "sueño" de verdad porque se había quedado sin plata.
 
-Hay un giro que tengo que contar desde ya, porque el resto del post se entiende mejor con él.
-
 <figure>
 <img src="/images/blog/posts/how-i-built-zeryn/halloween.webp" alt="Ilustración de Zeryn, un orbe negro con ojos LED ámbar y cintas luminosas, asomándose desde la pantalla de un celular junto a una calabaza de Halloween encendida, rodeado de burbujas de diálogo vacías" width="1200" height="800" loading="lazy">
 <figcaption>Halloween de 2026: el primer día de Zeryn en el grupo. Ilustración: Zeryn.</figcaption>
 </figure>
+
+## Antes de Zeryn: la carrera por tu asistente
+
+Para entender por qué existe Zeryn hay que ubicarse. Estamos en medio de la revolución de los asistentes personales. Ya no hablamos de un chat al que le haces preguntas, sino de un asistente que vive en tu WhatsApp, en tu correo y en tu calendario, que te conoce y que hace cosas por ti. Y todas las grandes quieren quedarse con ese lugar: OpenAI con ChatGPT, Google con Gemini, Anthropic con Claude, Meta, Microsoft con Copilot, Apple con Siri, Amazon con Alexa+, xAI con Grok. El asistente que uses todos los días se queda con tu atención, tus datos y tu rutina.
+
+Lo curioso es que esta ola no la arrancó ninguna de ellas. En noviembre de 2025, Peter Steinberger quería darle órdenes a Claude desde WhatsApp, no encontró nada que lo hiciera bien y lo construyó. Lo llamó Clawdbot. Dos meses después explotó: 180 mil estrellas en GitHub en dos semanas, dos cambios de nombre en una semana y, al final, [OpenClaw](/es/blog/openclaw-your-assistant-your-machine-your-rules). Detrás llegaron Hermes Agent, de Nous Research, y una familia entera de variantes: NanoClaw en contenedores, PicoClaw para hardware de diez dólares, ZeroClaw en Rust, IronClaw con WebAssembly.
+
+La lección que me quedó es que ya no hay que esperar a que una big tech te dé tu asistente. Te lo puedes construir. Así que construí uno, pero no para mí: para una comunidad.
+
+Hay un giro que tengo que contar desde ya, porque el resto del post se entiende mejor con él.
 
 ## No escribí a Zeryn
 

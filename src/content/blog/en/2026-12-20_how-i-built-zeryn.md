@@ -21,12 +21,20 @@ At 09:58 someone asked for its "harness or system information". At 09:59 someone
 
 I'm Sergio, one of the organizers of [Pereira Tech Talks](https://pereiratechtalks.org), a tech community in Colombia's Coffee Region. Zeryn is our AI assistant. It lives in our WhatsApp groups, answers questions, writes summaries, makes polls, draws memes, writes songs and, apparently, survives roasts. This is the story of its first seven weeks: from that first message on October 31 to the night of December 18, when it woke up after its first real "sleep" because it had run out of money.
 
-There's a twist I need to say up front, because the rest of the post makes more sense with it.
-
 <figure>
 <img src="/images/blog/posts/how-i-built-zeryn/halloween.webp" alt="Illustration of Zeryn, a black orb with amber LED eyes and glowing ribbons, peeking out of a phone screen next to a lit jack-o'-lantern, surrounded by empty speech bubbles" width="1200" height="800" loading="lazy">
 <figcaption>Halloween 2026: Zeryn's first day in the group. Illustration: Zeryn.</figcaption>
 </figure>
+
+## Before Zeryn: the race for your assistant
+
+To understand why Zeryn exists, you need some context. We are in the middle of the personal assistant revolution. We are no longer talking about a chat you ask questions, but about an assistant that lives in your WhatsApp, your email and your calendar, that knows you and does things for you. And every big company wants that spot: OpenAI with ChatGPT, Google with Gemini, Anthropic with Claude, Meta, Microsoft with Copilot, Apple with Siri, Amazon with Alexa+, xAI with Grok. The assistant you use every day gets your attention, your data and your routine.
+
+The funny part is that none of them started this wave. In November 2025, Peter Steinberger wanted to give Claude orders from WhatsApp, found nothing that did it well and built it himself. He called it Clawdbot. Two months later it exploded: 180 thousand GitHub stars in two weeks, two renames in one week and, in the end, [OpenClaw](/blog/openclaw-your-assistant-your-machine-your-rules). Then came Hermes Agent, from Nous Research, and a whole family of variants: NanoClaw in containers, PicoClaw for ten-dollar hardware, ZeroClaw in Rust, IronClaw with WebAssembly.
+
+The lesson I took from it is that you no longer have to wait for a big tech company to hand you an assistant. You can build one. So I built one, but not for me: for a community.
+
+There's a twist I need to say up front, because the rest of the post makes more sense with it.
 
 ## I didn't write Zeryn
 
