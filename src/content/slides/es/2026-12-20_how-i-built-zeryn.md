@@ -22,6 +22,19 @@ Note: Arranco con la portada en silencio. Esta charla es la historia de Zeryn, e
 
 ---
 
+<!-- Z02 · pereira-tech-talks -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z02" -->
+
+<div class="aod-ptt">
+<div class="aod-col"><img class="aod-art aod-logo" src="/images/slides/the-art-of-directing-agents/community/pereira-tech-talks.webp" width="478" height="158" alt="Logo de Pereira Tech Talks"><p class="aod-link"><a href="https://pereiratechtalks.org">pereiratechtalks.org</a></p></div>
+<img class="aod-qr" src="/images/slides/the-art-of-directing-agents/community/qr-pereira-tech-talks.webp" width="797" height="797" alt="Código QR de WhatsApp de Pereira Tech Talks">
+</div>
+
+Note: Un saludo a la comunidad de Pereira Tech Talks. Zeryn existe por esta comunidad y para ella. Dejo el QR para quien quiera entrar al grupo y conocerlo en persona, o en bot.
+
+---
+
 <!-- R01 · la-revolucion -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R01" -->
@@ -96,22 +109,9 @@ Note: Y esa es la parte que me emociona. Por primera vez, un asistente personal 
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R08" -->
 
-<div class="zry-act zry-act--rev"><div><p class="aod-idea">Así que yo construí uno. No para mí: <span class="aod-accent">para una comunidad</span>.</p></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/16-waving.webp" width="400" height="400" alt="Zeryn saludando con una cinta de luz ámbar"></div></div>
+<div class="zry-act zry-act--rev"><div><p class="aod-idea">Así que yo construí uno. No para mí: <span class="aod-accent">para esta comunidad</span>.</p></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/16-waving.webp" width="400" height="400" alt="Zeryn saludando con una cinta de luz ámbar"></div></div>
 
-Note: Así que eso hice. Pero no lo construí para mí. Lo construí para una comunidad entera. Esta es la historia de Zeryn.
-
----
-
-<!-- Z02 · pereira-tech-talks -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z02" -->
-
-<div class="aod-ptt">
-<div class="aod-col"><img class="aod-art aod-logo" src="/images/slides/the-art-of-directing-agents/community/pereira-tech-talks.webp" width="478" height="158" alt="Logo de Pereira Tech Talks"><p class="aod-link"><a href="https://pereiratechtalks.org">pereiratechtalks.org</a></p></div>
-<img class="aod-qr" src="/images/slides/the-art-of-directing-agents/community/qr-pereira-tech-talks.webp" width="797" height="797" alt="Código QR de WhatsApp de Pereira Tech Talks">
-</div>
-
-Note: Un saludo a la comunidad de Pereira Tech Talks. Zeryn existe por esta comunidad y para ella. Dejo el QR para quien quiera entrar al grupo y conocerlo en persona, o en bot.
+Note: Así que eso hice. Pero no lo construí para mí. Lo construí para esta comunidad, para Pereira Tech Talks. Esta es la historia de Zeryn.
 
 ---
 
