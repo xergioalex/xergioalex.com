@@ -241,6 +241,22 @@ export function shouldHideDrafts(): boolean {
 }
 
 /**
+ * True when the current build should hide scheduled (future-dated) content.
+ *
+ * Mirrors `shouldHideDrafts`: scheduled posts and decks are shown in the dev
+ * server and on any Cloudflare Pages preview branch (so reviewers can check
+ * them before their date), and hidden on production branches and in local
+ * production builds until their pubDate arrives in SITE_TIMEZONE.
+ */
+export function shouldHideScheduled(): boolean {
+  if (import.meta.env.DEV) return false;
+  const cfBranch = process.env.CF_PAGES_BRANCH;
+  if (cfBranch) return PRODUCTION_BRANCHES.includes(cfBranch);
+  // No Cloudflare branch info (local `npm run build`): treat as production.
+  return true;
+}
+
+/**
  * Unified visibility predicate used by every blog-listing consumer. Keeps
  * the filter rules (demo / scheduled / draft) in one place so listings,
  * tag pages, series pages, search, RSS, sitemap, and agent Markdown
@@ -250,7 +266,7 @@ export function isPostVisibleInProduction(
   post: CollectionEntry<'blog'>
 ): boolean {
   if (isDemoPost(post)) return false;
-  if (!import.meta.env.DEV && isScheduledPost(post)) return false;
+  if (isScheduledPost(post) && shouldHideScheduled()) return false;
   if (isDraftPost(post) && shouldHideDrafts()) return false;
   return true;
 }

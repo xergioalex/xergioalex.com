@@ -1,7 +1,7 @@
 # Local Docker development stack
 
 The site's development container is rendered by
-[devcontainer-kit](https://github.com/DailybotHQ/devcontainer-kit) (`dck`) v0.2.11 from
+[devcontainer-kit](https://github.com/DailybotHQ/devcontainer-kit) (`dck`) v1.5.2 from
 `.devcontainer/dck.toml`. The same container serves a plain terminal (`bash dev.sh …`) and
 VS Code / Cursor ("Reopen in Container").
 
@@ -27,7 +27,7 @@ creates the `.env`; the container's entrypoint runs the start hook). devcontaine
 SSH key, `ssh`, `doctor`, `agents` and `ask`; install it once, pinned, when you want those:
 
 ```bash
-git clone --branch v0.2.11 https://github.com/DailybotHQ/devcontainer-kit && ./devcontainer-kit/install.sh
+git clone --branch v1.5.2 https://github.com/DailybotHQ/devcontainer-kit && ./devcontainer-kit/install.sh
 ```
 
 `dev.sh` finds dck on `PATH` or in its default install directory (`~/.local/share/dck`).
@@ -56,13 +56,13 @@ Values are never printed. `dck doctor --json` reports key names only.
 ## Coding agents (coding-agents-kit)
 
 The agents layer installs [coding-agents-kit](https://github.com/DailybotHQ/coding-agents-kit)
-v0.4.0 and the seven CLIs listed in `dck.toml`: claude, codex, cursor, opencode, pi, cline and
-grok. Each is installed at a pinned version and verified. Every CLI home lives on its own named
-volume, so logins survive `bash dev.sh rebuild`.
+v1.6.2 and the eight CLIs listed in `dck.toml`: claude, codex, cursor, opencode, pi, cline,
+grok and antigravity. Each is installed at a pinned version and verified. Every CLI home lives
+on its own named volume, so logins survive `bash dev.sh rebuild`.
 
 | Names | What they run |
 | --- | --- |
-| `claudex`, `codexx`, `cursorx`, `opencodex`, `pix`, `clinex`, `grokx` | each CLI through `ak` (`classic` preset) |
+| `claudex`, `codexx`, `cursorx`, `opencodex`, `pix`, `clinex`, `grokx`, `agyx` | each CLI through `ak` (`classic` preset) |
 | `claude-glm`, `codex-glm`, `opencode-glm`, `pi-glm` | Z.AI GLM Coding Plan — `ZAI_CODING_API_KEY` |
 | `codex-azure`, `opencode-azure`, `pi-azure`, `cline-azure` | Azure OpenAI / Foundry — `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_RESOURCE` or `AZURE_OPENAI_BASE_URL`, `AZURE_OPENAI_MODEL_DAILY` |
 | `codex-xai`, `opencode-xai`, `pi-xai`, `cline-xai` | xAI — `XAI_API_KEY` |
@@ -131,9 +131,9 @@ Both keep their caches under `tmp/` (git-ignored).
 
 | Volume (compose project `xergioalex-com`) | Holds |
 | --- | --- |
-| `state` | sshd host keys, `gh` login, Herdr config, Dailybot CLI config, shell history |
+| `state` | sshd host keys, `gh` login, Herdr config, herdr-peers state, Dailybot CLI config, shell history |
 | `agentkit` | ak profiles and its env file |
-| `claude`, `codex`, `cursor`, `opencode`, `pi`, `cline`, `grok` | each CLI's home (logins, sessions) |
+| `claude`, `codex`, `cursor`, `opencode`, `pi`, `cline`, `grok`, `antigravity` | each CLI's home (logins, sessions) |
 
 `bash dev.sh rebuild` replaces the image and keeps every volume. Removing a volume
 (`docker volume rm xergioalex-com_<name>`) loses what it holds.

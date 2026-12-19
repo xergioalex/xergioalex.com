@@ -7,7 +7,7 @@ Guide to blog post visibility states: published, scheduled, draft, and demo.
 Blog posts in this project have four visibility states:
 
 1. **Published** — visible everywhere (production and dev)
-2. **Scheduled** — future `pubDate`, visible only in dev with an amber badge
+2. **Scheduled** — future `pubDate`, visible in dev + preview branches with an amber badge
 3. **Draft** — `draft: true` in frontmatter, visible in dev + preview branches with a purple badge
 4. **Demo** — in `_demo/` folders, accessible only by direct URL in dev
 
@@ -39,10 +39,11 @@ return pubDateInTz > todayInTz;
 
 **Behavior:**
 - **Production:** Completely excluded — no routes, no listings, no search, no RSS
+- **Preview branches (Cloudflare Pages, any branch outside `PRODUCTION_BRANCHES`):** Visible, same as dev, so reviewers can check scheduled work before its date
 - **Dev (listings/search/tags):** Visible in all listings with an amber "Scheduled" badge
 - **Dev (detail page):** Accessible with an amber banner showing the scheduled publication date
 
-**Visual indicators (dev only):**
+**Visual indicators (dev and preview):**
 - Blog cards: Amber pill badge next to the date
 - Detail page: Amber banner below breadcrumb with publication date
 

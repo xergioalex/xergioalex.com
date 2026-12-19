@@ -31,7 +31,7 @@ The math is what convinced me. With twenty apps, bilateral integrations are 190 
 
 ## Six days
 
-The protocol has a founding record, [ratified on August 16, 2026](https://github.com/Cabuya/cabuya.org/tree/main/docs/context) — six days after the earthquake — by a founder and a working group, in a document set that is public, versioned, and carries zero personal data.
+The protocol has a founding record, [ratified on August 16, 2026](https://github.com/Cabuya/cabuya.org/tree/main/docs/context) (six days after the earthquake) by a founder and a working group, in a document set that is public, versioned, and carries zero personal data.
 
 Before any schema existed, there was an analysis phase: someone actually went through the twenty-plus apps, catalogued what each one stored, modeled the entities underneath them, reviewed the prior art, and worked the governance and brand questions. The record keeps its own caveats on display, which tells you the culture: *"The DIVIPOLA codes were never verified"* (DIVIPOLA being the municipality code system we later built on), and — the sentence I think about most — *"Analysis is not adoption."* Appearing in that matrix meant nothing. The protocol would be judged by what teams actually publish, nothing else.
 
@@ -48,7 +48,7 @@ What Cabuya asks of a team is almost embarrassingly small. The [homepage](https:
 3. **Run the validator.** It fetches what you published and reports what it found, with every finding located and a correction stated.
 4. **Open a registry entry.** A pull request. The measurement happens on the protocol's side and is visible to anyone who looks.
 
-For a small application, the whole thing is an afternoon. There is no account to create, no approval to wait on, no key to be issued — *"no permission to request, no partnership to sign."* The quickstart is literally five commands: publish `cabuya.json`, export `places.json`, run `validate <url>`, fix what it reports, open the registry PR.
+For a small application, the whole thing is an afternoon. There is no account to create, no approval to wait on, no key to be issued: *"no permission to request, no partnership to sign"*. Done by hand, the quickstart is five steps: write the manifest, put it at `/.well-known/cabuya.json`, keep your app's catch-all from swallowing that path, serialize your places, then run the validator until it's clean and open the registry pull request.
 
 What joining means is one line, and it's the line that got teams over the fear: **your data stays yours; a copy travels.** Your app keeps its product, its users, its database exactly as they are. What you add is a public copy of your places in the shared format. A trimmed record looks like this:
 
@@ -63,7 +63,7 @@ What joining means is one line, and it's the line that got teams over the fear: 
 }
 ```
 
-A shelter. In Pereira, Centro. Active right now. And a link back to the app that published it — because that last field is the whole contact model: when someone wants to act on the record, the button takes them to the origin. Contact details never travel in the feed.
+A shelter. In Pereira, Centro. Active right now. And a link back to the app that published it, because that last field is the whole contact model: when someone wants to act on the record, the button takes them to the origin. Contact details never travel in the feed.
 
 ---
 
@@ -80,7 +80,7 @@ A shelter. In Pereira, Centro. Active right now. And a link back to the app that
   <figcaption>The source of it all: fique, the agave relative the fibre comes from. Image: cabuya.org.</figcaption>
 </figure>
 
-[Cabuya is the fibre](https://cabuya.org/about/) — and the rope made from it — drawn from the leaves of the fique plant, an agave relative that grows across the Andes and Central America. Colombia is the world's largest grower of it. If you're Colombian, you've seen it: the rough cord holding a bundle, the rope across a rural gate. *"Nobody invented it, licensed it or launched it. It is cheap, ordinary and load-bearing."*
+[Cabuya is the fibre](https://cabuya.org/about/) — and the rope made from it — drawn from the leaves of the fique plant, an agave relative that grows across the Andes and Central America. Colombia is [the world's largest grower of it](https://www.mdpi.com/2071-1050/15/1/695). If you're Colombian, you've seen it: the rough cord holding a bundle, the rope across a rural gate. *"Nobody invented it, licensed it or launched it. It is cheap, ordinary and load-bearing, and it has been holding things together far longer than any of the software now attached to it."*
 
 That register is the point. The [about page](https://cabuya.org/about/) says the name was *"a governance decision before it is a design one,"* and I can confirm the working group spent more time on this than on any single field of the schema. A protocol named after a company dies with the company. A protocol named after a committee dies with the committee's funding cycle. A fibre that any farmer can make into rope belongs to nobody, so it can outlive everybody.
 
@@ -97,9 +97,9 @@ That register is the point. The [about page](https://cabuya.org/about/) says the
 
 Two more things about the word, because they say a lot about how the project thinks.
 
-The Real Academia Española records an idiom — in the site's English, *"to catch the cabuya"* — meaning to pick up the thread of a matter. In Spanish, *coger la cabuya*. The [about page](https://cabuya.org/about/) draws the consequence better than I can: *"A format whose verb of adoption already exists in the language of the region it starts in has one less thing to teach. Formats spread on what they do not have to explain."*
+The [about page](https://cabuya.org/about/) says the Real Academia Española records an idiom (in the site's English, *"to catch the cabuya"*) meaning to pick up the thread of a matter. In Spanish, *coger la cabuya*. It draws the consequence better than I can: *"A format whose verb of adoption already exists in the language of the region it starts in has one less thing to teach. Formats spread on what they do not have to explain."*
 
-And the second meaning, the one a branding agency would have buried: in Colombia and Ecuador, *to be in the cabuya* means to be in a jam you can't easily get out of. It's on the page, in plain text — *"we knew about it before choosing the name."* An initiative that discloses its own worst connotation is telling you, before you read a single spec line, how it will handle bad news later.
+And the second meaning, the one a branding agency would have buried: in Colombia and Ecuador, the page says, *to be in the cabuya* means to be in a jam you can't easily get out of. It's on the page, in plain text: *"we knew about it before choosing the name, and it is on this page rather than left for somebody else to find."* An initiative that discloses its own worst connotation is telling you, before you read a single spec line, how it will handle bad news later.
 
 ---
 
@@ -133,21 +133,21 @@ The [about page](https://cabuya.org/about/) compresses it into the pair of lines
 
 Every design effort on Cabuya spent most of its energy on what to leave out. The [two facts](https://cabuya.org/) the whole thing rests on: many apps will exist, and that is fine; and the data is sensitive — *"so the shared layer carries places and facts, never people: no names, no phone numbers, no personal contact. That is excluded by design, not by good intentions."*
 
-Read that again as an engineer: not by good intentions. The founding record goes further than the homepage: *"Person-level data never federates — a join prohibition, not a field omission."* A field omission is a missing column. A join prohibition means nothing person-level may ever travel, in any field, under any extension — so that no one, ever, can stitch two feeds back into a database of human beings. Given how this emergency went — with the missing-person count moving by the hundreds and every app tempted to "help with matching" — this was the line that took the most discipline to hold. Encontrados.co deleting the photo after the match was the ethical bar in week one. Cabuya writes that instinct into the schema, where it doesn't depend on anyone's virtue.
+Read that again as an engineer: not by good intentions. The founding record goes further than the homepage: *"Person-level data never federates — a join prohibition, not a field omission."* A field omission is a missing column. A join prohibition means nothing person-level may ever travel, in any field, under any extension — so that no one, ever, can stitch two feeds back into a database of human beings. Given how this emergency went — with the missing-person count swinging by more than a hundred at a time and every app tempted to "help with matching" — this was the line that took the most discipline to hold. Encontrados.co deleting the photo after the match was the ethical bar in week one. Cabuya writes that instinct into the schema, where it doesn't depend on anyone's virtue.
 
-Even contact is reduced to a fact: the field is `contact_available`, a boolean. *"Carries the fact, never the value."* The shelter can be reached — true or false. The phone number lives in the publishing app, one hop away, with the person who collected the consent.
+Even contact is reduced to a fact: the field is `contact_available`, a boolean. *"Carries the fact, never the value."* The shelter can be reached (true or false). The phone number lives in the publishing app, one hop away, with the person who collected the consent.
 
-And my favorite field in the entire spec, because it's this series in miniature: `last_confirmed_at`. It's required on every record. It may be `null` — null means *never confirmed* — but the key must exist, and omitting it is non-conforming. The validator rejects the record. I spent the second chapter arguing that a tool must always show when its information was last true, even when the timestamp embarrasses it. Here that argument stopped being an opinion and became a schema constraint. That is the strongest form an argument can take.
+And my favorite field in the entire spec, because it's this series in miniature: `last_confirmed_at`. It's required on every record. It may be `null` (null means *never confirmed*), but the key must exist, and omitting it is non-conforming. The validator rejects the record. I spent the second chapter arguing that a tool must always show when its information was last true, even when the timestamp embarrasses it. Here that argument stopped being an opinion and became a schema constraint. That is the strongest form an argument can take.
 
 ---
 
 ## Measured, never declared
 
-The last design decision worth explaining, because it's the one I'd point to in a calm room: conformance is measured, never declared. There is a public validator anyone can run. The registry shows what it found. Nobody's README saying "Cabuya compatible" counts for anything until the validator says so — and the spec's own versioning refuses a "latest" alias, because *"a normative document that changes under its own address is a document nobody can cite."*
+The last design decision worth explaining, because it's the one I'd point to in a calm room: conformance is measured, never declared. There is a public validator anyone can run. The registry shows what it found. Nobody's README saying "Cabuya compatible" counts for anything until the validator says so. And the spec's own versioning refuses a "latest" alias, because *"a normative document that changes under its own address is a document nobody can cite."*
 
-So what does the registry say today, as I write this? Five publishers — Corag, Emergencia Colombia, Pereira Ayuda, Pereira Responde, Reporte.co — and every single one reads *not yet measured*. The registry page states why with a candor I find disarming: it was *"built without a connection to the measurement store."* The publishing is real. The measuring hasn't run. Those are different facts, and the page refuses to blur them.
+So what does the registry say? As of December 16, 2026: five publishers (Corag, Emergencia Colombia, Pereira Ayuda, Pereira Responde, Reporte.co), and every single one reads *not yet measured*. The registry page states why with a candor I find disarming: it was *"built without a connection to the measurement store."* The publishing is real. The measuring hasn't run. Those are different facts, and the page refuses to blur them.
 
-The five entries are also labelled *Proposed* — most were opened on each team's behalf from public information, and the label stays until the team confirms. The reasoning is on the page: hiding them *"would make the registry look emptier than the network is — and it is labelled because a team that has not answered has not agreed to anything."*
+Four of those five entries are labelled *Proposed*: they were opened on each team's behalf from public information, and the label stays until the team confirms. Emergencia Colombia filed its own. That was the picture in September, and three months later it hadn't changed. The reasoning is on the page: hiding them *"would make the registry look emptier than the network is — and it is labelled because a team that has not answered has not agreed to anything."*
 
 Rule-0 of the founding record is *"no unbacked claims,"* and the rule binds the project itself first. I can't tell you Cabuya is working. I can tell you exactly what state it's in. That distinction is rare enough that I wanted it documented in this series, in public, as the standard I think civic tech should hold itself to.
 
@@ -155,11 +155,11 @@ Rule-0 of the founding record is *"no unbacked claims,"* and the rule binds the 
 
 ## The skill
 
-One more piece, and it's the one that connects this story to everything else I write about. Cabuya ships an [agent skill](https://cabuya.org/developers/skill) — an installable pack ([GitHub](https://github.com/Cabuya/cabuya-skill)) that teaches a coding agent the schema, the conformance levels, the exclusions, and the validator's check ids, offline. The homepage's justification is a single sentence that could only have been written by people who spent August in this ecosystem: *"The skill exists because most teams in this ecosystem are already working with an agent."*
+One more piece, and it's the one that connects this story to everything else I write about. Cabuya ships an [agent skill](https://cabuya.org/developers/skill): an installable pack ([GitHub](https://github.com/Cabuya/cabuya-skill)) that teaches a coding agent the schema, the conformance levels, the exclusions, and the validator's check ids, offline. The skill page's justification is a single sentence that could only have been written by people who spent August in this ecosystem: *"The skill exists because most teams in this ecosystem are already working with an agent, and handing that agent the protocol is faster than handing it a link."*
 
-That was true. The twenty apps were not built by twenty integrated agencies; they were built by small teams pair-programming with models at two in the morning. If the protocol's adoption path goes through a developer, the developer's agent has to know the spec — or it will improvise one. The skill page is blunt about the failure mode: *"An agent that has to fetch a standard will invent one when the fetch fails, and it will invent it confidently."* The fix is almost insultingly simple: vendor the specification inside the pack, with checksums. *"A specification on disk cannot be hallucinated."*
+That was true. The twenty apps were not built by twenty integrated agencies; they were built by small teams pair-programming with models at two in the morning. If the protocol's adoption path goes through a developer, the developer's agent has to know the spec — or it will improvise one. The skill page is blunt about the failure mode: *"An agent that has to fetch a specification will hallucinate one when the fetch fails, and it will fail confidently."* The fix is almost insultingly simple: vendor the specification inside the pack, with checksums. *"A specification on disk cannot be hallucinated."*
 
-The rules the skill hard-codes are the same ones the protocol refuses to leave to judgment: no person-level data, ever, in any field; contact values link out instead of traveling; no scraping; crawl policies honored in the fetch layer, not in a comment; and never claim conformance the validator has not measured — the pack won't even write the word *certified*.
+The rules the skill hard-codes are the same ones the protocol refuses to leave to judgment: no person-level data, ever, in any field; contact values link out instead of traveling; no scraping; crawl policies honored in the fetch layer, not in a comment; and never claim conformance the validator has not measured: the pack won't even write the word *certified*.
 
 And one decision is deliberately left to a human. When the skill maps a team's database to the shared schema, it builds the crosswalk, runs the person-level deny-list over every column — and stops. *"That pause is the one mandatory human decision in the whole flow."* Whether a column contains personal data is not something the agent may decide alone. I've written a lot about agent autonomy this year, and I keep coming back to that pause as the pattern: automate the survey, reserve the judgment.
 
@@ -167,9 +167,9 @@ And one decision is deliberately left to a human. When the skill maps a team's d
 
 ## What's real and what isn't
 
-Here is the honest ledger, in the protocol's own vocabulary. As I write: specification 0.1, one entity type (places), five proposed registry entries, zero measured conformances, and a homepage that ends its pitch with *"none of it is achieved yet."* The ambitions are labelled *Ambition, not roadmap*: an emergency network so the next crisis *"starts with infrastructure instead of a spreadsheet"*; a schema that *"outlives the emergency that produced it"*; a regional ecosystem that can fork the whole thing because the spec is CC0 and *"there is nobody to ask."*
+Here is the honest ledger, in the protocol's own vocabulary. As I write, and this was still the picture on December 16, 2026: specification 0.1, one entity type (places), five registry entries with four still labelled proposed, zero measured conformances, and a homepage that ends its pitch with *"none of it is achieved yet."* The ambitions are labelled *Ambition, not roadmap*: an emergency network so the next crisis *"starts with infrastructure instead of a spreadsheet"*; a schema that *"outlives the emergency that produced it"*; a regional ecosystem that can fork the whole thing because the spec is CC0 and *"there is nobody to ask."*
 
-I don't know if any of that happens. I helped write the protocol and I honestly don't know — the same way I don't know which of the twenty apps will still be running in month seven, when the story has moved on and the family in the shelter is still in the shelter. What I wrote in the previous chapter is still true: what survives an emergency is the data and the interfaces to it, and everything else is a rendering. Cabuya is my concrete bet on that sentence. Not app number twenty-one — the shape that lets any of them be replaced without the knowledge dying with the app.
+I don't know if any of that happens. I helped write the protocol and I honestly don't know, the same way I don't know which of the twenty apps will still be running in month seven, when the story has moved on and the family in the shelter is still in the shelter. What I wrote in the previous chapter is still true: what survives an emergency is the data and the interfaces to it, and everything else is a rendering. Cabuya is my concrete bet on that sentence. Not app number twenty-one — the shape that lets any of them be replaced without the knowledge dying with the app.
 
 Of everything I shipped this month, it's the piece I'd most like to still be maintaining in three years.
 

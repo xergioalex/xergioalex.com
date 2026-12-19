@@ -1,6 +1,6 @@
 ---
 name: add-slide-deck
-description: Create slide decks — internal Reveal.js, external-embed, or external-link. Use proactively when creating new presentation decks.
+description: Create slide decks — native Reveal.js decks or external decks hosted elsewhere. Use proactively when creating new presentation decks.
 # === Universal (Claude Code + Cursor + Codex) ===
 disable-model-invocation: false
 # === Claude Code specific ===
@@ -18,11 +18,10 @@ max-loc: 800
 
 ## Objective
 
-Create multilingual slide decks (currently English + Spanish) for XergioAleX.com using Astro Content Collections. Supports three deck types:
+Create multilingual slide decks (currently English + Spanish) for XergioAleX.com using Astro Content Collections. Supports two deck types:
 
-- **Internal** (default): Creates a Reveal.js Markdown deck with layout snippets from `_layouts/`.
-- **External-embed**: Creates a deck file with `embedUrl` for iframe embedding (Google Slides, Speaker Deck, Pitch).
-- **External-link**: Creates a deck file with `externalUrl` as a CTA stub info page.
+- **Native** (default): Creates a Reveal.js Markdown deck rendered in-site, with layout snippets from `_layouts/`.
+- **External**: Creates a deck file pointing to a deck hosted elsewhere (`externalUrl`, optional `provider` such as Google Slides, Speaker Deck or Pitch).
 
 The skill auto-detects the deck type based on the `$TYPE` parameter.
 
@@ -38,7 +37,7 @@ This skill is the mandatory workflow for creating new slide decks in this reposi
 ## Non-Goals
 
 - Does NOT modify the Content Collections schema (`src/content.config.ts`)
-- Does NOT create new tags (uses existing tags from `src/content/tags/`)
+- Does NOT add tags (decks have no `tags` field)
 - Does NOT create or optimize images (use `/optimize-image` skill or `pnpm run images:optimize:slides`)
 - Does NOT modify existing decks (use `doc-edit` for minor edits)
 - Does NOT create pages or routes (deck routing is already handled by `src/pages/`)
@@ -48,7 +47,7 @@ This skill is the mandatory workflow for creating new slide decks in this reposi
 
 **Tier: 2** - Standard
 
-**Reasoning:** Creating multilingual deck files requires moderate reasoning for frontmatter accuracy, type-specific field selection, and natural translation. Internal decks additionally need slide structure scaffolding from layout primitives.
+**Reasoning:** Creating multilingual deck files requires moderate reasoning for frontmatter accuracy, type-specific field selection, and natural translation. Native decks additionally need slide structure scaffolding from layout primitives.
 
 ## Inputs
 
@@ -56,9 +55,10 @@ This skill is the mandatory workflow for creating new slide decks in this reposi
 
 | `$TYPE` value | Mode | What happens |
 |---------------|------|--------------|
-| `internal` (default) | Internal | Creates Reveal.js Markdown deck with scaffolded slide structure |
-| `external-embed` | External embed | Creates deck file with `embedUrl` for iframe rendering |
-| `external-link` | External link | Creates deck file with `externalUrl` as CTA stub |
+| `native` (default) | Native | Creates a Reveal.js Markdown deck rendered in-site, with scaffolded slide structure |
+| `external` | External | Creates a deck file pointing to a deck hosted elsewhere (`externalUrl`, optional `provider`) |
+
+The schema in `src/content.config.ts` is authoritative: `slides` is a Zod discriminated union on `type` (`native` \| `external`). Older values (`internal`, `external-embed`, `external-link`) no longer validate.
 
 ### Parameters
 
@@ -69,11 +69,11 @@ This skill is the mandatory workflow for creating new slide decks in this reposi
 
 #### Common (all types)
 
-- `$TYPE`: `internal` | `external-embed` | `external-link` (default: `internal`)
+- `$TYPE`: `native` | `external` (default: `native`)
 - `$SLUG`: Custom slug (default: kebab-case of title, English only)
 - `$LANG`: Primary language, `en` or `es` (default: `en`). The other language version will be translated.
 - `$PUB_DATE`: Publication date in YYYY-MM-DD format (default: today's date)
-- `$TAGS`: Array of tag names (max 5, must exist in `src/content/tags/`)
+- `$RELATED_POST`: Slug of a companion blog post (optional; sets `relatedPost`)
 - `$HERO_IMAGE`: Hero image path (from `public/`)
 - `$DRAFT`: Boolean, marks deck as draft (default: `false`)
 - `$EVENT_NAME`: Event where the talk was given (optional)
@@ -87,16 +87,10 @@ This skill is the mandatory workflow for creating new slide decks in this reposi
 - `$SYNTAX_HIGHLIGHT`: Boolean, enable code syntax highlighting (default: `true`)
 - `$MATH`: Boolean, enable KaTeX math rendering (default: `false`)
 
-#### External-embed-only
+#### External-only
 
-- `$EXTERNAL_URL`: Canonical URL to the deck *(required for external-embed)*
-- `$EMBED_URL`: Iframe-friendly embed URL *(required for external-embed)*
-- `$ASPECT_RATIO`: `16:9` | `4:3` | `1:1` (default: `16:9`)
-
-#### External-link-only
-
-- `$EXTERNAL_URL`: URL to the deck *(required for external-link)*
-- `$PROVIDER`: Provider hint, e.g. `google-slides` (optional)
+- `$EXTERNAL_URL`: URL of the hosted deck *(required for external)*
+- `$PROVIDER`: Hosting provider label, e.g. `google-slides` (optional)
 
 ## Reference Documentation
 
@@ -112,71 +106,55 @@ This skill is the mandatory workflow for creating new slide decks in this reposi
 
 **Directories:** `src/content/slides/en/` and `src/content/slides/es/`
 
-**URL surface:** `/tech-talks/<slug>` (EN) and `/es/tech-talks/<slug>` (ES). The collection is named `slides` (internal); the URL is `/tech-talks/` (user-facing). Do NOT create `/slides/` routes.
+**URL surface:** `/slides/<slug>` (EN) and `/es/slides/<slug>` (ES); catalog at `/slides`. `/tech-talks` is a listing page, never a deck route.
 
 **Images:** Stored in `public/images/slides/<slug>/`. Hero: `hero.{ext}`.
 
 **Slugs:** MUST be English-only on both language versions.
 
-**Tags:** All tags go in a single `tags` array. The tier (primary/secondary) is determined by the tags collection. Max 5 tags per deck.
+**Tags:** Decks have no `tags` field (the schema ignores it). Topic links go through `relatedPost` and the blog post's `relatedSlide`.
+
+**Description:** 130–160 characters, enforced by Zod; the build fails outside that range.
 
 **Slide ids (recommended):** give each slide `<!-- .slide: data-slide-id="short-stable-id" -->` so the dev-only toolbar button can copy a `[slide-ref]` that pinpoints it (see SLIDES.md → Dev-only slide reference).
 
-**Layouts catalog (internal decks):** 15 reusable layout primitives in `src/content/slides/_layouts/`. Use them as copy-paste references when scaffolding slide structure.
+**Layouts catalog (native decks):** 19 reusable layout primitives in `src/content/slides/_layouts/`. Use them as copy-paste references when scaffolding slide structure.
 
 ### Frontmatter Templates
 
-**Internal deck:**
+**Native deck:**
 
 ```yaml
 ---
+type: native
 title: 'Deck Title'
 description: 'A 130-160 char description.'
-pubDate: '2026-01-31'
-type: internal
+pubDate: 2026-01-31
+heroImage: '/images/slides/slug/hero.webp'
+draft: false
 theme: dark
 transition: slide
 syntaxHighlight: true
 math: false
-heroImage: '/images/slides/slug/hero.webp'
-tags: ['tech', 'ai']
-draft: false
+relatedPost: companion-post-slug
 eventName: 'Conference Name'
-eventDate: '2026-01-31'
+eventDate: 2026-01-31
 eventUrl: 'https://conference.example.com'
 ---
 ```
 
-**External-embed deck:**
+**External deck:**
 
 ```yaml
 ---
+type: external
 title: 'Deck Title'
 description: 'A 130-160 char description.'
-pubDate: '2026-01-31'
-type: external-embed
+pubDate: 2026-01-31
 externalUrl: 'https://docs.google.com/presentation/d/...'
-embedUrl: 'https://docs.google.com/presentation/d/.../embed'
-aspectRatio: '16:9'
-heroImage: '/images/slides/slug/hero.webp'
-tags: ['tech']
-draft: false
----
-```
-
-**External-link deck:**
-
-```yaml
----
-title: 'Deck Title'
-description: 'A 130-160 char description.'
-pubDate: '2026-01-31'
-type: external-link
-externalUrl: 'https://drive.google.com/...'
-heroImage: '/images/slides/slug/hero.webp'
-tags: ['tech']
-draft: false
 provider: 'google-slides'
+heroImage: '/images/slides/slug/hero.webp'
+draft: false
 ---
 ```
 
@@ -184,21 +162,17 @@ provider: 'google-slides'
 
 ### Step 1: Analyze Input and Determine Type
 
-1. Determine deck type from `$TYPE` (default: `internal`)
+1. Determine deck type from `$TYPE` (default: `native`)
 2. Validate required parameters for the chosen type:
-   - Internal: `$TITLE`, `$DESCRIPTION`
-   - External-embed: `$TITLE`, `$DESCRIPTION`, `$EXTERNAL_URL`, `$EMBED_URL`
-   - External-link: `$TITLE`, `$DESCRIPTION`, `$EXTERNAL_URL`
+   - Native: `$TITLE`, `$DESCRIPTION`
+   - External: `$TITLE`, `$DESCRIPTION`, `$EXTERNAL_URL`
 3. Check existing decks in `src/content/slides/en/` to avoid slug conflicts
-4. Check available tags in `src/content/tags/` — verify all provided tags exist
+4. Measure the description (130–160 characters) in both languages
 5. If a hero image is provided, verify it exists in `public/images/slides/`
 
 ```bash
 # Check existing decks
 ls src/content/slides/en/
-
-# Check available tags
-ls src/content/tags/
 
 # Verify image assets if referenced
 ls public/images/slides/ 2>/dev/null
@@ -222,7 +196,7 @@ Create `src/content/slides/{$LANG}/YYYY-MM-DD_{slug}.md` with the correct frontm
 
 ### Step 4: Scaffold Slide Structure (Internal Decks Only)
 
-For internal decks, scaffold an initial slide structure using layout primitives from `src/content/slides/_layouts/`:
+For native decks, scaffold an initial slide structure using layout primitives from `src/content/slides/_layouts/`:
 
 1. **Read layout snippets** from `src/content/slides/_layouts/` for reference
 2. **Scaffold a minimal deck** using three foundational layouts:
@@ -233,7 +207,7 @@ For internal decks, scaffold an initial slide structure using layout primitives 
 4. Use the token-based theming system (no inline `style` attributes for colors)
 5. Follow the anti-patterns table from the Slides Feature Guide
 
-For external-embed and external-link decks, the body content is a brief description paragraph (no slide Markdown needed).
+For external decks, the body content is a brief description paragraph (no slide Markdown needed).
 
 ### Step 5: Create Translated Version (Other Language)
 
@@ -246,7 +220,7 @@ For external-embed and external-link decks, the body content is a brief descript
 **Translation rules:**
 - Translate IDEAS, not words — should read as if originally written in that language
 - Translate: `title`, `description`, `eventName`, all body content (slide text)
-- Preserve exactly: `pubDate`, `updatedDate`, `type`, `theme`, `transition`, `tags`, `draft`, URLs, code blocks
+- Preserve exactly: `pubDate`, `updatedDate`, `type`, `theme`, `transition`, `relatedPost`, `draft`, URLs, code blocks
 - `heroImage`: Use the same path as EN by default. If a `hero-es.{ext}` variant exists, use it in the ES frontmatter
 - Adapt idioms and expressions to sound natural
 - Use informal-professional register (tuteo: tú/tienes/puedes)
@@ -278,14 +252,14 @@ Verify:
 ## Slide Deck Created (Multilingual)
 
 ### Files Created
-- English: `src/content/slides/en/YYYY-MM-DD_{slug}.md` -> URL: `/tech-talks/{slug}/`
-- Spanish: `src/content/slides/es/YYYY-MM-DD_{slug}.md` -> URL: `/es/tech-talks/{slug}/`
+- English: `src/content/slides/en/YYYY-MM-DD_{slug}.md` -> URL: `/slides/{slug}/`
+- Spanish: `src/content/slides/es/YYYY-MM-DD_{slug}.md` -> URL: `/es/slides/{slug}/`
 
 ### Details
 - **Title (EN):** {title}
 - **Title (ES):** {title_es}
-- **Type:** {internal|external-embed|external-link}
-- **Tags:** {tags}
+- **Type:** {native|external}
+- **Related post:** {relatedPost or "none"}
 - **Date:** {pubDate}
 - **Hero:** {heroImage or "none"}
 
@@ -309,9 +283,9 @@ content: add slide deck "{title}" (en + es)
 - [ ] Slug doesn't conflict with an existing deck
 - [ ] Slug is English-only (no Spanish slugs, even for ES content)
 - [ ] All referenced images exist (including ES hero variant if applicable)
-- [ ] Tags are valid (exist in `src/content/tags/`, max 5)
+- [ ] No `tags` field; description is 130–160 characters in both languages
 - [ ] Frontmatter matches the Content Collections schema (`src/content.config.ts`)
-- [ ] Type-specific required fields are present (embedUrl for external-embed, externalUrl for external-link)
+- [ ] Type-specific required fields are present (`externalUrl` for external decks)
 - [ ] Description is 130-160 characters
 - [ ] **No placeholder content** — never leave `[TODO: ...]`, `[TBD]`, or similar in published decks
 
@@ -359,14 +333,13 @@ content: add slide deck "{title}" (en + es)
 
 ## Examples
 
-### Example 1: Internal Reveal.js Deck
+### Example 1: Native Reveal.js Deck
 
 **Input:**
 ```
 $TITLE: Building Resilient Microservices
 $DESCRIPTION: Patterns and practices for building fault-tolerant distributed systems with circuit breakers, retries, and graceful degradation.
-$TYPE: internal
-$TAGS: ['tech', 'devops']
+$TYPE: native
 $PUB_DATE: 2026-04-26
 $THEME: dark
 $EVENT_NAME: DevConf 2026
@@ -376,36 +349,33 @@ $EVENT_NAME: DevConf 2026
 - `src/content/slides/en/2026-04-26_building-resilient-microservices.md` (Reveal.js deck with scaffolded slides)
 - `src/content/slides/es/2026-04-26_building-resilient-microservices.md` (translated)
 
-### Example 2: External Embed (Google Slides)
+### Example 2: External Deck (Google Slides)
 
 **Input:**
 ```
 $TITLE: Introduction to Kubernetes
 $DESCRIPTION: A beginner-friendly walkthrough of Kubernetes concepts, architecture, and first deployment steps.
-$TYPE: external-embed
+$TYPE: external
 $EXTERNAL_URL: https://docs.google.com/presentation/d/1abc123/edit
-$EMBED_URL: https://docs.google.com/presentation/d/1abc123/embed
-$TAGS: ['tech', 'devops']
+$PROVIDER: google-slides
 ```
 
 **Creates:**
-- `src/content/slides/en/2026-04-26_introduction-to-kubernetes.md` (embed frontmatter + description)
+- `src/content/slides/en/2026-04-26_introduction-to-kubernetes.md` (external frontmatter + description)
 - `src/content/slides/es/2026-04-26_introduction-to-kubernetes.md` (translated)
 
-### Example 3: External Link (Private Deck)
+### Example 3: Native Deck with a Companion Post
 
 **Input:**
 ```
 $TITLE: AI-Driven Development Workflow
 $DESCRIPTION: How AI coding assistants are reshaping the software development lifecycle, from ideation to deployment.
-$TYPE: external-link
-$EXTERNAL_URL: https://drive.google.com/file/d/xyz789
-$TAGS: ['tech', 'ai']
-$PROVIDER: google-slides
+$TYPE: native
+$RELATED_POST: ai-driven-development-workflow
 ```
 
 **Creates:**
-- `src/content/slides/en/2026-04-26_ai-driven-development-workflow.md` (stub with CTA)
+- `src/content/slides/en/2026-04-26_ai-driven-development-workflow.md` (Reveal.js slides + `relatedPost`)
 - `src/content/slides/es/2026-04-26_ai-driven-development-workflow.md` (translated)
 
 ### Example 4: Escalation — Missing Required Field
@@ -413,10 +383,10 @@ $PROVIDER: google-slides
 **Input:**
 ```
 $TITLE: My Talk
-$TYPE: external-embed
+$TYPE: external
 ```
 
-**Result:** Stopped — `$DESCRIPTION`, `$EXTERNAL_URL`, and `$EMBED_URL` are required for external-embed decks.
+**Result:** Stopped — `$DESCRIPTION` and `$EXTERNAL_URL` are required for external decks.
 
 ## Related
 
@@ -434,4 +404,5 @@ $TYPE: external-embed
 
 | Version | Date       | Changes |
 | ------- | ---------- | ------- |
+| 1.1.0   | 2026-12-19 | Align with the schema: `native`/`external` types, `/slides/<slug>` routes, no deck tags, `relatedPost`, 130–160 description enforced by Zod. |
 | 1.0.0   | 2026-04-26 | Initial skill: three deck types (internal, external-embed, external-link), multilingual creation, layout scaffolding for internal decks, full parameter set, validation via `pnpm run build`. |
