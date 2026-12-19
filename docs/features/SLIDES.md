@@ -494,6 +494,7 @@ and a second append-only block after `/* ===== end aod ===== */` adds:
 | Data | `.zry-stat` (`--xl`, also inside `.zry-stats` rows), `.zry-stats` (`--2`, `--4`), `.zry-layers` / `.zry-layer` (`--cool`), `.zry-checks` (`--x`, `--2`) |
 | Scenes | `.zry-chat` + `.zry-bubble` (`--bot`, `--bad`; never real names or numbers), `.zry-spec` (hardware card), `.zry-oled` |
 | Screenshots and links | `.zry-shot` (centered screenshot or chart; `--xl` and `--full` read larger), `.zry-url` (full visible URL under a blog teaser) |
+| Picture pair | `.zry-pair` (two `.zry-pic` side by side under a statement) |
 | Year hero | `.zry-year` (one huge amber year, e.g. `<p class="zry-year">2027</p>`) |
 | Logo wall | `.zry-logos` (6 columns; `--2` for two big protagonist tiles, `--3` for wider tiles with a one-line description). Each `<li>` holds a monochrome `<img>` (or `.zry-logos__mono` for a letter mark), `<b>` name and `<span>` maker; `.zry-logos__hot` highlights one tile. Add `.zry-brands` for real wordmarks: wrap the image(s) in `<span class="zry-brands__art">`, and give wide wordmarks `class="zry-brands__wordmark"` |
 

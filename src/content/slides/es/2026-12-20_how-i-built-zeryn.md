@@ -173,6 +173,16 @@ Note: En una imagen, OpenClaw son cuatro cosas: canales para hablarle desde dond
 Note: Y OpenClaw abrió la puerta. Detrás llegó Hermes Agent, de Nous Research, con memoria y skills que crecen con el uso. Hoy son los dos referentes del asistente personal open source, y a su alrededor la comunidad ha sacado decenas de variantes para cada necesidad.
 ---
 
+<!-- H01 · hardware-con-proposito -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="H01" -->
+
+<p class="aod-kicker">Algo bueno de este movimiento</p><p class="aod-idea">Le devolvió vida y propósito al <span class="aod-accent">hardware viejo</span>.</p><div class="zry-pair"><img class="zry-pic" src="/images/slides/how-i-built-zeryn/old-hardware.webp" width="1280" height="720" alt="Un portátil viejo, una torre beige y un monitor CRT polvorientos encienden sus pantallas con un brillo ámbar, y en ellas despierta Zeryn"><img class="zry-pic" src="/images/slides/how-i-built-zeryn/low-power.webp" width="1280" height="720" alt="Una Raspberry Pi sin carcasa, un mini PC y un celular viejo con la pantalla rota, unidos por hilos de luz ámbar bajo un Zeryn feliz"></div><p class="zry-credit">Ilustraciones: Zeryn</p>
+
+Note: Y algo muy bonito que nació de este movimiento: el hardware viejo volvió a tener propósito. Ese portátil de hace diez años que estaba en un cajón, una Raspberry Pi, un mini PC, hasta un celular con la pantalla rota. No necesitan mucho poder porque el modelo corre en la nube: ellos ponen las manos. Zeryn, de hecho, vive en una Raspberry Pi 3B.
+
+---
+
 <!-- I01 · infraestructura -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="I01" -->

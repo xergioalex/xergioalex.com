@@ -2768,6 +2768,17 @@ body.reveal-theme-dark {
 .reveal .slides section.aod.zry .zry-logos.zry-logos--2 span {
   font-size: 0.75em;
 }
+/* Two pictures side by side under a statement. */
+.reveal .zry-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6em;
+  width: 100%;
+  margin: 0.5em auto 0;
+}
+.reveal .slides section.aod.zry .zry-pair .zry-pic {
+  max-height: 9.5em;
+}
 /* ===== end zry ===== */
 
 /* ---------- Dev-only debug button (copy slide reference) ---------- */
