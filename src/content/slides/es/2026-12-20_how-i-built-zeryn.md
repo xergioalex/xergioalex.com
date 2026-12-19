@@ -118,7 +118,7 @@ Note: Y algo clave: OpenClaw fue construido en abierto. Transparencia, comunidad
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="O02" -->
 
-<p class="aod-kicker">OpenClaw vs React vs Linux</p><img class="zry-shot" src="/images/blog/posts/openclaw-your-assistant-your-machine-your-rules/star-history-openclaw-react-linux.webp" width="1468" height="984" alt="Gráfico de star history comparando OpenClaw, React y Linux en GitHub: la curva de OpenClaw sube casi vertical en 2026 y supera a las otras dos en semanas"><p class="zry-credit">Fuente: star-history.com</p>
+<p class="aod-kicker">OpenClaw vs React vs Linux</p><img class="zry-shot zry-shot--xl" src="/images/blog/posts/openclaw-your-assistant-your-machine-your-rules/star-history-openclaw-react-linux.webp" width="1468" height="984" alt="Gráfico de star history comparando OpenClaw, React y Linux en GitHub: la curva de OpenClaw sube casi vertical en 2026 y supera a las otras dos en semanas"><p class="zry-credit">Fuente: star-history.com</p>
 
 Note: Esa línea casi vertical en 2026 es OpenClaw. React tardó una década en llegar a 250 mil estrellas; OpenClaw lo pasó hacia el 3 de marzo de 2026, unos 60 días después de explotar. Linux está en unas 225 mil después de más de 30 años.
 
@@ -128,7 +128,7 @@ Note: Esa línea casi vertical en 2026 es OpenClaw. React tardó una década en 
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="O03" -->
 
-<p class="aod-kicker">Solo OpenClaw · dic 2025 – abr 2026</p><img class="zry-shot" src="/images/blog/posts/openclaw-your-assistant-your-machine-your-rules/star-history-openclaw-solo.webp" width="1452" height="978" alt="Gráfico de star history de OpenClaw de diciembre de 2025 a abril de 2026: casi plano hasta finales de enero y luego un crecimiento explosivo"><p class="zry-credit">Fuente: star-history.com</p>
+<p class="aod-kicker">Solo OpenClaw · dic 2025 – abr 2026</p><img class="zry-shot zry-shot--xl" src="/images/blog/posts/openclaw-your-assistant-your-machine-your-rules/star-history-openclaw-solo.webp" width="1452" height="978" alt="Gráfico de star history de OpenClaw de diciembre de 2025 a abril de 2026: casi plano hasta finales de enero y luego un crecimiento explosivo"><p class="zry-credit">Fuente: star-history.com</p>
 
 Note: Si acercamos la curva sola: casi plana hasta finales de enero, y después se dispara y no para. No fue un pico viral, fue adopción sostenida.
 

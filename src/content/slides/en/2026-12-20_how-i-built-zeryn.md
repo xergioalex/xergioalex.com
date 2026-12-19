@@ -118,7 +118,7 @@ Note: And one key thing: OpenClaw was built in the open. Transparency, community
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="O02" -->
 
-<p class="aod-kicker">OpenClaw vs React vs Linux</p><img class="zry-shot" src="/images/blog/posts/openclaw-your-assistant-your-machine-your-rules/star-history-openclaw-react-linux.webp" width="1468" height="984" alt="GitHub star history chart comparing OpenClaw, React and Linux: OpenClaw goes almost vertical in 2026 and passes both in weeks"><p class="zry-credit">Source: star-history.com</p>
+<p class="aod-kicker">OpenClaw vs React vs Linux</p><img class="zry-shot zry-shot--xl" src="/images/blog/posts/openclaw-your-assistant-your-machine-your-rules/star-history-openclaw-react-linux.webp" width="1468" height="984" alt="GitHub star history chart comparing OpenClaw, React and Linux: OpenClaw goes almost vertical in 2026 and passes both in weeks"><p class="zry-credit">Source: star-history.com</p>
 
 Note: That almost vertical line in 2026 is OpenClaw. React took a decade to reach 250 thousand stars; OpenClaw passed it around March 3, 2026, about 60 days after it took off. Linux sits around 225 thousand after more than 30 years.
 
@@ -128,7 +128,7 @@ Note: That almost vertical line in 2026 is OpenClaw. React took a decade to reac
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="O03" -->
 
-<p class="aod-kicker">OpenClaw alone · Dec 2025 – Apr 2026</p><img class="zry-shot" src="/images/blog/posts/openclaw-your-assistant-your-machine-your-rules/star-history-openclaw-solo.webp" width="1452" height="978" alt="OpenClaw star history from December 2025 to April 2026: nearly flat until late January, then explosive growth"><p class="zry-credit">Source: star-history.com</p>
+<p class="aod-kicker">OpenClaw alone · Dec 2025 – Apr 2026</p><img class="zry-shot zry-shot--xl" src="/images/blog/posts/openclaw-your-assistant-your-machine-your-rules/star-history-openclaw-solo.webp" width="1452" height="978" alt="OpenClaw star history from December 2025 to April 2026: nearly flat until late January, then explosive growth"><p class="zry-credit">Source: star-history.com</p>
 
 Note: Zoom in on the curve alone: nearly flat until late January, then it shoots up and keeps going. Not a viral spike, sustained adoption.
 

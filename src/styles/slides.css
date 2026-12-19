@@ -2742,6 +2742,9 @@ body.reveal-theme-dark {
   border-radius: 0.5em;
   background: #fff;
 }
+.reveal .slides section.aod.zry img.zry-shot--xl {
+  max-height: 15em;
+}
 /* ===== end zry ===== */
 
 /* ---------- Dev-only debug button (copy slide reference) ---------- */
