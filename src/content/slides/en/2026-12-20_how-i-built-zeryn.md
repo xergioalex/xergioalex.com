@@ -35,13 +35,23 @@ Note: A shout-out to the Pereira Tech Talks community. Zeryn exists because of t
 
 ---
 
+<!-- R01 · the-revolution -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R01" -->
+
+<p class="aod-kicker">Today</p><p class="aod-punch">We are in the middle of the <span class="aod-accent">personal assistant</span> revolution.</p><p class="aod-sub">Not a chat you ask things. One that lives in your apps, knows you and does things for you.</p>
+
+Note: Before I tell you about Zeryn, let me set the scene. We are living through something big: the personal assistant revolution. We are no longer talking about a chat you ask questions. We are talking about an assistant that lives in your WhatsApp, your email, your calendar, that knows you and acts on your behalf.
+
+---
+
 <!-- P01 · 2027 -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P01" -->
 
 <p class="aod-kicker">What comes next</p><p class="zry-year">2027</p><p class="aod-idea">The year your assistant stops being <span class="aod-accent">an app</span>.</p><p class="aod-sub">And starts being someone who works with you.</p>
 
-Note: I want to start by looking ahead. We are days away from 2027 and I have a very clear feeling: next year the assistant stops being an app you open to ask something and becomes someone who works with you all day.
+Note: Now let us look ahead. We are days away from 2027 and I have a very clear feeling: next year the assistant stops being an app you open to ask something and becomes someone who works with you all day.
 
 ---
 
@@ -52,16 +62,6 @@ Note: I want to start by looking ahead. We are days away from 2027 and I have a 
 <p class="aod-idea">The question is not whether you will have an assistant.</p><p class="aod-punch">It is <span class="aod-accent">who controls it</span>.</p>
 
 Note: That is why I think the question for 2027 is not whether you will have an assistant. That is already decided. The question is who controls it: where it lives, what it knows about you and who it works for.
-
----
-
-<!-- R01 · the-revolution -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R01" -->
-
-<p class="aod-kicker">Today</p><p class="aod-punch">We are in the middle of the <span class="aod-accent">personal assistant</span> revolution.</p><p class="aod-sub">Not a chat you ask things. One that lives in your apps, knows you and does things for you.</p>
-
-Note: Before I tell you about Zeryn, let me set the scene. We are living through something big: the personal assistant revolution. We are no longer talking about a chat you ask questions. We are talking about an assistant that lives in your WhatsApp, your email, your calendar, that knows you and acts on your behalf.
 
 ---
 

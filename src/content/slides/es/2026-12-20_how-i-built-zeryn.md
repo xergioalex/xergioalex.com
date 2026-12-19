@@ -35,13 +35,23 @@ Note: Un saludo a la comunidad de Pereira Tech Talks. Zeryn existe por esta comu
 
 ---
 
+<!-- R01 · la-revolucion -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R01" -->
+
+<p class="aod-kicker">Hoy</p><p class="aod-punch">Estamos en medio de la revolución de los <span class="aod-accent">asistentes personales</span>.</p><p class="aod-sub">No un chat al que le preguntas cosas. Uno que vive en tus apps, te conoce y hace cosas por ti.</p>
+
+Note: Antes de contarles de Zeryn quiero ubicarnos. Estamos viviendo algo grande: la revolución de los asistentes personales. Ya no hablamos de un chat al que le haces preguntas. Hablamos de un asistente que vive en tu WhatsApp, en tu correo, en tu calendario, que te conoce y que actúa por ti.
+
+---
+
 <!-- P01 · 2027 -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P01" -->
 
 <p class="aod-kicker">Lo que viene</p><p class="zry-year">2027</p><p class="aod-idea">El año en que tu asistente deja de ser <span class="aod-accent">una app</span>.</p><p class="aod-sub">Y empieza a ser alguien que trabaja contigo.</p>
 
-Note: Quiero arrancar mirando hacia adelante. Estamos a días de 2027 y tengo una sensación muy clara: el próximo año el asistente deja de ser una app que abres para preguntar algo y pasa a ser alguien que trabaja contigo todo el día.
+Note: Y ahora miremos hacia adelante. Estamos a días de 2027 y tengo una sensación muy clara: el próximo año el asistente deja de ser una app que abres para preguntar algo y pasa a ser alguien que trabaja contigo todo el día.
 
 ---
 
@@ -52,16 +62,6 @@ Note: Quiero arrancar mirando hacia adelante. Estamos a días de 2027 y tengo un
 <p class="aod-idea">La pregunta no es si vas a tener un asistente.</p><p class="aod-punch">Es <span class="aod-accent">quién lo controla</span>.</p>
 
 Note: Y por eso creo que la pregunta de 2027 no es si vas a tener un asistente. Eso ya está decidido. La pregunta es quién lo controla: dónde vive, qué sabe de ti y para quién trabaja.
-
----
-
-<!-- R01 · la-revolucion -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R01" -->
-
-<p class="aod-kicker">Hoy</p><p class="aod-punch">Estamos en medio de la revolución de los <span class="aod-accent">asistentes personales</span>.</p><p class="aod-sub">No un chat al que le preguntas cosas. Uno que vive en tus apps, te conoce y hace cosas por ti.</p>
-
-Note: Antes de contarles de Zeryn quiero ubicarnos. Estamos viviendo algo grande: la revolución de los asistentes personales. Ya no hablamos de un chat al que le haces preguntas. Hablamos de un asistente que vive en tu WhatsApp, en tu correo, en tu calendario, que te conoce y que actúa por ti.
 
 ---
 
