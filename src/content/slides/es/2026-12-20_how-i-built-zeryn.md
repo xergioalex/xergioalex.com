@@ -99,9 +99,9 @@ Note: Y en los últimos meses la carrera cambió de nivel: ya no son chats, son 
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R04" -->
 
-<div class="zry-act"><div><img class="zry-pic" src="/images/slides/openclaw-your-assistant-your-machine-your-rules/peter-lobster.webp" width="690" height="388" alt="Peter Steinberger sonríe frente a su escritorio junto a la langosta roja que fue la mascota de Clawdbot"></div><div><p class="zry-date">NOV 2025</p><p class="aod-idea">Pero esto no empezó en una <span class="aod-accent">big tech</span>.</p><p class="aod-sub">Empezó con un desarrollador que quería hablarle a Claude desde WhatsApp. Lo llamó Clawdbot.</p></div></div>
+<div class="zry-act"><div><img class="zry-pic" src="/images/slides/openclaw-your-assistant-your-machine-your-rules/peter-lobster.webp" width="690" height="388" alt="Peter Steinberger sonríe frente a su escritorio junto a la langosta roja, mascota de OpenClaw"></div><div><p class="zry-date">OPENCLAW</p><p class="aod-idea">Pero esto no empezó en una <span class="aod-accent">big tech</span>.</p><p class="aod-sub">Empezó con OpenClaw: el proyecto open source de un solo desarrollador, Peter Steinberger, para hablarle a su asistente desde WhatsApp.</p></div></div>
 
-Note: Pero lo curioso es que esta ola no la arrancó ninguna de esas empresas. En noviembre de 2025, Peter Steinberger quería darle órdenes a Claude desde WhatsApp. No había nada que lo hiciera bien, así que lo construyó. Lo llamó Clawdbot, lo subió a GitHub y se fue a dormir.
+Note: Pero lo curioso es que esta ola no la arrancó ninguna de esas empresas. La arrancó OpenClaw, el proyecto de un solo desarrollador, Peter Steinberger, que quería darle órdenes a su asistente desde WhatsApp. No había nada que lo hiciera bien, así que lo construyó y lo publicó abierto.
 
 ---
 
@@ -109,9 +109,9 @@ Note: Pero lo curioso es que esta ola no la arrancó ninguna de esas empresas. E
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R05" -->
 
-<p class="aod-kicker">Clawdbot → Moltbot → OpenClaw</p><div class="zry-stats"><div class="zry-stat"><b>180K</b><span>estrellas en 2 semanas, a finales de enero de 2026</span></div><div class="zry-stat"><b>~60</b><span>días para superar a React en GitHub</span></div><div class="zry-stat"><b>3</b><span>nombres en una semana</span></div></div><p class="aod-sub">Un asistente personal, open source, que corre en <span class="aod-accent">tu máquina</span>.</p>
+<p class="aod-kicker">OpenClaw en números</p><div class="zry-stats zry-stats--2"><div class="zry-stat zry-stat--xl"><b>180K</b><span>estrellas en 2 semanas, a finales de enero de 2026</span></div><div class="zry-stat zry-stat--xl"><b>~60</b><span>días para superar a React en GitHub</span></div></div><p class="aod-sub">Un asistente personal, open source, que corre en <span class="aod-accent">tu máquina</span>.</p>
 
-Note: Dos meses casi en silencio y luego explotó: 180 mil estrellas en dos semanas. En unos 60 días pasó a React, que tardó una década. Y en medio de eso cambió de nombre tres veces: Clawdbot, Moltbot y OpenClaw. La idea que pegó fue simple: un asistente personal, abierto, corriendo en tu propia máquina.
+Note: Dos meses casi en silencio y luego explotó: 180 mil estrellas en dos semanas. En unos 60 días pasó a React, que tardó una década. La idea que pegó fue simple: un asistente personal, abierto, corriendo en tu propia máquina.
 
 ---
 

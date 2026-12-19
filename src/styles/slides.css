@@ -2435,6 +2435,10 @@ body.reveal-theme-dark {
 .reveal .zry-stats .zry-stat b {
   font-size: 2.2em;
 }
+/* biome-ignore lint/style/noDescendingSpecificity: same pattern as the row rule above; it targets the stat numbers only and must come after it to win */
+.reveal .zry-stats .zry-stat--xl b {
+  font-size: 3.6em;
+}
 
 /* Chat bubbles (WhatsApp-like, no real names or numbers) ----------------- */
 .reveal .zry-chat {
