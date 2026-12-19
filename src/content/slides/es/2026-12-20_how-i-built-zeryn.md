@@ -104,16 +104,6 @@ Note: Pero lo curioso es que esta ola no la arrancó ninguna de esas empresas. L
 
 ---
 
-<!-- R05 · openclaw -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R05" -->
-
-<p class="aod-kicker">OpenClaw en números</p><div class="zry-stats zry-stats--2"><div class="zry-stat zry-stat--xl"><b>180K</b><span>estrellas en 2 semanas, a finales de enero de 2026</span></div><div class="zry-stat zry-stat--xl"><b>~60</b><span>días para superar a React en GitHub</span></div></div><p class="aod-sub">Un asistente personal, open source, que corre en <span class="aod-accent">tu máquina</span>.</p>
-
-Note: Dos meses casi en silencio y luego explotó: 180 mil estrellas en dos semanas. En unos 60 días pasó a React, que tardó una década. La idea que pegó fue simple: un asistente personal, abierto, corriendo en tu propia máquina.
-
----
-
 <!-- O01 · construido-en-abierto -->
 
 <!-- .slide: class="aod zry" data-background-image="/images/slides/openclaw-your-assistant-your-machine-your-rules/built-in-the-open-es.webp" data-background-size="contain" data-background-position="center" data-background-color="#04070C" data-aod-id="O01" -->

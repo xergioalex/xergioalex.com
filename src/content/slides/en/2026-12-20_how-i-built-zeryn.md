@@ -104,16 +104,6 @@ Note: The funny part is that none of those companies started this wave. OpenClaw
 
 ---
 
-<!-- R05 · openclaw -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R05" -->
-
-<p class="aod-kicker">OpenClaw in numbers</p><div class="zry-stats zry-stats--2"><div class="zry-stat zry-stat--xl"><b>180K</b><span>stars in 2 weeks, in late January 2026</span></div><div class="zry-stat zry-stat--xl"><b>~60</b><span>days to pass React on GitHub</span></div></div><p class="aod-sub">An open-source personal assistant that runs on <span class="aod-accent">your machine</span>.</p>
-
-Note: Two almost silent months, and then it exploded: 180 thousand stars in two weeks. In about 60 days it passed React, which took a decade. The idea that stuck was simple: an open personal assistant running on your own machine.
-
----
-
 <!-- O01 · built-in-the-open -->
 
 <!-- .slide: class="aod zry" data-background-image="/images/slides/openclaw-your-assistant-your-machine-your-rules/built-in-the-open-en.webp" data-background-size="contain" data-background-position="center" data-background-color="#04070C" data-aod-id="O01" -->
