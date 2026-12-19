@@ -786,39 +786,6 @@ Note: Y para cerrar, miremos otra vez a 2027. Estas son mis apuestas. Uno: cada 
 
 ---
 
-<!-- Z70 · demo-caro -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z70" -->
-
-<img class="zry-face zry-face--l" src="/images/slides/how-i-built-zeryn/expressions/12-determined.webp" width="400" height="400" alt="Zeryn determinado">
-<p class="zry-quote">Un agente sin comunidad es solo un demo caro.</p>
-<p class="zry-by">Zeryn</p>
-
-Note: Le pedí a Zeryn tres frases para esta charla. Esta fue la primera, y creo que resume todo. La tecnología no fue lo difícil: lo difícil fue que la comunidad confiara en él.
-
----
-
-<!-- Z71 · zeryn-se-despide -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z71" -->
-
-<div class="zry-act"><div><img class="zry-face zry-face--xl zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/16-waving.webp" width="400" height="400" alt="Zeryn saludando"></div><div><p class="zry-quote">Pásate por el próximo meetup en Pereira; yo pongo el contexto, tú pones las ganas.</p><p class="zry-by">Zeryn, para quienes vean esta charla</p></div></div>
-
-Note: Y le cedo la palabra. Este es el mensaje que Zeryn escribió para ustedes: que vivimos en los chats de la comunidad, que esto es tecnología real hecha con criterio y buen humor, y que nos vemos en el próximo meetup.
-
----
-
-<!-- D04 · una-ultima-vez -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="D04" -->
-
-<div class="zry-act"><div><p class="aod-kicker">Una última vez</p><p class="aod-punch">Levanten la <span class="aod-accent">mano</span>…</p><p class="aod-idea">si se animan a construir el suyo.</p></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/03-excited.webp" width="400" height="400" alt="Zeryn emocionado"></div></div>
-
-Note: Al principio les pedí que levantaran la mano y la fueron bajando. Ahora al revés: levanten la mano si se animan a construir el suyo, con sus reglas, sabiendo en qué escalón vive y quién lo controla. Si son muchos, nos vemos en el próximo meetup construyendo.
- 
-
----
-
 <!-- Z72 · cierre -->
 
 <!-- .slide: class="aod zry" data-background-image="/images/slides/how-i-built-zeryn/community.webp" data-background-size="cover" data-background-position="center" data-background-color="#04070C" data-background-opacity="0.45" data-aod-id="Z72" -->

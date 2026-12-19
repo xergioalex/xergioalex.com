@@ -786,39 +786,6 @@ Note: And to close, let us look at 2027 again. These are my bets. One: everyone 
 
 ---
 
-<!-- Z70 · expensive-demo -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z70" -->
-
-<img class="zry-face zry-face--l" src="/images/slides/how-i-built-zeryn/expressions/12-determined.webp" width="400" height="400" alt="Zeryn looking determined">
-<p class="zry-quote">An agent without a community is just an expensive demo.</p>
-<p class="zry-by">Zeryn</p>
-
-Note: I asked Zeryn for three lines for this talk. This was the first one, and I think it sums it all up. The technology wasn't the hard part: the hard part was earning the community's trust.
-
----
-
-<!-- Z71 · zeryn-signs-off -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z71" -->
-
-<div class="zry-act"><div><img class="zry-face zry-face--xl zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/16-waving.webp" width="400" height="400" alt="Zeryn waving"></div><div><p class="zry-quote">Drop by our next meetup in Pereira. I'll bring the context; you bring the curiosity.</p><p class="zry-by">Zeryn, to everyone watching this talk</p></div></div>
-
-Note: And I hand it the mic. This is the message Zeryn wrote for you: that it lives in the community's chats, that this is real engineering with good taste and warm humor, and that we'll see you at the next meetup.
-
----
-
-<!-- D04 · one-last-time -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="D04" -->
-
-<div class="zry-act"><div><p class="aod-kicker">One last time</p><p class="aod-punch">Raise your <span class="aod-accent">hand</span>…</p><p class="aod-idea">if you are up for building your own.</p></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/03-excited.webp" width="400" height="400" alt="Zeryn excited"></div></div>
-
-Note: At the start I asked you to raise your hands and you kept lowering them. Now the other way around: raise your hand if you are up for building your own, with your rules, knowing which step it lives on and who controls it. If there are many of you, see you at the next meetup, building.
- 
-
----
-
 <!-- Z72 · close -->
 
 <!-- .slide: class="aod zry" data-background-image="/images/slides/how-i-built-zeryn/community.webp" data-background-size="cover" data-background-position="center" data-background-color="#04070C" data-background-opacity="0.45" data-aod-id="Z72" -->
