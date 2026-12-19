@@ -978,7 +978,7 @@ I currently focus on AI applications, developer productivity, and high-impact pr
   scheduledBadge: 'Scheduled',
   scheduledBannerTitle: 'Scheduled post',
   scheduledBannerMessage: (date) =>
-    `This post will be published on ${date}. It is only visible in development mode.`,
+    `This post will be published on ${date}. It is only visible on the dev server or a preview branch.`,
 
   // Draft posts (dev + preview indicators)
   draftBadge: 'Draft',

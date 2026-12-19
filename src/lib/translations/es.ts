@@ -989,7 +989,7 @@ Actualmente estoy enfocado en aplicaciones de IA, productividad para developers 
   scheduledBadge: 'Programado',
   scheduledBannerTitle: 'Post programado',
   scheduledBannerMessage: (date) =>
-    `Este post será publicado el ${date}. Solo es visible en modo desarrollo.`,
+    `Este post será publicado el ${date}. Solo es visible en el servidor local o en una rama de preview.`,
 
   // Draft posts (dev + preview indicators)
   draftBadge: 'Borrador',

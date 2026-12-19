@@ -2227,6 +2227,612 @@ body.reveal-theme-dark {
 
 /* ===== end aod ===== */
 
+/* ===== zry: How I Built Zeryn (deck-scoped theme + primitives, append-only) =====
+ * Every slide carries both classes, so the .aod-* primitives are reused under
+ * Zeryn's palette (black core, amber/gold light, cyan accents):
+ *   <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z05" -->
+ * Same rules as aod: text >= 24px canvas (labels >= 18px), motion opacity/transform
+ * only, disabled under prefers-reduced-motion. */
+
+.reveal .slides section.aod.zry {
+  --aod-bg: #04070c;
+  --aod-surface: #0e1520;
+  --aod-surface-2: #1a2330;
+  --aod-line: rgba(248, 181, 62, 0.28);
+  --aod-ink: #f7f1e6;
+  --aod-muted: #d2c3a8;
+  --aod-accent: #f8b53e;
+  --aod-accent-dim: #be5509;
+  --aod-warn: #ff7a5c;
+  --aod-ok: #6fd3f0;
+  --zry-gold: #ffc86b;
+  --zry-glow: rgba(248, 181, 62, 0.45);
+}
+.reveal .zry .aod-box {
+  background: rgba(14, 21, 32, 0.8);
+}
+.reveal .zry .aod-box--hot,
+.reveal .zry .aod-node--hot {
+  background: rgba(248, 181, 62, 0.12);
+}
+.reveal .zry .aod-box--warn,
+.reveal .zry .aod-node--warn {
+  background: rgba(255, 122, 92, 0.12);
+}
+.reveal .zry .aod-node--ok {
+  background: rgba(111, 211, 240, 0.12);
+}
+.reveal .zry .aod-accent {
+  text-shadow: 0 0 0.6em var(--zry-glow);
+}
+.reveal .zry .aod-row {
+  margin-top: 0.7em;
+}
+.reveal .zry .zry-gold {
+  /* biome-ignore lint/complexity/noImportantStyles: section.aod span/p { color: inherit } outranks a utility class inside a slide */
+  color: var(--zry-gold) !important;
+}
+.reveal .zry .zry-cyan {
+  /* biome-ignore lint/complexity/noImportantStyles: section.aod span/p { color: inherit } outranks a utility class inside a slide */
+  color: var(--aod-ok) !important;
+}
+
+/* Faces (Zeryn's 21 official expressions) ------------------------------- */
+.reveal .zry-face {
+  display: block;
+  width: auto;
+  height: 8em;
+  margin: 0 auto;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 1.2em var(--zry-glow));
+}
+.reveal .zry-face--s {
+  height: 4.6em;
+}
+.reveal .zry-face--l {
+  height: 11em;
+}
+.reveal .zry-face--xl {
+  height: 13.5em;
+}
+.reveal .zry-breathe {
+  animation: zry-breathe 4.2s ease-in-out infinite;
+}
+.reveal .zry-strip {
+  display: flex;
+  justify-content: center;
+  gap: 0.35em;
+  flex-wrap: wrap;
+  margin: 0.4em auto 0;
+}
+.reveal .zry-strip img {
+  height: 2.6em;
+  width: auto;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+.reveal .zry-strip--l img {
+  height: 3.4em;
+}
+
+/* Split: art + text ------------------------------------------------------ */
+.reveal .zry-act {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1.3em;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+}
+.reveal .zry-act--rev {
+  grid-template-columns: 1.1fr 1fr;
+}
+.reveal .zry-act > * {
+  min-width: 0;
+}
+.reveal .zry-act .aod-idea,
+.reveal .zry-act .aod-punch {
+  margin: 0;
+  text-align: left;
+}
+.reveal .zry-pic {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 13em;
+  object-fit: cover;
+  margin: 0;
+  border: 1px solid var(--aod-line);
+  border-radius: 0.6em;
+  box-shadow: 0 0 2.2em rgba(248, 181, 62, 0.18);
+}
+.reveal .zry-pic--wide {
+  max-height: 14.5em;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.reveal .slides section.aod.zry .zry-credit {
+  font-size: 0.6em;
+  color: var(--aod-muted);
+  margin: 0.4em 0 0;
+  letter-spacing: 0.04em;
+}
+
+/* Date stamp + quote ----------------------------------------------------- */
+.reveal .slides section.aod.zry .zry-date {
+  font-family: var(--r-code-font);
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--zry-gold);
+  margin: 0 0 0.7em;
+}
+.reveal .zry-quote {
+  font-size: 1.55em;
+  font-weight: 600;
+  line-height: 1.3;
+  max-width: 18em;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+.reveal .zry-quote::before {
+  content: "“";
+  color: var(--aod-accent);
+}
+.reveal .zry-quote::after {
+  content: "”";
+  color: var(--aod-accent);
+}
+.reveal .slides section.aod.zry .zry-by {
+  font-size: 0.78em;
+  color: var(--aod-muted);
+  margin-top: 0.9em;
+}
+
+/* Big numbers ------------------------------------------------------------ */
+.reveal .zry-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+}
+.reveal .zry-stat b {
+  font-size: 3.2em;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--aod-accent);
+  text-shadow: 0 0 0.5em var(--zry-glow);
+}
+.reveal .slides section.aod.zry .zry-stat span {
+  font-size: 0.8em;
+  color: var(--aod-muted);
+  max-width: 16em;
+  text-wrap: balance;
+}
+.reveal .zry-stat--xl b {
+  font-size: 5.4em;
+}
+.reveal .zry-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1em 1.4em;
+  width: 100%;
+  margin: 0.6em auto 1em;
+}
+.reveal .zry-stats--2 {
+  grid-template-columns: repeat(2, 1fr);
+  width: 80%;
+}
+.reveal .zry-stats--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.reveal .zry-stats .zry-stat b {
+  font-size: 2.2em;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: same pattern as the row rule above; it targets the stat numbers only and must come after it to win */
+.reveal .zry-stats .zry-stat--xl b {
+  font-size: 3.6em;
+}
+
+/* Chat bubbles (WhatsApp-like, no real names or numbers) ----------------- */
+.reveal .zry-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  width: 74%;
+  margin: 0.4em auto 0;
+  text-align: left;
+}
+.reveal .zry-bubble {
+  max-width: 80%;
+  padding: 0.45em 0.75em;
+  border-radius: 0.7em;
+  font-size: 0.78em;
+  line-height: 1.3;
+  background: var(--aod-surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  align-self: flex-start;
+}
+.reveal .slides section.aod.zry .zry-bubble small {
+  display: block;
+  font-size: 0.75em;
+  font-weight: 700;
+  color: var(--aod-ok);
+  margin-bottom: 0.15em;
+}
+.reveal .zry-bubble--bot {
+  align-self: flex-end;
+  background: rgba(248, 181, 62, 0.14);
+  border-color: var(--aod-line);
+}
+.reveal .slides section.aod.zry .zry-bubble--bot small {
+  color: var(--aod-accent);
+}
+.reveal .zry-bubble--bad {
+  border-color: var(--aod-warn);
+  background: rgba(255, 122, 92, 0.1);
+}
+
+/* Stacks: layers, gate, crossed list -------------------------------------- */
+.reveal .zry-layers {
+  display: grid;
+  gap: 0.35em;
+  width: 78%;
+  margin: 0.5em auto 0;
+}
+.reveal .zry-layer {
+  display: grid;
+  grid-template-columns: 2.6em 1fr;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.4em 0.8em;
+  border-radius: 0.5em;
+  border: 1px solid var(--aod-line);
+  background: linear-gradient(
+    90deg,
+    rgba(248, 181, 62, 0.16),
+    rgba(14, 21, 32, 0.6)
+  );
+  font-size: 0.78em;
+  text-align: left;
+}
+.reveal .zry-layer b {
+  font-family: var(--r-code-font);
+  color: var(--aod-accent);
+}
+.reveal .zry-layer--cool {
+  background: linear-gradient(
+    90deg,
+    rgba(111, 211, 240, 0.16),
+    rgba(14, 21, 32, 0.6)
+  );
+  border-color: rgba(111, 211, 240, 0.35);
+}
+.reveal .zry-layer--cool b {
+  color: var(--aod-ok);
+}
+.reveal .zry-checks {
+  list-style: none;
+  margin: 0.4em auto 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3em;
+  width: 70%;
+  text-align: left;
+}
+.reveal .slides section.aod.zry .zry-checks li {
+  color: var(--aod-ink);
+  font-size: 0.78em;
+  padding-left: 1.6em;
+  position: relative;
+}
+.reveal .slides section.aod.zry .zry-checks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--aod-accent);
+  font-weight: 800;
+}
+.reveal .slides section.aod.zry .zry-checks--x li::before {
+  content: "✕";
+  color: var(--aod-warn);
+}
+.reveal .zry-checks--2 {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.6em;
+}
+
+/* Hardware card ----------------------------------------------------------- */
+.reveal .zry-spec {
+  display: inline-block;
+  font-family: var(--r-code-font);
+  font-size: 0.8em;
+  line-height: 1.55;
+  text-align: left;
+  padding: 0.8em 1em;
+  border-radius: 0.6em;
+  border: 1px solid var(--aod-line);
+  background: rgba(14, 21, 32, 0.85);
+}
+.reveal .zry-spec b {
+  color: var(--aod-accent);
+}
+.reveal .slides section.aod.zry .zry-oled {
+  display: inline-block;
+  font-family: var(--r-code-font);
+  font-size: 0.95em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.5em 1em;
+  border-radius: 0.3em;
+  background: #000;
+  border: 0.18em solid #2a2f38;
+  color: #7fd8ff;
+  box-shadow: 0 0 1.4em rgba(111, 211, 240, 0.35);
+  margin-bottom: 0.9em;
+}
+.reveal .slides section.aod.zry .zry-oled span {
+  display: block;
+  color: #ffd36b;
+  font-size: 0.7em;
+}
+
+@keyframes zry-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 0.92;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal .zry-breathe {
+    animation: none;
+  }
+}
+
+/* Links follow the deck's black-and-amber palette (aod links are pink). */
+.reveal .slides section.aod.zry .aod-link a,
+.reveal .slides section.aod.zry .aod-link a:hover {
+  color: var(--aod-accent);
+}
+/* The progress bar sits outside the slides, so scope it to decks that contain zry slides. */
+/* biome-ignore lint/style/noDescendingSpecificity: targets the Reveal progress bar only; the earlier zry `span` selectors style slide content and never overlap */
+.reveal:has(section.zry) .progress span {
+  background: #f8b53e;
+}
+/* Logo wall: monochrome brand marks with a name and a maker underneath.
+ *   <ul class="zry-logos"><li><img ...><b>ChatGPT</b><span>OpenAI</span></li></ul>
+ * --hot marks the tile the story is about. */
+.reveal .zry-logos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55em 0.5em;
+  margin: 0.4em auto 0;
+  padding: 0;
+  width: 100%;
+}
+.reveal .zry-logos--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.reveal .slides section.aod.zry .zry-logos li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+  margin: 0;
+  padding: 0.5em 0.3em 0.45em;
+  border: 1px solid var(--aod-line);
+  border-radius: 0.5em;
+  background: rgba(14, 21, 32, 0.8);
+  line-height: 1.15;
+}
+.reveal .slides section.aod.zry .zry-logos li::before {
+  content: none;
+}
+.reveal .zry-logos img {
+  width: 1.9em;
+  height: 1.9em;
+  margin: 0 0 0.15em;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+.reveal .slides section.aod.zry .zry-logos b {
+  color: var(--aod-ink);
+  font-size: 0.66em;
+  font-weight: 800;
+}
+.reveal .slides section.aod.zry .zry-logos span {
+  color: var(--aod-muted);
+  font-size: 0.56em;
+}
+.reveal .slides section.aod.zry .zry-logos--3 span {
+  font-size: 0.6em;
+  text-align: center;
+}
+.reveal .slides section.aod.zry .zry-logos .zry-logos__hot {
+  border-color: var(--aod-accent);
+  background: rgba(248, 181, 62, 0.12);
+  box-shadow: 0 0 1.2em var(--zry-glow);
+}
+.reveal .slides section.aod.zry .zry-logos .zry-logos__hot b {
+  color: var(--aod-accent);
+}
+.reveal .zry-logos__mono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em;
+  height: 1.9em;
+  margin: 0 0 0.15em;
+  border-radius: 50%;
+  border: 2px solid var(--aod-accent);
+  font-size: 1em;
+  font-weight: 800;
+}
+.reveal .slides section.aod.zry .zry-logos .zry-logos__mono {
+  color: var(--aod-accent);
+  font-size: 0.9em;
+}
+/* A single huge year as the hero of a slide. */
+.reveal .slides section.aod.zry .zry-year {
+  margin: 0 0 0.1em;
+  color: var(--aod-accent);
+  font-size: 3.6em;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 0.4em var(--zry-glow);
+}
+/* Brand wall: real wordmarks (already recolored for the dark theme) on zry-logos tiles.
+ *   <ul class="zry-logos zry-logos--3 zry-brands"><li><span class="zry-brands__art"><img ...></span><span>maker · detail</span></li></ul> */
+.reveal .zry-brands .zry-brands__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  height: 3.6em;
+  margin: 0 0 0.3em;
+}
+.reveal .slides section.aod.zry .zry-brands .zry-brands__art img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+.reveal .slides section.aod.zry .zry-brands__art img.zry-brands__wordmark {
+  max-height: 1.6em;
+}
+/* A full, visible URL under a blog teaser (wraps instead of overflowing). */
+.reveal .slides section.aod.zry .zry-url {
+  margin: 0.5em 0 0;
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: .zry-url links never sit inside .aod-link, so the two rules never compete */
+.reveal .slides section.aod.zry p.zry-url a {
+  color: var(--aod-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+/* A centered screenshot or chart that should read large. */
+.reveal .slides section.aod.zry .zry-shot {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 11.5em;
+  margin: 0 auto;
+  border: 1px solid var(--aod-line);
+  border-radius: 0.5em;
+  background: #fff;
+}
+.reveal .slides section.aod.zry img.zry-shot--xl {
+  max-height: 15em;
+}
+.reveal .slides section.aod.zry img.zry-shot--full {
+  max-height: 17.5em;
+}
+/* Two big tiles: the protagonists of a slide. */
+.reveal .zry-logos--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8em;
+  width: 85%;
+}
+.reveal .slides section.aod.zry .zry-logos--2 li {
+  padding: 0.9em 0.6em 0.8em;
+}
+.reveal .slides section.aod.zry .zry-logos.zry-logos--2 img {
+  width: 4.2em;
+  height: 4.2em;
+  margin-bottom: 0.3em;
+}
+.reveal .slides section.aod.zry .zry-logos.zry-logos--2 b {
+  font-size: 1.15em;
+}
+.reveal .slides section.aod.zry .zry-logos.zry-logos--2 span {
+  font-size: 0.75em;
+}
+/* Two pictures side by side under a statement. */
+.reveal .zry-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6em;
+  width: 100%;
+  margin: 0.5em auto 0;
+}
+.reveal .slides section.aod.zry .zry-pair .zry-pic {
+  max-height: 9.5em;
+}
+/* Sensitivity ladder: numbered steps that fill three columns top to bottom.
+ * Steps carry --mid or --hot as access gets more sensitive. Pair with
+ * Reveal fragments to reveal them one by one. */
+.reveal .slides section.aod.zry .zry-ladder {
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  gap: 0.45em 0.7em;
+  width: 98%;
+  margin: 0.5em auto 0;
+  padding: 0;
+  counter-reset: zry-step;
+}
+.reveal .slides section.aod.zry .zry-ladder li {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0;
+  padding: 0.4em 0.7em;
+  border: 1px solid var(--aod-line);
+  border-radius: 0.5em;
+  background: rgba(14, 21, 32, 0.8);
+  color: var(--aod-ink);
+  font-size: 0.74em;
+  line-height: 1.2;
+  text-align: left;
+  counter-increment: zry-step;
+}
+.reveal .slides section.aod.zry .zry-ladder li::before {
+  content: counter(zry-step);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: var(--aod-ink);
+  color: #04070c;
+  font-weight: 800;
+}
+.reveal .slides section.aod.zry .zry-ladder .zry-ladder--mid::before {
+  background: var(--aod-accent);
+}
+.reveal .slides section.aod.zry .zry-ladder .zry-ladder--hot {
+  border-color: var(--aod-warn);
+}
+.reveal .slides section.aod.zry .zry-ladder .zry-ladder--hot::before {
+  background: var(--aod-warn);
+}
+/* ===== end zry ===== */
+
 /* ---------- Dev-only debug button (copy slide reference) ---------- */
 .slide-toolbar__btn--debug {
   color: #f59e0b;

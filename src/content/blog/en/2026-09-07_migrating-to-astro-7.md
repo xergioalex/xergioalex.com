@@ -20,7 +20,7 @@ This site runs it now. Here's how the migration went, what broke, and why "it fe
 
 ## The Strategy: Minors First, Major Second
 
-Same playbook as the Astro 6 jump. Before touching the major, I ran every minor and patch bump first — Biome, Vitest, Svelte, sharp, Playwright, Tailwind, the rest. The reasoning hasn't changed: isolate the variables. If something breaks after the major upgrade, I want to *know* it was the major upgrade, not a patch release that quietly shipped a regression three days earlier.
+Same playbook as the Astro 6 jump. Before touching the major, I ran every minor and patch bump first: Biome, Vitest, Svelte, sharp, Playwright, Tailwind, the rest. The reasoning hasn't changed: isolate the variables. If something breaks after the major upgrade, I want to *know* it was the major upgrade, not a patch release that quietly shipped a regression three days earlier.
 
 All pinned to exact versions — no carets, no surprises. Green tests, clean build, and the ground was clear for the real jump.
 
@@ -39,7 +39,7 @@ The version bumps that mattered:
 | @astrojs/compiler-rs | 0.2.0 | *removed* |
 | rehype-external-links | 3.0.0 | *removed* |
 
-Two of those are deletions, and that's the interesting part. `@astrojs/compiler-rs` — the package I had to install by hand in the Astro 6 post to get the experimental Rust compiler — is gone. Astro 7 bundles its compiler; there's no separate package and no flag. So the first thing the migration did was let me delete code:
+Two of those are deletions, and that's the interesting part. `@astrojs/compiler-rs` — the package I had to install by hand in the Astro 6 post to get the experimental Rust compiler — is gone from my `package.json`. Astro 7 now lists it as a dependency of its own (it comes in with the framework), and the flag is gone. So the first thing the migration did was let me delete code:
 
 ```diff
 -  experimental: {
@@ -47,7 +47,7 @@ Two of those are deletions, and that's the interesting part. `@astrojs/compiler-
 -  },
 ```
 
-The thing I was proud of enabling six months ago is now just... how Astro works. That's the right kind of obsolete.
+The thing I was proud of enabling in March is now just... how Astro works. That's the right kind of obsolete.
 
 `rehype-external-links` is the other deletion, and that one wasn't free. To explain why, I have to talk about Sätteri.
 
@@ -55,9 +55,9 @@ The thing I was proud of enabling six months ago is now just... how Astro works.
 
 ## The New Thing: Sätteri, a Rust Markdown Compiler
 
-In Astro 7, [Sätteri](https://satteri.bruits.org/docs/plugins/) is the **default and only** processor for Markdown and MDX. It's written in Rust — `pulldown-cmark` for the CommonMark parsing, `Oxc` for MDX expressions — and it's the work of Astro core-team member Erika.
+In Astro 7, [Sätteri](https://satteri.bruits.org/docs/plugins/) is the **default** processor for Markdown and MDX. It's written in Rust (`pulldown-cmark` for the CommonMark parsing, `Oxc` for MDX expressions), and it's the work of Astro core-team member Erika.
 
-The pitch is the obvious one once you've seen the `.astro` compiler get the Rust treatment: Markdown parsing was happening in JavaScript, on top of the `unified`/remark/rehype ecosystem, and for a content-heavy site that adds up. Astro reports that switching their own docs build (and Cloudflare's) to Sätteri shaved more than a minute off build times, and that Markdown-heavy sites are the biggest winners. Stack that on top of [Vite 8 and its new Rolldown bundler](https://astro.build/blog/astro-7/) — Astro's benchmarks put builds 15–61% faster overall — and the whole pipeline got quicker, not just one layer.
+The pitch is the obvious one once you've seen the `.astro` compiler get the Rust treatment: Markdown parsing was happening in JavaScript, on top of the `unified`/remark/rehype ecosystem, and for a content-heavy site that adds up. Astro reports that switching their own docs build (and Cloudflare's) to Sätteri shaved more than a minute off build times, and that Markdown-heavy sites are the biggest winners. Stack that on top of [Vite 8 and its new Rolldown bundler](https://astro.build/blog/astro-7/) — benchmarks for the 7.0 release put builds 15–61% faster overall — and the whole pipeline got quicker, not just one layer.
 
 For a blog that is, fundamentally, a pile of Markdown, that's the most relevant sentence in the entire release.
 
@@ -69,7 +69,7 @@ But "we rewrote the Markdown pipeline in Rust" has a consequence, and it's the c
 
 Sätteri does not run remark and rehype plugins.
 
-That sounds worse than it is, but you have to sit with it for a second. The entire `unified` plugin ecosystem — every `remark-*` and `rehype-*` package — assumes a JavaScript syntax tree that plugins walk and mutate. Sätteri parses in Rust. It can't just hand a Go-style `unified` tree to your old plugins. So it ships its *own* plugin API: `mdastPlugins` and `hastPlugins`, registered through `defineHastPlugin` / `defineMdastPlugin`.
+That sounds worse than it is, but you have to sit with it for a second. The entire `unified` plugin ecosystem (every `remark-*` and `rehype-*` package) assumes a JavaScript syntax tree that plugins walk and mutate in place. Sätteri parses in Rust and keeps the tree there: a plugin only gets a read-only view of each node and has to make its changes through a context object. Your old plugins can't simply be plugged in. That's why Sätteri ships its *own* plugin API: `mdastPlugins` and `hastPlugins`, registered through `defineHastPlugin` / `defineMdastPlugin`.
 
 I had two rehype plugins in my config:
 
@@ -92,7 +92,7 @@ The port turned out to be smaller than the dread it produced. Here's the table w
 // Before — a unified/rehype transform walking the HAST tree
 export function rehypeTableResponsive() {
   return (tree) => {
-    visit(tree, 'element', (node, index, parent) => {
+    visitElements(tree, (node, parent, index) => {
       if (node.tagName !== 'table') return;
       // ...build a wrapper div, splice it into parent.children
     });
@@ -118,7 +118,7 @@ defineHastPlugin({
 });
 ```
 
-The shape is actually nicer. Instead of walking the whole tree and checking `tagName` on every node, you declare a `filter` — `['table']`, `['a']` — and Sätteri only hands you the nodes you asked for. The Rust side does the matching. Mutations go through a context object (`ctx.wrapNode`, `ctx.setProperty`, `ctx.parent`) rather than splicing arrays by hand, which means the Rust arena stays in sync with what you change. Both plugins now live in a single `satteri-plugins.ts`, and the old unit tests were rewritten against a mock context.
+The shape is actually nicer. Instead of walking the whole tree and checking `tagName` on every node, you declare a `filter` (`['table']`, `['a']`) and Sätteri only hands you the nodes you asked for. The Rust side does the matching. Mutations go through a context object (`ctx.wrapNode`, `ctx.setProperty`, `ctx.parent`) rather than splicing arrays by hand, which means the Rust arena stays in sync with what you change. Both plugins now live in a single `satteri-plugins.ts`, and the old unit tests were rewritten against a mock context.
 
 The config that replaced the `rehypePlugins` block:
 
@@ -135,7 +135,7 @@ export default defineConfig({
 });
 ```
 
-One detail saved me a chunk of work: `@astrojs/mdx` 7's `processor` defaults to `markdown.processor`. So setting the processor once covers both `.md` and `.mdx` — I didn't have to wire MDX separately. One pipeline, two file types.
+One detail saved me a chunk of work: `@astrojs/mdx`'s `processor` defaults to `markdown.processor`. So setting the processor once covers both `.md` and `.mdx` — I didn't have to wire MDX separately. One pipeline, two file types. [MDX 8, released on August 31, 2026](https://github.com/withastro/astro/releases/tag/%40astrojs%2Fmdx%408.0.0), went further: it hands MDX processing to the Markdown processor outright.
 
 ### The two papercuts
 
@@ -156,9 +156,9 @@ The lesson from last time held: when you stay current between majors, the major 
 
 ## Proof, Not Placebo
 
-Here's the part I care about, because last time "everything feels faster" turned out to be the Rust compiler doing real work, and I've learned to check.
+Here's the part I care about, because last time "everything feels faster" turned out to be the Rust compiler doing real work, and I've learned to check. Checking a build got easier in the meantime: [`astro build --timings`](https://github.com/withastro/astro/releases/tag/astro%407.4.0), added in Astro 7.4 on October 15, 2026, prints a summary of where the time goes, Markdown processing and syntax highlighting included.
 
-The build went green: `astro check` with zero errors, Biome clean, all **220 unit tests** passing on the first run, and a full production build of **416 pages**. But a green build doesn't prove Sätteri is actually *running* — a processor can silently fall back. So I went looking in the built HTML for the fingerprints of my two ported plugins.
+The build went green: `astro check` with zero errors, Biome clean, all **220 unit tests** passing on the first run, and a full production build of **416 pages**. But a green build doesn't prove Sätteri is actually *running*. It only proves that nothing threw. So I went looking in the built HTML for the fingerprints of my two ported plugins.
 
 They were everywhere. **3,150** external links across the site had been rewritten with `target="_blank" rel="noopener noreferrer"`. **Twenty-one posts** rendered their tables wrapped in `<div class="table-responsive">`. Those transforms only exist if `satteriExternalLinks` and `satteriTableResponsive` ran — which only happens if Sätteri is the live processor. If it had fallen back to `unified`, the `hastPlugins` would never fire and that markup wouldn't be there. It was there. Sätteri is doing the compiling.
 
@@ -172,7 +172,9 @@ The migration itself was boring, and I mean that as the highest compliment. Bump
 
 What's *interesting* is the direction. The story that started in the Astro 6 post as a fun experiment — "look how fast Rust makes the `.astro` compiler" — is now the foundation you build on without thinking about it, and it's spread to the next layer down. First the components, now the content. Each release, another slow part of the toolchain quietly gets faster, and you find out only when you go measure it.
 
-For anyone on Astro 6 wondering whether to jump: if you use remark or rehype plugins, that's your one real decision — port them to Sätteri's `hastPlugins`, or keep the `@astrojs/markdown-remark` escape hatch and run the JavaScript pipeline a while longer. Everything else is the usual smooth Astro upgrade. And if your site is mostly Markdown, the Rust compiler isn't a nice-to-have. It's the reason to go.
+It kept going after 7.0. In September 2026, [Astro 7.3.3](https://github.com/withastro/astro/releases/tag/astro%407.3.3) cut `astro dev` ready time by roughly a third on projects with a content config; three weeks later, [7.3.8](https://github.com/withastro/astro/releases/tag/astro%407.3.8) dropped Astro's direct use of esbuild in favor of Oxc and Rolldown. As of December 2026 this site runs Astro 7.5.2 and `@astrojs/markdown-satteri` 0.5.0, and the plugin file hasn't changed since I wrote it, in June.
+
+For anyone on Astro 6 wondering whether to jump: if you use remark or rehype plugins, that's your one real decision — port them to Sätteri's `mdastPlugins` or `hastPlugins`, or keep the `@astrojs/markdown-remark` escape hatch and run the JavaScript pipeline a while longer. Everything else is the usual smooth Astro upgrade. And if your site is mostly Markdown, the Rust Markdown compiler isn't a nice-to-have. It's the reason to go.
 
 ---
 

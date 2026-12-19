@@ -15,7 +15,7 @@ keywords:
 draft: true
 ---
 
-Over the last six weeks I led the migration of [dailybot.com](https://www.dailybot.com) from Webflow — a visual-editor CMS that had served us well for four years — to [Astro](https://astro.build). The team's side of that story is on the DailyBot blog: [How we migrated dailybot.com to Astro](https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/). That piece is the "we" — why we moved, what the new pace feels like, what it changed for the company.
+The migration of [dailybot.com](https://www.dailybot.com) from Webflow — a visual-editor CMS that had served us well for four years — to [Astro](https://astro.build) took six weeks, and I led it. The team's side of that story is on the DailyBot blog: [Rebuilding dailybot.com for the agentic era: from a visual-editor CMS to Astro](https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/), published April 20, 2026. That piece is the "we" — why we moved, what the new pace feels like, what it changed for the company. As of December 2026 the site's sitemaps still list about 700 pages per language, and the generator tag in its HTML reads `Astro v7.4.7`.
 
 This is the "I". The engineering underneath it, and the part that's harder to fit into a company post: what a migration like this does to how an engineer thinks about his own job. The scaffolding that let four non-engineers ship to production without me in the loop, the specific pieces I'd tell another engineer to build if they were about to do the same — and why, six weeks in, I cared more about the boring parts than the site itself.
 
@@ -40,11 +40,11 @@ We didn't jump straight to a rewrite, either. We spent two weeks trying to land 
 
 ## What I optimized for, and what I did not
 
-The most important call I made early was **rebuild, don't port**. Component-for-component translation would have preserved decisions we already wanted to revisit. We kept URLs and content; we rebuilt everything else. I'd made a much smaller version of this call when I [built my personal site from scratch](/blog/building-xergioalex-website/) — a one-person site is a very different animal from a five-person, 700-page one, but the instinct was the same: if you're going to do the work, do the rebuild.
+The most important call I made early was **rebuild, don't port**. Component-for-component translation would have preserved decisions we already wanted to revisit. We kept URLs and content; we rebuilt everything else. I'd made a much smaller version of this call when I [built my personal site from scratch](/blog/building-xergioalex-website/) — a one-person site is a very different animal from a five-person, three-language one, but the instinct was the same: if you're going to do the work, do the rebuild.
 
 What made that call safe to make was a two-day spike. Before committing the quarter, I sat down with Cursor and Claude Code and ported the new design system plus a handful of core page types in two days. Not production-ready, but real enough to prove the rebuild wasn't a six-month hole. If the prototype had taken two weeks, I'd have argued for staying on Webflow. It took two days. That number is what bought the rebuild — I walked into the planning meeting with a working preview instead of a pitch.
 
-The second call was harder, because it was about ego as much as architecture. My instinct as an engineer is to build the ceiling — the impressive thing, the part you'd screenshot. The job in front of me was the opposite: **build the floor** — the content model, the schemas, the CI, the onboarding — so that four other people could stand on it and ship. The floor is invisible. Nobody screenshots a Zod schema. I spent most of the six weeks on it anyway, and somewhere in week two I made peace with the fact that the best work I'd do on this migration was work nobody would ever see.
+The second call was harder, because it was about ego as much as architecture. My instinct as an engineer is to build the ceiling — the impressive thing, the part you'd screenshot. The job in front of me was the opposite: **build the floor** (the content model, the schemas, the CI, the onboarding) so that four other people could stand on it and ship. The floor is invisible. Nobody screenshots a Zod schema. I spent most of the six weeks on it anyway, and somewhere in week two I made peace with the fact that the best work I'd do on this migration was work nobody would ever see.
 
 I did not chase: a custom visual page builder, a bespoke authoring DSL, or any "magic" that would have to be maintained forever. Astro + TypeScript + Zod covered every authoring need we actually had.
 
@@ -52,7 +52,7 @@ I did not chase: a custom visual page builder, a bespoke authoring DSL, or any "
 
 ## Collections as the content model
 
-The single most valuable thing I built is also the least glamorous: a `src/content.config.ts` with **12 typed Astro Content Collections**, one per surface — `blog`, `series`, `changelog`, `tags`, `templates`, `academy`, `integrations`, `skills`, `careers`, `helpCenter`, `pages`, `authors`. Each one has its own Zod schema. Each entry — a blog post, a help article, an integration page — is a file on disk with frontmatter validated at build time.
+The single most valuable thing I built is also the least glamorous: a `src/content.config.ts` with **12 typed Astro Content Collections**, one per surface: `blog`, `series`, `changelog`, `tags`, `templates`, `academy`, `integrations`, `skills`, `careers`, `helpCenter`, `pages`, `authors`. Each one has its own Zod schema. Each entry (a blog post, a help article, an integration page) is a file on disk with frontmatter validated at build time.
 
 The shape is boring on purpose. The blog schema looks roughly like this:
 
@@ -83,7 +83,7 @@ One honest thing: getting all twelve schemas right took longer than I budgeted. 
 
 ## The markdown-twin pipeline
 
-Every HTML page on dailybot.com also ships as clean markdown. Request any URL with `Accept: text/markdown`, or just append `.md` to the path, and you get the same page as plain markdown — the format AI agents read most naturally:
+Every HTML page on dailybot.com also ships as clean markdown. Request any URL with `Accept: text/markdown`, or just append `.md` to the path, and you get the same page as plain markdown (the format AI agents read most naturally):
 
 ```bash
 curl -H 'Accept: text/markdown' https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/
@@ -94,7 +94,7 @@ Two equivalent ways to retrieve the same page. Agents don't have to parse HTML; 
 
 The piece that makes this safe to rely on is `scripts/check-md-parity.mjs`. It walks every HTML route the build produces and asserts a matching markdown twin exists for it. It runs in CI on every PR. If a PR adds a new page type and forgets to wire up the markdown version, the build fails — before anything hits production.
 
-I've written the concept side of this in [AEO: markdown for agents](/blog/aeo-markdown-for-agents/). What I want to flag here is the pipeline discipline: a feature like "every page has a markdown twin" only stays true if something enforces it automatically. The second you rely on a checklist, you've lost. `check-md-parity` is three hundred lines of boring glue. It's also the reason dailybot.com scored a straight 100 on [isitagentready.com](https://isitagentready.com/) without any scramble at the end of the migration — the pipeline had already been quietly paying the tax for months.
+I've written the concept side of this in [AEO: markdown for agents](/blog/aeo-markdown-for-agents/). What I want to flag here is the pipeline discipline: a feature like "every page has a markdown twin" only stays true if something enforces it automatically. The second you rely on a checklist, you've lost. `check-md-parity` is three hundred lines of boring glue. It's also one of the reasons dailybot.com scored a straight 100 on [isitagentready.com](https://isitagentready.com/) at launch, in April 2026, without any scramble at the end of the migration — the pipeline had already been quietly paying the tax.
 
 ---
 
@@ -168,7 +168,7 @@ Let's keep building.
 
 ## Resources
 
-- [DailyBot company post — How we migrated DailyBot to Astro](https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/)
+- [DailyBot company post — Rebuilding dailybot.com for the agentic era: from a visual-editor CMS to Astro](https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/)
 - [Astro](https://astro.build/)
 - [Cloudflare Pages](https://pages.cloudflare.com/)
 - [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci)

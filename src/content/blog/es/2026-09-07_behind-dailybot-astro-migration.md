@@ -15,7 +15,7 @@ keywords:
 draft: true
 ---
 
-Durante las últimas seis semanas lideré la migración de [dailybot.com](https://www.dailybot.com) desde Webflow — un CMS con editor visual que nos había servido bien durante cuatro años — hacia [Astro](https://astro.build). La historia del equipo está en el blog de DailyBot: [How we migrated dailybot.com to Astro](https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/) ("Cómo migramos dailybot.com a Astro"). Ese texto es el "nosotros" — por qué nos movimos, qué cambió en el ritmo de la compañía, qué significó para el equipo.
+La migración de [dailybot.com](https://www.dailybot.com) desde Webflow — un CMS con editor visual que nos había servido bien durante cuatro años — hacia [Astro](https://astro.build) tomó seis semanas, y la lideré yo. La historia del equipo está en el blog de DailyBot: [Reconstruimos dailybot.com para la era de los agentes: de un CMS de edición visual a Astro](https://www.dailybot.com/es/blog/how-we-migrated-dailybot-to-astro/), publicado el 20 de abril de 2026. Ese texto es el "nosotros" — por qué nos movimos, qué cambió en el ritmo de la compañía, qué significó para el equipo. A diciembre de 2026, los sitemaps del sitio siguen listando alrededor de 700 páginas por idioma, y la etiqueta generator de su HTML dice `Astro v7.4.7`.
 
 Este post es el "yo". La ingeniería que está debajo, y la parte que cuesta más meter en un post corporativo: lo que una migración así le hace a la forma en que un ingeniero piensa sobre su propio trabajo. El andamiaje que dejó que cuatro personas no ingenieras desplegaran a producción sin pasar por mí, las piezas específicas que le recomendaría construir a otro ingeniero a punto de hacer lo mismo — y por qué, a seis semanas, me importaban más las partes aburridas que el sitio en sí.
 
@@ -40,11 +40,11 @@ Tampoco saltamos directo a una reescritura. Primero pasamos dos semanas intentan
 
 ## Qué optimicé, y qué deliberadamente no
 
-La decisión más importante que tomé temprano fue **reconstruir, no portar**. Una traducción componente a componente habría preservado decisiones que ya queríamos revisar. Conservamos las URLs y el contenido; reconstruimos todo lo demás. Había tomado una versión mucho más pequeña de esta decisión cuando [armé mi sitio personal desde cero](/es/blog/building-xergioalex-website/) — un sitio de una persona es un animal muy diferente a uno de cinco personas y 700 páginas, pero el instinto era el mismo: si vas a hacer el trabajo, haz la reconstrucción.
+La decisión más importante que tomé temprano fue **reconstruir, no portar**. Una traducción componente a componente habría preservado decisiones que ya queríamos revisar. Conservamos las URLs y el contenido; reconstruimos todo lo demás. Había tomado una versión mucho más pequeña de esta decisión cuando [armé mi sitio personal desde cero](/es/blog/building-xergioalex-website/) — un sitio de una persona es un animal muy diferente a uno de cinco personas y tres idiomas, pero el instinto era el mismo: si vas a hacer el trabajo, haz la reconstrucción.
 
 Lo que hizo segura esa decisión fue un spike de dos días. Antes de comprometer el trimestre, me senté con Cursor y Claude Code y porté el nuevo sistema de diseño más un puñado de tipos de página centrales en dos días. No listo para producción, pero lo bastante real como para probar que la reconstrucción no era un hueco de seis meses. Si el prototipo hubiera tomado dos semanas, habría defendido quedarnos en Webflow. Tomó dos días. Ese número fue el que pagó la reconstrucción — entré a la reunión de planeación con una vista previa funcionando en vez de con un pitch.
 
-La segunda decisión fue más difícil, porque iba tanto de ego como de arquitectura. Mi instinto como ingeniero es construir el techo — la parte impresionante, la que mostrarías en un screenshot. El trabajo que tenía enfrente era el opuesto: **construir el piso** — el modelo de contenido, los esquemas, el CI, el onboarding — para que otras cuatro personas pudieran pararse encima y publicar. El piso es invisible. Nadie le toma un screenshot a un esquema de Zod. Aun así pasé encima de él la mayor parte de las seis semanas, y en algún punto de la segunda semana hice las paces con que el mejor trabajo de toda la migración sería un trabajo que nadie iba a ver nunca.
+La segunda decisión fue más difícil, porque iba tanto de ego como de arquitectura. Mi instinto como ingeniero es construir el techo — la parte impresionante, la que mostrarías en un screenshot. El trabajo que tenía enfrente era el opuesto: **construir el piso** (el modelo de contenido, los esquemas, el CI, el onboarding) para que otras cuatro personas pudieran pararse encima y publicar. El piso es invisible. Nadie le toma un screenshot a un esquema de Zod. Aun así pasé encima de él la mayor parte de las seis semanas, y en algún punto de la segunda semana hice las paces con que el mejor trabajo de toda la migración sería un trabajo que nadie iba a ver nunca.
 
 Lo que deliberadamente no perseguí: un page builder visual a medida, un DSL propietario para autoría, o cualquier "magia" que hubiera que mantener para siempre. Astro + TypeScript + Zod cubrió todas las necesidades reales de autoría que teníamos.
 
@@ -52,7 +52,7 @@ Lo que deliberadamente no perseguí: un page builder visual a medida, un DSL pro
 
 ## Las Content Collections como modelo de contenido
 
-Lo más valioso que construí es también lo menos vistoso: un `src/content.config.ts` con **12 Content Collections de Astro tipadas**, una por superficie — `blog`, `series`, `changelog`, `tags`, `templates`, `academy`, `integrations`, `skills`, `careers`, `helpCenter`, `pages`, `authors`. Cada una tiene su propio esquema de Zod. Cada entrada — un post de blog, un artículo de ayuda, una página de integración — es un archivo en disco con un frontmatter que se valida en tiempo de build.
+Lo más valioso que construí es también lo menos vistoso: un `src/content.config.ts` con **12 Content Collections de Astro tipadas**, una por superficie: `blog`, `series`, `changelog`, `tags`, `templates`, `academy`, `integrations`, `skills`, `careers`, `helpCenter`, `pages`, `authors`. Cada una tiene su propio esquema de Zod. Cada entrada (un post de blog, un artículo de ayuda, una página de integración) es un archivo en disco con un frontmatter que se valida en tiempo de build.
 
 La forma es aburrida a propósito. El esquema del blog se ve más o menos así:
 
@@ -83,7 +83,7 @@ Una cosa honesta: dejar los doce esquemas en su punto me tomó más de lo presup
 
 ## El pipeline del gemelo markdown
 
-Cada página HTML de dailybot.com también se publica como markdown limpio. Pide cualquier URL con `Accept: text/markdown`, o simplemente añade `.md` al path, y recibes la misma página como markdown plano — el formato que los agentes de IA leen con más naturalidad:
+Cada página HTML de dailybot.com también se publica como markdown limpio. Pide cualquier URL con `Accept: text/markdown`, o simplemente añade `.md` al path, y recibes la misma página como markdown plano (el formato que los agentes de IA leen con más naturalidad):
 
 ```bash
 curl -H 'Accept: text/markdown' https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/
@@ -94,7 +94,7 @@ Dos formas equivalentes de recuperar la misma página. Los agentes no tienen que
 
 La pieza que hace que sea seguro confiar en esto es `scripts/check-md-parity.mjs`. Recorre cada ruta HTML que produce el build y verifica que exista un gemelo markdown que le corresponda. Corre en CI en cada PR. Si un PR agrega un tipo de página nuevo y se olvida de conectar la versión markdown, el build falla — antes de que cualquier cosa toque producción.
 
-Ya escribí el lado conceptual de esto en [AEO: markdown para agentes](/es/blog/aeo-markdown-for-agents/). Lo que quiero subrayar acá es la disciplina del pipeline: una característica como "cada página tiene un gemelo markdown" solo se mantiene verdadera si algo la vigila automáticamente. En el momento en que dependes de una lista de chequeo, ya perdiste. `check-md-parity` son trescientas líneas de pegamento aburrido. Es también la razón por la que dailybot.com sacó un 100 limpio en [isitagentready.com](https://isitagentready.com/) sin ningún sprint de último minuto — el pipeline llevaba meses pagando ese impuesto en silencio.
+Ya escribí el lado conceptual de esto en [AEO: markdown para agentes](/es/blog/aeo-markdown-for-agents/). Lo que quiero subrayar acá es la disciplina del pipeline: una característica como "cada página tiene un gemelo markdown" solo se mantiene verdadera si algo la vigila automáticamente. En el momento en que dependes de una lista de chequeo, ya perdiste. `check-md-parity` son trescientas líneas de pegamento aburrido. Es también una de las razones por las que dailybot.com sacó un 100 limpio en [isitagentready.com](https://isitagentready.com/) en el lanzamiento, en abril de 2026, sin ningún sprint de último minuto — el pipeline ya venía pagando ese impuesto en silencio.
 
 ---
 
@@ -168,7 +168,7 @@ A seguir construyendo.
 
 ## Recursos
 
-- [DailyBot — How we migrated DailyBot to Astro](https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/) (post oficial de la compañía, en inglés)
+- [Reconstruimos dailybot.com para la era de los agentes: de un CMS de edición visual a Astro — DailyBot](https://www.dailybot.com/es/blog/how-we-migrated-dailybot-to-astro/) (post oficial de la compañía)
 - [Astro](https://astro.build/)
 - [Cloudflare Pages](https://pages.cloudflare.com/)
 - [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci)
