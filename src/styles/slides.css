@@ -2779,17 +2779,17 @@ body.reveal-theme-dark {
 .reveal .slides section.aod.zry .zry-pair .zry-pic {
   max-height: 9.5em;
 }
-/* Sensitivity ladder: numbered steps that fill two columns top to bottom.
+/* Sensitivity ladder: numbered steps that fill three columns top to bottom.
  * Steps carry --mid or --hot as access gets more sensitive. Pair with
  * Reveal fragments to reveal them one by one. */
 .reveal .slides section.aod.zry .zry-ladder {
   list-style: none;
   display: grid;
   grid-auto-flow: column;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(4, auto);
-  gap: 0.45em 0.9em;
-  width: 92%;
+  gap: 0.45em 0.7em;
+  width: 98%;
   margin: 0.5em auto 0;
   padding: 0;
   counter-reset: zry-step;
@@ -2804,7 +2804,7 @@ body.reveal-theme-dark {
   border-radius: 0.5em;
   background: rgba(14, 21, 32, 0.8);
   color: var(--aod-ink);
-  font-size: 0.82em;
+  font-size: 0.74em;
   line-height: 1.2;
   text-align: left;
   counter-increment: zry-step;
