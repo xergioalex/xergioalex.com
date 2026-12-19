@@ -2691,6 +2691,27 @@ body.reveal-theme-dark {
   letter-spacing: -0.02em;
   text-shadow: 0 0 0.4em var(--zry-glow);
 }
+/* Brand wall: real wordmarks (already recolored for the dark theme) on zry-logos tiles.
+ *   <ul class="zry-logos zry-logos--3 zry-brands"><li><span class="zry-brands__art"><img ...></span><span>maker · detail</span></li></ul> */
+.reveal .zry-brands .zry-brands__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  height: 3.6em;
+  margin: 0 0 0.3em;
+}
+.reveal .slides section.aod.zry .zry-brands .zry-brands__art img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+.reveal .slides section.aod.zry .zry-brands__art img.zry-brands__wordmark {
+  max-height: 1.6em;
+}
 /* ===== end zry ===== */
 
 /* ---------- Dev-only debug button (copy slide reference) ---------- */
