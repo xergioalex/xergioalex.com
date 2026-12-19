@@ -2596,6 +2596,11 @@ body.reveal-theme-dark {
   }
 }
 
+/* Links follow the deck's black-and-amber palette (aod links are pink). */
+.reveal .slides section.aod.zry .aod-link a,
+.reveal .slides section.aod.zry .aod-link a:hover {
+  color: var(--aod-accent);
+}
 /* ===== end zry ===== */
 
 /* ---------- Dev-only debug button (copy slide reference) ---------- */
