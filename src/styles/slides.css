@@ -2357,15 +2357,15 @@ body.reveal-theme-dark {
   max-width: 100%;
   margin: 0 auto;
 }
-.reveal .zry-credit {
-  font-size: 0.56em;
+.reveal .slides section.aod.zry .zry-credit {
+  font-size: 0.6em;
   color: var(--aod-muted);
   margin: 0.4em 0 0;
   letter-spacing: 0.04em;
 }
 
 /* Date stamp + quote ----------------------------------------------------- */
-.reveal .zry-date {
+.reveal .slides section.aod.zry .zry-date {
   font-family: var(--r-code-font);
   font-size: 0.75em;
   font-weight: 700;
@@ -2389,8 +2389,8 @@ body.reveal-theme-dark {
   content: "”";
   color: var(--aod-accent);
 }
-.reveal .zry-by {
-  font-size: 0.7em;
+.reveal .slides section.aod.zry .zry-by {
+  font-size: 0.78em;
   color: var(--aod-muted);
   margin-top: 0.9em;
 }
@@ -2409,7 +2409,7 @@ body.reveal-theme-dark {
   color: var(--aod-accent);
   text-shadow: 0 0 0.5em var(--zry-glow);
 }
-.reveal .zry-stat span {
+.reveal .slides section.aod.zry .zry-stat span {
   font-size: 0.8em;
   color: var(--aod-muted);
   max-width: 16em;
@@ -2449,15 +2449,15 @@ body.reveal-theme-dark {
   max-width: 80%;
   padding: 0.45em 0.75em;
   border-radius: 0.7em;
-  font-size: 0.72em;
+  font-size: 0.78em;
   line-height: 1.3;
   background: var(--aod-surface-2);
   border: 1px solid rgba(255, 255, 255, 0.08);
   align-self: flex-start;
 }
-.reveal .zry-bubble small {
+.reveal .slides section.aod.zry .zry-bubble small {
   display: block;
-  font-size: 0.78em;
+  font-size: 0.75em;
   font-weight: 700;
   color: var(--aod-ok);
   margin-bottom: 0.15em;
@@ -2467,7 +2467,7 @@ body.reveal-theme-dark {
   background: rgba(248, 181, 62, 0.14);
   border-color: var(--aod-line);
 }
-.reveal .zry-bubble--bot small {
+.reveal .slides section.aod.zry .zry-bubble--bot small {
   color: var(--aod-accent);
 }
 .reveal .zry-bubble--bad {
@@ -2559,7 +2559,7 @@ body.reveal-theme-dark {
 .reveal .zry-spec b {
   color: var(--aod-accent);
 }
-.reveal .zry-oled {
+.reveal .slides section.aod.zry .zry-oled {
   display: inline-block;
   font-family: var(--r-code-font);
   font-size: 0.95em;
@@ -2573,7 +2573,7 @@ body.reveal-theme-dark {
   box-shadow: 0 0 1.4em rgba(111, 211, 240, 0.35);
   margin-bottom: 0.9em;
 }
-.reveal .zry-oled span {
+.reveal .slides section.aod.zry .zry-oled span {
   display: block;
   color: #ffd36b;
   font-size: 0.7em;

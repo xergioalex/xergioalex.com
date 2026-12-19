@@ -112,13 +112,13 @@ The schema in `src/content.config.ts` is authoritative: `slides` is a Zod discri
 
 **Slugs:** MUST be English-only on both language versions.
 
-**Tags:** Decks have no `tags` field (the schema rejects it). Topic links go through `relatedPost` and the blog post's `relatedSlide`.
+**Tags:** Decks have no `tags` field (the schema ignores it). Topic links go through `relatedPost` and the blog post's `relatedSlide`.
 
 **Description:** 130–160 characters, enforced by Zod; the build fails outside that range.
 
 **Slide ids (recommended):** give each slide `<!-- .slide: data-slide-id="short-stable-id" -->` so the dev-only toolbar button can copy a `[slide-ref]` that pinpoints it (see SLIDES.md → Dev-only slide reference).
 
-**Layouts catalog (native decks):** 15 reusable layout primitives in `src/content/slides/_layouts/`. Use them as copy-paste references when scaffolding slide structure.
+**Layouts catalog (native decks):** 19 reusable layout primitives in `src/content/slides/_layouts/`. Use them as copy-paste references when scaffolding slide structure.
 
 ### Frontmatter Templates
 
