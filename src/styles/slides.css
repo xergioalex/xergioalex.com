@@ -2184,6 +2184,11 @@ body.reveal-theme-dark {
   display: block;
   margin: 0 auto 0.5em;
 }
+/* Centered speaker photo that keeps the deck's own accent border. */
+.reveal .aod-photo--center {
+  display: block;
+  margin: 0 auto 0.5em;
+}
 .reveal .slides section.aod .aod-thanks-title {
   color: var(--aod-accent);
   margin: 0.2em 0 0;

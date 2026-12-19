@@ -831,10 +831,16 @@ Note: Y tres apuestas más. Seis: cualquiera va a poder construir software; ya v
 
 <!-- .slide: class="aod zry" data-background-image="/images/slides/how-i-built-zeryn/community.webp" data-background-size="cover" data-background-position="center" data-background-color="#04070C" data-background-opacity="0.45" data-aod-id="Z72" -->
 
-<p class="aod-punch aod-punch--s">A seguir <span class="aod-accent">construyendo</span>.</p>
-<div class="aod-ptt">
-<div class="aod-col"><p class="aod-link"><a href="https://pereiratechtalks.org">pereiratechtalks.org</a></p></div>
-<img class="aod-qr" src="/images/slides/the-art-of-directing-agents/community/qr-pereira-tech-talks.webp" width="797" height="797" alt="Código QR de WhatsApp de Pereira Tech Talks">
+<img class="aod-photo aod-photo--m aod-photo--center" src="/images/authors/sergio-florez.webp" width="400" height="400" alt="Sergio Alexander Flórez">
+<h2 class="aod-thanks-title">¡Gracias!</h2>
+<p class="aod-thanks-name">Sergio Alexander Flórez Galeano</p>
+<div class="aod-thanks">
+<p>🌐 <a href="https://xergioalex.com/es" target="_blank">xergioalex.com</a></p>
+<p>🐦 <a href="https://x.com/xergioalex" target="_blank">@xergioalex</a></p>
+<p>💻 <a href="https://github.com/xergioalex" target="_blank">github.com/xergioalex</a></p>
+<p>💼 <a href="https://linkedin.com/in/xergioalex" target="_blank">linkedin.com/in/xergioalex</a></p>
+<p>🎙️ <a href="https://pereiratechtalks.org" target="_blank">pereiratechtalks.org</a></p>
+<p>🤖 Zeryn en X: <a href="https://x.com/ZerynPTT" target="_blank">@ZerynPTT</a></p>
 </div>
 
-Note: Gracias. Y si quieren conocer a Zeryn, el QR los lleva al grupo de la comunidad. Ahí está, despierto, mientras haya cuota.
+Note: Gracias. Les dejo mis canales de contacto, el de la comunidad y el de Zeryn, que también tiene su cuenta de X. Si algo de lo que conté les sirve para construir su propio asistente, me encantaría saber cómo les va.
