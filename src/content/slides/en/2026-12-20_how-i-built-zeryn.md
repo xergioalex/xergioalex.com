@@ -168,7 +168,7 @@ Note: In one picture, OpenClaw is four things: channels to talk to it from where
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R06" -->
 
-<p class="aod-kicker">And then came the rest</p><ul class="zry-logos zry-logos--2"><li class="zry-logos__hot"><img src="/images/slides/how-i-built-zeryn/logos/openclaw.svg" width="96" height="96" alt=""><b>OpenClaw</b><span>the original · Peter Steinberger</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/hermes-agent.svg" width="96" height="96" alt=""><b>Hermes Agent</b><span>Nous Research · memory and skills that grow as you use it</span></li></ul>
+<p class="aod-kicker">The two open-source references</p><ul class="zry-logos zry-logos--2"><li class="zry-logos__hot"><img src="/images/slides/how-i-built-zeryn/logos/openclaw.svg" width="96" height="96" alt=""><b>OpenClaw</b><span>the original · Peter Steinberger</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/hermes-agent.svg" width="96" height="96" alt=""><b>Hermes Agent</b><span>Nous Research · memory and skills that grow as you use it</span></li></ul>
 
 Note: OpenClaw opened the door. Then came Hermes Agent, from Nous Research, with memory and skills that grow as you use it. Today they are the two references for the open-source personal assistant, and around them the community has shipped dozens of variants for every need.
 ---
