@@ -9,6 +9,7 @@ keywords: ["how I built Zeryn", "WhatsApp AI assistant", "community AI assistant
 series: "building-agents"
 seriesOrder: 2
 relatedSlide: "how-i-built-zeryn"
+draft: true
 ---
 
 At 08:03 on Halloween 2026, a message went out through a piece of code called the send gate. It was the first thing Zeryn ever said. A couple of hours later, at 09:52, I added it to the main Pereira Tech Talks WhatsApp group, and at 09:54 I welcomed it.

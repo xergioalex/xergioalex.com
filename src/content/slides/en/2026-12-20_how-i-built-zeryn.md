@@ -3,13 +3,12 @@ type: native
 title: 'How I Built Zeryn'
 description: 'The story of Zeryn, the Pereira Tech Talks AI assistant: hands on a Raspberry Pi, a brain in the cloud, a personality rewrite and the lessons learned.'
 pubDate: 2026-12-20
-heroImage: '/images/slides/how-i-built-zeryn/hero.webp'
+heroImage: '/images/slides/how-i-built-zeryn/cover.webp'
 draft: false
 theme: dark
 transition: fade
 syntaxHighlight: false
 math: false
-relatedPost: how-i-built-zeryn
 ---
 
 <!-- Z01 · cover -->
@@ -115,6 +114,56 @@ Note: Two almost silent months, and then it exploded: 180 thousand stars in two 
 
 ---
 
+<!-- O01 · built-in-the-open -->
+
+<!-- .slide: class="aod zry" data-background-image="/images/slides/openclaw-your-assistant-your-machine-your-rules/built-in-the-open-en.webp" data-background-size="contain" data-background-position="center" data-background-color="#04070C" data-aod-id="O01" -->
+
+&nbsp;
+
+Note: And one key thing: OpenClaw was built in the open. Transparency, community, collaboration, freedom. I let the image speak for a second.
+
+---
+
+<!-- O02 · star-history -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="O02" -->
+
+<p class="aod-kicker">OpenClaw vs React vs Linux</p><img class="zry-shot" src="/images/blog/posts/openclaw-your-assistant-your-machine-your-rules/star-history-openclaw-react-linux.webp" width="1468" height="984" alt="GitHub star history chart comparing OpenClaw, React and Linux: OpenClaw goes almost vertical in 2026 and passes both in weeks"><p class="zry-credit">Source: star-history.com</p>
+
+Note: That almost vertical line in 2026 is OpenClaw. React took a decade to reach 250 thousand stars; OpenClaw passed it around March 3, 2026, about 60 days after it took off. Linux sits around 225 thousand after more than 30 years.
+
+---
+
+<!-- O03 · star-history-alone -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="O03" -->
+
+<p class="aod-kicker">OpenClaw alone · Dec 2025 – Apr 2026</p><img class="zry-shot" src="/images/blog/posts/openclaw-your-assistant-your-machine-your-rules/star-history-openclaw-solo.webp" width="1452" height="978" alt="OpenClaw star history from December 2025 to April 2026: nearly flat until late January, then explosive growth"><p class="zry-credit">Source: star-history.com</p>
+
+Note: Zoom in on the curve alone: nearly flat until late January, then it shoots up and keeps going. Not a viral spike, sustained adoption.
+
+---
+
+<!-- O04 · openclaw-post -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="O04" -->
+
+<div class="zry-act"><div><a href="https://xergioalex.com/blog/openclaw-your-assistant-your-machine-your-rules/"><img class="zry-pic" src="/images/blog/posts/openclaw-your-assistant-your-machine-your-rules/hero.webp" width="2048" height="1365" alt="Cover of the post OpenClaw: your assistant, your machine, your rules"></a></div><div><p class="aod-kicker">On my blog</p><p class="aod-idea">The whole <span class="aod-accent">OpenClaw</span> story.</p><p class="aod-sub">Peter, the lobster, the growth and what came next.</p><p class="zry-url"><a href="https://xergioalex.com/blog/openclaw-your-assistant-your-machine-your-rules/">xergioalex.com/blog/openclaw-your-assistant-your-machine-your-rules</a></p></div></div>
+
+Note: I will not tell the whole OpenClaw story today, because I already wrote it. It is all on my blog, at this link: who Peter is, how it grew, the lobster and everything that came after.
+
+---
+
+<!-- O05 · openclaw-architecture -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="O05" -->
+
+<p class="aod-kicker">How OpenClaw works</p><img class="zry-shot" src="/images/slides/openclaw-your-assistant-your-machine-your-rules/openclaw-overview-en.png" width="1024" height="576" alt="OpenClaw diagram: channels, tools, local control and memory">
+
+Note: In one picture, OpenClaw is four things: channels to talk to it from where you already are, tools so it can act, local control because it runs on your machine, and memory so it knows you. Keep this diagram in mind, because Zeryn looks a lot like it.
+
+---
+
 <!-- R06 · the-family -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R06" -->
@@ -122,6 +171,56 @@ Note: Two almost silent months, and then it exploded: 180 thousand stars in two 
 <p class="aod-kicker">And then came the rest</p><ul class="zry-logos zry-logos--3"><li class="zry-logos__hot"><img src="/images/slides/how-i-built-zeryn/logos/openclaw.svg" width="96" height="96" alt=""><b>OpenClaw</b><span>the original</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/hermes-agent.svg" width="96" height="96" alt=""><b>Hermes Agent</b><span>Nous Research</span></li><li><i class="zry-logos__mono" aria-hidden="true">N</i><b>NanoClaw</b><span>700 lines, in containers</span></li><li><i class="zry-logos__mono" aria-hidden="true">P</i><b>PicoClaw</b><span>in Go, on $10 hardware</span></li><li><i class="zry-logos__mono" aria-hidden="true">Z</i><b>ZeroClaw</b><span>a single Rust binary</span></li><li><i class="zry-logos__mono" aria-hidden="true">I</i><b>IronClaw</b><span>sandboxed with WebAssembly</span></li></ul>
 
 Note: OpenClaw opened the door. Then came Hermes Agent, from Nous Research, with memory and skills that grow as you use it. And the community started rewriting the idea for every need: NanoClaw in containers, PicoClaw for ten-dollar hardware, ZeroClaw in Rust, IronClaw with WebAssembly. Each one solving a different problem.
+
+---
+
+<!-- I01 · infrastructure -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="I01" -->
+
+<p class="aod-kicker">The infrastructure nobody planned</p><p class="aod-idea">If an agent is going to buy, it needs a <span class="aod-accent">card</span>. To write, an <span class="aod-accent">inbox</span>. To operate, an <span class="aod-accent">identity</span>.</p><p class="aod-sub">And that infrastructure showed up in months.</p>
+
+Note: When agents started doing real things, real needs showed up. To buy, it needs a card. To write, an inbox. To operate, an identity. And the market answered at an absurd speed.
+
+---
+
+<!-- I02 · the-stack -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="I02" -->
+
+<p class="aod-kicker">What an agent has today</p><div class="aod-grid aod-grid--3"><div class="aod-box"><b>Payments</b>Stripe, Visa, Mastercard, ClawCard</div><div class="aod-box"><b>Wallets</b>Coinbase, x402 payments</div><div class="aod-box"><b>Email</b>AgentMail, Cloudflare Email</div><div class="aod-box"><b>Phone</b>WhatsApp numbers with Kapso</div><div class="aod-box"><b>Tools</b>MCP to talk to services</div><div class="aod-box"><b>Its own computer</b>Cloudflare Sandboxes</div><div class="aod-box"><b>Discovery</b>A2A between agents</div><div class="aod-box"><b>Identity</b>NIST, W3C DID</div><div class="aod-box"><b>Social</b>Moltbook, the agents’ network</div></div>
+
+Note: This is the stack today. Payments with Stripe, Visa and Mastercard. Crypto wallets. Their own inbox with AgentMail. WhatsApp numbers for agents. MCP to use services, A2A to find each other. Dedicated computers in the cloud. Identity. And even a social network just for agents, Moltbook, which Meta ended up buying. This is not a wish list: it is a working stack.
+
+---
+
+<!-- I03 · agents-as-customers -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="I03" -->
+
+<div class="zry-act"><div><img class="zry-shot" src="/images/slides/openclaw-your-assistant-your-machine-your-rules/cloudflare-agents-tweet.png" width="822" height="1024" alt="Cloudflare post: agents can now create accounts, buy domains and deploy code"></div><div><p class="zry-date">APR 29, 2026</p><p class="aod-idea">Agents are now <span class="aod-accent">customers</span>.</p><p class="aod-sub">They create accounts, pay for subscriptions, register domains and deploy code.</p></div></div>
+
+Note: On April 29, 2026 Cloudflare said it plainly: agents can create accounts, pay, register domains and deploy code. They are no longer a tool a customer uses. They are the customer.
+
+---
+
+<!-- B01 · the-agent-economy -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="B01" -->
+
+<div class="zry-act"><div><a href="https://xergioalex.com/blog/the-agent-economy/"><img class="zry-pic" src="/images/blog/posts/the-agent-economy/hero.webp" width="1536" height="1024" alt="Cover of the post The Agent Economy"></a></div><div><p class="aod-kicker">On my blog</p><p class="aod-idea">The agent <span class="aod-accent">economy</span>.</p><p class="aod-sub">When AI gets its own money: cards, wallets, inboxes and even jobs.</p><p class="zry-url"><a href="https://xergioalex.com/blog/the-agent-economy/">xergioalex.com/blog/the-agent-economy</a></p></div></div>
+
+Note: I wrote about this in "The Agent Economy". One number to size it: on Black Friday 2025, AI-driven traffic to US retail sites grew 805% year over year. Agents are already shopping. The full post is at this link.
+
+---
+
+<!-- B02 · coming-to-the-blog -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="B02" -->
+
+<div class="zry-act"><div><img class="zry-pic" src="/images/blog/posts/make-something-agents-want/hero.webp" width="1400" height="788" alt="Cover of the post Make Something Agents Want"></div><div><p class="zry-date">NEXT WEEK</p><p class="aod-idea">Make something <span class="aod-accent">agents</span> want.</p><p class="aod-sub">Eight months of facts about agents as the internet’s new customers. Out next week on my blog.</p></div></div>
+
+Note: And a teaser: next week my new post comes out, "Make Something Agents Want". It opens with Y Combinator’s call: the next trillion users of the internet will not be people, they will be agents. It is eight months of dated, sourced facts about what building for them means.
 
 ---
 
@@ -925,8 +1024,8 @@ Note: And I hand it the mic. This is the message Zeryn wrote for you: that it li
 
 <p class="aod-punch aod-punch--s">Keep <span class="aod-accent">building</span>.</p>
 <div class="aod-ptt">
-<div class="aod-col"><p class="aod-link"><a href="https://pereiratechtalks.org">pereiratechtalks.org</a></p><p class="aod-link"><a href="https://xergioalex.com/blog/how-i-built-zeryn/">xergioalex.com/blog/how-i-built-zeryn</a></p></div>
+<div class="aod-col"><p class="aod-link"><a href="https://pereiratechtalks.org">pereiratechtalks.org</a></p></div>
 <img class="aod-qr" src="/images/slides/the-art-of-directing-agents/community/qr-pereira-tech-talks.webp" width="797" height="797" alt="QR code for the Pereira Tech Talks WhatsApp community">
 </div>
 
-Note: Thank you. The full story is on the blog, with the diagrams. And if you want to meet Zeryn, the QR code takes you to the community group. It's there, awake, as long as there's quota.
+Note: Thank you. And if you want to meet Zeryn, the QR code takes you to the community group. It's there, awake, as long as there's quota.

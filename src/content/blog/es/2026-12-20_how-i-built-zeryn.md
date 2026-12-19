@@ -9,6 +9,7 @@ keywords: ["cómo construí a Zeryn", "asistente de IA en WhatsApp", "asistente 
 series: "building-agents"
 seriesOrder: 2
 relatedSlide: "how-i-built-zeryn"
+draft: true
 ---
 
 A las 08:03 del Halloween de 2026 salió un mensaje por una pieza de código llamada la compuerta de envío. Fue lo primero que dijo Zeryn en su vida. Un par de horas después, a las 09:52, lo agregué al grupo principal de WhatsApp de Pereira Tech Talks, y a las 09:54 le di la bienvenida.

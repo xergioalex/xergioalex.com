@@ -2716,6 +2716,32 @@ body.reveal-theme-dark {
 .reveal .slides section.aod.zry .zry-brands__art img.zry-brands__wordmark {
   max-height: 1.6em;
 }
+/* A full, visible URL under a blog teaser (wraps instead of overflowing). */
+.reveal .slides section.aod.zry .zry-url {
+  margin: 0.5em 0 0;
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+/* biome-ignore lint/style/noDescendingSpecificity: .zry-url links never sit inside .aod-link, so the two rules never compete */
+.reveal .slides section.aod.zry p.zry-url a {
+  color: var(--aod-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+/* A centered screenshot or chart that should read large. */
+.reveal .slides section.aod.zry .zry-shot {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 11.5em;
+  margin: 0 auto;
+  border: 1px solid var(--aod-line);
+  border-radius: 0.5em;
+  background: #fff;
+}
 /* ===== end zry ===== */
 
 /* ---------- Dev-only debug button (copy slide reference) ---------- */
