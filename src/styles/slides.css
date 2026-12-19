@@ -2779,6 +2779,58 @@ body.reveal-theme-dark {
 .reveal .slides section.aod.zry .zry-pair .zry-pic {
   max-height: 9.5em;
 }
+/* Sensitivity ladder: numbered steps that fill two columns top to bottom.
+ * Steps carry --mid or --hot as access gets more sensitive. Pair with
+ * Reveal fragments to reveal them one by one. */
+.reveal .slides section.aod.zry .zry-ladder {
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  gap: 0.45em 0.9em;
+  width: 92%;
+  margin: 0.5em auto 0;
+  padding: 0;
+  counter-reset: zry-step;
+}
+.reveal .slides section.aod.zry .zry-ladder li {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0;
+  padding: 0.4em 0.7em;
+  border: 1px solid var(--aod-line);
+  border-radius: 0.5em;
+  background: rgba(14, 21, 32, 0.8);
+  color: var(--aod-ink);
+  font-size: 0.82em;
+  line-height: 1.2;
+  text-align: left;
+  counter-increment: zry-step;
+}
+.reveal .slides section.aod.zry .zry-ladder li::before {
+  content: counter(zry-step);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: var(--aod-ink);
+  color: #04070c;
+  font-weight: 800;
+}
+.reveal .slides section.aod.zry .zry-ladder .zry-ladder--mid::before {
+  background: var(--aod-accent);
+}
+.reveal .slides section.aod.zry .zry-ladder .zry-ladder--hot {
+  border-color: var(--aod-warn);
+}
+.reveal .slides section.aod.zry .zry-ladder .zry-ladder--hot::before {
+  background: var(--aod-warn);
+}
 /* ===== end zry ===== */
 
 /* ---------- Dev-only debug button (copy slide reference) ---------- */

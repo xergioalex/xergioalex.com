@@ -183,6 +183,36 @@ Note: Y algo muy bonito que nació de este movimiento: el hardware viejo volvió
 
 ---
 
+<!-- D01 · levanten-la-mano -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="D01" -->
+
+<div class="zry-act"><div><p class="aod-kicker">Una dinámica</p><p class="aod-punch">Levanten la <span class="aod-accent">mano</span>.</p><p class="aod-sub">Les voy a preguntar a qué le darían acceso a su asistente. Bajen la mano cuando ya no se sientan cómodos.</p></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/17-listening.webp" width="400" height="400" alt="Zeryn escuchando con atención"></div></div>
+
+Note: Vamos a hacer algo. Todos levanten la mano, todos. Les voy a ir preguntando a qué le darían acceso a su asistente personal. La regla es simple: cuando ya no estén cómodos, bajan la mano. Sin pena.
+
+---
+
+<!-- D02 · a-que-le-darias-acceso -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="D02" -->
+
+<p class="aod-kicker">¿Le darías acceso a tu asistente a…?</p><ol class="zry-ladder"><li class="fragment fade-up">tu calendario</li><li class="fragment fade-up">tu correo</li><li class="fragment fade-up zry-ladder--mid">tu WhatsApp</li><li class="fragment fade-up zry-ladder--mid">tu Instagram y tu X</li><li class="fragment fade-up zry-ladder--mid">tus fotos y archivos</li><li class="fragment fade-up zry-ladder--hot">tu ubicación en tiempo real</li><li class="fragment fade-up zry-ladder--hot">tu tarjeta de crédito</li><li class="fragment fade-up zry-ladder--hot">tu cuenta bancaria</li></ol><p class="aod-sub fragment fade-up">¿Quién sigue con la mano arriba?</p>
+
+Note: Voy avanzando de uno en uno y miro al público. Calendario: casi todos arriba. Correo: todavía muchos. WhatsApp: ya empieza a doler. Instagram y X: algunos bajan. Fotos y archivos. Ubicación en tiempo real. Tarjeta de crédito. Cuenta bancaria. Al final pregunto quién sigue con la mano arriba y lo comento con humor. La idea: la confianza no es un sí o un no, es una escalera.
+
+---
+
+<!-- D03 · niveles-de-un-agente -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="D03" -->
+
+<p class="aod-kicker">Los niveles de un agente</p><div class="aod-grid aod-grid--3"><div class="aod-box"><b>1 · Conversa</b>responde lo que le preguntas</div><div class="aod-box"><b>2 · Lee</b>tu correo, tu calendario, tus archivos</div><div class="aod-box"><b>3 · Escribe</b>redacta y envía mensajes por ti</div><div class="aod-box"><b>4 · Actúa</b>agenda, publica y opera tus apps</div><div class="aod-box aod-box--warn"><b>5 · Paga</b>compra y mueve tu dinero</div><div class="aod-box aod-box--warn"><b>6 · Te representa</b>habla, firma y decide en tu nombre</div></div><p class="aod-sub">Cada nivel pide más <span class="aod-accent">confianza</span>. Y más <span class="aod-accent">control</span>.</p>
+
+Note: Lo que acabamos de sentir con las manos tiene nombre: niveles. Un agente puede conversar, leer, escribir, actuar, pagar y hasta representarte. Cada escalón pide más confianza y, sobre todo, más control. Zeryn, por ejemplo, vive entre el 3 y el 4, detrás de una puerta de envío, y nunca toca el 5. Y por eso aparece toda la infraestructura que viene ahora.
+
+---
+
 <!-- I01 · infraestructura -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="I01" -->

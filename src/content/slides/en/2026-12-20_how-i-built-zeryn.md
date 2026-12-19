@@ -183,6 +183,36 @@ Note: And something really nice came out of this movement: old hardware got a pu
 
 ---
 
+<!-- D01 · raise-your-hand -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="D01" -->
+
+<div class="zry-act"><div><p class="aod-kicker">A quick exercise</p><p class="aod-punch">Raise your <span class="aod-accent">hand</span>.</p><p class="aod-sub">I will ask what you would give your assistant access to. Lower your hand when you no longer feel comfortable.</p></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/17-listening.webp" width="400" height="400" alt="Zeryn listening closely"></div></div>
+
+Note: Let us do something. Everyone raise your hand, everyone. I will ask what you would give your personal assistant access to. The rule is simple: when you are no longer comfortable, lower your hand. No shame.
+
+---
+
+<!-- D02 · what-would-you-give-access-to -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="D02" -->
+
+<p class="aod-kicker">Would you give your assistant access to…?</p><ol class="zry-ladder"><li class="fragment fade-up">your calendar</li><li class="fragment fade-up">your email</li><li class="fragment fade-up zry-ladder--mid">your WhatsApp</li><li class="fragment fade-up zry-ladder--mid">your Instagram and your X</li><li class="fragment fade-up zry-ladder--mid">your photos and files</li><li class="fragment fade-up zry-ladder--hot">your real-time location</li><li class="fragment fade-up zry-ladder--hot">your credit card</li><li class="fragment fade-up zry-ladder--hot">your bank account</li></ol><p class="aod-sub fragment fade-up">Who still has a hand up?</p>
+
+Note: I go one by one and watch the room. Calendar: almost everyone is up. Email: still many. WhatsApp: it starts to hurt. Instagram and X: some go down. Photos and files. Real-time location. Credit card. Bank account. At the end I ask who still has a hand up and have some fun with it. The point: trust is not a yes or a no, it is a ladder.
+
+---
+
+<!-- D03 · agent-levels -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="D03" -->
+
+<p class="aod-kicker">The levels of an agent</p><div class="aod-grid aod-grid--3"><div class="aod-box"><b>1 · Talks</b>answers what you ask</div><div class="aod-box"><b>2 · Reads</b>your email, your calendar, your files</div><div class="aod-box"><b>3 · Writes</b>drafts and sends messages for you</div><div class="aod-box"><b>4 · Acts</b>schedules, posts and runs your apps</div><div class="aod-box aod-box--warn"><b>5 · Pays</b>buys and moves your money</div><div class="aod-box aod-box--warn"><b>6 · Represents you</b>speaks, signs and decides on your behalf</div></div><p class="aod-sub">Each level asks for more <span class="aod-accent">trust</span>. And more <span class="aod-accent">control</span>.</p>
+
+Note: What we just felt with our hands has a name: levels. An agent can talk, read, write, act, pay and even represent you. Each step asks for more trust and, above all, more control. Zeryn, for example, lives between 3 and 4, behind a send gate, and never touches 5. And that is why all the infrastructure that comes next exists.
+
+---
+
 <!-- I01 · infrastructure -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="I01" -->
