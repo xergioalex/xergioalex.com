@@ -467,7 +467,7 @@ deck is affected (rules: never edit or delete existing rules; add new ones insid
 |---|---|
 | Scope and tokens | `section.aod` (put on every slide: `<!-- .slide: class="aod" data-background-color="#0f1124" -->`), `--aod-bg/surface/ink/muted/accent(teal)/warn(crimson)/ok` |
 | Type | `.aod-punch` (`--s`, `--xs`, `--l`, `--xl`), `.aod-idea` (`--s`, `--xs`, `--m`), `.aod-kicker`, `.aod-sub`, `.aod-accent`, `.aod-warn`, `.aod-muted`, `.aod-sr` (visually hidden text kept for accessibility and the Markdown twin) |
-| Layout | `.aod-stage`, `.aod-row`, `.aod-col`, `.aod-split`, `.aod-grid` (`--2`, `--3`, `--skills`), `.aod-box` (`--hot`, `--warn`, `--locked`, `--dim`, `--skill`), `.aod-airy` (slide-level class: more space between statement and diagram) |
+| Layout | `.aod-stage`, `.aod-row`, `.aod-col`, `.aod-split`, `.aod-grid` (`--2`, `--3`, `--4`, `--skills`), `.aod-box` (`--hot`, `--warn`, `--locked`, `--dim`, `--skill`), `.aod-airy` (slide-level class: more space between statement and diagram) |
 | Atoms | `.aod-chip`, `.aod-pill`, `.aod-node`, `.aod-arrow`, `.aod-chain`, `.aod-check`, `.aod-terminal`, `.aod-card`, `.aod-doc`, `.aod-tree`, `.aod-timeline`, `.aod-ladder`, `.aod-board`, `.aod-loop` |
 | Images | `.aod-art` (`--s`, `--m`, `--l`, `--xxl`, `--hub`, `--framed`), `.aod-photo`, `.aod-act` (image + text), `.aod-chapter`, `.aod-panels` |
 
@@ -491,7 +491,7 @@ and a second append-only block after `/* ===== end aod ===== */` adds:
 | Faces | `.zry-face` (`--s`, `--l`, `--xl`; one of the 21 official expressions with an amber glow), `.zry-breathe` (slow pulse, off under reduced motion), `.zry-strip` (`--l`) |
 | Layout | `.zry-act` (`--rev`; art + text), `.zry-pic` (`--wide`), `.zry-credit` |
 | Type | `.zry-date` (mono time stamp), `.zry-quote` + `.zry-by`, `.zry-gold`, `.zry-cyan` |
-| Data | `.zry-stat` (`--xl`, also inside `.zry-stats` rows), `.zry-stats` (`--2`, `--4`), `.zry-layers` / `.zry-layer` (`--cool`), `.zry-checks` (`--x`, `--2`) |
+| Data | `.zry-stat` (`--xl`, also inside `.zry-stats` rows), `.zry-stats` (`--2`, `--4`), `.zry-layers` (`--dates`: wider first column for date labels) / `.zry-layer` (`--cool`), `.zry-checks` (`--x`, `--2`) |
 | Scenes | `.zry-chat` + `.zry-bubble` (`--bot`, `--bad`; never real names or numbers), `.zry-spec` (hardware card), `.zry-oled` |
 | Screenshots and links | `.zry-shot` (centered screenshot or chart; `--xl` and `--full` read larger), `.zry-url` (full visible URL under a blog teaser) |
 | Sensitivity ladder | `.zry-ladder` (`<ol>` of numbered steps in three columns of four; `li.zry-ladder--mid` amber and `li.zry-ladder--hot` coral; add `fragment fade-up` to reveal one at a time) |

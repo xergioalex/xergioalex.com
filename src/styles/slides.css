@@ -1002,6 +1002,9 @@ body.reveal-theme-dark {
 .reveal .aod-grid--3 {
   grid-template-columns: repeat(3, 1fr);
 }
+.reveal .aod-grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
 .reveal .aod-box {
   border: 1px solid var(--aod-line);
   background: rgba(21, 46, 69, 0.55);
@@ -1429,7 +1432,8 @@ body.reveal-theme-dark {
 @media (max-width: 768px) {
   .reveal .aod-split,
   .reveal .aod-grid--2,
-  .reveal .aod-grid--3 {
+  .reveal .aod-grid--3,
+  .reveal .aod-grid--4 {
     grid-template-columns: 1fr;
   }
 }
@@ -2501,6 +2505,10 @@ body.reveal-theme-dark {
   );
   font-size: 0.78em;
   text-align: left;
+}
+/* Dated rows: a wider first column for labels like "31 oct". */
+.reveal .zry-layers--dates .zry-layer {
+  grid-template-columns: 4.6em 1fr;
 }
 .reveal .zry-layer b {
   font-family: var(--r-code-font);
