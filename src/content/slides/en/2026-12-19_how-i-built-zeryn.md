@@ -674,16 +674,6 @@ Note: The brain runs on a weekly quota. When it runs out, the routine stops answ
 
 ---
 
-<!-- Z64 · first-sleep -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z64" -->
-
-<div class="zry-stats"><div class="zry-stat"><b>Dec 17 · 11:49</b><span>falls asleep for real</span></div><div class="zry-stat"><b>~35 h</b><span>4 notices sent</span></div><div class="zry-stat"><b>Dec 18 · 22:28</b><span>quota resets, it wakes up</span></div></div>
-
-Note: And it happened for real. On December 17 at 11:49 the quota ran out. Zeryn slept for about 35 hours, sent four notices and woke up on Friday the 18th at 10:28 p.m., when the quota reset. Designing for bad days paid off two days after we built it.
-
----
-
 <!-- Z65 · songs -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z65" -->

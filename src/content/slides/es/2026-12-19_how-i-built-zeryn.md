@@ -674,16 +674,6 @@ Note: El cerebro corre con una cuota semanal. Si se acaba, la rutina deja de res
 
 ---
 
-<!-- Z64 · el-primer-sueno -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z64" -->
-
-<div class="zry-stats"><div class="zry-stat"><b>17 dic · 11:49</b><span>se duerme de verdad</span></div><div class="zry-stat"><b>~35 h</b><span>4 avisos enviados</span></div><div class="zry-stat"><b>18 dic · 22:28</b><span>se reinicia la cuota y despierta</span></div></div>
-
-Note: Y pasó de verdad. El 17 de diciembre a las 11:49 se acabó la cuota. Zeryn durmió unas 35 horas, mandó cuatro avisos y se despertó el viernes 18 a las 10:28 de la noche, cuando se reinició la cuota. Diseñar para los días malos sirvió dos días después de construirlo.
-
----
-
 <!-- Z65 · canciones -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z65" -->
