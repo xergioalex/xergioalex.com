@@ -2265,6 +2265,9 @@ body.reveal-theme-dark {
 .reveal .zry .aod-accent {
   text-shadow: 0 0 0.6em var(--zry-glow);
 }
+.reveal .zry .aod-row {
+  margin-top: 0.7em;
+}
 .reveal .zry .zry-gold {
   /* biome-ignore lint/complexity/noImportantStyles: section.aod span/p { color: inherit } outranks a utility class inside a slide */
   color: var(--zry-gold) !important;
@@ -2407,9 +2410,9 @@ body.reveal-theme-dark {
   text-shadow: 0 0 0.5em var(--zry-glow);
 }
 .reveal .zry-stat span {
-  font-size: 0.72em;
+  font-size: 0.8em;
   color: var(--aod-muted);
-  max-width: 12em;
+  max-width: 16em;
   text-wrap: balance;
 }
 .reveal .zry-stat--xl b {
@@ -2420,7 +2423,7 @@ body.reveal-theme-dark {
   grid-template-columns: repeat(3, 1fr);
   gap: 1em 1.4em;
   width: 100%;
-  margin: 0.6em auto 0;
+  margin: 0.6em auto 1em;
 }
 .reveal .zry-stats--2 {
   grid-template-columns: repeat(2, 1fr);
@@ -2492,7 +2495,7 @@ body.reveal-theme-dark {
     rgba(248, 181, 62, 0.16),
     rgba(14, 21, 32, 0.6)
   );
-  font-size: 0.72em;
+  font-size: 0.78em;
   text-align: left;
 }
 .reveal .zry-layer b {
@@ -2519,19 +2522,20 @@ body.reveal-theme-dark {
   width: 70%;
   text-align: left;
 }
-.reveal .zry-checks li {
-  font-size: 0.75em;
+.reveal .slides section.aod.zry .zry-checks li {
+  color: var(--aod-ink);
+  font-size: 0.78em;
   padding-left: 1.6em;
   position: relative;
 }
-.reveal .zry-checks li::before {
+.reveal .slides section.aod.zry .zry-checks li::before {
   content: "✓";
   position: absolute;
   left: 0;
   color: var(--aod-accent);
   font-weight: 800;
 }
-.reveal .zry-checks--x li::before {
+.reveal .slides section.aod.zry .zry-checks--x li::before {
   content: "✕";
   color: var(--aod-warn);
 }
@@ -2542,8 +2546,9 @@ body.reveal-theme-dark {
 
 /* Hardware card ----------------------------------------------------------- */
 .reveal .zry-spec {
+  display: inline-block;
   font-family: var(--r-code-font);
-  font-size: 0.62em;
+  font-size: 0.8em;
   line-height: 1.55;
   text-align: left;
   padding: 0.8em 1em;
@@ -2566,6 +2571,7 @@ body.reveal-theme-dark {
   border: 0.18em solid #2a2f38;
   color: #7fd8ff;
   box-shadow: 0 0 1.4em rgba(111, 211, 240, 0.35);
+  margin-bottom: 0.9em;
 }
 .reveal .zry-oled span {
   display: block;
