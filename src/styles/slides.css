@@ -2601,6 +2601,11 @@ body.reveal-theme-dark {
 .reveal .slides section.aod.zry .aod-link a:hover {
   color: var(--aod-accent);
 }
+/* The progress bar sits outside the slides, so scope it to decks that contain zry slides. */
+/* biome-ignore lint/style/noDescendingSpecificity: targets the Reveal progress bar only; the earlier zry `span` selectors style slide content and never overlap */
+.reveal:has(section.zry) .progress span {
+  background: #f8b53e;
+}
 /* ===== end zry ===== */
 
 /* ---------- Dev-only debug button (copy slide reference) ---------- */
