@@ -786,6 +786,47 @@ Note: Y para cerrar, miremos otra vez a 2027. Estas son mis apuestas. Uno: cada 
 
 ---
 
+<!-- P02B · robotica -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02B" -->
+
+<div class="zry-act zry-act--rev"><div><p class="aod-kicker">Apuesta 5 · Robótica</p><p class="aod-punch aod-punch--s">Los agentes van a <span class="aod-accent">salir de la pantalla</span>.</p><p class="aod-sub">El mismo cerebro que hoy responde en WhatsApp, mañana con brazos, ruedas y sensores.</p></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/12-determined.webp" width="400" height="400" alt="Zeryn con expresión decidida y ojos LED firmes"></div></div>
+
+Note: Y mi apuesta más grande para 2027 es la robótica. Piénsenlo: lo que les mostré hoy es un cerebro en la nube conectado a un cuerpo que hace cosas en el mundo. Esa es exactamente la arquitectura de un robot. Zeryn ya tiene un cuerpo pequeñito: una Raspberry con ventilador y pantallita. El siguiente paso es que ese cuerpo se mueva.
+
+---
+
+<!-- P02B2 · zeryn-con-cuerpo -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02B2" -->
+
+<div class="zry-act"><div><img class="aod-art aod-art--xl" src="/images/slides/how-i-built-zeryn/zeryn-robots.webp" width="1200" height="1200" alt="Cuatro robots con la cara de Zeryn, una esfera negra con ojos LED ámbar: un orbe sobre una base de escritorio, un robot con ruedas y brazos, un humanoide de pie y un robot de cuatro patas"></div><div><p class="aod-kicker">Imagínenlo</p><p class="aod-idea">Zeryn, <span class="aod-accent">con cuerpo</span>.</p><p class="aod-sub">En el escritorio, sobre ruedas, en dos piernas o en cuatro patas.</p></div></div>
+
+Note: Imagínenlo con Zeryn: la misma cara, el mismo carácter, pero con cuerpo. Un orbe en el escritorio, un robot con ruedas y brazos, uno humanoide, uno de cuatro patas. El cerebro y la personalidad pueden ser los mismos; lo que cambia es lo que puede hacer en el mundo.
+
+---
+
+<!-- P02C · un-robot-quien-lo-controla -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02C" -->
+
+<div class="zry-act"><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/09-worried.webp" width="400" height="400" alt="Zeryn preocupado, con ojos LED caídos"></div><div><p class="aod-idea">Y la pregunta va a ser la misma: <span class="aod-accent">¿quién lo controla?</span></p><p class="aod-sub">Con un robot, un error ya no es una mala frase. Es algo que se mueve en tu casa.</p></div></div>
+
+Note: Y ahí la pregunta de esta charla se vuelve todavía más seria. Cuando el asistente tiene cuerpo, un error ya no es una mala frase en un chat: es algo que se mueve en tu casa. Por eso lo que aprendimos con Zeryn aplica igual o más: el modelo propone, pero el control vive en código que tú puedes revisar.
+
+---
+
+<!-- P02D · mas-apuestas -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02D" -->
+
+<p class="aod-kicker">Más apuestas para 2027</p>
+<div class="aod-grid aod-grid--3"><div class="aod-box"><b>6 · Cualquiera construye software</b>Apps completas hechas por agentes en minutos, como las que hizo Zeryn</div><div class="aod-box aod-box--hot"><b>7 · Agentes que pagan</b>El escalón 5 de la escalera: comprar y contratar en tu nombre</div><div class="aod-box"><b>8 · Asistentes que viven en tu casa</b>En tu propio hardware, con tus reglas, no solo en la nube</div></div>
+
+Note: Y tres apuestas más. Seis: cualquiera va a poder construir software; ya vieron las apps que hizo Zeryn para la comunidad. Siete: los agentes van a empezar a pagar, el escalón cinco de la escalera, y ahí la confianza y el control van a importar más que nunca. Y ocho: muchos asistentes van a vivir en nuestras casas, en nuestro propio hardware y con nuestras reglas, como Zeryn en su Raspberry.
+
+---
+
 <!-- Z72 · cierre -->
 
 <!-- .slide: class="aod zry" data-background-image="/images/slides/how-i-built-zeryn/community.webp" data-background-size="cover" data-background-position="center" data-background-color="#04070C" data-background-opacity="0.45" data-aod-id="Z72" -->
