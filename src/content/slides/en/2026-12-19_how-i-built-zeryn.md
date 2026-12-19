@@ -696,6 +696,56 @@ Note: Since December 9 there's a nightly self-improvement routine. It reads the 
 
 ---
 
+<!-- Z64B · grok-bot-builds-apps -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z64B" -->
+
+<p class="aod-kicker">DEC 14, 2026</p><img class="zry-shot zry-shot--xl" src="/images/slides/how-i-built-zeryn/grok-apps-tweet.webp" width="1064" height="958" alt="Grok Bot post from December 14, 2026: Grok Bot can now build and deploy apps, with hosting, a database, and user sign-in built in, with 16.8 million views"><p class="aod-sub">Grok Bot now builds and deploys whole apps: hosting, database and sign-in included.</p>
+
+Note: On December 14 Grok Bot announced this: it can now build and deploy complete apps, with hosting, a database and user sign-in built in. It doesn't just talk or run tasks anymore: it builds products.
+
+---
+
+<!-- Z64C · apps-for-the-community -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z64C" -->
+
+<div class="zry-act zry-act--rev"><div><p class="aod-kicker">So I told Zeryn</p><p class="aod-punch aod-punch--s">"Build apps <span class="aod-accent">for the community</span>."</p></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/03-excited.webp" width="400" height="400" alt="Excited Zeryn, with angled LED eyes and sparkles around it"></div></div>
+
+Note: As soon as I saw that post, I told Zeryn to build apps about the community. And it did. Here are three.
+
+---
+
+<!-- Z64D · app-questions -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z64D" -->
+
+<div class="zry-act"><div><a href="https://ptt-preguntas.apps.grok.bot/"><img class="zry-shot" src="/images/slides/how-i-built-zeryn/app-preguntas.webp" width="1600" height="1100" alt="Pereira Tech Talks Questions app, in Spanish: a question wall for the PTT 2026 year-end meetup, where each person posts a question of up to 280 characters and votes on the others"></a></div><div><p class="aod-kicker">App 1 · Questions</p><p class="aod-idea aod-idea--s">A question wall for the meetup: you post, you vote, and <span class="aod-accent">the most voted rise to the top</span>.</p><p class="aod-sub">No account. It refreshes itself.</p><p class="zry-url"><a href="https://ptt-preguntas.apps.grok.bot/">ptt-preguntas.apps.grok.bot</a></p></div></div>
+
+Note: The first: a question wall for the meetups. You put your name in on your phone, post a question and vote on everyone else's. The most voted stay on top. No account needed. We set it up for the year-end meetup.
+
+---
+
+<!-- Z64E · app-trivia -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z64E" -->
+
+<div class="zry-act zry-act--rev"><div><p class="aod-kicker">App 2 · Trivia PTT</p><p class="aod-idea aod-idea--s">Zeryn puts together <span class="aod-accent">10 questions</span> about the community, tech and dev culture.</p><p class="aod-sub">15 seconds per question. With a leaderboard.</p><p class="zry-url"><a href="https://trivia-ptt.apps.grok.bot/">trivia-ptt.apps.grok.bot</a></p></div><div><a href="https://trivia-ptt.apps.grok.bot/"><img class="zry-shot" src="/images/slides/how-i-built-zeryn/app-trivia.webp" width="1600" height="1142" alt="Trivia PTT app, in Spanish: a smiling Zeryn says hi and explains it puts together 10 questions about the community, tech and dev culture, with 15 seconds for each, plus buttons to play, change your name and see the leaderboard"></a></div></div>
+
+Note: The second: a trivia game. Zeryn puts together ten questions about the community, tech and dev culture, with fifteen seconds for each, and a leaderboard to compete with everyone else.
+
+---
+
+<!-- Z64F · app-game -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z64F" -->
+
+<p class="aod-kicker">App 3 · A game</p><p class="aod-idea aod-idea--s">Zeryn versus the bugs, with <span class="aod-accent">the crew's top 10</span>.</p><div class="zry-pair"><a href="https://zeryn-meetup.apps.grok.bot/"><img class="zry-shot" src="/images/slides/how-i-built-zeryn/app-game.webp" width="1586" height="725" alt="Zeryn's game: an angry-faced Zeryn fires at bugs, rain clouds and broken wifi signals over a night landscape of mountains and buildings"></a><a href="https://zeryn-meetup.apps.grok.bot/"><img class="zry-shot" src="/images/slides/how-i-built-zeryn/app-game-ranking.webp" width="1170" height="1100" alt="The game's leaderboard, in Spanish: the crew's top 10 with the best players' scores from the community"></a></div><p class="zry-url"><a href="https://zeryn-meetup.apps.grok.bot/">zeryn-meetup.apps.grok.bot</a></p>
+
+Note: And the third, my favorite: a game. Zeryn, with its angry face, takes on bugs, rain and dead wifi. And of course it has a leaderboard: the crew's top 10. The community got really competitive.
+
+---
+
 <!-- Z65 · songs -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z65" -->
@@ -723,17 +773,6 @@ Note: And the album is out. Thirteen original songs about the community's life, 
 <div class="zry-act"><div><img class="zry-face zry-face--xl" src="/images/slides/how-i-built-zeryn/asleep.webp" width="900" height="900" alt="Zeryn asleep, wearing a nightcap"></div><div><p class="aod-kicker">Zeryn asleep</p><p class="aod-idea aod-idea--s">When the quota runs out, the Pi answers on its own, <span class="aod-accent">no LLM</span>.</p><p class="aod-sub">"Hey, parce! 😴 Zeryn fell asleep recharging…" with a countdown.</p></div></div>
 
 Note: The brain runs on a weekly quota. When it runs out, the routine stops answering and people talk to a wall. So the Pi, with no model, renders an image of Zeryn asleep in a nightcap with a countdown to its return. It turns on by hand or by itself, through a conservative watchdog: two strong activations and five minutes with no send at all.
-
----
-
-<!-- Z67 · numbers -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z67" -->
-
-<p class="aod-kicker">Seven weeks</p>
-<div class="zry-stats zry-stats--4"><div class="zry-stat"><b>~700</b><span>tests</span></div><div class="zry-stat"><b>14,253</b><span>lines of TypeScript</span></div><div class="zry-stat"><b>779</b><span>confirmed sends out of 799</span></div><div class="zry-stat"><b>9</b><span>approved groups</span></div><div class="zry-stat"><b>2</b><span>runtime dependencies</span></div><div class="zry-stat"><b>~55,800</b><span>words of docs</span></div><div class="zry-stat"><b>12</b><span>security alerts posted</span></div><div class="zry-stat"><b>21</b><span>expressions</span></div></div>
-
-Note: In numbers: about 700 tests, over fourteen thousand lines of TypeScript, 779 confirmed sends out of 799 requested. The rest were 15 denied by the rules and 2 failures. Almost 56 thousand words of docs in Spanish. And the community gave it the alerter-of-the-year award for 12 security alerts.
 
 ---
 
