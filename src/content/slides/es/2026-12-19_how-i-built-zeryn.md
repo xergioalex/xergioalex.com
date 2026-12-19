@@ -664,144 +664,11 @@ Note: Esa personalidad también tuvo que evolucionar. La primera versión, la de
 
 ---
 
-<!-- Z51 · con-criterio -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z51" -->
-
-<p class="zry-quote">Todo lo demás: con criterio, no con miedo.</p>
-<p class="aod-idea aod-idea--s">La seguridad <span class="aod-accent">no es el tono</span>.</p>
-
-Note: La nueva personalidad listaba los límites duros y cerraba con esta frase. Zeryn lo resumió mejor que yo: la seguridad no es el tono. Todo lo de seguridad siguió en el código: lista de grupos, verificación de remitente, la puerta, el botón de parada. Lo que cambió fue la voz. Blindar por debajo es lo que permite soltar el tono por arriba.
-
----
-
-<!-- Z52 · dos-andres -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z52" -->
-
-<div class="zry-act"><div><img class="zry-pic" src="/images/slides/how-i-built-zeryn/two-andres.webp" width="1200" height="800" alt="Zeryn confundido entre dos siluetas humanas idénticas; una tiene una estrella y la otra un escudo"><p class="zry-credit">Ilustración: Zeryn</p></div><div><p class="zry-date">9 DIC 2026</p><p class="aod-idea aod-idea--s">Le dio el premio de un Andrés <span class="aod-accent">al otro Andrés</span>.</p><p class="aod-sub">En el grupo hay 4 personas que se llaman Andrés.</p></div></div>
-
-Note: Al día siguiente, la metida de pata más famosa. Un Andrés preguntó por su premio del Rewind y Zeryn lo felicitó con entusiasmo por un premio que era de otro Andrés. En el grupo hay cuatro. Ese mismo día confundió también a quién le pertenecía un chiste. Doblete.
-
----
-
-<!-- Z53 · el-nombre-no-es-la-persona -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z53" -->
-
-<p class="aod-punch aod-punch--s">El nombre visible sirve para saludar, <span class="aod-accent">no para identificar</span>.</p>
-<div class="zry-chat"><div class="zry-bubble zry-bubble--bot"><small>Zeryn, ahora</small>¡Ey, Andrés! ¿Cuál Andrés eres tú?</div></div>
-
-Note: La corrección: la identidad va por una clave estable, nunca por el nombre. Si el nombre es ambiguo, el comando falla a propósito con un código de salida. Y si no hay certeza, no se adivina el más probable: se pregunta. Fue la primera entrada de la bitácora de errores de Zeryn.
-
----
-
-<!-- Z54 · memoria -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z54" -->
-
-<p class="aod-kicker">Acto 3 · Una memoria que sabe olvidar</p>
-<div class="zry-layers"><div class="zry-layer"><b>L1</b>Historial local: SQLite cifrado en la Pi, menos de 10 ms</div><div class="zry-layer"><b>L2</b>Historial buscable: seudonimizado, vectores + texto, 150–400 ms</div><div class="zry-layer"><b>L3</b>Episodios: resúmenes por día, semana y mes</div><div class="zry-layer zry-layer--cool"><b>L4</b>Hechos: fuente, fecha y confianza</div><div class="zry-layer zry-layer--cool"><b>L5</b>Perfiles: borrador hasta aprobarse</div></div>
-
-Note: La memoria tiene cinco capas, de milisegundos a meses. Historial local cifrado, un historial buscable y seudonimizado en Supabase, episodios resumidos, hechos y perfiles. Ninguna capa le da permisos a nadie: la memoria informa, no autoriza.
-
----
-
-<!-- Z55 · hechos -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z55" -->
-
-<div class="zry-act"><div><img class="zry-pic" src="/images/slides/how-i-built-zeryn/memory.webp" width="1200" height="800" alt="Zeryn rodeado de una cuadrícula de tarjetas de luz, sosteniendo una de ellas"><p class="zry-credit">Ilustración: Zeryn</p></div><div><p class="aod-idea aod-idea--s">Cada hecho lleva <span class="aod-accent">fuente, fecha y confianza</span>.</p><p class="aod-sub">Un hecho viejo se reemplaza, nunca se borra. Presupuesto por corrida: 30 llamadas y US$0,30.</p></div></div>
-
-Note: Cada hecho sobre una persona tiene fuente, fecha y nivel de confianza. Cuando cambia, el viejo queda marcado como reemplazado, no se borra, para poder auditar. Y hay un presupuesto: cada corrida de memoria de personas tiene un tope de llamadas y de costo.
-
----
-
-<!-- Z56 · nunca-guarda -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z56" -->
-
-<p class="aod-kicker">Lo que Zeryn nunca guarda</p>
-<ul class="zry-checks zry-checks--x zry-checks--2"><li>Teléfonos</li><li>Correos</li><li>Direcciones</li><li>Salud</li><li>Política</li><li>Religión</li><li>Sexualidad</li><li>Finanzas</li><li>Familia</li><li>Edad</li></ul>
-<p class="aod-sub">Las mismas cosas por las que ustedes <span class="aod-accent">bajaron la mano</span>.</p>
-
-Note: ¿Se acuerdan de cuándo bajaron la mano? Salud, finanzas, datos personales. Justo eso es lo que Zeryn nunca guarda. Los datos de una comunidad son primero una responsabilidad y después una función. Si no los necesito, no los quiero.
-
----
-
-<!-- Z57 · olvidame -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z57" -->
-
-<p class="aod-punch aod-punch--xl">«<span class="aod-accent">Olvídame</span>».</p>
-<p class="aod-sub">Borra los hechos de esa persona en menos de una hora.</p>
-
-Note: Cualquier persona puede decirle «olvídame», y sus hechos desaparecen en menos de una hora. Fue de las primeras cosas que definí, antes de que existiera la memoria de personas.
-
----
-
-<!-- Z58 · no-lo-vi -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z58" -->
-
-<p class="zry-quote">Es mejor decir «no lo vi» que inventar el hilo.</p>
-<p class="zry-by">Paquete de personalidad de Zeryn · memoria parcial</p>
-
-Note: Otra regla del paquete de personalidad. Zeryn no lee todo el tiempo: revisa un chat solo cuando lo llaman. Su memoria es parcial y se reconstruye en cada consulta. Si algo pasó entre consultas y no lo vio, lo dice. No lo inventa.
-
----
-
-<!-- Z59 · lo-que-se-rompio -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z59" -->
-
-<p class="aod-kicker">Acto 4 · Lo que se rompió</p>
-<img class="zry-pic zry-pic--wide" src="/images/slides/how-i-built-zeryn/what-broke.webp" width="1200" height="800" alt="Zeryn con ojos de enojo en broma flota sobre una llave inglesa, un candado, una flecha circular y una urna de votación">
-<p class="zry-credit">Ilustración: Zeryn</p>
-
-Note: Ahora lo que se rompió, que es la parte que más enseña. Un error 405, las encuestas, un candado y la cuota. Zeryn los dibujó a todos en una sola escena.
-
----
-
-<!-- Z60 · error-405 -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z60" -->
-
-<p class="zry-date">30 NOV 2026 · 19:15</p>
-<div class="aod-chain aod-chain--drift"><span class="aod-node">Conecta</span><span class="aod-arrow">→</span><span class="aod-node aod-node--warn">405</span><span class="aod-arrow">→</span><span class="aod-node">Reconecta</span><span class="aod-arrow">→</span><span class="aod-node aod-node--warn">405</span></div>
-<p class="aod-idea aod-idea--s">WhatsApp caducó la versión web que traía la librería.</p>
-
-Note: El 30 de noviembre WhatsApp dejó de aceptar la versión de cliente web que traía empaquetada Baileys, y Zeryn entró en un bucle de errores 405. La solución, al día siguiente: consultar la versión web vigente al conectar, en vez de confiar en la que viene en la librería.
-
----
-
-<!-- Z61 · encuestas -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z61" -->
-
-<p class="aod-idea">Parchamos nuestra propia librería de WhatsApp para poder contar votos.</p>
-<p class="aod-sub">Las encuestas creadas desde WhatsApp Web perdían su messageSecret. La primera encuesta no se pudo recuperar.</p>
-
-Note: Luego las encuestas. Las que se creaban desde WhatsApp Web llegaban sin el secreto que se necesita para descifrar los votos. Tuvimos que parchar Baileys localmente, y el parche está documentado en el repo. La primera encuesta se perdió para siempre.
-
----
-
-<!-- Z62 · el-candado -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z62" -->
-
-<div class="zry-stats zry-stats--2"><div class="zry-stat"><b>13 dic</b><span>18:01–19:34 caído: un listener.lock huérfano tras un reinicio</span></div><div class="zry-stat"><b>17 dic</b><span>el kernel reutilizó el mismo PID (918) y volvió a pasar</span></div></div>
-<p class="aod-idea aod-idea--s">Ahora el candado verifica que el proceso sea de verdad el listener.</p>
-
-Note: El 13 de diciembre la Pi se reinició y Zeryn quedó caído hora y media. Según el diagnóstico de Zeryn, un archivo de candado de la sesión anterior hizo creer que ya había una instancia corriendo. El 17 pasó otra vez: el kernel reutilizó exactamente el mismo PID. La corrección de raíz: el candado solo cuenta si el proceso está vivo, no es zombi y su línea de comando es la del listener.
-
----
-
 <!-- Z63 · dormido -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z63" -->
 
-<div class="zry-act"><div><img class="zry-face zry-face--xl" src="/images/slides/how-i-built-zeryn/asleep.webp" width="900" height="900" alt="Zeryn dormido con gorro de dormir"></div><div><p class="aod-kicker">Zeryn dormido</p><p class="aod-idea aod-idea--s">Cuando se acaba la cuota, la Pi responde sola, <span class="aod-accent">sin LLM</span>.</p><p class="aod-sub">«¡Ey, parce! 😴 Zeryn se quedó dormido recargando energía…» con la cuenta regresiva.</p></div></div>
+<div class="zry-act"><div><img class="zry-face zry-face--xl" src="/images/slides/how-i-built-zeryn/asleep.webp" width="900" height="900" alt="Zeryn dormido con gorro de dormir"></div><div><p class="aod-kicker">Acto 3 · Lo que se rompió</p><p class="aod-idea aod-idea--s">Cuando se acaba la cuota, la Pi responde sola, <span class="aod-accent">sin LLM</span>.</p><p class="aod-sub">«¡Ey, parce! 😴 Zeryn se quedó dormido recargando energía…» con la cuenta regresiva.</p></div></div>
 
 Note: El cerebro corre con una cuota semanal. Si se acaba, la rutina deja de responder y la gente le habla a la pared. Así que la Pi, sin modelo, genera una imagen de Zeryn dormido con gorro y la cuenta regresiva hasta que vuelve. Se activa a mano o sola, con un vigilante conservador: dos activaciones fuertes y cinco minutos sin ningún envío.
 
@@ -853,8 +720,8 @@ Note: En números: unas 700 pruebas, más de catorce mil líneas de TypeScript, 
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z68" -->
 
-<p class="aod-kicker">Acto 5 · Lo que te diría</p>
-<div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>1 · Aleja al modelo de los controles</b>Manos deterministas, cerebro sin permisos.</div><div class="aod-box aod-box--hot"><b>2 · La seguridad no es el tono</b>Límites en el código, voz en el prompt.</div><div class="aod-box aod-box--hot"><b>3 · Un bot «tonto» casi nunca es el modelo</b>Faltan herramientas o sobran reglas.</div><div class="aod-box aod-box--hot"><b>4 · Nunca uses nombres como clave</b>Siempre hay varios Andrés.</div></div>
+<p class="aod-kicker">Acto 4 · Lo que te diría</p>
+<div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>1 · Aleja al modelo de los controles</b>Manos deterministas, cerebro sin permisos.</div><div class="aod-box aod-box--hot"><b>2 · La seguridad no es el tono</b>Límites en el código, voz en el prompt.</div><div class="aod-box aod-box--hot"><b>3 · Un bot «tonto» casi nunca es el modelo</b>Faltan herramientas o sobran reglas.</div><div class="aod-box aod-box--hot"><b>4 · Nunca uses nombres como clave</b>Dos personas pueden llamarse igual.</div></div>
 
 Note: Si van a construir uno, esto es lo que les diría. Alejen al modelo de los controles. No confundan seguridad con tono robótico. Si se siente tonto, revisen herramientas y reglas antes de culpar al modelo. Y nunca usen el nombre de pila como identificador.
 

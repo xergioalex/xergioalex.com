@@ -664,144 +664,11 @@ Note: That personality had to evolve too. The first version, from October, was e
 
 ---
 
-<!-- Z51 · judgment-not-fear -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z51" -->
-
-<p class="zry-quote">Everything else: with judgment, not with fear.</p>
-<p class="aod-idea aod-idea--s">Security <span class="aod-accent">is not the tone</span>.</p>
-
-Note: The new personality listed the hard limits and closed with that line. Zeryn summed it up better than I did: security is not the tone. All the security stayed in code: the groups allowlist, sender verification, the gate, the kill switch. What changed was the voice. Locking things down underneath is what lets you loosen the tone on top.
-
----
-
-<!-- Z52 · two-andres -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z52" -->
-
-<div class="zry-act"><div><img class="zry-pic" src="/images/slides/how-i-built-zeryn/two-andres.webp" width="1200" height="800" alt="A confused Zeryn between two identical human silhouettes; one has a star and the other a shield"><p class="zry-credit">Illustration: Zeryn</p></div><div><p class="zry-date">9 DEC 2026</p><p class="aod-idea aod-idea--s">It gave one Andrés's award <span class="aod-accent">to the other Andrés</span>.</p><p class="aod-sub">There are 4 people named Andrés in the group.</p></div></div>
-
-Note: The next day, the most famous blunder. An Andrés asked about his award from the Rewind, and Zeryn congratulated him enthusiastically for an award that belonged to a different Andrés. There are four in the group. That same day it also misattributed a joke. A double.
-
----
-
-<!-- Z53 · the-name-is-not-the-person -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z53" -->
-
-<p class="aod-punch aod-punch--s">A display name is for greeting, <span class="aod-accent">not for identifying</span>.</p>
-<div class="zry-chat"><div class="zry-bubble zry-bubble--bot"><small>Zeryn, now</small>Hey, Andrés! Which Andrés are you?</div></div>
-
-Note: The fix: identity goes through a stable key, never a name. If the name is ambiguous, the command fails on purpose with an exit code. And without certainty, it doesn't guess the most likely one: it asks. It became the first entry in Zeryn's error log.
-
----
-
-<!-- Z54 · memory -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z54" -->
-
-<p class="aod-kicker">Act 3 · A memory that can forget</p>
-<div class="zry-layers"><div class="zry-layer"><b>L1</b>Local history: encrypted SQLite on the Pi, under 10 ms</div><div class="zry-layer"><b>L2</b>Searchable history: pseudonymized, vectors + text, 150–400 ms</div><div class="zry-layer"><b>L3</b>Episodes: daily, weekly and monthly summaries</div><div class="zry-layer zry-layer--cool"><b>L4</b>Facts: source, date and confidence</div><div class="zry-layer zry-layer--cool"><b>L5</b>Profiles: drafts until approved</div></div>
-
-Note: Memory has five layers, from milliseconds to months. Encrypted local history, a searchable, pseudonymized history in Supabase, summarized episodes, facts and profiles. No layer grants anyone permissions: memory informs, it doesn't authorize.
-
----
-
-<!-- Z55 · facts -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z55" -->
-
-<div class="zry-act"><div><img class="zry-pic" src="/images/slides/how-i-built-zeryn/memory.webp" width="1200" height="800" alt="Zeryn surrounded by a grid of glowing cards, holding one of them"><p class="zry-credit">Illustration: Zeryn</p></div><div><p class="aod-idea aod-idea--s">Every fact carries <span class="aod-accent">a source, a date and a confidence</span>.</p><p class="aod-sub">An old fact is superseded, never deleted. Budget per run: 30 calls and US$0.30.</p></div></div>
-
-Note: Every fact about a person has a source, a date and a confidence level. When it changes, the old one is marked superseded, not deleted, so it can be audited. And there's a budget: each people-memory run is capped in calls and cost.
-
----
-
-<!-- Z56 · never-stored -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z56" -->
-
-<p class="aod-kicker">What Zeryn never stores</p>
-<ul class="zry-checks zry-checks--x zry-checks--2"><li>Phone numbers</li><li>Emails</li><li>Addresses</li><li>Health</li><li>Politics</li><li>Religion</li><li>Sexuality</li><li>Finances</li><li>Family</li><li>Age</li></ul>
-<p class="aod-sub">The same things that made you <span class="aod-accent">lower your hand</span>.</p>
-
-Note: Remember when you lowered your hands? Health, finances, personal data. That is exactly what Zeryn never stores. A community's data is a liability before it's a feature. If I don't need it, I don't want it.
-
----
-
-<!-- Z57 · forget-me -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z57" -->
-
-<p class="aod-punch aod-punch--xl">"<span class="aod-accent">Forget me</span>."</p>
-<p class="aod-sub">«Olvídame» deletes that person's facts in under an hour.</p>
-
-Note: Anyone can tell it «olvídame», forget me, and their facts are gone in under an hour. It was one of the first things I defined, before people memory even existed.
-
----
-
-<!-- Z58 · i-didnt-see-it -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z58" -->
-
-<p class="zry-quote">Better to say "I didn't see it" than to make up the thread.</p>
-<p class="zry-by">Zeryn's personality pack · partial memory (translated)</p>
-
-Note: Another rule from the personality pack. Zeryn doesn't read all the time: it checks a chat only when it's called. Its memory is partial and rebuilt on every query. If something happened between queries and it didn't see it, it says so. It doesn't make it up.
-
----
-
-<!-- Z59 · what-broke -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z59" -->
-
-<p class="aod-kicker">Act 4 · What broke</p>
-<img class="zry-pic zry-pic--wide" src="/images/slides/how-i-built-zeryn/what-broke.webp" width="1200" height="800" alt="Zeryn with mock-angry eyes floats above a wrench, a padlock, a circular arrow and a ballot box">
-<p class="zry-credit">Illustration: Zeryn</p>
-
-Note: Now what broke, which is where the lessons are. A 405 error, the polls, a lock file and the quota. Zeryn drew them all in one scene.
-
----
-
-<!-- Z60 · error-405 -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z60" -->
-
-<p class="zry-date">30 NOV 2026 · 19:15</p>
-<div class="aod-chain aod-chain--drift"><span class="aod-node">Connect</span><span class="aod-arrow">→</span><span class="aod-node aod-node--warn">405</span><span class="aod-arrow">→</span><span class="aod-node">Reconnect</span><span class="aod-arrow">→</span><span class="aod-node aod-node--warn">405</span></div>
-<p class="aod-idea aod-idea--s">WhatsApp expired the web version bundled in the library.</p>
-
-Note: On November 30, WhatsApp stopped accepting the web client version bundled with Baileys, and Zeryn fell into a loop of 405 errors. The fix, the next day: fetch the current web version at connect time instead of trusting the one in the library.
-
----
-
-<!-- Z61 · polls -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z61" -->
-
-<p class="aod-idea">We patched our own WhatsApp library so we could count votes.</p>
-<p class="aod-sub">Polls created from WhatsApp Web lost their messageSecret. The first poll couldn't be recovered.</p>
-
-Note: Then the polls. Polls created from WhatsApp Web arrived without the secret needed to decrypt the votes. We had to patch Baileys locally, and the patch is documented in the repo. The first poll was lost for good.
-
----
-
-<!-- Z62 · the-lock -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z62" -->
-
-<div class="zry-stats zry-stats--2"><div class="zry-stat"><b>Dec 13</b><span>down 18:01–19:34: an orphaned listener.lock after a reboot</span></div><div class="zry-stat"><b>Dec 17</b><span>the kernel reused the same PID (918) and it happened again</span></div></div>
-<p class="aod-idea aod-idea--s">Now the lock checks that the process really is the listener.</p>
-
-Note: On December 13 the Pi rebooted and Zeryn stayed down for an hour and a half. According to Zeryn's diagnosis, a lock file from the previous session made it believe an instance was already running. On the 17th it happened again: the kernel reused exactly the same PID. The root fix: the lock only counts if the process is alive, isn't a zombie and its command line is the listener's.
-
----
-
 <!-- Z63 · asleep -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z63" -->
 
-<div class="zry-act"><div><img class="zry-face zry-face--xl" src="/images/slides/how-i-built-zeryn/asleep.webp" width="900" height="900" alt="Zeryn asleep, wearing a nightcap"></div><div><p class="aod-kicker">Zeryn asleep</p><p class="aod-idea aod-idea--s">When the quota runs out, the Pi answers on its own, <span class="aod-accent">no LLM</span>.</p><p class="aod-sub">"Hey, parce! 😴 Zeryn fell asleep recharging…" with a countdown.</p></div></div>
+<div class="zry-act"><div><img class="zry-face zry-face--xl" src="/images/slides/how-i-built-zeryn/asleep.webp" width="900" height="900" alt="Zeryn asleep, wearing a nightcap"></div><div><p class="aod-kicker">Act 3 · What broke</p><p class="aod-idea aod-idea--s">When the quota runs out, the Pi answers on its own, <span class="aod-accent">no LLM</span>.</p><p class="aod-sub">"Hey, parce! 😴 Zeryn fell asleep recharging…" with a countdown.</p></div></div>
 
 Note: The brain runs on a weekly quota. When it runs out, the routine stops answering and people talk to a wall. So the Pi, with no model, renders an image of Zeryn asleep in a nightcap with a countdown to its return. It turns on by hand or by itself, through a conservative watchdog: two strong activations and five minutes with no send at all.
 
@@ -853,8 +720,8 @@ Note: In numbers: about 700 tests, over fourteen thousand lines of TypeScript, 7
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z68" -->
 
-<p class="aod-kicker">Act 5 · What I'd tell you</p>
-<div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>1 · Keep the model away from the controls</b>Deterministic hands, a brain with no permissions.</div><div class="aod-box aod-box--hot"><b>2 · Security is not the tone</b>Limits in code, voice in the prompt.</div><div class="aod-box aod-box--hot"><b>3 · A "dumb" bot is rarely the model</b>Missing tools or too many rules.</div><div class="aod-box aod-box--hot"><b>4 · Never key on names</b>There's always more than one Andrés.</div></div>
+<p class="aod-kicker">Act 4 · What I'd tell you</p>
+<div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>1 · Keep the model away from the controls</b>Deterministic hands, a brain with no permissions.</div><div class="aod-box aod-box--hot"><b>2 · Security is not the tone</b>Limits in code, voice in the prompt.</div><div class="aod-box aod-box--hot"><b>3 · A "dumb" bot is rarely the model</b>Missing tools or too many rules.</div><div class="aod-box aod-box--hot"><b>4 · Never key on names</b>Two people can share a name.</div></div>
 
 Note: If you're building one, this is what I'd tell you. Keep the model away from the controls. Don't confuse security with a robotic tone. If it feels dumb, check tools and rules before blaming the model. And never use a first name as an identifier.
 
