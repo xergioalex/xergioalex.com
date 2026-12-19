@@ -829,18 +829,16 @@ Note: And three more bets. Six: anyone will be able to build software; you've se
 
 <!-- Z72 · close -->
 
-<!-- .slide: class="aod zry" data-background-image="/images/slides/how-i-built-zeryn/community.webp" data-background-size="cover" data-background-position="center" data-background-color="#04070C" data-background-opacity="0.45" data-aod-id="Z72" -->
+<!-- .slide: class="aod zry" data-background-image="/images/slides/how-i-built-zeryn/community.webp" data-background-size="cover" data-background-position="center" data-background-color="#04070C" data-background-opacity="0.25" data-aod-id="Z72" -->
 
+<div class="zry-contact">
 <img class="aod-photo aod-photo--m aod-photo--center" src="/images/authors/sergio-florez.webp" width="400" height="400" alt="Sergio Alexander Flórez">
 <h2 class="aod-thanks-title">Thank you!</h2>
-<p class="aod-thanks-name">Sergio Alexander Flórez Galeano</p>
-<div class="aod-thanks">
-<p>🌐 <a href="https://xergioalex.com" target="_blank">xergioalex.com</a></p>
-<p>🐦 <a href="https://x.com/xergioalex" target="_blank">@xergioalex</a></p>
-<p>💻 <a href="https://github.com/xergioalex" target="_blank">github.com/xergioalex</a></p>
-<p>💼 <a href="https://linkedin.com/in/xergioalex" target="_blank">linkedin.com/in/xergioalex</a></p>
-<p>🎙️ <a href="https://pereiratechtalks.org" target="_blank">pereiratechtalks.org</a></p>
-<p>🤖 Zeryn on X: <a href="https://x.com/ZerynPTT" target="_blank">@ZerynPTT</a></p>
+<p class="zry-contact__name">Sergio Alexander Flórez Galeano</p>
+<p class="zry-contact__big"><a class="zry-contact__link" href="https://xergioalex.com" target="_blank">xergioalex.com</a></p>
+<p class="zry-contact__big"><a class="zry-contact__link" href="https://x.com/xergioalex" target="_blank">@xergioalex</a></p>
+<p class="zry-contact__hint">on X, GitHub, LinkedIn and Instagram</p>
+<p class="zry-contact__more">🎙️ <a class="zry-contact__link" href="https://pereiratechtalks.org" target="_blank">pereiratechtalks.org</a> · 🤖 Zeryn: <a class="zry-contact__link" href="https://x.com/ZerynPTT" target="_blank">@ZerynPTT</a></p>
 </div>
 
-Note: Thank you. Here are my contact channels, the community's, and Zeryn's, which has its own X account too. If anything I shared helps you build your own assistant, I'd love to hear how it goes.
+Note: Thank you. You can find me at xergioalex.com and as @xergioalex everywhere. And Zeryn has its own X account too. If anything I shared helps you build your own assistant, I'd love to hear how it goes.

@@ -496,6 +496,7 @@ and a second append-only block after `/* ===== end aod ===== */` adds:
 | Screenshots and links | `.zry-shot` (centered screenshot or chart; `--xl` and `--full` read larger), `.zry-url` (full visible URL under a blog teaser) |
 | Sensitivity ladder | `.zry-ladder` (`<ol>` of numbered steps in three columns of four; `li.zry-ladder--mid` amber and `li.zry-ladder--hot` coral; add `fragment fade-up` to reveal one at a time) |
 | Picture pair | `.zry-pair` (two `.zry-pic` side by side under a statement) |
+| Contact card | `.zry-contact` (dark panel for a closing slide over a busy background) with `p.zry-contact__name`, `p.zry-contact__big` (site and handle, large), `p.zry-contact__hint`, `p.zry-contact__more` and `a.zry-contact__link` |
 | Year hero | `.zry-year` (one huge amber year, e.g. `<p class="zry-year">2027</p>`) |
 | Logo wall | `.zry-logos` (6 columns; `--2` for two big protagonist tiles, `--3` for wider tiles with a one-line description). Each `<li>` holds a monochrome `<img>` (or `.zry-logos__mono` for a letter mark), `<b>` name and `<span>` maker; `.zry-logos__hot` highlights one tile. Add `.zry-brands` for real wordmarks: wrap the image(s) in `<span class="zry-brands__art">`, and give wide wordmarks `class="zry-brands__wordmark"` |
 
