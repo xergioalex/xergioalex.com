@@ -134,6 +134,16 @@ Note: Zoom in on the curve alone: nearly flat until late January, then it shoots
 
 ---
 
+<!-- O03B · star-history-today -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="O03B" -->
+
+<p class="aod-kicker">OpenClaw alone · today, Dec 2026</p><img class="zry-shot zry-shot--xl" src="/images/slides/how-i-built-zeryn/star-history-openclaw-2026.webp" width="902" height="610" alt="OpenClaw star history from December 2025 to December 2026: nearly flat until late January, an explosive jump until April, then steady growth to nearly 400 thousand stars"><p class="zry-credit">Source: star-history.com</p>
+
+Note: And this is how it looks today, updated to December. After April the curve softens, but it never stops climbing: it is close to 400 thousand stars. Not a viral spike: sustained adoption all year long.
+
+---
+
 <!-- O04 · openclaw-post -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="O04" -->
