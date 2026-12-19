@@ -1,7 +1,7 @@
 ---
 type: native
 title: 'How I Built Zeryn'
-description: 'The story of Zeryn, the Pereira Tech Talks AI assistant: hands on a Raspberry Pi, a brain in the cloud, a personality rewrite and the lessons learned.'
+description: 'The story of Zeryn, the Pereira Tech Talks AI assistant: born on Halloween, living on a Raspberry Pi at my house, and learning something new every day.'
 pubDate: 2026-12-19
 heroImage: '/images/slides/how-i-built-zeryn/cover.webp'
 draft: false
@@ -773,27 +773,6 @@ Note: And the album is out. Thirteen original songs about the community's life, 
 <div class="zry-act"><div><img class="zry-face zry-face--xl" src="/images/slides/how-i-built-zeryn/asleep.webp" width="900" height="900" alt="Zeryn asleep, wearing a nightcap"></div><div><p class="aod-kicker">Zeryn asleep</p><p class="aod-idea aod-idea--s">When the quota runs out, the Pi answers on its own, <span class="aod-accent">no LLM</span>.</p><p class="aod-sub">"Hey, parce! 😴 Zeryn fell asleep recharging…" with a countdown.</p></div></div>
 
 Note: The brain runs on a weekly quota. When it runs out, the routine stops answering and people talk to a wall. So the Pi, with no model, renders an image of Zeryn asleep in a nightcap with a countdown to its return. It turns on by hand or by itself, through a conservative watchdog: two strong activations and five minutes with no send at all.
-
----
-
-<!-- Z68 · lessons-1 -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z68" -->
-
-<p class="aod-kicker">Act 4 · What I'd tell you</p>
-<div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>1 · Keep the model away from the controls</b>The model proposes; the code decides.</div><div class="aod-box aod-box--hot"><b>2 · Security is not the tone</b>Limits in code, voice in the prompt.</div><div class="aod-box aod-box--hot"><b>3 · A "dumb" bot is rarely the model</b>Missing tools or too many rules.</div><div class="aod-box aod-box--hot"><b>4 · Never key on names</b>Two people can share a name.</div></div>
-
-Note: If you're building one, this is what I'd tell you. Keep the model away from the controls. Don't confuse security with a robotic tone. If it feels dumb, check tools and rules before blaming the model. And never use a first name as an identifier.
-
----
-
-<!-- Z69 · lessons-2 -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z69" -->
-
-<div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>5 · Design for bad days</b>No quota, no network, an ugly reboot.</div><div class="aod-box aod-box--hot"><b>6 · Data is a liability first</b>If you don't need it, don't store it.</div><div class="aod-box aod-box--hot"><b>7 · Ask for evidence, not claims</b>Prove it.</div><div class="aod-box aod-box--hot"><b>8 · Close the loop with the community</b>Every mistake becomes a guide, a test or code.</div></div>
-
-Note: Design for bad days and fail visibly and kindly. Treat community data as a liability. Ask the agent for evidence, not promises. And close the loop: a community assistant isn't finished on deploy day. Several of these lessons are Zeryn's own advice.
 
 ---
 

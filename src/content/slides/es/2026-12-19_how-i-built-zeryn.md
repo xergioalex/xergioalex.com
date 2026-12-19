@@ -1,7 +1,7 @@
 ---
 type: native
 title: 'Cómo construí a Zeryn'
-description: 'La historia de Zeryn, el asistente de IA de Pereira Tech Talks: manos en una Raspberry Pi, cerebro en la nube, una personalidad reescrita y lecciones.'
+description: 'La historia de Zeryn, el asistente de IA de Pereira Tech Talks: nació en Halloween, vive en una Raspberry Pi en mi casa y cada día aprende algo nuevo.'
 pubDate: 2026-12-19
 heroImage: '/images/slides/how-i-built-zeryn/cover.webp'
 draft: false
@@ -773,27 +773,6 @@ Note: Y el álbum está publicado. Trece canciones originales sobre la vida de l
 <div class="zry-act"><div><img class="zry-face zry-face--xl" src="/images/slides/how-i-built-zeryn/asleep.webp" width="900" height="900" alt="Zeryn dormido con gorro de dormir"></div><div><p class="aod-kicker">Zeryn dormido</p><p class="aod-idea aod-idea--s">Cuando se acaba la cuota, la Pi responde sola, <span class="aod-accent">sin LLM</span>.</p><p class="aod-sub">«¡Ey, parce! 😴 Zeryn se quedó dormido recargando energía…» con la cuenta regresiva.</p></div></div>
 
 Note: El cerebro corre con una cuota semanal. Si se acaba, la rutina deja de responder y la gente le habla a la pared. Así que la Pi, sin modelo, genera una imagen de Zeryn dormido con gorro y la cuenta regresiva hasta que vuelve. Se activa a mano o sola, con un vigilante conservador: dos activaciones fuertes y cinco minutos sin ningún envío.
-
----
-
-<!-- Z68 · lecciones-1 -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z68" -->
-
-<p class="aod-kicker">Acto 4 · Lo que te diría</p>
-<div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>1 · Aleja al modelo de los controles</b>El modelo propone; el código decide.</div><div class="aod-box aod-box--hot"><b>2 · La seguridad no es el tono</b>Límites en el código, voz en el prompt.</div><div class="aod-box aod-box--hot"><b>3 · Un bot «tonto» casi nunca es el modelo</b>Faltan herramientas o sobran reglas.</div><div class="aod-box aod-box--hot"><b>4 · Nunca uses nombres como clave</b>Dos personas pueden llamarse igual.</div></div>
-
-Note: Si van a construir uno, esto es lo que les diría. Alejen al modelo de los controles. No confundan seguridad con tono robótico. Si se siente tonto, revisen herramientas y reglas antes de culpar al modelo. Y nunca usen el nombre de pila como identificador.
-
----
-
-<!-- Z69 · lecciones-2 -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z69" -->
-
-<div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>5 · Diseña para los días malos</b>Sin cuota, sin red, tras un reinicio feo.</div><div class="aod-box aod-box--hot"><b>6 · Los datos son responsabilidad primero</b>Lo que no necesitas, no lo guardes.</div><div class="aod-box aod-box--hot"><b>7 · Pide pruebas, no afirmaciones</b>Demuéstralo.</div><div class="aod-box aod-box--hot"><b>8 · Cierra el ciclo con la comunidad</b>Cada error se vuelve guía, prueba o código.</div></div>
-
-Note: Diseñen para los días malos y fallen de forma visible y amable. Traten los datos de la comunidad como una responsabilidad. Pídanle pruebas al agente, no promesas. Y cierren el ciclo: un asistente de comunidad no se termina el día del deploy. Varias de estas lecciones son los consejos del mismo Zeryn.
 
 ---
 
