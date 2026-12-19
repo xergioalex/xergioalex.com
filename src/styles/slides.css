@@ -2681,6 +2681,16 @@ body.reveal-theme-dark {
   color: var(--aod-accent);
   font-size: 0.9em;
 }
+/* A single huge year as the hero of a slide. */
+.reveal .slides section.aod.zry .zry-year {
+  margin: 0 0 0.1em;
+  color: var(--aod-accent);
+  font-size: 3.6em;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 0.4em var(--zry-glow);
+}
 /* ===== end zry ===== */
 
 /* ---------- Dev-only debug button (copy slide reference) ---------- */

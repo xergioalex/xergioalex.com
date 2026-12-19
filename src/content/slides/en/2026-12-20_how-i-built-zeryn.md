@@ -35,11 +35,41 @@ Note: A shout-out to the Pereira Tech Talks community. Zeryn exists because of t
 
 ---
 
+<!-- P01 · 2027 -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P01" -->
+
+<p class="aod-kicker">What comes next</p><p class="zry-year">2027</p><p class="aod-idea">The year your assistant stops being <span class="aod-accent">an app</span>.</p><p class="aod-sub">And starts being someone who works with you.</p>
+
+Note: I want to start by looking ahead. We are days away from 2027 and I have a very clear feeling: next year the assistant stops being an app you open to ask something and becomes someone who works with you all day.
+
+---
+
+<!-- P02 · my-bets -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02" -->
+
+<div class="zry-act"><div><p class="aod-kicker">My bets for 2027</p><ul class="zry-checks"><li>Everyone with an assistant that knows them</li><li>Assistants that act, not just answer</li><li>Agents that talk to other agents</li><li>Assistants for teams and communities, not just people</li></ul></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/05-curious.webp" width="400" height="400" alt="Zeryn with curious LED eyes, looking ahead"></div></div>
+
+Note: These are my bets. One: everyone will have an assistant that really knows them, with memory. Two: assistants will act, not just answer: send, schedule, buy, operate. Three: we will see agents talking to other agents on our behalf. And four, the one I care about most: assistants that do not belong to one person, but to a team or a whole community.
+
+---
+
+<!-- P03 · the-question -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P03" -->
+
+<p class="aod-idea">The question is not whether you will have an assistant.</p><p class="aod-punch">It is <span class="aod-accent">who controls it</span>.</p>
+
+Note: That is why I think the question for 2027 is not whether you will have an assistant. That is already decided. The question is who controls it: where it lives, what it knows about you and who it works for.
+
+---
+
 <!-- R01 · the-revolution -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R01" -->
 
-<p class="aod-kicker">Before Zeryn</p><p class="aod-punch">We are in the middle of the <span class="aod-accent">personal assistant</span> revolution.</p><p class="aod-sub">Not a chat you ask things. One that lives in your apps, knows you and does things for you.</p>
+<p class="aod-kicker">Today</p><p class="aod-punch">We are in the middle of the <span class="aod-accent">personal assistant</span> revolution.</p><p class="aod-sub">Not a chat you ask things. One that lives in your apps, knows you and does things for you.</p>
 
 Note: Before I tell you about Zeryn, let me set the scene. We are living through something big: the personal assistant revolution. We are no longer talking about a chat you ask questions. We are talking about an assistant that lives in your WhatsApp, your email, your calendar, that knows you and acts on your behalf.
 

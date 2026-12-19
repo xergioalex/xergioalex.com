@@ -35,11 +35,41 @@ Note: Un saludo a la comunidad de Pereira Tech Talks. Zeryn existe por esta comu
 
 ---
 
+<!-- P01 · 2027 -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P01" -->
+
+<p class="aod-kicker">Lo que viene</p><p class="zry-year">2027</p><p class="aod-idea">El año en que tu asistente deja de ser <span class="aod-accent">una app</span>.</p><p class="aod-sub">Y empieza a ser alguien que trabaja contigo.</p>
+
+Note: Quiero arrancar mirando hacia adelante. Estamos a días de 2027 y tengo una sensación muy clara: el próximo año el asistente deja de ser una app que abres para preguntar algo y pasa a ser alguien que trabaja contigo todo el día.
+
+---
+
+<!-- P02 · mis-apuestas -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02" -->
+
+<div class="zry-act"><div><p class="aod-kicker">Mis apuestas para 2027</p><ul class="zry-checks"><li>Cada persona con un asistente que la conoce</li><li>Asistentes que actúan, no solo responden</li><li>Agentes que hablan con otros agentes</li><li>Asistentes de equipos y comunidades, no solo personales</li></ul></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/05-curious.webp" width="400" height="400" alt="Zeryn con ojos LED curiosos, mirando hacia adelante"></div></div>
+
+Note: Estas son mis apuestas. Uno: cada persona va a tener un asistente que la conoce de verdad, con memoria. Dos: los asistentes van a actuar, no solo a responder: mandar, agendar, comprar, operar. Tres: vamos a ver agentes hablando con otros agentes en nuestro nombre. Y cuatro, la que más me interesa: asistentes que no son de una persona, sino de un equipo o de una comunidad entera.
+
+---
+
+<!-- P03 · la-pregunta -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P03" -->
+
+<p class="aod-idea">La pregunta no es si vas a tener un asistente.</p><p class="aod-punch">Es <span class="aod-accent">quién lo controla</span>.</p>
+
+Note: Y por eso creo que la pregunta de 2027 no es si vas a tener un asistente. Eso ya está decidido. La pregunta es quién lo controla: dónde vive, qué sabe de ti y para quién trabaja.
+
+---
+
 <!-- R01 · la-revolucion -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R01" -->
 
-<p class="aod-kicker">Antes de Zeryn</p><p class="aod-punch">Estamos en medio de la revolución de los <span class="aod-accent">asistentes personales</span>.</p><p class="aod-sub">No un chat al que le preguntas cosas. Uno que vive en tus apps, te conoce y hace cosas por ti.</p>
+<p class="aod-kicker">Hoy</p><p class="aod-punch">Estamos en medio de la revolución de los <span class="aod-accent">asistentes personales</span>.</p><p class="aod-sub">No un chat al que le preguntas cosas. Uno que vive en tus apps, te conoce y hace cosas por ti.</p>
 
 Note: Antes de contarles de Zeryn quiero ubicarnos. Estamos viviendo algo grande: la revolución de los asistentes personales. Ya no hablamos de un chat al que le haces preguntas. Hablamos de un asistente que vive en tu WhatsApp, en tu correo, en tu calendario, que te conoce y que actúa por ti.
 
