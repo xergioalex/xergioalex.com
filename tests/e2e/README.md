@@ -56,6 +56,6 @@ pnpm run test:e2e:report   # open the last HTML report
 - We pin **bundled Chromium** in `playwright.config.ts` (not
   `devices['Desktop Chrome']`, which uses the Google Chrome channel that isn't in
   the image).
-- `@playwright/test` is pinned to `1.61.0` to match the
-  `mcr.microsoft.com/playwright:v1.61.0-noble` image's browser revision.
+- `@playwright/test` is pinned to `1.66.0` to match the
+  `mcr.microsoft.com/playwright:v1.66.0-noble` image's browser revision.
 - Artifacts (`playwright-report/`, `test-results/`) are git-ignored.

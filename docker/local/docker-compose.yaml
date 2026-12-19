@@ -42,9 +42,11 @@ services:
       - grok:/home/node/.dck/volumes/grok
       - antigravity:/home/node/.dck/volumes/antigravity
       # The host's SSH agent (git over SSH, signing) — never a key file. Docker
-      # Desktop exposes it at this path; on a Linux host set DCK_HOST_SSH_AUTH_SOCK
-      # (dck up and dck rebuild do it from $SSH_AUTH_SOCK). A missing host path
-      # fails the start instead of being created.
+      # Desktop and OrbStack expose it at this path; dck up/rebuild and dev.sh's
+      # plain-compose fallback set DCK_HOST_SSH_AUTH_SOCK by provider ($SSH_AUTH_SOCK
+      # on a native Linux engine, /dev/null elsewhere). A missing host path fails
+      # the start instead of being created: a bare `docker compose up` on another
+      # provider needs DCK_HOST_SSH_AUTH_SOCK=/dev/null (or ssh_agent = false).
       - type: bind
         source: ${DCK_HOST_SSH_AUTH_SOCK:-/run/host-services/ssh-auth.sock}
         target: /run/dck/ssh-agent.sock
@@ -83,18 +85,24 @@ services:
   # slim. The dev container reaches it by service name over the compose network:
   # http://playwright-mcp:8931/sse (see .mcp.json and .cursor/mcp.json). SSE,
   # not streamable HTTP (/mcp): the client's Accept header triggers a 406 there.
-  # --allowed-hosts: the server only accepts Host: localhost by default.
-  # @playwright/mcp pins an alpha playwright build whose Chromium revision
-  # differs from the image's, so the exact browser is installed on first boot
-  # and cached under tmp/ (git-ignored), reused by later recreates.
-  # --output-dir: screenshots/snapshots land in /app/tmp/screenshots.
+  # --allowed-hosts: by default the server only accepts loopback hosts
+  # (localhost, 127.0.0.1, ::1), and an explicit list replaces that default, so
+  # localhost is listed next to the dev container's playwright-mcp.
+  # PLAYWRIGHT_BROWSERS_PATH points the MCP at tmp/ instead of the image's
+  # /ms-playwright, so the browser that @playwright/mcp's pinned playwright
+  # build expects is installed on first boot and cached under tmp/
+  # (git-ignored), reused by later recreates. (`--browser chromium` is the
+  # MCP's Chrome for Testing channel; `install-browser chrome-for-testing`
+  # installs that build's Chromium.)
+  # --output-dir: screenshots taken without a file name land in
+  # /app/tmp/screenshots; named files are resolved against the workspace root.
   playwright-mcp:
-    image: mcr.microsoft.com/playwright:v1.61.0-noble
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
     init: true
     command:
       - /bin/sh
       - -c
-      - "npx -y @playwright/mcp@0.0.76 install-browser chrome-for-testing && npx -y @playwright/mcp@0.0.76 --headless --isolated --no-sandbox --browser chromium --host 0.0.0.0 --port 8931 --allowed-hosts playwright-mcp:8931,localhost:8931 --output-dir /app/tmp/screenshots"
+      - "npx -y @playwright/mcp@0.0.87 install-browser chrome-for-testing && npx -y @playwright/mcp@0.0.87 --headless --isolated --no-sandbox --browser chromium --host 0.0.0.0 --port 8931 --allowed-hosts playwright-mcp:8931,localhost:8931 --output-dir /app/tmp/screenshots"
     environment:
       PLAYWRIGHT_BROWSERS_PATH: /app/tmp/.playwright-browsers
     volumes:
@@ -109,7 +117,7 @@ services:
   # tests/e2e/README.md. Run from the host:
   #   docker compose -f docker/local/docker-compose.yaml --profile e2e run --rm e2e
   e2e:
-    image: mcr.microsoft.com/playwright:v1.61.0-noble
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
     init: true
     working_dir: /app
     profiles: ["e2e"]

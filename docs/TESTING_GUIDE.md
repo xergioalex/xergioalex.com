@@ -27,7 +27,7 @@ pnpm run test:coverage
 
 ## Validation Gates: Full and Scoped Commands
 
-Deep Work Plan tasks turn their touched surface into a gate using this section. All commands run from the repository root with pnpm 11 (Vitest 4.1, Biome 2.5). Counts below were observed when this section was last verified; they drift as tests are added, so treat "non-empty selection, exit 0" as the evidence.
+Deep Work Plan tasks turn their touched surface into a gate using this section. All commands run from the repository root with pnpm 12 (Vitest 5.1, Biome 2.6). Counts below were observed when this section was last verified; they drift as tests are added, so treat "non-empty selection, exit 0" as the evidence.
 
 | Purpose | Scope | Command | Expected evidence |
 |---|---|---|---|

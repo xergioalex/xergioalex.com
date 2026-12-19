@@ -2,12 +2,12 @@
 # The blocks between the dck markers are reconciled by `dck init`; add your
 # project's own layers BELOW them — they are never touched. The scripts the
 # base block copies live next to this file in dck/ (vendored by `dck init`,
-# devcontainer-kit v0.3.1); no shared base image is involved.
+# devcontainer-kit v1.5.2); no shared base image is involved.
 # >>> dck:base >>>
-# dck:managed v1.0.0 base
+# dck:managed v1.5.2 base
 # Both ARGs come before any FROM, so they are global (an ARG after a FROM is
 # scoped to that stage).
-ARG BASE_IMAGE=node:24.21.0-trixie-slim@sha256:173f125896c3b47ddf056734c7ea789d04595a6a08769a8f78e0df642781fb66
+ARG BASE_IMAGE=node:24.22.3-trixie-slim@sha256:af02d57b57719b9657a45199a79264a9437940cd55b3c7b3fc99615654f124a0
 FROM ${BASE_IMAGE}
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -49,7 +49,7 @@ ENV LANG=en_US.UTF-8 \
     VISUAL=nvim \
     GIT_EDITOR=nvim \
     DCK_IMAGE_FLAVOUR=node-24 \
-    DCK_IMAGE_VERSION=1.0.0
+    DCK_IMAGE_VERSION=1.5.2
 
 # dck.toml asks for user "node": rename the uid-1000 user. Before WORKDIR: a
 # workspace under /home/node would otherwise create that home first, and
