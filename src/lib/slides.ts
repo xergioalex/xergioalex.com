@@ -1,6 +1,6 @@
 import { type CollectionEntry, getCollection, getEntry } from 'astro:content';
 
-import { shouldHideDrafts } from './blog';
+import { shouldHideDrafts, shouldHideScheduled } from './blog';
 import { SITE_TIMEZONE } from './constances';
 
 import type { Language } from './i18n';
@@ -43,8 +43,9 @@ export function isDraftDeck(deck: CollectionEntry<'slides'>): boolean {
 
 /**
  * Whether a deck's pubDate is in the future (calendar date in SITE_TIMEZONE).
- * Scheduled decks are excluded from production builds but visible in dev mode,
- * mirroring the blog scheduling behaviour.
+ * Scheduled decks are excluded from production builds but visible in dev mode
+ * and on Cloudflare Pages preview branches, mirroring the blog scheduling
+ * behaviour (see `shouldHideScheduled`).
  */
 export function isScheduledDeck(deck: CollectionEntry<'slides'>): boolean {
   const todayInTz = new Date().toLocaleDateString('en-CA', {
@@ -62,7 +63,7 @@ export function isScheduledDeck(deck: CollectionEntry<'slides'>): boolean {
 export function isDeckVisibleInProduction(
   deck: CollectionEntry<'slides'>
 ): boolean {
-  if (!import.meta.env.DEV && isScheduledDeck(deck)) return false;
+  if (isScheduledDeck(deck) && shouldHideScheduled()) return false;
   if (isDraftDeck(deck) && shouldHideDrafts()) return false;
   return true;
 }

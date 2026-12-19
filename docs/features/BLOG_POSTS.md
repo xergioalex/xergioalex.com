@@ -707,21 +707,22 @@ Blog `.md` endpoints are auto-generated from `post.body` (raw Markdown without f
 
 ## Scheduled Posts
 
-Posts with a `pubDate` set to a **future date** are treated as scheduled posts. They are automatically hidden from production builds but visible during local development.
+Posts with a `pubDate` set to a **future date** are treated as scheduled posts. They are automatically hidden from production builds but visible during local development and on Cloudflare Pages preview branches.
 
 ### How It Works
 
 - **No schema changes needed** — uses the existing `pubDate` field
 - A post is "scheduled" when its date (in `SITE_TIMEZONE`) is after today's date in that timezone
 - Uses `America/Bogota` (`SITE_TIMEZONE` in `src/lib/constances.ts`) so scheduling is consistent regardless of where the build runs (Cloudflare, local, etc.)
-- The `isScheduledPost()` utility in `src/lib/blog.ts` performs this check
+- The `isScheduledPost()` utility in `src/lib/blog.ts` performs this check; `shouldHideScheduled()` decides per build whether scheduled content is hidden (dev and preview branches show it, production hides it). Scheduled slide decks follow the same rule.
 
 ### Behavior by Environment
 
 | Environment | Visibility | Badge |
 |-------------|-----------|-------|
 | `pnpm run dev` | Visible in all listings, search, series nav | Amber "Scheduled" badge on cards and detail page |
-| `pnpm run build` (production) | Completely excluded — no routes, no listings, no RSS, no search | N/A |
+| Cloudflare Pages preview branch (any branch outside `PRODUCTION_BRANCHES`) | Visible, same as dev | Amber "Scheduled" badge on cards and detail page |
+| `pnpm run build` (production branch or local build) | Completely excluded — no routes, no listings, no RSS, no search | N/A |
 
 ### How to Schedule a Post
 
@@ -733,10 +734,10 @@ Posts with a `pubDate` set to a **future date** are treated as scheduled posts. 
 3. When you deploy (`pnpm run build`), the post is excluded from the build output
 4. After the `pubDate` passes, rebuild and deploy — the post becomes a normal published post
 
-### Visual Indicators (Dev Only)
+### Visual Indicators (Dev and Preview)
 
 - **Blog cards:** Amber pill badge ("Scheduled" / "Programado") next to the publication date
-- **Detail page:** Amber banner below breadcrumb: "Scheduled post — This post will be published on {date}. It is only visible in development mode."
+- **Detail page:** Amber banner below breadcrumb: "Scheduled post — This post will be published on {date}. It is only visible on the dev server or a preview branch."
 
 ### Filtered Locations
 
@@ -764,7 +765,7 @@ Scheduled posts are excluded from all these in production builds:
 Posts can be published, scheduled, or demo. See **[Blog Content Lifecycle](./BLOG_CONTENT_LIFECYCLE.md)** for the complete guide on:
 
 - Published posts — visible in production and dev
-- Scheduled posts — future `pubDate`, visible only in dev with badge
+- Scheduled posts — future `pubDate`, visible in dev and on preview branches with a badge
 - Demo posts (`_demo/` folder) — feature showcases, accessible only by direct URL in local dev mode
 
 ## Related Documentation

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   getPostLanguage,
@@ -8,6 +8,7 @@ import {
   isDemoPost,
   isDraftPost,
   isScheduledPost,
+  shouldHideScheduled,
 } from '@/lib/blog';
 import { SITE_TIMEZONE } from '@/lib/constances';
 
@@ -163,6 +164,38 @@ describe('isDraftPost', () => {
 
   it('returns false for a minimal post (no draft field)', () => {
     expect(isDraftPost(minimalPost as never)).toBe(false);
+  });
+});
+
+// ─── shouldHideScheduled ────────────────────────────────
+
+describe('shouldHideScheduled', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('shows scheduled content in the dev server', () => {
+    vi.stubEnv('DEV', true);
+    vi.stubEnv('CF_PAGES_BRANCH', 'main');
+    expect(shouldHideScheduled()).toBe(false);
+  });
+
+  it('shows scheduled content on a Cloudflare Pages preview branch', () => {
+    vi.stubEnv('DEV', false);
+    vi.stubEnv('CF_PAGES_BRANCH', 'feat/some-preview');
+    expect(shouldHideScheduled()).toBe(false);
+  });
+
+  it('hides scheduled content on a production branch', () => {
+    vi.stubEnv('DEV', false);
+    vi.stubEnv('CF_PAGES_BRANCH', 'main');
+    expect(shouldHideScheduled()).toBe(true);
+  });
+
+  it('hides scheduled content in a local production build', () => {
+    vi.stubEnv('DEV', false);
+    vi.stubEnv('CF_PAGES_BRANCH', '');
+    expect(shouldHideScheduled()).toBe(true);
   });
 });
 

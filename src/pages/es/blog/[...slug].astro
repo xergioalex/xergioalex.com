@@ -7,6 +7,7 @@ import {
   isDraftPost,
   isScheduledPost,
   shouldHideDrafts,
+  shouldHideScheduled,
 } from '@/lib/blog';
 
 export async function getStaticPaths() {
@@ -15,8 +16,8 @@ export async function getStaticPaths() {
     if (!post.id.startsWith('es/')) return false;
     // Demo posts are only available in dev mode, not in any build
     if (isDemoPost(post)) return import.meta.env.DEV;
-    // Scheduled posts (future pubDate) are only available in dev mode
-    if (isScheduledPost(post)) return import.meta.env.DEV;
+    // Scheduled posts (future pubDate) show on dev + preview branches only
+    if (isScheduledPost(post) && shouldHideScheduled()) return false;
     // Drafts are shown on dev + preview branches, hidden on production
     if (isDraftPost(post) && shouldHideDrafts()) return false;
     return true;
