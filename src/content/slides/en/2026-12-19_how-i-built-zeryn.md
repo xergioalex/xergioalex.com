@@ -571,6 +571,47 @@ Note: On November 28 at 5:58 in the afternoon the Raspberry Pi became primary. Z
 
 ---
 
+<!-- Z34B · the-real-one -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z34B" -->
+
+<div class="zry-act"><div><img class="zry-pic zry-pic--wide" src="/images/slides/how-i-built-zeryn/pi-in-hand.webp" width="900" height="1200" alt="A Raspberry Pi 3 Model B held in the palm of a hand, over a wooden desk next to a laptop"></div><div><p class="aod-kicker">The real one</p><p class="aod-idea">This is Zeryn's Raspberry Pi. <span class="aod-accent">It fits in your hand.</span></p><p class="aod-sub">A Pi 3 Model B, with 1 GB of RAM.</p></div></div>
+
+Note: And this is the real one, no illustration. A Raspberry Pi 3 Model B, with one gig of RAM, that fits in the palm of your hand. That's where Zeryn lives.
+
+---
+
+<!-- Z34C · building-it -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z34C" -->
+
+<div class="zry-act zry-act--rev"><div><p class="aod-kicker">Building it</p><p class="aod-idea">I gave it a <span class="aod-accent">fan</span>.</p><p class="aod-sub">A fan and a ULN2003A driver board, wired to the Pi's GPIO pins.</p></div><div><img class="zry-pic zry-pic--wide" src="/images/slides/how-i-built-zeryn/pi-fan-wiring.webp" width="900" height="1200" alt="The Raspberry Pi on the table with a black fan beside it and a blue ULN2003A driver board in hand, connected with yellow, green, red and black wires"></div></div>
+
+Note: Then came the build. A fan and a little driver board, the ULN2003A, wired to the Pi's pins. Wires everywhere, as it should be.
+
+---
+
+<!-- Z34D · its-home -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z34D" -->
+
+<div class="zry-act"><div><img class="zry-pic zry-pic--wide" src="/images/slides/how-i-built-zeryn/pi-case.webp" width="1092" height="908" alt="The Raspberry Pi's black case open, with the fan, the driver board, a small OLED screen and lots of wires; the case and its lid carry a masking-tape label with Zeryn handwritten on it"></div><div><p class="aod-kicker">And this is how it ended up</p><p class="aod-idea">Its home, <span class="aod-accent">with its name on it</span>.</p><p class="aod-sub">Fan, driver and a small OLED screen, inside a black case.</p></div></div>
+
+Note: And this is how it ended up: everything inside a little black case, with the fan, the driver and a small OLED screen. And its name handwritten on masking tape. High-end engineering.
+
+---
+
+<!-- Z34E · the-architecture-today -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z34E" -->
+
+<p class="aod-kicker">The architecture today</p>
+<img class="zry-pic zry-pic--wide" src="/images/slides/how-i-built-zeryn/architecture-pi-es.webp" width="1280" height="720" alt="Zeryn's architecture diagram, labeled in Spanish: the WhatsApp community writes over WhatsApp to a Raspberry Pi 3B running 24/7 at home with the Baileys server in Node.js and TypeScript, the secure send gate, a temporary encrypted history and a dangerous-file filter; the Pi calls the AI agents in Grok Bot (Zeryn, an X Reviewer for tech news and a PTT Images Generator for flyers) through a signed webhook, and they return text, images, stickers and voice through a secure Cloudflare Access tunnel; a backup server steps in if the Raspberry fails">
+
+Note: This is how it all connects. The community writes on WhatsApp. The Raspberry, at my house, runs the Baileys server 24/7, the send gate, a temporary encrypted history and a dangerous-file filter. When there's thinking to do, the Pi calls the agents in Grok Bot through a signed webhook: Zeryn, and two others that live there, one that reviews tech news on X and one that makes the PTT flyers. Replies come back through a secure Cloudflare Access tunnel. And if the Raspberry fails, there's a backup server. The diagram is in Spanish, as it was drawn.
+
+---
+
 <!-- Z35 · hardware -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z35" -->

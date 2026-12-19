@@ -571,6 +571,47 @@ Note: El 28 de noviembre a las 5:58 de la tarde la Raspberry Pi pasó a ser la p
 
 ---
 
+<!-- Z34B · la-de-verdad -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z34B" -->
+
+<div class="zry-act"><div><img class="zry-pic zry-pic--wide" src="/images/slides/how-i-built-zeryn/pi-in-hand.webp" width="900" height="1200" alt="Una Raspberry Pi 3 Model B sostenida en la palma de una mano, sobre un escritorio de madera junto a un portátil"></div><div><p class="aod-kicker">La de verdad</p><p class="aod-idea">Esta es la Raspberry Pi de Zeryn. <span class="aod-accent">Cabe en la mano.</span></p><p class="aod-sub">Una Pi 3 Model B, con 1 GB de RAM.</p></div></div>
+
+Note: Y esta es la de verdad, sin ilustración. Una Raspberry Pi 3 Model B, con un giga de RAM, que cabe en la palma de la mano. Ahí vive Zeryn.
+
+---
+
+<!-- Z34C · armandola -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z34C" -->
+
+<div class="zry-act zry-act--rev"><div><p class="aod-kicker">Armándola</p><p class="aod-idea">Le puse <span class="aod-accent">ventilador</span>.</p><p class="aod-sub">Un ventilador y una placa controladora ULN2003A, conectados a los pines GPIO de la Pi.</p></div><div><img class="zry-pic zry-pic--wide" src="/images/slides/how-i-built-zeryn/pi-fan-wiring.webp" width="900" height="1200" alt="La Raspberry Pi sobre la mesa con un ventilador negro al lado y una placa controladora azul ULN2003A en la mano, conectados con cables amarillo, verde, rojo y negro"></div></div>
+
+Note: Después vino el armado. Un ventilador y una plaquita controladora, la ULN2003A, conectados a los pines de la Pi. Cables por todos lados, como debe ser.
+
+---
+
+<!-- Z34D · su-casa -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z34D" -->
+
+<div class="zry-act"><div><img class="zry-pic zry-pic--wide" src="/images/slides/how-i-built-zeryn/pi-case.webp" width="1092" height="908" alt="La caja negra de la Raspberry Pi abierta, con el ventilador, la placa controladora, una pantallita OLED y muchos cables; la caja y su tapa llevan una etiqueta de cinta de enmascarar que dice Zeryn escrito a mano"></div><div><p class="aod-kicker">Y así quedó</p><p class="aod-idea">Su casa, <span class="aod-accent">con su nombre</span>.</p><p class="aod-sub">Ventilador, controlador y una pantallita OLED, dentro de una caja negra.</p></div></div>
+
+Note: Y así quedó: todo dentro de una cajita negra, con el ventilador, el controlador y una pantallita OLED. Y con su nombre escrito a mano en cinta de enmascarar. Ingeniería de alto nivel.
+
+---
+
+<!-- Z34E · la-arquitectura-hoy -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z34E" -->
+
+<p class="aod-kicker">La arquitectura hoy</p>
+<img class="zry-pic zry-pic--wide" src="/images/slides/how-i-built-zeryn/architecture-pi-es.webp" width="1280" height="720" alt="Diagrama de la arquitectura de Zeryn: la comunidad en WhatsApp escribe por WhatsApp a una Raspberry Pi 3B que corre 24/7 en casa con el servidor Baileys en Node.js y TypeScript, la compuerta de envío segura, un historial cifrado temporal y un filtro de archivos peligrosos; la Pi llama por un webhook firmado a los agentes de IA en Grok Bot (Zeryn, X Reviewer de noticias tech y PTT Images Generator de flyers), que devuelven texto, imágenes, stickers y voz por un túnel seguro de Cloudflare Access; un servidor de respaldo entra si la Raspberry falla">
+
+Note: Así quedó todo conectado. La comunidad escribe en WhatsApp. La Raspberry, en mi casa, corre 24/7 el servidor con Baileys, la compuerta de envío, un historial cifrado temporal y un filtro de archivos peligrosos. Cuando hay que pensar, la Pi llama por un webhook firmado a los agentes en Grok Bot: Zeryn, y otros dos que viven ahí, uno que revisa noticias tech en X y otro que genera los flyers de PTT. Las respuestas vuelven por un túnel seguro de Cloudflare Access. Y si la Raspberry falla, hay un servidor de respaldo.
+
+---
+
 <!-- Z35 · el-hardware -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z35" -->
