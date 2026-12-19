@@ -49,7 +49,7 @@ I've thought about it honestly and I don't think that's what happened, though I'
 
 **Fragmentation isn't having many tools. It's having many tools that can't read each other.**
 
-Look at what these things actually do. SismoVision takes photos of cracked walls and gives preliminary structural guidance. Alluda tracks what each supply point is short on, city by city. [Encontrados.co](https://encontrados.co/) lets a rescue worker photograph someone in their care and match them against missing-person reports. SOS Pereira is the city government running a census of affected business owners.
+Look at what these things actually do. SismoVision takes photos of cracked walls and gives preliminary structural guidance. Alluda tracks what each supply point is short on, city by city. Encontrados.co lets a rescue worker photograph someone in their care and match them against missing-person reports. SOS Pereira is the city government running a census of affected business owners.
 
 That's four different data models, four different users, four different update cycles and four different failure modes. A wall-crack reporting tool is not a supply-chain tool. A municipal census is not person-to-person aid. Asking one app to do all of it produces something that does none of it well and takes three months to build, and we didn't have three months.
 
@@ -89,7 +89,7 @@ The list of what a developer shouldn't do in an emergency turned out far more sp
 
 **Don't put a button through to a channel you haven't verified today.**
 
-The best counterexample in the whole ecosystem is [Encontrados.co](https://encontrados.co/), which I keep coming back to. Rescue workers photograph someone in their care, the system matches them against missing-person reports, and **the photo is deleted after the match**. The most valuable piece of data in the system is also the one that most needs to stop existing. They built the deletion in from the start, in a week, under pressure. That's the bar.
+The best counterexample in the whole ecosystem is Encontrados.co, which I keep coming back to. Rescue workers photograph someone in their care, the system matches them against missing-person reports, and **the photo is deleted after the match**. The most valuable piece of data in the system is also the one that most needs to stop existing. They built the deletion in from the start, in a week, under pressure. That's the bar. (As of December 16, 2026 the site was no longer loading; its host answered with a "deployment paused" notice.)
 
 ---
 
@@ -99,7 +99,7 @@ Corag documented a **public API with no authentication** during the emergency. A
 
 I think it was the right call for the first few weeks. It's also the one I'd defend worst in a calm room, and I'd rather write down the real trade-off than the brochure version.
 
-**What you gain** is a base anyone can genuinely build on. Bots, dashboards, other apps and aggregators can read and write without asking permission or waiting on anyone.
+**What you gain** is a base anyone can build on. Bots, dashboards, other apps and aggregators can read and write without asking permission or waiting on anyone.
 
 **What you're exposed to** is spam, data poisoning, and someone flooding the map with fake needs to make a neighborhood look neglected. Nothing structurally prevents it. Every mitigation lives downstream, and downstream mitigations are the ones you build after something has already gone wrong.
 
@@ -111,7 +111,7 @@ I think it was the right call for the first few weeks. It's also the one I'd def
 
 This one I'm sure about, and it's the least glamorous item on the list.
 
-When five different clients can write the same need to the same database, you will end up with that need five times unless the API refuses. [Corag's public API](https://ayuda.corag.app/api/public/openapi.json) is idempotent by design: every write carries a `source` and an `externalId`, and that pair always resolves to the same record.
+When five different clients can write the same need to the same database, you will end up with that need five times unless the API refuses. [Corag's public API](https://corag.app/developers) is idempotent by design: every write carries a `source` and an `externalId`, and that pair always resolves to the same record.
 
 That's it. That's the whole mechanism. And it's the difference between a shared database and a landfill.
 
@@ -121,7 +121,7 @@ Without it, every integration makes the data worse. With it, an aggregator can r
 
 ## When the client isn't a person
 
-Corag also exposes a [remote MCP server](https://ayuda.corag.app/mcp), with tools along the lines of *list emergencies*, *post a request*, *post an offer*.
+Corag also documents a [remote MCP server](https://corag.app/developers) with three tools: `listar_emergencias`, `publicar_solicitud` and `publicar_ofrecimiento`. List emergencies, post a request, post an offer.
 
 If you haven't run into MCP yet, it's a protocol that lets an AI agent discover and call tools. Roughly what an OpenAPI spec does for a developer, except the consumer is a model rather than a person writing integration code.
 
@@ -137,7 +137,7 @@ The best case of this I saw is [Gravitas](https://mapa.gravitasworld.com/), the 
 
 Their rule, [as Juan Camilo Garzón described it to El Colombiano](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222): five people reporting the same supply point raises confidence far more than one lonely report that looks odd or unsupported. The AI narrows, an administrator confirms, and only then does it reach the map.
 
-What I want to underline is the direction of the loop. The model isn't the one deciding. The model is the filter that makes human review manageable when 850 reports come in and there are four people.
+What I want to underline is the direction of the loop. The model isn't the one deciding. The model is the filter that makes human review manageable when some 1,100 reports come in and there are five people.
 
 Anyone building citizen reporting ends up at some version of this, usually after publishing something false. They got there in 42 hours.
 
@@ -159,9 +159,9 @@ The strongest impulse in the first 48 hours is to build all of it yourself, beca
 
 It isn't, and the math isn't close. Four teams building four supply maps produce four incomplete datasets and four confused user groups. One team building a map and three teams reading its API produce one dataset that improves every hour.
 
-The proof is [AquíAyuda](https://www.aquiayuda.com/), which centralizes aid information for the whole country by aggregating other people's sources without inventing data of its own. That's the shape of the answer: not one app to rule them all, but a specialized layer that reads the others honestly and adds what none of them could do alone. It only works if the pieces underneath are legible, which is why the two entries in the whole ecosystem that encourage me most are the boring ones: [Pereira Responde](https://pereiraresponde.co/) publishes a documented API, and Corag publishes one with no authentication. You can build on an app with an API. An app without one is a dead end with a nice interface.
+The proof is AquíAyuda, which centralizes aid information for the whole country by aggregating other people's sources without inventing data of its own. (As of December 16, 2026 its address was no longer loading: the certificate had expired.) That's the shape of the answer: not one app to rule them all, but a specialized layer that reads the others honestly and adds what none of them could do alone. It only works if the pieces underneath are legible, which is why the two entries in the whole ecosystem that encourage me most are the boring ones: [Pereira Responde](https://pereiraresponde.co/) publishes a documented API, and Corag publishes one with no authentication. You can build on an app with an API. An app without one is a dead end with a nice interface.
 
-Two things came out of that conversation between teams. One is [corag.app/ecosystem](https://corag.app/ecosystem/), the directory where I've put most of my hours: six categories, each entry describing what the tool says about itself, linking to it, and noting whether we could confirm a public API. The other is [Cabuya](https://cabuya.org/), an open protocol so applications publish and read the same data without needing anyone's approval.
+Two things came out of that conversation between teams. One is [corag.app/ecosystem](https://corag.app/ecosystem/), the directory where I've put most of my hours: five categories as of December 2026, each entry describing what the tool says about itself, linking to it, and noting whether we could confirm a public API. The other is [Cabuya](https://cabuya.org/), an open protocol so applications publish and read the same data without needing anyone's approval.
 
 Two things about the directory I insisted on, and would insist on again.
 
@@ -171,6 +171,8 @@ Two things about the directory I insisted on, and would insist on again.
 
 And here's what nobody has measured yet: how many supply-point entries are out of date right now, in any of these tools, including the ones I help maintain. Nobody has audited the overlap to see how many reports are duplicated across four maps because the same neighbor posted them in four places. I also don't know which of them will still be running in three months. An honest directory should say what it can't see, and none of them sees those three things.
 
+I wrote that in September. On December 16, 2026, eleven of the twenty-one tools in the directory were still doing what they were listed for. One had closed on purpose and left a farewell page up as a record. Three opened somewhere else. Six were down: Encontrados.co was paused, AquíAyuda's certificate had expired, ayuda.red failed the TLS handshake, Reporte.co returned a server error, SOS Terremoto's domain was suspended, and the Encuentra tu mascota listing was a 404. Three and a half months, and nearly half the list had already answered that question.
+
 ---
 
 ## What AI actually did, and what it didn't
@@ -179,7 +181,7 @@ What everyone wants to talk about is that whole applications got built in hours.
 
 Here's what I'd put next to it.
 
-Nobody can prove any of this saved a life. Not Corag, not any of the others. The missing-person count [moved by hundreds of cases](https://www.eltiempo.com/colombia/otras-ciudades/balance-oficial-de-la-ungrd-tras-terremoto-de-magnitud-7-4-en-colombia-273-fallecidos-3-824-heridos-y-377-desaparecidos-3578196) in a few days, and I would love to claim a slice of that. I can't. The cross-referencing that produced that figure happened across hospitals, shelters, official registries, family networks and, somewhere in the mix, software. Untangling the contribution isn't possible, and pretending otherwise would be exactly the behavior this series argues against.
+Nobody can prove any of this saved a life. Not Corag, not any of the others. The missing-person count [swung by more than a hundred cases at a time](https://www.eltiempo.com/colombia/otras-ciudades/balance-oficial-de-la-ungrd-tras-terremoto-de-magnitud-7-4-en-colombia-273-fallecidos-3-824-heridos-y-377-desaparecidos-3578196) in a few days, and I would love to claim a slice of that. I can't. The cross-referencing that produced that figure happened across hospitals, shelters, official registries, family networks and, somewhere in the mix, software. Untangling the contribution isn't possible, and pretending otherwise would be exactly the behavior this series argues against.
 
 What AI clearly did do was shorten the distance between someone thinking of a tool and the tool existing. That's real and it's enormous. What it didn't do was decide what to build, decide what's true, or answer for a wrong answer. Those three stayed entirely with us, and this week made me think they'll stay longer than the current conversation assumes.
 
@@ -189,12 +191,8 @@ What AI clearly did do was shorten the distance between someone thinking of a to
 
 - [corag.app/ecosystem — the directory of aid tools](https://corag.app/ecosystem/)
 - [Cabuya — open protocol so aid apps can read each other](https://cabuya.org/)
-- [Corag developer documentation](https://corag.app/developers)
-- [Corag public OpenAPI specification](https://ayuda.corag.app/api/public/openapi.json)
-- [Corag MCP server](https://ayuda.corag.app/mcp)
+- [Corag developer documentation — public API, OpenAPI specification and MCP server](https://corag.app/developers)
 - [Pereira Responde API documentation](https://pereiraresponde.co/api/docs)
-- [AquíAyuda — national supply-point aggregator](https://www.aquiayuda.com/)
-- [Encontrados.co — report matching that deletes the photo after the match](https://encontrados.co/)
 - [El Colombiano — how Gravitas verifies citizen reports](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222)
 - [MinTIC communications contingency plan](https://laopinion.co/colombia/mintic-activa-plan-de-contingencia-para-garantizar-las-comunicaciones-tras-terremoto)
 - [El País — nearly half the mobile antennas out of service](https://www.elpais.com.co/colombia/terremoto-en-colombia-casi-la-mitad-de-las-antenas-moviles-estan-fuera-de-servicio-estos-son-los-departamentos-mas-afectados-1143.html)
