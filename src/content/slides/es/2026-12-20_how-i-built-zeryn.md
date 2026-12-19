@@ -69,7 +69,7 @@ Note: Y por eso creo que la pregunta de 2027 no es si vas a tener un asistente. 
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R02" -->
 
-<p class="aod-idea">Y todas las grandes quieren <span class="aod-accent">quedarse con ese lugar</span>.</p><p class="aod-sub">El asistente que uses todos los días se queda con tu atención, tus datos y tu rutina.</p>
+<p class="aod-punch">Y todas las grandes quieren <span class="aod-accent">quedarse con ese lugar</span>.</p><p class="aod-sub">El asistente que uses todos los días se queda con tu atención, tus datos y tu rutina.</p>
 
 Note: Y no es casualidad que todas las grandes empresas estén peleando por esto. El asistente que uses todos los días es la puerta de entrada a todo lo demás: tu atención, tus datos, tu rutina. Quien gane ese lugar gana mucho.
 

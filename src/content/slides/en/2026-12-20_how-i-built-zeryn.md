@@ -69,7 +69,7 @@ Note: That is why I think the question for 2027 is not whether you will have an 
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R02" -->
 
-<p class="aod-idea">And every big company wants <span class="aod-accent">that spot</span>.</p><p class="aod-sub">The assistant you use every day gets your attention, your data and your routine.</p>
+<p class="aod-punch">And every big company wants <span class="aod-accent">that spot</span>.</p><p class="aod-sub">The assistant you use every day gets your attention, your data and your routine.</p>
 
 Note: It is no accident that every big company is fighting over this. The assistant you use every day is the front door to everything else: your attention, your data, your routine. Whoever wins that spot wins a lot.
 
