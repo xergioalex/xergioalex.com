@@ -706,6 +706,16 @@ Note: On December 15 Lyria 4 came out and that same day Zeryn started making son
 
 ---
 
+<!-- Z65B · the-album -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z65B" -->
+
+<p class="aod-kicker">Give it a listen</p><a href="https://compilando-parche.apps.grok.bot/"><img class="zry-shot zry-shot--xl" src="/images/slides/how-i-built-zeryn/compilando-parche.webp" width="1600" height="824" alt="The Compilando Parche album page by Pereira Tech Talks and Zeryn, in Spanish: 13 songs, 33:57, made with Lyria 4, with the track list on the left and a player on the right showing Pereira Tech Talks (El Himno) in electronic cumbia"></a><p class="zry-url"><a href="https://compilando-parche.apps.grok.bot/">compilando-parche.apps.grok.bot</a></p>
+
+Note: And the album is out. Thirteen original songs about the community's life, almost 34 minutes. There's the Pereira Tech Talks anthem in electronic cumbia, "¿Alguien tiene un HDMI?" (Anyone got an HDMI?) in salsa choke and "Deploy de viernes" (Friday deploy) in hard rock. Go have a listen.
+
+---
+
 <!-- Z63 · asleep -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z63" -->

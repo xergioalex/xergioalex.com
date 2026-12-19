@@ -706,6 +706,16 @@ Note: El 15 de diciembre salió Lyria 4 y ese mismo día Zeryn empezó a hacer c
 
 ---
 
+<!-- Z65B · el-album -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z65B" -->
+
+<p class="aod-kicker">Escúchenlo</p><a href="https://compilando-parche.apps.grok.bot/"><img class="zry-shot zry-shot--xl" src="/images/slides/how-i-built-zeryn/compilando-parche.webp" width="1600" height="824" alt="Página del álbum Compilando Parche de Pereira Tech Talks y Zeryn: 13 canciones, 33:57, hechas con Lyria 4, con la lista de canciones a la izquierda y un reproductor a la derecha que muestra Pereira Tech Talks (El Himno) en cumbia electrónica"></a><p class="zry-url"><a href="https://compilando-parche.apps.grok.bot/">compilando-parche.apps.grok.bot</a></p>
+
+Note: Y el álbum está publicado. Trece canciones originales sobre la vida de la comunidad, casi 34 minutos. Está el himno de Pereira Tech Talks en cumbia electrónica, «¿Alguien tiene un HDMI?» en salsa choke y «Deploy de viernes» en hard rock. Entren y escúchenlo.
+
+---
+
 <!-- Z63 · dormido -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z63" -->
