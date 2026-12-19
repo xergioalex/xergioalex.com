@@ -22,6 +22,86 @@ Note: Arranco con la portada en silencio. Esta charla es la historia de Zeryn, e
 
 ---
 
+<!-- R01 · la-revolucion -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R01" -->
+
+<p class="aod-kicker">Antes de Zeryn</p><p class="aod-punch">Estamos en medio de la revolución de los <span class="aod-accent">asistentes personales</span>.</p><p class="aod-sub">No un chat al que le preguntas cosas. Uno que vive en tus apps, te conoce y hace cosas por ti.</p>
+
+Note: Antes de contarles de Zeryn quiero ubicarnos. Estamos viviendo algo grande: la revolución de los asistentes personales. Ya no hablamos de un chat al que le haces preguntas. Hablamos de un asistente que vive en tu WhatsApp, en tu correo, en tu calendario, que te conoce y que actúa por ti.
+
+---
+
+<!-- R02 · la-carrera -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R02" -->
+
+<p class="aod-idea">Y todas las grandes quieren <span class="aod-accent">quedarse con ese lugar</span>.</p><p class="aod-sub">El asistente que uses todos los días se queda con tu atención, tus datos y tu rutina.</p>
+
+Note: Y no es casualidad que todas las grandes empresas estén peleando por esto. El asistente que uses todos los días es la puerta de entrada a todo lo demás: tu atención, tus datos, tu rutina. Quien gane ese lugar gana mucho.
+
+---
+
+<!-- R03 · los-asistentes -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R03" -->
+
+<p class="aod-kicker">La carrera de los asistentes</p><ul class="zry-logos"><li><img src="/images/slides/how-i-built-zeryn/logos/chatgpt.svg" width="96" height="96" alt=""><b>ChatGPT</b><span>OpenAI</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/gemini.svg" width="96" height="96" alt=""><b>Gemini</b><span>Google</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/claude.svg" width="96" height="96" alt=""><b>Claude</b><span>Anthropic</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/meta-ai.svg" width="96" height="96" alt=""><b>Meta AI</b><span>Meta</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/copilot.svg" width="96" height="96" alt=""><b>Copilot</b><span>Microsoft</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/siri.svg" width="96" height="96" alt=""><b>Siri</b><span>Apple</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/alexa.svg" width="96" height="96" alt=""><b>Alexa+</b><span>Amazon</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/grok.svg" width="96" height="96" alt=""><b>Grok</b><span>xAI</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/perplexity.svg" width="96" height="96" alt=""><b>Perplexity</b><span>Perplexity</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/le-chat.svg" width="96" height="96" alt=""><b>Le Chat</b><span>Mistral</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/deepseek.svg" width="96" height="96" alt=""><b>DeepSeek</b><span>DeepSeek</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/manus.svg" width="96" height="96" alt=""><b>Manus</b><span>Manus AI</span></li></ul>
+
+Note: Miren el tablero. OpenAI con ChatGPT, Google con Gemini, Anthropic con Claude, Meta, Microsoft con Copilot, Apple con Siri, Amazon con Alexa+, xAI con Grok, y detrás Perplexity, Mistral, DeepSeek, Manus. Todos quieren ser tu asistente.
+
+---
+
+<!-- R04 · el-origen -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R04" -->
+
+<div class="zry-act"><div><img class="zry-pic" src="/images/slides/openclaw-your-assistant-your-machine-your-rules/peter-lobster.webp" width="690" height="388" alt="Peter Steinberger sonríe frente a su escritorio junto a la langosta roja que fue la mascota de Clawdbot"></div><div><p class="zry-date">NOV 2025</p><p class="aod-idea">Pero esto no empezó en una <span class="aod-accent">big tech</span>.</p><p class="aod-sub">Empezó con un desarrollador que quería hablarle a Claude desde WhatsApp. Lo llamó Clawdbot.</p></div></div>
+
+Note: Pero lo curioso es que esta ola no la arrancó ninguna de esas empresas. En noviembre de 2025, Peter Steinberger quería darle órdenes a Claude desde WhatsApp. No había nada que lo hiciera bien, así que lo construyó. Lo llamó Clawdbot, lo subió a GitHub y se fue a dormir.
+
+---
+
+<!-- R05 · openclaw -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R05" -->
+
+<p class="aod-kicker">Clawdbot → Moltbot → OpenClaw</p><div class="zry-stats"><div class="zry-stat"><b>180K</b><span>estrellas en 2 semanas, a finales de enero de 2026</span></div><div class="zry-stat"><b>~60</b><span>días para superar a React en GitHub</span></div><div class="zry-stat"><b>3</b><span>nombres en una semana</span></div></div><p class="aod-sub">Un asistente personal, open source, que corre en <span class="aod-accent">tu máquina</span>.</p>
+
+Note: Dos meses casi en silencio y luego explotó: 180 mil estrellas en dos semanas. En unos 60 días pasó a React, que tardó una década. Y en medio de eso cambió de nombre tres veces: Clawdbot, Moltbot y OpenClaw. La idea que pegó fue simple: un asistente personal, abierto, corriendo en tu propia máquina.
+
+---
+
+<!-- R06 · la-familia -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R06" -->
+
+<p class="aod-kicker">Y después vinieron los demás</p><ul class="zry-logos zry-logos--3"><li class="zry-logos__hot"><img src="/images/slides/how-i-built-zeryn/logos/openclaw.svg" width="96" height="96" alt=""><b>OpenClaw</b><span>el original</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/hermes-agent.svg" width="96" height="96" alt=""><b>Hermes Agent</b><span>Nous Research</span></li><li><i class="zry-logos__mono" aria-hidden="true">N</i><b>NanoClaw</b><span>700 líneas, en contenedores</span></li><li><i class="zry-logos__mono" aria-hidden="true">P</i><b>PicoClaw</b><span>en Go, en hardware de $10</span></li><li><i class="zry-logos__mono" aria-hidden="true">Z</i><b>ZeroClaw</b><span>un binario de Rust</span></li><li><i class="zry-logos__mono" aria-hidden="true">I</i><b>IronClaw</b><span>aislado con WebAssembly</span></li></ul>
+
+Note: Y OpenClaw abrió la puerta. Detrás llegó Hermes Agent, de Nous Research, con memoria y skills que crecen con el uso. Y la comunidad empezó a reescribir la idea para cada necesidad: NanoClaw en contenedores, PicoClaw para hardware de diez dólares, ZeroClaw en Rust, IronClaw con WebAssembly. Cada uno resolviendo un problema distinto.
+
+---
+
+<!-- R07 · tu-asistente -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R07" -->
+
+<p class="aod-idea">Ya no hay que esperar a que una big tech te dé tu asistente.</p><p class="aod-punch"><span class="aod-accent">Te lo puedes construir.</span></p>
+
+Note: Y esa es la parte que me emociona. Por primera vez, un asistente personal no es algo que te venden. Es algo que puedes construir, a tu medida, con tus reglas.
+
+---
+
+<!-- R08 · el-puente -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R08" -->
+
+<div class="zry-act zry-act--rev"><div><p class="aod-idea">Así que yo construí uno. No para mí: <span class="aod-accent">para una comunidad</span>.</p></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/16-waving.webp" width="400" height="400" alt="Zeryn saludando con una cinta de luz ámbar"></div></div>
+
+Note: Así que eso hice. Pero no lo construí para mí. Lo construí para una comunidad entera. Esta es la historia de Zeryn.
+
+---
+
 <!-- Z02 · pereira-tech-talks -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z02" -->

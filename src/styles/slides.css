@@ -2606,6 +2606,81 @@ body.reveal-theme-dark {
 .reveal:has(section.zry) .progress span {
   background: #f8b53e;
 }
+/* Logo wall: monochrome brand marks with a name and a maker underneath.
+ *   <ul class="zry-logos"><li><img ...><b>ChatGPT</b><span>OpenAI</span></li></ul>
+ * --hot marks the tile the story is about. */
+.reveal .zry-logos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55em 0.5em;
+  margin: 0.4em auto 0;
+  padding: 0;
+  width: 100%;
+}
+.reveal .zry-logos--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.reveal .slides section.aod.zry .zry-logos li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+  margin: 0;
+  padding: 0.5em 0.3em 0.45em;
+  border: 1px solid var(--aod-line);
+  border-radius: 0.5em;
+  background: rgba(14, 21, 32, 0.8);
+  line-height: 1.15;
+}
+.reveal .slides section.aod.zry .zry-logos li::before {
+  content: none;
+}
+.reveal .zry-logos img {
+  width: 1.9em;
+  height: 1.9em;
+  margin: 0 0 0.15em;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+.reveal .slides section.aod.zry .zry-logos b {
+  color: var(--aod-ink);
+  font-size: 0.66em;
+  font-weight: 800;
+}
+.reveal .slides section.aod.zry .zry-logos span {
+  color: var(--aod-muted);
+  font-size: 0.56em;
+}
+.reveal .slides section.aod.zry .zry-logos--3 span {
+  font-size: 0.6em;
+  text-align: center;
+}
+.reveal .slides section.aod.zry .zry-logos .zry-logos__hot {
+  border-color: var(--aod-accent);
+  background: rgba(248, 181, 62, 0.12);
+  box-shadow: 0 0 1.2em var(--zry-glow);
+}
+.reveal .slides section.aod.zry .zry-logos .zry-logos__hot b {
+  color: var(--aod-accent);
+}
+.reveal .zry-logos__mono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em;
+  height: 1.9em;
+  margin: 0 0 0.15em;
+  border-radius: 50%;
+  border: 2px solid var(--aod-accent);
+  font-size: 1em;
+  font-weight: 800;
+}
+.reveal .slides section.aod.zry .zry-logos .zry-logos__mono {
+  color: var(--aod-accent);
+  font-size: 0.9em;
+}
 /* ===== end zry ===== */
 
 /* ---------- Dev-only debug button (copy slide reference) ---------- */
