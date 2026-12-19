@@ -14,11 +14,11 @@ relatedPost: how-i-built-zeryn
 
 <!-- Z01 · cover -->
 
-<!-- .slide: class="aod zry" data-background-image="/images/slides/how-i-built-zeryn/hero.webp" data-background-size="cover" data-background-position="center" data-background-color="#04070C" data-aod-id="Z01" -->
+<!-- .slide: class="aod zry" data-background-image="/images/slides/how-i-built-zeryn/cover.webp" data-background-size="cover" data-background-position="center" data-background-color="#04070C" data-aod-id="Z01" -->
 
-<div class="zry-act"><div><p class="aod-kicker">Pereira Tech Talks · 2026</p><p class="aod-punch">How I built <span class="aod-accent">Zeryn</span></p><p class="aod-sub">Hands on a Raspberry Pi, a brain in the cloud. Sergio Florez</p></div><div></div></div>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">How I Built Zeryn, the virtual assistant of Pereira Tech Talks. Sergio Florez, CTO at DailyBot. TutAIna Hackathon, HackCOL, Cartago 2026.</h1>
 
-Note: I open on the cover in silence. This talk is the story of Zeryn, the assistant that lives in our community's WhatsApp: how it was born, what broke and what I learned. Zeryn drew this cover itself.
+Note: I open on the cover in silence. This talk is the story of Zeryn, the assistant that lives in our community's WhatsApp: how it was born, what broke and what I learned. On the cover, Zeryn and me, side by side.
 
 ---
 
