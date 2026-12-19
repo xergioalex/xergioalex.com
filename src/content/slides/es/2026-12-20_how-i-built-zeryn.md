@@ -95,6 +95,16 @@ Note: Miren el tablero. OpenAI con ChatGPT, Google con Gemini, Anthropic con Cla
 
 ---
 
+<!-- R03B · los-agentes -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R03B" -->
+
+<p class="aod-kicker">Los agentes personales que hoy están fuertes</p><ul class="zry-logos zry-logos--3"><li class="zry-logos__hot"><img src="/images/slides/how-i-built-zeryn/logos/grok.svg" width="96" height="96" alt=""><b>Grok Bot</b><span>xAI · aquí vive el cerebro de Zeryn</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/meta.svg" width="96" height="96" alt=""><b>Muse</b><span>Meta · tareas largas en su propia VM</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/chatgpt.svg" width="96" height="96" alt=""><b>Dots</b><span>OpenAI · proactivo, dentro de ChatGPT</span></li><li><i class="zry-logos__mono" aria-hidden="true">I</i><b>Instinct</b><span>startup · llama y escribe por ti</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/gemini.svg" width="96" height="96" alt=""><b>Gemini Spark</b><span>Google · Gmail, Calendar y Drive</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/claude.svg" width="96" height="96" alt=""><b>Claude Duet</b><span>Anthropic · en vista previa</span></li></ul><p class="aod-sub">Ya no responden preguntas. <span class="aod-accent">Trabajan por ti</span>.</p>
+
+Note: Y en los últimos meses la carrera cambió de nivel: ya no son chats, son agentes personales que trabajan por ti. Grok Bot de xAI, Muse de Meta, Dots de OpenAI, Instinct, Gemini Spark de Google y Claude Duet de Anthropic. Y Grok Bot lo resalto por una razón: ahí vive el cerebro de Zeryn. Ya vamos a llegar a eso.
+
+---
+
 <!-- R04 · el-origen -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R04" -->

@@ -95,6 +95,16 @@ Note: Look at the board. OpenAI with ChatGPT, Google with Gemini, Anthropic with
 
 ---
 
+<!-- R03B · the-agents -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R03B" -->
+
+<p class="aod-kicker">The personal agents leading today</p><ul class="zry-logos zry-logos--3"><li class="zry-logos__hot"><img src="/images/slides/how-i-built-zeryn/logos/grok.svg" width="96" height="96" alt=""><b>Grok Bot</b><span>xAI · where Zeryn’s brain lives</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/meta.svg" width="96" height="96" alt=""><b>Muse</b><span>Meta · long tasks in its own VM</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/chatgpt.svg" width="96" height="96" alt=""><b>Dots</b><span>OpenAI · proactive, inside ChatGPT</span></li><li><i class="zry-logos__mono" aria-hidden="true">I</i><b>Instinct</b><span>startup · calls and texts for you</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/gemini.svg" width="96" height="96" alt=""><b>Gemini Spark</b><span>Google · Gmail, Calendar and Drive</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/claude.svg" width="96" height="96" alt=""><b>Claude Duet</b><span>Anthropic · in preview</span></li></ul><p class="aod-sub">They no longer answer questions. <span class="aod-accent">They work for you</span>.</p>
+
+Note: And in the last few months the race moved up a level: these are not chats anymore, they are personal agents that work for you. Grok Bot from xAI, Meta’s Muse, OpenAI’s Dots, Instinct, Google’s Gemini Spark and Anthropic’s Claude Duet. I highlight Grok Bot for a reason: that is where Zeryn’s brain lives. We will get there.
+
+---
+
 <!-- R04 · the-origin -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R04" -->
