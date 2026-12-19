@@ -45,16 +45,6 @@ Note: I want to start by looking ahead. We are days away from 2027 and I have a 
 
 ---
 
-<!-- P02 · my-bets -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02" -->
-
-<div class="zry-act"><div><p class="aod-kicker">My bets for 2027</p><ul class="zry-checks"><li>Everyone with an assistant that knows them</li><li>Assistants that act, not just answer</li><li>Agents that talk to other agents</li><li>Assistants for teams and communities, not just people</li></ul></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/05-curious.webp" width="400" height="400" alt="Zeryn with curious LED eyes, looking ahead"></div></div>
-
-Note: These are my bets. One: everyone will have an assistant that really knows them, with memory. Two: assistants will act, not just answer: send, schedule, buy, operate. Three: we will see agents talking to other agents on our behalf. And four, the one I care about most: assistants that do not belong to one person, but to a team or a whole community.
-
----
-
 <!-- P03 · the-question -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P03" -->
@@ -894,6 +884,16 @@ Note: If you're building one, this is what I'd tell you. Keep the model away fro
 <div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>5 · Design for bad days</b>No quota, no network, an ugly reboot.</div><div class="aod-box aod-box--hot"><b>6 · Data is a liability first</b>If you don't need it, don't store it.</div><div class="aod-box aod-box--hot"><b>7 · Ask for evidence, not claims</b>Prove it.</div><div class="aod-box aod-box--hot"><b>8 · Close the loop with the community</b>Every mistake becomes a guide, a test or code.</div></div>
 
 Note: Design for bad days and fail visibly and kindly. Treat community data as a liability. Ask the agent for evidence, not promises. And close the loop: a community assistant isn't finished on deploy day. Several of these lessons are Zeryn's own advice.
+
+---
+
+<!-- P02 · my-bets -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02" -->
+
+<div class="zry-act"><div><p class="aod-kicker">My bets for 2027</p><ul class="zry-checks"><li>Everyone with an assistant that knows them</li><li>Assistants that act, not just answer</li><li>Agents that talk to other agents</li><li>Assistants for teams and communities, not just people</li></ul></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/05-curious.webp" width="400" height="400" alt="Zeryn with curious LED eyes, looking ahead"></div></div>
+
+Note: And to close, let us look at 2027 again. These are my bets. One: everyone will have an assistant that really knows them, with memory. Two: assistants will act, not just answer: send, schedule, buy, operate. Three: we will see agents talking to other agents on our behalf. And four, the one I care about most: assistants that do not belong to one person, but to a team or a whole community.
 
 ---
 

@@ -45,16 +45,6 @@ Note: Quiero arrancar mirando hacia adelante. Estamos a días de 2027 y tengo un
 
 ---
 
-<!-- P02 · mis-apuestas -->
-
-<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02" -->
-
-<div class="zry-act"><div><p class="aod-kicker">Mis apuestas para 2027</p><ul class="zry-checks"><li>Cada persona con un asistente que la conoce</li><li>Asistentes que actúan, no solo responden</li><li>Agentes que hablan con otros agentes</li><li>Asistentes de equipos y comunidades, no solo personales</li></ul></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/05-curious.webp" width="400" height="400" alt="Zeryn con ojos LED curiosos, mirando hacia adelante"></div></div>
-
-Note: Estas son mis apuestas. Uno: cada persona va a tener un asistente que la conoce de verdad, con memoria. Dos: los asistentes van a actuar, no solo a responder: mandar, agendar, comprar, operar. Tres: vamos a ver agentes hablando con otros agentes en nuestro nombre. Y cuatro, la que más me interesa: asistentes que no son de una persona, sino de un equipo o de una comunidad entera.
-
----
-
 <!-- P03 · la-pregunta -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P03" -->
@@ -894,6 +884,16 @@ Note: Si van a construir uno, esto es lo que les diría. Alejen al modelo de los
 <div class="aod-grid aod-grid--2"><div class="aod-box aod-box--hot"><b>5 · Diseña para los días malos</b>Sin cuota, sin red, tras un reinicio feo.</div><div class="aod-box aod-box--hot"><b>6 · Los datos son responsabilidad primero</b>Lo que no necesitas, no lo guardes.</div><div class="aod-box aod-box--hot"><b>7 · Pide pruebas, no afirmaciones</b>Demuéstralo.</div><div class="aod-box aod-box--hot"><b>8 · Cierra el ciclo con la comunidad</b>Cada error se vuelve guía, prueba o código.</div></div>
 
 Note: Diseñen para los días malos y fallen de forma visible y amable. Traten los datos de la comunidad como una responsabilidad. Pídanle pruebas al agente, no promesas. Y cierren el ciclo: un asistente de comunidad no se termina el día del deploy. Varias de estas lecciones son los consejos del mismo Zeryn.
+
+---
+
+<!-- P02 · mis-apuestas -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02" -->
+
+<div class="zry-act"><div><p class="aod-kicker">Mis apuestas para 2027</p><ul class="zry-checks"><li>Cada persona con un asistente que la conoce</li><li>Asistentes que actúan, no solo responden</li><li>Agentes que hablan con otros agentes</li><li>Asistentes de equipos y comunidades, no solo personales</li></ul></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/05-curious.webp" width="400" height="400" alt="Zeryn con ojos LED curiosos, mirando hacia adelante"></div></div>
+
+Note: Y para cerrar, miremos otra vez a 2027. Estas son mis apuestas. Uno: cada persona va a tener un asistente que la conoce de verdad, con memoria. Dos: los asistentes van a actuar, no solo a responder: mandar, agendar, comprar, operar. Tres: vamos a ver agentes hablando con otros agentes en nuestro nombre. Y cuatro, la que más me interesa: asistentes que no son de una persona, sino de un equipo o de una comunidad entera.
 
 ---
 
