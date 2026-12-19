@@ -2745,6 +2745,9 @@ body.reveal-theme-dark {
 .reveal .slides section.aod.zry img.zry-shot--xl {
   max-height: 15em;
 }
+.reveal .slides section.aod.zry img.zry-shot--full {
+  max-height: 17.5em;
+}
 /* ===== end zry ===== */
 
 /* ---------- Dev-only debug button (copy slide reference) ---------- */

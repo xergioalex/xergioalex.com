@@ -158,7 +158,7 @@ Note: No les voy a contar toda la historia de OpenClaw hoy, porque ya la escrib�
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="O05" -->
 
-<p class="aod-kicker">Cómo funciona OpenClaw</p><img class="zry-shot" src="/images/slides/openclaw-your-assistant-your-machine-your-rules/openclaw-overview-es.png" width="1024" height="576" alt="Diagrama de OpenClaw: canales, herramientas, control local y memoria">
+<p class="aod-kicker">Cómo funciona OpenClaw</p><img class="zry-shot zry-shot--full" src="/images/slides/openclaw-your-assistant-your-machine-your-rules/openclaw-overview-es.png" width="1024" height="576" alt="Diagrama de OpenClaw: canales, herramientas, control local y memoria">
 
 Note: En una imagen, OpenClaw son cuatro cosas: canales para hablarle desde donde ya estás, herramientas para que actúe, control local porque corre en tu máquina y memoria para que te conozca. Guarden este diagrama, porque Zeryn se parece bastante.
 
