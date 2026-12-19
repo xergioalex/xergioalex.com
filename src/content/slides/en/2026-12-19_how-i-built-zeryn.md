@@ -786,6 +786,37 @@ Note: And to close, let us look at 2027 again. These are my bets. One: everyone 
 
 ---
 
+<!-- P02B · robotics -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02B" -->
+
+<div class="zry-act zry-act--rev"><div><p class="aod-kicker">Bet 5 · Robotics</p><p class="aod-punch aod-punch--s">Agents are going to <span class="aod-accent">step out of the screen</span>.</p><p class="aod-sub">The same brain that answers on WhatsApp today, tomorrow with arms, wheels and sensors.</p></div><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/12-determined.webp" width="400" height="400" alt="Zeryn with a determined expression and steady LED eyes"></div></div>
+
+Note: And my biggest bet for 2027 is robotics. Think about it: what I showed you today is a brain in the cloud connected to a body that does things in the world. That is exactly a robot's architecture. Zeryn already has a tiny body: a Raspberry Pi with a fan and a small screen. The next step is for that body to move.
+
+---
+
+<!-- P02C · a-robot-who-controls-it -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02C" -->
+
+<div class="zry-act"><div><img class="zry-face zry-face--l zry-breathe" src="/images/slides/how-i-built-zeryn/expressions/09-worried.webp" width="400" height="400" alt="Worried Zeryn, with drooping LED eyes"></div><div><p class="aod-idea">And the question will be the same: <span class="aod-accent">who controls it?</span></p><p class="aod-sub">With a robot, a mistake isn't a bad sentence anymore. It's something moving around your house.</p></div></div>
+
+Note: And that's where this talk's question gets even more serious. When the assistant has a body, a mistake isn't a bad sentence in a chat anymore: it's something moving around your house. That's why what we learned with Zeryn applies just as much, or more: the model proposes, but the control lives in code you can review.
+
+---
+
+<!-- P02D · more-bets -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02D" -->
+
+<p class="aod-kicker">More bets for 2027</p>
+<div class="aod-grid aod-grid--3"><div class="aod-box"><b>6 · Anyone builds software</b>Complete apps built by agents in minutes, like the ones Zeryn made</div><div class="aod-box aod-box--hot"><b>7 · Agents that pay</b>Step 5 of the ladder: buying and hiring on your behalf</div><div class="aod-box"><b>8 · Assistants that live at home</b>On your own hardware, with your rules, not only in the cloud</div></div>
+
+Note: And three more bets. Six: anyone will be able to build software; you've seen the apps Zeryn made for the community. Seven: agents will start paying, step five of the ladder, and that's where trust and control will matter more than ever. And eight: many assistants will live in our homes, on our own hardware and with our rules, like Zeryn on its Raspberry Pi.
+
+---
+
 <!-- Z72 · close -->
 
 <!-- .slide: class="aod zry" data-background-image="/images/slides/how-i-built-zeryn/community.webp" data-background-size="cover" data-background-position="center" data-background-color="#04070C" data-background-opacity="0.45" data-aod-id="Z72" -->
