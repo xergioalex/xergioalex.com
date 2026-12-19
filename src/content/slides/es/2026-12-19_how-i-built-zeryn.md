@@ -2,7 +2,7 @@
 type: native
 title: 'Cómo construí a Zeryn'
 description: 'La historia de Zeryn, el asistente de IA de Pereira Tech Talks: manos en una Raspberry Pi, cerebro en la nube, una personalidad reescrita y lecciones.'
-pubDate: 2026-12-20
+pubDate: 2026-12-19
 heroImage: '/images/slides/how-i-built-zeryn/cover.webp'
 draft: false
 theme: dark

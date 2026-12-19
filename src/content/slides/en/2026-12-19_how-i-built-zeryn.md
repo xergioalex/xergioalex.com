@@ -2,7 +2,7 @@
 type: native
 title: 'How I Built Zeryn'
 description: 'The story of Zeryn, the Pereira Tech Talks AI assistant: hands on a Raspberry Pi, a brain in the cloud, a personality rewrite and the lessons learned.'
-pubDate: 2026-12-20
+pubDate: 2026-12-19
 heroImage: '/images/slides/how-i-built-zeryn/cover.webp'
 draft: false
 theme: dark

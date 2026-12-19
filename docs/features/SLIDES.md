@@ -480,7 +480,7 @@ purely graphical art ships as images. Deck images live in `public/images/slides/
 
 ### Zeryn theme (`.zry-*`, layered on `.aod-*`)
 
-The deck "How I Built Zeryn" (`src/content/slides/{en,es}/2026-12-20_how-i-built-zeryn.md`) reuses the `.aod-*`
+The deck "How I Built Zeryn" (`src/content/slides/{en,es}/2026-12-19_how-i-built-zeryn.md`) reuses the `.aod-*`
 primitives under its own palette: every slide carries **both** classes,
 `<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z05" -->`. The `section.aod.zry` scope
 re-points the `--aod-*` tokens (black core `#04070C`, amber `#F8B53E` accent, gold `#FFC86B`, cyan `#6FD3F0` as "ok")
