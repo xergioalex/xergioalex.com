@@ -168,10 +168,9 @@ Note: En una imagen, OpenClaw son cuatro cosas: canales para hablarle desde dond
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R06" -->
 
-<p class="aod-kicker">Y después vinieron los demás</p><ul class="zry-logos zry-logos--3"><li class="zry-logos__hot"><img src="/images/slides/how-i-built-zeryn/logos/openclaw.svg" width="96" height="96" alt=""><b>OpenClaw</b><span>el original</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/hermes-agent.svg" width="96" height="96" alt=""><b>Hermes Agent</b><span>Nous Research</span></li><li><i class="zry-logos__mono" aria-hidden="true">N</i><b>NanoClaw</b><span>700 líneas, en contenedores</span></li><li><i class="zry-logos__mono" aria-hidden="true">P</i><b>PicoClaw</b><span>en Go, en hardware de $10</span></li><li><i class="zry-logos__mono" aria-hidden="true">Z</i><b>ZeroClaw</b><span>un binario de Rust</span></li><li><i class="zry-logos__mono" aria-hidden="true">I</i><b>IronClaw</b><span>aislado con WebAssembly</span></li></ul>
+<p class="aod-kicker">Y después vinieron los demás</p><ul class="zry-logos zry-logos--2"><li class="zry-logos__hot"><img src="/images/slides/how-i-built-zeryn/logos/openclaw.svg" width="96" height="96" alt=""><b>OpenClaw</b><span>el original · Peter Steinberger</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/hermes-agent.svg" width="96" height="96" alt=""><b>Hermes Agent</b><span>Nous Research · memoria y skills que crecen con el uso</span></li></ul>
 
-Note: Y OpenClaw abrió la puerta. Detrás llegó Hermes Agent, de Nous Research, con memoria y skills que crecen con el uso. Y la comunidad empezó a reescribir la idea para cada necesidad: NanoClaw en contenedores, PicoClaw para hardware de diez dólares, ZeroClaw en Rust, IronClaw con WebAssembly. Cada uno resolviendo un problema distinto.
-
+Note: Y OpenClaw abrió la puerta. Detrás llegó Hermes Agent, de Nous Research, con memoria y skills que crecen con el uso. Hoy son los dos referentes del asistente personal open source, y a su alrededor la comunidad ha sacado decenas de variantes para cada necesidad.
 ---
 
 <!-- I01 · infraestructura -->

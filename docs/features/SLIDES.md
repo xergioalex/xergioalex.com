@@ -495,7 +495,7 @@ and a second append-only block after `/* ===== end aod ===== */` adds:
 | Scenes | `.zry-chat` + `.zry-bubble` (`--bot`, `--bad`; never real names or numbers), `.zry-spec` (hardware card), `.zry-oled` |
 | Screenshots and links | `.zry-shot` (centered screenshot or chart; `--xl` and `--full` read larger), `.zry-url` (full visible URL under a blog teaser) |
 | Year hero | `.zry-year` (one huge amber year, e.g. `<p class="zry-year">2027</p>`) |
-| Logo wall | `.zry-logos` (6 columns; `--3` for wider tiles with a one-line description). Each `<li>` holds a monochrome `<img>` (or `.zry-logos__mono` for a letter mark), `<b>` name and `<span>` maker; `.zry-logos__hot` highlights one tile. Add `.zry-brands` for real wordmarks: wrap the image(s) in `<span class="zry-brands__art">`, and give wide wordmarks `class="zry-brands__wordmark"` |
+| Logo wall | `.zry-logos` (6 columns; `--2` for two big protagonist tiles, `--3` for wider tiles with a one-line description). Each `<li>` holds a monochrome `<img>` (or `.zry-logos__mono` for a letter mark), `<b>` name and `<span>` maker; `.zry-logos__hot` highlights one tile. Add `.zry-brands` for real wordmarks: wrap the image(s) in `<span class="zry-brands__art">`, and give wide wordmarks `class="zry-brands__wordmark"` |
 
 Slide ids are `Z01…Z99`. Images live in `public/images/slides/how-i-built-zeryn/` (`expressions/NN-<mood>.webp` for
 the 21 faces at 400×400, plus scene illustrations made by Zeryn).

@@ -2748,6 +2748,26 @@ body.reveal-theme-dark {
 .reveal .slides section.aod.zry img.zry-shot--full {
   max-height: 17.5em;
 }
+/* Two big tiles: the protagonists of a slide. */
+.reveal .zry-logos--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8em;
+  width: 85%;
+}
+.reveal .slides section.aod.zry .zry-logos--2 li {
+  padding: 0.9em 0.6em 0.8em;
+}
+.reveal .slides section.aod.zry .zry-logos.zry-logos--2 img {
+  width: 4.2em;
+  height: 4.2em;
+  margin-bottom: 0.3em;
+}
+.reveal .slides section.aod.zry .zry-logos.zry-logos--2 b {
+  font-size: 1.15em;
+}
+.reveal .slides section.aod.zry .zry-logos.zry-logos--2 span {
+  font-size: 0.75em;
+}
 /* ===== end zry ===== */
 
 /* ---------- Dev-only debug button (copy slide reference) ---------- */

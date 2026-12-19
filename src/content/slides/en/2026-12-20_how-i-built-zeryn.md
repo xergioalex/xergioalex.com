@@ -168,10 +168,9 @@ Note: In one picture, OpenClaw is four things: channels to talk to it from where
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="R06" -->
 
-<p class="aod-kicker">And then came the rest</p><ul class="zry-logos zry-logos--3"><li class="zry-logos__hot"><img src="/images/slides/how-i-built-zeryn/logos/openclaw.svg" width="96" height="96" alt=""><b>OpenClaw</b><span>the original</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/hermes-agent.svg" width="96" height="96" alt=""><b>Hermes Agent</b><span>Nous Research</span></li><li><i class="zry-logos__mono" aria-hidden="true">N</i><b>NanoClaw</b><span>700 lines, in containers</span></li><li><i class="zry-logos__mono" aria-hidden="true">P</i><b>PicoClaw</b><span>in Go, on $10 hardware</span></li><li><i class="zry-logos__mono" aria-hidden="true">Z</i><b>ZeroClaw</b><span>a single Rust binary</span></li><li><i class="zry-logos__mono" aria-hidden="true">I</i><b>IronClaw</b><span>sandboxed with WebAssembly</span></li></ul>
+<p class="aod-kicker">And then came the rest</p><ul class="zry-logos zry-logos--2"><li class="zry-logos__hot"><img src="/images/slides/how-i-built-zeryn/logos/openclaw.svg" width="96" height="96" alt=""><b>OpenClaw</b><span>the original · Peter Steinberger</span></li><li><img src="/images/slides/how-i-built-zeryn/logos/hermes-agent.svg" width="96" height="96" alt=""><b>Hermes Agent</b><span>Nous Research · memory and skills that grow as you use it</span></li></ul>
 
-Note: OpenClaw opened the door. Then came Hermes Agent, from Nous Research, with memory and skills that grow as you use it. And the community started rewriting the idea for every need: NanoClaw in containers, PicoClaw for ten-dollar hardware, ZeroClaw in Rust, IronClaw with WebAssembly. Each one solving a different problem.
-
+Note: OpenClaw opened the door. Then came Hermes Agent, from Nous Research, with memory and skills that grow as you use it. Today they are the two references for the open-source personal assistant, and around them the community has shipped dozens of variants for every need.
 ---
 
 <!-- I01 · infrastructure -->
