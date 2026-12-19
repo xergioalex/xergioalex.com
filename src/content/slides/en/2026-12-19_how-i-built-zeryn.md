@@ -796,6 +796,16 @@ Note: And my biggest bet for 2027 is robotics. Think about it: what I showed you
 
 ---
 
+<!-- P02B2 · zeryn-with-a-body -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02B2" -->
+
+<div class="zry-act"><div><img class="aod-art aod-art--xl" src="/images/slides/how-i-built-zeryn/zeryn-robots.webp" width="1200" height="1200" alt="Four robots with Zeryn's face, a black sphere with amber LED eyes: an orb on a desk base, a robot with wheels and arms, a standing humanoid and a four-legged robot"></div><div><p class="aod-kicker">Picture it</p><p class="aod-idea">Zeryn, <span class="aod-accent">with a body</span>.</p><p class="aod-sub">On a desk, on wheels, on two legs or on four.</p></div></div>
+
+Note: Picture it with Zeryn: the same face, the same character, but with a body. An orb on the desk, a robot with wheels and arms, a humanoid, a four-legged one. The brain and the personality can stay the same; what changes is what it can do in the world.
+
+---
+
 <!-- P02C · a-robot-who-controls-it -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02C" -->

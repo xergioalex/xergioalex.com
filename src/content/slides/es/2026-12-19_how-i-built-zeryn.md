@@ -796,6 +796,16 @@ Note: Y mi apuesta más grande para 2027 es la robótica. Piénsenlo: lo que les
 
 ---
 
+<!-- P02B2 · zeryn-con-cuerpo -->
+
+<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02B2" -->
+
+<div class="zry-act"><div><img class="aod-art aod-art--xl" src="/images/slides/how-i-built-zeryn/zeryn-robots.webp" width="1200" height="1200" alt="Cuatro robots con la cara de Zeryn, una esfera negra con ojos LED ámbar: un orbe sobre una base de escritorio, un robot con ruedas y brazos, un humanoide de pie y un robot de cuatro patas"></div><div><p class="aod-kicker">Imagínenlo</p><p class="aod-idea">Zeryn, <span class="aod-accent">con cuerpo</span>.</p><p class="aod-sub">En el escritorio, sobre ruedas, en dos piernas o en cuatro patas.</p></div></div>
+
+Note: Imagínenlo con Zeryn: la misma cara, el mismo carácter, pero con cuerpo. Un orbe en el escritorio, un robot con ruedas y brazos, uno humanoide, uno de cuatro patas. El cerebro y la personalidad pueden ser los mismos; lo que cambia es lo que puede hacer en el mundo.
+
+---
+
 <!-- P02C · un-robot-quien-lo-controla -->
 
 <!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="P02C" -->
