@@ -467,9 +467,9 @@ deck is affected (rules: never edit or delete existing rules; add new ones insid
 |---|---|
 | Scope and tokens | `section.aod` (put on every slide: `<!-- .slide: class="aod" data-background-color="#0f1124" -->`), `--aod-bg/surface/ink/muted/accent(teal)/warn(crimson)/ok` |
 | Type | `.aod-punch` (`--s`, `--xs`, `--l`, `--xl`), `.aod-idea` (`--s`, `--xs`, `--m`), `.aod-kicker`, `.aod-sub`, `.aod-accent`, `.aod-warn`, `.aod-muted`, `.aod-sr` (visually hidden text kept for accessibility and the Markdown twin) |
-| Layout | `.aod-stage`, `.aod-row`, `.aod-col`, `.aod-split`, `.aod-grid` (`--2`, `--3`, `--skills`), `.aod-box` (`--hot`, `--warn`, `--locked`, `--dim`, `--skill`), `.aod-airy` (slide-level class: more space between statement and diagram) |
+| Layout | `.aod-stage`, `.aod-row`, `.aod-col`, `.aod-split`, `.aod-grid` (`--2`, `--3`, `--4`, `--skills`), `.aod-box` (`--hot`, `--warn`, `--locked`, `--dim`, `--skill`), `.aod-airy` (slide-level class: more space between statement and diagram) |
 | Atoms | `.aod-chip`, `.aod-pill`, `.aod-node`, `.aod-arrow`, `.aod-chain`, `.aod-check`, `.aod-terminal`, `.aod-card`, `.aod-doc`, `.aod-tree`, `.aod-timeline`, `.aod-ladder`, `.aod-board`, `.aod-loop` |
-| Images | `.aod-art` (`--s`, `--m`, `--l`, `--xxl`, `--hub`, `--framed`), `.aod-photo`, `.aod-act` (image + text), `.aod-chapter`, `.aod-panels` |
+| Images | `.aod-art` (`--s`, `--m`, `--l`, `--xxl`, `--hub`, `--framed`), `.aod-photo` (`--m`, `--red`, `--center`: centered with the deck's accent border), `.aod-act` (image + text), `.aod-chapter`, `.aod-panels` |
 
 Conventions: first line of each slide is `<!-- ID · slug -->` and the attribute comment carries `data-aod-id="ID"`
 (used by the dev-only slide reference below); one slide per click-through step (never collapse a sequence into
@@ -480,7 +480,7 @@ purely graphical art ships as images. Deck images live in `public/images/slides/
 
 ### Zeryn theme (`.zry-*`, layered on `.aod-*`)
 
-The deck "How I Built Zeryn" (`src/content/slides/{en,es}/2026-12-20_how-i-built-zeryn.md`) reuses the `.aod-*`
+The deck "How I Built Zeryn" (`src/content/slides/{en,es}/2026-12-19_how-i-built-zeryn.md`) reuses the `.aod-*`
 primitives under its own palette: every slide carries **both** classes,
 `<!-- .slide: class="aod zry" data-background-color="#04070C" data-aod-id="Z05" -->`. The `section.aod.zry` scope
 re-points the `--aod-*` tokens (black core `#04070C`, amber `#F8B53E` accent, gold `#FFC86B`, cyan `#6FD3F0` as "ok")
@@ -491,11 +491,12 @@ and a second append-only block after `/* ===== end aod ===== */` adds:
 | Faces | `.zry-face` (`--s`, `--l`, `--xl`; one of the 21 official expressions with an amber glow), `.zry-breathe` (slow pulse, off under reduced motion), `.zry-strip` (`--l`) |
 | Layout | `.zry-act` (`--rev`; art + text), `.zry-pic` (`--wide`), `.zry-credit` |
 | Type | `.zry-date` (mono time stamp), `.zry-quote` + `.zry-by`, `.zry-gold`, `.zry-cyan` |
-| Data | `.zry-stat` (`--xl`, also inside `.zry-stats` rows), `.zry-stats` (`--2`, `--4`), `.zry-layers` / `.zry-layer` (`--cool`), `.zry-checks` (`--x`, `--2`) |
+| Data | `.zry-stat` (`--xl`, also inside `.zry-stats` rows), `.zry-stats` (`--2`, `--4`), `.zry-layers` (`--dates`: wider first column for date labels) / `.zry-layer` (`--cool`), `.zry-checks` (`--x`, `--2`) |
 | Scenes | `.zry-chat` + `.zry-bubble` (`--bot`, `--bad`; never real names or numbers), `.zry-spec` (hardware card), `.zry-oled` |
 | Screenshots and links | `.zry-shot` (centered screenshot or chart; `--xl` and `--full` read larger), `.zry-url` (full visible URL under a blog teaser) |
 | Sensitivity ladder | `.zry-ladder` (`<ol>` of numbered steps in three columns of four; `li.zry-ladder--mid` amber and `li.zry-ladder--hot` coral; add `fragment fade-up` to reveal one at a time) |
 | Picture pair | `.zry-pair` (two `.zry-pic` side by side under a statement) |
+| Contact card | `.zry-contact` (dark panel for a closing slide over a busy background) with `p.zry-contact__name`, `p.zry-contact__big` (site and handle, large), `p.zry-contact__hint`, `p.zry-contact__more` and `a.zry-contact__link` |
 | Year hero | `.zry-year` (one huge amber year, e.g. `<p class="zry-year">2027</p>`) |
 | Logo wall | `.zry-logos` (6 columns; `--2` for two big protagonist tiles, `--3` for wider tiles with a one-line description). Each `<li>` holds a monochrome `<img>` (or `.zry-logos__mono` for a letter mark), `<b>` name and `<span>` maker; `.zry-logos__hot` highlights one tile. Add `.zry-brands` for real wordmarks: wrap the image(s) in `<span class="zry-brands__art">`, and give wide wordmarks `class="zry-brands__wordmark"` |
 

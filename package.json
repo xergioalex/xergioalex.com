@@ -9,7 +9,7 @@
     "url": "https://github.com/xergioalex/xergioalex.com"
   },
   "type": "module",
-  "version": "1.0.101",
+  "version": "1.0.104",
   "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=24.21.0"
