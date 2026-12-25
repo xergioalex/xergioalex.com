@@ -2,8 +2,8 @@
 title: '¿Es posible viajar en el tiempo? Lo que dicen la ciencia y la ficción'
 description: 'El viaje en el tiempo son dos preguntas, no una. Viajar al futuro es ciencia real y medible. Viajar al pasado es donde chocan la física y las paradojas.'
 pubDate: '2026-09-07'
-heroImage: '/images/blog/posts/is-time-travel-possible/hero.webp'
-heroLayout: 'side-by-side'
+heroImage: "/images/blog/posts/is-time-travel-possible/hero-es.webp"
+heroLayout: "side-by-side"
 tags: ['science-fiction', 'physics', 'time-travel']
 keywords: ['es posible viajar en el tiempo', 'viajar al futuro es posible', 'qué es la dilatación del tiempo', 'ciencia del viaje en el tiempo', 'por qué es difícil viajar al pasado', 'viaje en el tiempo ciencia y ficción']
 series: 'playing-with-time'
@@ -36,6 +36,11 @@ Esta es la parte que sorprende a la gente: no necesitas una máquina para viajar
 La [relatividad especial](https://courses.lumenlearning.com/suny-physics/chapter/28-2-simultaneity-and-time-dilation/) dice que entre más rápido te muevas, más lento avanza tu reloj respecto al de alguien quieto. Esto es la **dilatación del tiempo** (time dilation), y no es una metáfora. Si te mueves lo suficientemente rápido (una buena fracción de la velocidad de la luz), cuando vuelvas habrá pasado menos tiempo para ti que para todos los que dejaste atrás. Al 90% de la velocidad de la luz podrías envejecer unos 4.4 años mientras en la Tierra pasan 10. Esa es la famosa **paradoja de los gemelos** (twin paradox), y en realidad no es ninguna paradoja: la simetría se rompe porque el gemelo viajero tiene que acelerar y devolverse, y eso es lo que hace que las dos situaciones sean distintas.
 
 Si todavía te suena a ficción, aquí está la prueba. En 1971, dos físicos volaron [relojes atómicos por todo el mundo en aviones comerciales](https://www.scientificamerican.com/article/time-dilation/) (el experimento de Hafele–Keating) y cuando los aviones aterrizaron, los relojes no coincidían con los de referencia que se quedaron en tierra: 59 nanosegundos atrás en el viaje hacia el este, 273 adelante en el viaje hacia el oeste. Era lo que predijo la relatividad, dentro de los márgenes de error ([predicción frente a medición](https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment)).
+
+<figure>
+<img src="/images/blog/posts/is-time-travel-possible/clock-passenger.webp" alt="Un gran reloj científico viaja en una silla de avión con el cinturón puesto, junto a una persona que mira su reloj de bolsillo." width="1400" height="933" loading="lazy" />
+<figcaption>En 1971 los viajeros del tiempo fueron unos relojes, y volaron en aviones comerciales.</figcaption>
+</figure>
 
 Y no es una curiosidad de laboratorio. Tu [GPS depende de esto](https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System). Los satélites de arriba se mueven rápido y están más lejos del tirón de la Tierra, así que sus relojes se adelantan a los nuestros unos 38 microsegundos al día. Si el sistema no corrigiera la relatividad, tu navegación estaría desviada unos 11 kilómetros en 24 horas. Cada vez que un mapa te ubica, está haciendo relatividad en silencio.
 

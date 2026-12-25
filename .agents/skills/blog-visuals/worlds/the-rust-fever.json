@@ -1,0 +1,23 @@
+{
+  "folder": "public/images/blog/posts/the-rust-fever",
+  "style": "scratchboard engraving on black board: dense fine ivory hatching (#F3E9D8) on near-black (#0F0A05), strong contrast, retro-computing editorial illustration with dry humor. One single glowing color, oxide orange #E8632F, used only for what matters in the story and for one word of the title. Heavy condensed poster lettering cut in the same engraving, integrated with the scene.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "two lines, very large, RUST in ivory and FEVER in glowing orange",
+      "scene": "A night city where each building is an everyday software tool: a filing cabinet, a terminal, a calendar, a printer, a camera. An orange glow jumps from roof to roof like a contagious fever, and each building that it touches is rebuilt sharper, with cranes and scaffolds. On the right, close to us and seen from behind, a person with a cup of coffee on a balcony discovers that the glow already climbs their own railing. The dark sky on the upper left is empty for the title.",
+      "file": "hero"
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "two or three lines, very large, LA FIEBRE in ivory and DE RUST in glowing orange",
+      "scene": "A night city where each building is an everyday software tool: a filing cabinet, a terminal, a calendar, a printer, a camera. An orange glow jumps from roof to roof like a contagious fever, and each building that it touches is rebuilt sharper, with cranes and scaffolds. On the right, close to us and seen from behind, a person with a cup of coffee on a balcony discovers that the glow already climbs their own railing. The dark sky on the upper left is empty for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    }
+  ]
+}

@@ -2,7 +2,8 @@
 title: 'Kotlin Multiplatform from zero: sharing code without giving up native'
 description: 'An introduction to Kotlin Multiplatform: its history, why it keeps gaining ground, and what makes it different from other ways to build Android and iOS apps.'
 pubDate: '2026-09-07'
-heroLayout: 'side-by-side'
+heroImage: "/images/blog/posts/kotlin-multiplatform-from-zero/hero-en.webp"
+heroLayout: "side-by-side"
 tags: ["tech", "mobile", "kotlin", "flutter"]
 keywords: ['Kotlin Multiplatform', 'KMP', 'mobile development', 'Android iOS', 'Compose Multiplatform', 'cross-platform apps']
 series: 'learning-mobile-development'

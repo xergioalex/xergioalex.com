@@ -2,6 +2,8 @@
 title: 'Building Software in an Emergency'
 description: 'Within days there were more than twenty citizen aid tools. Why there were so many, what I learned building one of them, and what still keeps me up.'
 pubDate: '2026-09-07'
+heroImage: "/images/blog/posts/building-software-in-an-emergency/hero-en.webp"
+heroLayout: "side-by-side"
 tags: ['tech', 'civic-tech', 'colombia', 'ai-agents', 'mcp', 'web-development']
 keywords: ['Colombia earthquake aid apps', 'civic tech emergency response', 'why so many emergency apps', 'building software in a disaster', 'public API without authentication', 'idempotency source externalId', 'MCP server for emergencies', 'missing persons data privacy', 'data freshness timestamps API', 'Cabuya interoperability protocol']
 series: 'colombia-earthquake-2026'

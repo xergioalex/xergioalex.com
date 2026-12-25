@@ -2,8 +2,8 @@
 title: 'Las paradojas del viaje en el tiempo: abuelos, bootstraps y bucles'
 description: 'Si pudieras alcanzar el pasado, la lógica empezaría a romperse. La paradoja del abuelo, el bucle del bootstrap y la física propuesta para resolverlas.'
 pubDate: '2026-09-07'
-heroImage: '/images/blog/posts/the-paradoxes-of-time-travel/hero.webp'
-heroLayout: 'banner'
+heroImage: "/images/blog/posts/the-paradoxes-of-time-travel/hero-es.webp"
+heroLayout: "side-by-side"
 tags: ['science-fiction', 'physics', 'time-travel']
 keywords: ['paradojas del viaje en el tiempo', 'paradoja del abuelo', 'paradoja del bootstrap', 'principio de autoconsistencia de Novikov', 'se puede cambiar el pasado', 'paradoja de la predestinación']
 series: 'playing-with-time'
@@ -34,6 +34,11 @@ La paradoja del abuelo trata de destruir el pasado. La **paradoja del bootstrap*
 Mira cómo funciona. Eres un amante de la música. Viajas atrás a conocer a un Beethoven joven y en apuros y, para inspirarlo, le entregas la partitura de su propia Novena Sinfonía — que trajiste del futuro, donde es famosa. Él la copia y la publica. Siglos después, tú compras esa partitura, te la aprendes de memoria y la llevas de vuelta para dársela.
 
 Entonces, ¿quién *escribió* la Novena Sinfonía? Beethoven la copió de ti. Tú la copiaste de él. La música existe, es real, la puedes tararear — pero en ningún momento alguien la *compuso* de verdad. La información no tiene fuente. Solo gira, sin haber sido creada, para siempre. ([Bucle causal — Wikipedia](https://en.wikipedia.org/wiki/Causal_loop))
+
+<figure>
+<img src="/images/blog/posts/the-paradoxes-of-time-travel/the-score.webp" alt="Un viajero y un compositor al piano se entregan la misma partitura, que gira entre los dos en un anillo de luz sin fin." width="1400" height="933" loading="lazy" />
+<figcaption>La partitura da vueltas para siempre. Falta quien la escribió.</figcaption>
+</figure>
 
 A diferencia de la paradoja del abuelo, aquí nada es lógicamente contradictorio — el bucle es perfectamente autoconsistente. Solo que es profundamente raro. Algo salió de la nada. (Si viste *Interstellar* o leíste suficiente Heinlein, ya conoces esta.)
 

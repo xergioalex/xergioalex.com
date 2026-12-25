@@ -1,0 +1,41 @@
+{
+  "folder": "public/images/blog/posts/is-time-travel-possible",
+  "style": "vintage science-fiction paperback cover of the sixties, painted gouache with visible brush and paper grain, deep midnight blue (#101B3B) and teal, warm brass (#D9A441) as the only bright color, elegant geometric shapes, big quiet spaces, a sense of wonder. The same small traveler in a long coat, seen from behind, appears in each cover. Tall elegant art-deco lettering painted on the cover.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "IS TIME TRAVEL POSSIBLE? in brass, large",
+      "scene": "The small traveler stands at a railway station in the middle of a night desert, where one single track divides in two: to the right, a shining brass track goes straight to a bright sunrise; to the left, the track climbs, bends back over itself and makes an impossible knot in the sky. The upper center is quiet for the title.",
+      "ref": [
+        "tmp/visuals/playing-with-time/hero-en.png"
+      ]
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "¿ES POSIBLE VIAJAR EN EL TIEMPO? in brass, large, with the opening question mark and the accents",
+      "scene": "The small traveler stands at a railway station in the middle of a night desert, where one single track divides in two: to the right, a shining brass track goes straight to a bright sunrise; to the left, the track climbs, bends back over itself and makes an impossible knot in the sky. The upper center is quiet for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    },
+    {
+      "id": "clock-passenger",
+      "aspect": "3:2",
+      "scene": "Inside the cabin of an airliner of 1971, warm and quiet at night. In a window seat, with its seat belt fastened, travels a big laboratory atomic clock like a very serious passenger, with a cup of coffee on its little table. The small traveler in the long coat sits beside it and looks at a pocket watch. Dials without numbers. Through the window, the curve of the Earth and stars.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "A large scientific clock travels in an airplane seat with its belt on, next to a person who looks at a pocket watch.",
+        "es": "Un gran reloj científico viaja en una silla de avión con el cinturón puesto, junto a una persona que mira su reloj de bolsillo."
+      },
+      "caption": {
+        "en": "In 1971 the time travelers were clocks, and they flew on normal airliners.",
+        "es": "En 1971 los viajeros del tiempo fueron unos relojes, y volaron en aviones comerciales."
+      }
+    }
+  ]
+}

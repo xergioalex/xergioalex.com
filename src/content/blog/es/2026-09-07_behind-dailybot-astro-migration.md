@@ -2,7 +2,8 @@
 title: "Detrás de la migración de dailybot.com a Astro: la vista del ingeniero"
 description: "Lideré la migración de dailybot.com de un CMS visual a Astro. La historia del equipo está en el blog de DailyBot. Acá va la ingeniería de abajo."
 pubDate: "2026-09-07"
-heroLayout: "none"
+heroImage: "/images/blog/posts/behind-dailybot-astro-migration/hero-es.webp"
+heroLayout: "side-by-side"
 tags: ["portfolio", "tech", "web-development", "dailybot", "astro"]
 keywords:
   - "migración dailybot a astro ingeniero"

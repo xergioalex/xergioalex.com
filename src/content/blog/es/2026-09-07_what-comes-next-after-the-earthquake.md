@@ -2,6 +2,8 @@
 title: 'Lo que sigue'
 description: 'La fase de rescate dura semanas y la reconstrucción dura años. Cómo ayudar hoy, cómo no caer en estafas, y qué sobrevive cuando se apagan las cámaras.'
 pubDate: '2026-09-07'
+heroImage: "/images/blog/posts/what-comes-next-after-the-earthquake/hero-es.webp"
+heroLayout: "side-by-side"
 tags: ['tech', 'personal', 'civic-tech', 'colombia']
 keywords: ['cómo ayudar a los damnificados del terremoto', 'evitar estafas con donaciones Colombia', 'cuánto cuesta la reconstrucción tras el terremoto', 'cómo aportar a proyectos de tecnología cívica', 'recuperación a largo plazo desastres', 'datos abiertos después de una emergencia', 'plan de reconstrucción Pereira']
 series: 'colombia-earthquake-2026'

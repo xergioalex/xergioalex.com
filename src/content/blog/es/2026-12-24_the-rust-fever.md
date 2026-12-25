@@ -2,7 +2,7 @@
 title: "La fiebre de Rust"
 description: "Este sitio no tiene una sola línea de Rust y no se construye sin él. Por qué medio mundo reescribe todo en Rust, qué problema resuelve y cuándo no vale la pena."
 pubDate: "2026-12-24"
-heroImage: "/images/blog/posts/the-rust-fever/hero.webp"
+heroImage: "/images/blog/posts/the-rust-fever/hero-es.webp"
 heroLayout: "side-by-side"
 tags: ["tech", "web-development"]
 keywords: ["por qué Rust es tan popular", "qué es ownership en Rust explicado fácil", "para qué sirve Rust", "cuándo no usar Rust", "reescribir en Rust vale la pena", "Rust y seguridad de memoria", "herramientas web escritas en Rust", "Rust y agentes de IA"]
@@ -17,7 +17,7 @@ Un día [prendí un flag en Astro](/es/blog/migrating-to-astro-6/) y mi servidor
 
 Así se contagia la fiebre de Rust: cuando te das cuenta, ya la tienes.
 
-Con PreTeXt aprendí que hay cosas que solo entiendo cuando las toco, así que esta vez hice lo mismo: un [laboratorio con sesenta demos](https://rust.xergioalex.com/) para ver de cerca qué tiene este lenguaje, y también dónde se le cae la máscara. Los demos corren en tu navegador, y varios de los enlaces de este post te llevan a uno. Rómpelos con confianza.
+Con PreTeXt aprendí que hay cosas que solo entiendo cuando las toco, así que esta vez hice lo mismo: un [laboratorio con sesenta demos](https://rust.xergioalex.com/) para ver de cerca qué tiene este lenguaje, y también dónde se le cae la máscara. Los demos corren en tu navegador, y varios de los enlaces de este post te llevan a uno. Rómpelos con confianza. Y si prefieres empezar por los fuegos artificiales, hay [seis escenas](https://rust.xergioalex.com/#scenes) que llenan toda la pantalla.
 
 ---
 
@@ -124,7 +124,7 @@ En el [laboratorio de préstamos](https://rust.xergioalex.com/demos/borrow-playg
 
 ### La misma regla, dos hilos
 
-Aquí está la parte que me parece más elegante. Pon a cuatro hilos a contar visitas en C, un millón cada uno. Deberían salir cuatro millones. En nuestras corridas salieron [entre 1,16 y 1,67 millones](https://rust.xergioalex.com/demos/data-race/).
+Aquí está la parte que me parece más elegante. Pon a cuatro hilos a contar visitas en C, un millón cada uno. Deberían salir cuatro millones. En nuestras corridas salieron [entre 1,16 y 1,67 millones](https://rust.xergioalex.com/demos/data-race/). Si quieres ver cómo se daña en vivo, [veinte mil obreros](https://rust.xergioalex.com/scenes/hands/) tratan de armar una palabra entre todos.
 
 ¿A dónde se fueron las demás? Dos hilos leen "10" en el tablero al mismo tiempo, cada uno suma uno y los dos escriben "11". Dos visitas, una cuenta. Es un error cruel porque con poco tráfico el resultado suele estar bien, y falla en producción, un viernes.
 
@@ -261,7 +261,7 @@ Sigamos construyendo.
 
 ## Recursos
 
-- [Rust Lab](https://rust.xergioalex.com/): los sesenta demos, y [el código](https://github.com/xergioalex/rust-lab)
+- [Rust Lab](https://rust.xergioalex.com/): las seis escenas, los sesenta demos, y [el código](https://github.com/xergioalex/rust-lab)
 - [The Rust Programming Language](https://doc.rust-lang.org/book/): el libro oficial, gratis
 - [Rustlings](https://rustlings.rust-lang.org/): ejercicios pequeños para pelear con el compilador en buenos términos
 - [Rust in Android: move fast and fix things](https://blog.google/security/rust-in-android-move-fast-fix-things/): los números de Google, contados por Google

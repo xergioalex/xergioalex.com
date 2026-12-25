@@ -1,0 +1,25 @@
+{
+  "folder": "public/images/blog/posts/building-software-in-an-emergency",
+  "style": "warm editorial illustration on sepia paper (#F0C469 sky, dark umber #3A1A0C ink), detailed and realistic Andean Colombian city at golden light, thin concentric seismograph lines printed over the sky, sober and hopeful, never catastrophic. Bold dark umber sans-serif headline.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "Building Software in an Emergency, in two or three lines",
+      "scene": "Dawn after a night without power in a green Andean city. In a neighborhood community hall with its doors open, a group of neighbors and developers works around one long table with laptops, paper lists, a generator, phones that charge together and a big hand-drawn map on the wall. Outside, people carry boxes. Faces are small and generic. The sky on the upper left is quiet for the headline.",
+      "ref": [
+        "public/images/blog/posts/pereira-colombia-earthquake-2026/hero-en.webp"
+      ]
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "Construir software en una emergencia, in two or three lines",
+      "scene": "Dawn after a night without power in a green Andean city. In a neighborhood community hall with its doors open, a group of neighbors and developers works around one long table with laptops, paper lists, a generator, phones that charge together and a big hand-drawn map on the wall. Outside, people carry boxes. Faces are small and generic. The sky on the upper left is quiet for the headline.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    }
+  ]
+}

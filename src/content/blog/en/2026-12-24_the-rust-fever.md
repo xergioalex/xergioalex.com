@@ -17,7 +17,7 @@ One day I [flipped a flag in Astro](/blog/migrating-to-astro-6/) and my dev serv
 
 That's how you catch the Rust fever: by the time you notice, you already have it.
 
-PreTeXt taught me that some things only click once I can poke at them, so I did the same here: a [lab with sixty demos](https://rust.xergioalex.com/) to see up close what this language has, and where the mask slips. The demos run in your browser, and several links in this post lead to one. Break them. That's what they're for.
+PreTeXt taught me that some things only click once I can poke at them, so I did the same here: a [lab with sixty demos](https://rust.xergioalex.com/) to see up close what this language has, and where the mask slips. The demos run in your browser, and several links in this post lead to one. Break them. That's what they're for. And if you'd rather start with the fireworks, there are [six scenes](https://rust.xergioalex.com/#scenes) that fill the whole screen.
 
 ---
 
@@ -124,7 +124,7 @@ In the [borrow playground](https://rust.xergioalex.com/demos/borrow-playground/)
 
 ### Same rule, two threads
 
-This is the part I find most elegant. Take C, and have four threads count visits, a million each. You should get four million. In our runs we got [between 1.16 and 1.67 million](https://rust.xergioalex.com/demos/data-race/).
+This is the part I find most elegant. Take C, and have four threads count visits, a million each. You should get four million. In our runs we got [between 1.16 and 1.67 million](https://rust.xergioalex.com/demos/data-race/). If you want to watch it go wrong, [twenty thousand workers](https://rust.xergioalex.com/scenes/hands/) try to build one word together.
 
 Where did the rest go? Two threads read "10" off the board at the same moment, each adds one, and both write "11". Two visits, one count. It's a cruel bug, because with light traffic the number is often right, and then it fails in production, on a Friday.
 
@@ -261,7 +261,7 @@ Let's keep building.
 
 ## Resources
 
-- [Rust Lab](https://rust.xergioalex.com/): the sixty demos, and [the code](https://github.com/xergioalex/rust-lab)
+- [Rust Lab](https://rust.xergioalex.com/): the six scenes, the sixty demos, and [the code](https://github.com/xergioalex/rust-lab)
 - [The Rust Programming Language](https://doc.rust-lang.org/book/): the official book, free
 - [Rustlings](https://rustlings.rust-lang.org/): small exercises for fighting the compiler on good terms
 - [Rust in Android: move fast and fix things](https://blog.google/security/rust-in-android-move-fast-fix-things/): Google's numbers, told by Google

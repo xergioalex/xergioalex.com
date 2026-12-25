@@ -71,6 +71,7 @@ When a command is invoked (via `/`, `#`, or by name), the agent MUST:
 | `/add-blog-post` | `.agents/skills/add-blog-post/SKILL.md` | Create blog posts — topic mode (writes content) or content mode (scaffolding) |
 | `/add-slide-deck` | `.agents/skills/add-slide-deck/SKILL.md` | Create slide decks — internal Reveal.js, external-embed, or external-link |
 | `/promote-post` | `.agents/skills/promote-post/SKILL.md` | Generate social media content for blog posts across multiple platforms |
+| `/blog-visuals` | `.agents/skills/blog-visuals/SKILL.md` | Design and generate the hero (EN and ES), illustrations and diagrams of a post or a lab |
 | `/optimize-image` | `.agents/skills/optimize-image/SKILL.md` | Convert and optimize images to WebP for blog posts |
 | `/audit-post` | `.agents/skills/audit-post/SKILL.md` | Pre-publication audit for blog posts (SEO, AEO, accessibility, images, content quality, i18n) |
 | `/audit-series` | `.agents/skills/audit-series/SKILL.md` | Pre-publication audit for blog series (definition, ordering, cross-post consistency, navigation) |

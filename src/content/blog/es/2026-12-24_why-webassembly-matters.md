@@ -2,7 +2,7 @@
 title: "WebAssembly: el invitado silencioso de tu navegador"
 description: "Qué es WebAssembly, por qué está en Figma, en Photoshop y en los colores del código de este blog, y cuándo JavaScript le gana. Con un programa de 41 bytes."
 pubDate: "2026-12-24"
-heroImage: "/images/blog/posts/why-webassembly-matters/hero.webp"
+heroImage: "/images/blog/posts/why-webassembly-matters/hero-es.webp"
 heroLayout: "side-by-side"
 tags: ["tech", "web-development", "javascript"]
 keywords: ["qué es WebAssembly", "para qué sirve WebAssembly", "WebAssembly vs JavaScript rendimiento", "cómo funciona WebAssembly explicado fácil", "cuándo usar WebAssembly", "WebAssembly fuera del navegador WASI", "ejemplos de WebAssembly en producción"]

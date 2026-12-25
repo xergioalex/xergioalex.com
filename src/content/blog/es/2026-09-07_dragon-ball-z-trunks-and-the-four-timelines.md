@@ -2,8 +2,8 @@
 title: 'Dragon Ball Z: Trunks y las cuatro líneas temporales'
 description: 'Trunks viaja al pasado para salvar a sus amigos y crea sin querer cuatro líneas temporales. El final perfecto y enredado para una serie sobre el tiempo.'
 pubDate: '2026-09-07'
-heroImage: '/images/blog/posts/dragon-ball-z-trunks-and-the-four-timelines/hero.webp'
-heroLayout: 'banner'
+heroImage: "/images/blog/posts/dragon-ball-z-trunks-and-the-four-timelines/hero-es.webp"
+heroLayout: "side-by-side"
 tags: ['science-fiction', 'time-travel', 'personal']
 keywords: ['líneas temporales de Dragon Ball Z explicadas', 'línea temporal de Trunks del futuro', 'cuatro líneas temporales Dragon Ball Z', 'Trunks viaje en el tiempo Cell', 'líneas temporales que se bifurcan Dragon Ball', 'cuántas líneas temporales hay en DBZ']
 series: 'playing-with-time'
@@ -46,6 +46,11 @@ La versión corta: contando cada viaje a través del tiempo, *Dragon Ball Z* cor
 **Línea temporal 3 — la serie principal.** Aquí terminan los dos viajeros, y Cell llega primero: un año antes que Trunks, en forma de huevo dentro de la máquina robada. Luego llega Trunks con su medicina y su advertencia, y tenemos la línea temporal que de hecho vemos a lo largo de las sagas de los Androides y de Cell. Aquí los Guerreros Z tienen años para prepararse, Goku sale adelante del virus y al final Gohan destruye a Cell. Esta es la línea temporal "buena" — en la que transcurre todo el show — y solo existe porque alguien estiró la mano desde un futuro roto.
 
 **Línea temporal 4 — la que nadie muestra.** Aquí está el detalle que lleva el conteo a cuatro, y es hermoso. ¿Te acuerdas del Trunks de la línea temporal 1? Sus viajes al pasado no aterrizaron en la línea temporal que vemos. Aterrizaron en una cuarta historia que nunca vemos, donde los Guerreros Z de ese pasado sí lograron vencer a los androides. Ahí no hay Juegos de Cell ni máquina del tiempo robada. Solo sabemos que existe porque el Trunks de la línea temporal 1 volvió a casa con la manera de apagar a sus androides.
+
+<figure>
+<img src="/images/blog/posts/dragon-ball-z-trunks-and-the-four-timelines/timelines-es.webp" alt="Diagrama de cuatro líneas temporales. Desde la línea 1, Trunks llega a la línea 4 y Cell llega a la línea 3. Desde la línea 2, otro Trunks llega a la línea 3, un año después de Cell." width="1600" height="900" loading="lazy" />
+<figcaption>El mismo héroe, dos viajes distintos. La serie principal solo recibe uno.</figcaption>
+</figure>
 
 Cuatro historias, todas brotando de un solo acto de misericordia. Un joven intentó salvar a sus amigos, y la línea temporal se siguió partiendo bajo sus pies.
 

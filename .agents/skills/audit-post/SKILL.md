@@ -28,7 +28,7 @@ This is a **read-only** skill. It inspects files and reports findings. It does n
 
 - Does NOT fix issues (use `/quick-fix`, `/fix-lint`, `/translate-sync`, or manual edits)
 - Does NOT create or modify blog posts (use `/add-blog-post`)
-- Does NOT optimize images (use `/optimize-image`)
+- Does NOT optimize images (use `/optimize-image`) or generate them (use `/blog-visuals`)
 - Does NOT modify translations (use `/translate-sync`)
 - Does NOT create new tags or series
 
@@ -177,6 +177,8 @@ grep -n '<iframe' src/content/blog/en/*_${SLUG}.md
 |-------|------|----------|
 | File exists | If `heroImage` is set, the file exists at `public${heroImage}` | FAIL if missing |
 | ES variant | If hero contains text, check for `hero-es.webp` variant | INFO (manual check needed) |
+| Real art | Open the hero: it is not a placeholder, its words are spelled correctly, and it tells the idea of this post | FAIL if placeholder or misspelled |
+| Internal images | A post of more than 1,500 words has at least one image or diagram | WARN if none — offer `/blog-visuals` |
 
 ### Step 5: Accessibility
 

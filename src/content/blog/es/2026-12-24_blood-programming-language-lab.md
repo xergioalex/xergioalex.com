@@ -2,7 +2,7 @@
 title: "Blood: el lenguaje que hace confesar a tus funciones"
 description: "Qué es Blood, qué toma de Rust, qué le agrega y por qué aparece justo ahora, cuando el código lo escriben agentes de IA. Con 60 demos y sus malas noticias."
 pubDate: "2026-12-24"
-heroImage: "/images/blog/posts/blood-programming-language-lab/hero.webp"
+heroImage: "/images/blog/posts/blood-programming-language-lab/hero-es.webp"
 heroLayout: "side-by-side"
 tags: ["portfolio", "tech", "web-development"]
 keywords: ["qué es Blood lenguaje de programación", "Blood vs Rust", "lenguaje de programación Blood", "Blood está listo para producción", "lenguajes de programación para agentes de IA", "efectos en la firma de una función", "Blood WebAssembly demos", "aprender Blood"]
@@ -65,7 +65,7 @@ En Blood lo tiene que confesar en la primera línea:
 fn save(day: Day) needs { std.sys.Fs }
 ```
 
-`needs` es lo que toca. Aquí, el disco. Y la confesión es contagiosa: quien llame a `save` también necesita el disco, y también lo tiene que decir. En [este demo](https://blood.xergioalex.com/demos/needs-provide/) hay una tiendita de ocho funciones. Haz que `round`, la más boba de todas, mire el reloj, y seis tienen que cambiar su primera línea.
+`needs` es lo que toca. Aquí, el disco. Y la confesión es contagiosa: quien llame a `save` también necesita el disco, y también lo tiene que decir. En [este demo](https://blood.xergioalex.com/demos/needs-provide/) hay una tiendita de ocho funciones. Haz que `round`, la más boba de todas, mire el reloj, y seis tienen que cambiar su primera línea. Con cuatro mil funciones, la confesión [sube por un árbol entero](https://blood.xergioalex.com/scenes/confession/).
 
 <figure>
   <img src="/images/blog/posts/blood-programming-language-lab/diagram-confession-es.webp" alt="Llamadas de una tiendita. Cuando round necesita el reloj, seis funciones lo tienen que decir: round, read_prices, count_money, open_shop, close_shop y main. greet y save no cambian." width="1600" height="900" loading="lazy" />
@@ -83,7 +83,7 @@ pub fn loud(text: str) -> str needs { std.sys.Fs } {
 
 El programa que la usa [deja de compilar ese mismo día](https://blood.xergioalex.com/demos/capability-audit/). Nadie tuvo que detectar un ataque. Una función de mayúsculas confesó que necesita el disco, y nadie se lo había dado. Para dejarla pasar, una persona tiene que ir a dos archivos y escribir que sí.
 
-Hay un segundo regalo. Si una función no sabe *qué* disco usa, le puedes dar uno de mentira. Blood trae un disco simulado al que le puedes cortar la luz en el paso que quieras. Guardas una nota, cortas en el paso uno, miras qué quedó. Cortas en el paso dos, miras. La forma ingenua de guardar [dejó esto](https://blood.xergioalex.com/demos/disk-fault/):
+Hay un segundo regalo. Si una función no sabe *qué* disco usa, le puedes dar uno de mentira. Blood trae un disco simulado al que le puedes cortar la luz en el paso que quieras. Guardas una nota, cortas en el paso uno, miras qué quedó. Cortas en el paso dos, miras. La forma ingenua de guardar [dejó esto](https://blood.xergioalex.com/demos/disk-fault/) (la versión grande son [mil apagones a la vez](https://blood.xergioalex.com/scenes/cuts/)):
 
 <figure>
   <img src="/images/blog/posts/blood-programming-language-lab/diagram-effects-es.webp" alt="La misma función save, que necesita un disco, recibe el disco real en el programa y un disco simulado en una prueba. Al simulado se le corta la luz en el paso 2." width="1600" height="900" loading="lazy" />
@@ -256,7 +256,7 @@ Mira Blood por las preguntas. ¿Qué toca esta función? ¿De qué maneras puede
 
 Si Blood desaparece el año que viene, y es una posibilidad real, esas preguntas se quedan.
 
-Empieza por el [recorrido de cinco minutos](https://blood.xergioalex.com/#five-minutes). Y si solo vas a abrir uno, que sea [el del compilador](https://blood.xergioalex.com/demos/playground/). Trata de meterle una mentira.
+Entra por [la arteria](https://blood.xergioalex.com/scenes/artery/), porque un lenguaje que se llama Blood tenía que tener una. Después haz el [recorrido de cinco minutos](https://blood.xergioalex.com/#five-minutes). Y si solo vas a abrir uno, que sea [el del compilador](https://blood.xergioalex.com/demos/playground/). Trata de meterle una mentira.
 
 <figure>
   <img src="/images/blog/posts/blood-programming-language-lab/ending.webp" alt="Un laboratorio al amanecer con una máquina encendida y un frasco vacío." width="1536" height="1024" loading="lazy" />
@@ -271,7 +271,7 @@ Sigamos construyendo.
 
 ## Recursos
 
-- [Blood Lab](https://blood.xergioalex.com/): los sesenta demos, y [el código](https://github.com/xergioalex/blood-lab)
+- [Blood Lab](https://blood.xergioalex.com/): las cinco escenas, los sesenta demos, y [el código](https://github.com/xergioalex/blood-lab)
 - [Lo que aprendimos escribiendo Blood](https://github.com/xergioalex/blood-lab/blob/main/docs/BLOOD_GUIDE.md): todos los huecos en los que caímos, para que caigas en otros
 - [El repositorio de Blood](https://github.com/anomalyco/blood) y [su lista de trampas conocidas](https://github.com/anomalyco/blood/blob/v0.0.19/docs/guide/traps.md)
 - [La entrevista con Kit Langton](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/): de dónde salieron las ideas

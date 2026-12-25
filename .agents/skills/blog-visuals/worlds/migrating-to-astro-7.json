@@ -1,0 +1,15 @@
+{
+  "folder": "public/images/blog/posts/migrating-to-astro-7",
+  "style": "soft cinematic space illustration: violet and indigo sky (#5B4BC4 to #1B1440), luminous clouds, a big moon, clean glossy shapes, and one accent, hot iron orange #FF7A33.",
+  "images": [
+    {
+      "id": "hero",
+      "aspect": "16:9",
+      "title": "only one giant number, 7",
+      "scene": "Above a sea of violet clouds floats a gigantic number seven made of polished white ceramic. From below, an orange-hot forge press shaped like a friendly machine swallows a long ribbon of handwritten paper and gives it back as neat glowing tiles that climb and build the number. A small rocket flies around it. The number is in the center right and the left is quiet.",
+      "ref": [
+        "public/images/blog/posts/migrating-to-astro-6/hero.webp"
+      ]
+    }
+  ]
+}

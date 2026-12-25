@@ -381,6 +381,8 @@ Dev-only portal at `/internal/`. Uses `InternalLayout` or `ShowcaseLayout` (neve
 
 **Images:** Stored in `public/images/blog/posts/{slug}/`. Hero: `hero.{ext}`. Use `pnpm run images:optimize` for staged images.
 
+**Generated images:** Use `/blog-visuals` for heroes, illustrations and diagrams. Each theme has its own visual world, kept in `.agents/skills/blog-visuals/worlds/{slug}.json`; never generate photos of real people or events.
+
 **New post workflow:** Use `/add-blog-post` skill (mandatory). Do not create blog post files manually.
 
 ## Slides Conventions
@@ -469,7 +471,7 @@ Update docs after: adding components/pages, changing schemas, updating config, a
 
 ## Skills & Agents
 
-- **Skills** — Reusable procedures via slash commands: `quick-fix`, `doc-edit`, `pr-review-lite`, `fix-lint`, `write-tests`, `type-fix`, `refactor-safe`, `security-check`, `git-commit-push`, `translate-sync`, `add-blog-post`, `add-slide-deck`, `promote-post`, `optimize-image`
+- **Skills** — Reusable procedures via slash commands: `quick-fix`, `doc-edit`, `pr-review-lite`, `fix-lint`, `write-tests`, `type-fix`, `refactor-safe`, `security-check`, `git-commit-push`, `translate-sync`, `add-blog-post`, `add-slide-deck`, `promote-post`, `blog-visuals`, `optimize-image`
 - **Agents** — Specialized workers: `reviewer`, `executor`, `architect`, `security-auditor`, `i18n-guardian`, `content-writer`
 - **Critical policy:** New blog posts MUST use `/add-blog-post` skill; new slide decks MUST use `/add-slide-deck` skill
 - **Management:** `/skill-list`, `/agent-list`, `/skill-create`, `/agent-create`

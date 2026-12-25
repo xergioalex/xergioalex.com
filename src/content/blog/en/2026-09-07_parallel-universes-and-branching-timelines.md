@@ -2,8 +2,8 @@
 title: 'Parallel Universes: The Branching-Timeline Escape Hatch'
 description: 'Faced with the paradoxes, fiction reaches for one fix: the timeline splits. Elegant, with real physics behind it — and it costs more than it looks.'
 pubDate: '2026-09-07'
-heroImage: '/images/blog/posts/parallel-universes-and-branching-timelines/hero.webp'
-heroLayout: 'banner'
+heroImage: "/images/blog/posts/parallel-universes-and-branching-timelines/hero-en.webp"
+heroLayout: "side-by-side"
 tags: ['science-fiction', 'physics', 'time-travel']
 keywords: ['parallel universes time travel', 'branching timelines explained', 'many-worlds interpretation', 'Avengers Endgame time travel rules', 'alternate timeline fiction', 'does changing the past create a new timeline']
 series: 'playing-with-time'
@@ -55,6 +55,11 @@ But here's where the spine of this whole series shows itself. Branching doesn't 
 - **It quietly breaks the dramatic stakes.** If every choice just forks a new world where it went the other way, then nothing is ever truly lost or won — it's all happening somewhere. Writers have to work hard to keep tension alive against a backdrop where every outcome is technically real.
 
 That's the trade. Branching buys you logical consistency and pays for it in emotional weight and runaway complexity. Mess with time, and time hits back — not with a paradox this time, but with a fan of timelines you now have to account for, and a home you can never actually go back and save.
+
+<figure>
+<img src="/images/blog/posts/parallel-universes-and-branching-timelines/two-homes.webp" alt="A traveler crosses a bridge from a town full of light back to the same town in ruins." width="1400" height="933" loading="lazy" />
+<figcaption>The rescued world is the one next door. Home is still where it was.</figcaption>
+</figure>
 
 ---
 

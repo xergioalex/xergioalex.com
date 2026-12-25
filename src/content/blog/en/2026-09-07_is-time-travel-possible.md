@@ -2,8 +2,8 @@
 title: 'Is Time Travel Possible? What Science and Fiction Each Say'
 description: 'Time travel is really two questions. Traveling to the future is real, measured science. Traveling to the past is where physics and paradoxes collide.'
 pubDate: '2026-09-07'
-heroImage: '/images/blog/posts/is-time-travel-possible/hero.webp'
-heroLayout: 'side-by-side'
+heroImage: "/images/blog/posts/is-time-travel-possible/hero-en.webp"
+heroLayout: "side-by-side"
 tags: ['science-fiction', 'physics', 'time-travel']
 keywords: ['is time travel possible', 'time travel science vs fiction', 'travel to the future', 'time dilation explained', 'why is time travel to the past hard', 'real science of time travel']
 series: 'playing-with-time'
@@ -36,6 +36,11 @@ Here's the part that surprises people: you don't need a machine to travel into t
 [Special relativity](https://courses.lumenlearning.com/suny-physics/chapter/28-2-simultaneity-and-time-dilation/) says that the faster you move, the slower your clock ticks relative to someone standing still. This is **time dilation**, and it's not a metaphor. Move fast enough (a good fraction of the speed of light) and when you come back, less time has passed for you than for everyone you left behind. At 90% of light speed, you could age about 4.4 years while 10 years pass on Earth. That's the famous **twin paradox**, and it isn't really a paradox at all: the symmetry breaks because the traveling twin has to accelerate and turn around, and that's what makes the two situations different.
 
 If that still sounds like fiction, here's the receipt. In 1971, two physicists flew [atomic clocks around the world on commercial airliners](https://www.scientificamerican.com/article/time-dilation/) (the Hafele–Keating experiment) and when the planes landed, the clocks disagreed with the reference clocks left on the ground: 59 nanoseconds behind on the eastward trip, 273 ahead on the westward. That's what relativity predicted, within the error bars ([predicted versus measured](https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment)).
+
+<figure>
+<img src="/images/blog/posts/is-time-travel-possible/clock-passenger.webp" alt="A large scientific clock travels in an airplane seat with its belt on, next to a person who looks at a pocket watch." width="1400" height="933" loading="lazy" />
+<figcaption>In 1971 the time travelers were clocks, and they flew on normal airliners.</figcaption>
+</figure>
 
 And it's not a lab curiosity. Your [GPS depends on it](https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System). The satellites overhead are moving fast and sitting farther from Earth's pull, so their clocks run ahead of ours by about 38 microseconds a day. If the system didn't correct for relativity, your navigation would be off by roughly 11 kilometers within 24 hours. Every time a map app finds you, it's quietly doing relativity.
 

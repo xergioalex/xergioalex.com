@@ -2,8 +2,8 @@
 title: 'La física del viaje en el tiempo: lo que dice de verdad la ciencia'
 description: 'La relatividad general no prohíbe viajar al pasado. Solo exige agujeros de gusano, materia exótica y energía a escala cósmica. La física real, sin adornos.'
 pubDate: '2026-09-07'
-heroImage: '/images/blog/posts/the-physics-of-time-travel/hero.webp'
-heroLayout: 'banner'
+heroImage: "/images/blog/posts/the-physics-of-time-travel/hero-es.webp"
+heroLayout: "side-by-side"
 tags: ['science-fiction', 'physics', 'time-travel']
 keywords: ['física del viaje en el tiempo', 'qué son las curvas temporales cerradas', 'agujero de gusano máquina del tiempo', 'materia exótica energía negativa', 'conjetura de protección de la cronología', 'es posible viajar al pasado según la ciencia']
 series: 'playing-with-time'
@@ -56,6 +56,11 @@ Pero — y me encanta este detalle, porque desactiva en silencio muchas paradoja
 ¿Entonces por qué no tenemos una? Porque toda ruta conocida hacia el pasado exige al menos una de tres cosas que no podemos dar: **tamaño infinito**, **energía infinita o negativa**, o **materia exótica que quizá no existe**.
 
 Las estimaciones de energía no son "mucha". Son astronómicas. Para el motor de Alcubierre, un cálculo de 1997 situó la energía negativa necesaria en torno a *diez órdenes de magnitud por encima de la masa de todo el universo visible*. ([El resultado de Pfenning y Ford, resumido en una revisión de soluciones exóticas](https://arxiv.org/pdf/0710.4474))
+
+<figure>
+<img src="/images/blog/posts/the-physics-of-time-travel/the-bill.webp" alt="Un viajero con la billetera vacía recibe una cuenta interminable donde, en vez de precios, hay soles y galaxias." width="1400" height="933" loading="lazy" />
+<figcaption>La física no dice que no. Trae la cuenta.</figcaption>
+</figure>
 
 Y esto no es solo pesimismo de ingeniería. Stephen Hawking demostró algo más afilado **[comprobado, dentro de la relatividad clásica]**: **no puedes construir una máquina del tiempo en ninguna región finita del espacio sin materia exótica**. ([Hawking, 1992](https://doi.org/10.1103/PhysRevD.46.603)) Los infinitos del universo de Gödel y del cilindro de Tipler no son una contabilidad descuidada — son el universo cobrándote un precio que se extiende hasta el infinito. La versión de las cuerdas cósmicas esquiva la materia exótica, pero a cambio mete cuerdas infinitas. Siempre hay una trampa, y la trampa siempre es enorme.
 

@@ -65,7 +65,7 @@ In Blood it has to confess on the first line:
 fn save(day: Day) needs { std.sys.Fs }
 ```
 
-`needs` is what it touches. Here, the disk. And confession is contagious: whoever calls `save` needs the disk too, and has to say so. [This demo](https://blood.xergioalex.com/demos/needs-provide/) has a little shop with eight functions. Make `round`, the dullest of them all, look at the clock, and six of them have to change their first line.
+`needs` is what it touches. Here, the disk. And confession is contagious: whoever calls `save` needs the disk too, and has to say so. [This demo](https://blood.xergioalex.com/demos/needs-provide/) has a little shop with eight functions. Make `round`, the dullest of them all, look at the clock, and six of them have to change their first line. With four thousand functions, the confession [climbs a whole tree](https://blood.xergioalex.com/scenes/confession/).
 
 <figure>
   <img src="/images/blog/posts/blood-programming-language-lab/diagram-confession-en.webp" alt="Calls of a small shop. When round needs the clock, six functions must say it: round, read_prices, count_money, open_shop, close_shop and main. greet and save do not change." width="1600" height="900" loading="lazy" />
@@ -83,7 +83,7 @@ pub fn loud(text: str) -> str needs { std.sys.Fs } {
 
 The program that uses it [stops compiling that same day](https://blood.xergioalex.com/demos/capability-audit/). Nobody had to detect an attack. An uppercase function confessed that it needs the disk, and nobody had given it one. To let it through, a person has to go into two files and write down that it's fine.
 
-There's a second gift. If a function doesn't know *which* disk it's using, you can hand it a fake one. Blood ships a simulated disk, and you can cut its power at any step you like. Save a note, cut at step one, look at what's left. Cut at step two, look again. The naive way of saving [left this](https://blood.xergioalex.com/demos/disk-fault/):
+There's a second gift. If a function doesn't know *which* disk it's using, you can hand it a fake one. Blood ships a simulated disk, and you can cut its power at any step you like. Save a note, cut at step one, look at what's left. Cut at step two, look again. The naive way of saving [left this](https://blood.xergioalex.com/demos/disk-fault/) (the big version is [a thousand power cuts at once](https://blood.xergioalex.com/scenes/cuts/)):
 
 <figure>
   <img src="/images/blog/posts/blood-programming-language-lab/diagram-effects-en.webp" alt="The same function save, which needs a disk, receives the real disk in the program and a simulated disk in a test. The power of the simulated one is cut at step 2." width="1600" height="900" loading="lazy" />
@@ -256,7 +256,7 @@ Look at Blood for the questions. What does this function touch? In what ways can
 
 If Blood is gone next year, which is a real possibility, those questions stay.
 
-Start with the [five-minute visit](https://blood.xergioalex.com/#five-minutes). And if you're only going to open one demo, make it [the compiler](https://blood.xergioalex.com/demos/playground/). Try to slip a lie past it.
+Go in through [the artery](https://blood.xergioalex.com/scenes/artery/), because a language called Blood had to have one. Then take the [five-minute visit](https://blood.xergioalex.com/#five-minutes). And if you're only going to open one demo, make it [the compiler](https://blood.xergioalex.com/demos/playground/). Try to slip a lie past it.
 
 <figure>
   <img src="/images/blog/posts/blood-programming-language-lab/ending.webp" alt="A lab at dawn with one machine running and an empty vessel." width="1536" height="1024" loading="lazy" />
@@ -271,7 +271,7 @@ Let's keep building.
 
 ## Resources
 
-- [Blood Lab](https://blood.xergioalex.com/): the sixty demos, and [the code](https://github.com/xergioalex/blood-lab)
+- [Blood Lab](https://blood.xergioalex.com/): the five scenes, the sixty demos, and [the code](https://github.com/xergioalex/blood-lab)
 - [What we learned writing Blood](https://github.com/xergioalex/blood-lab/blob/main/docs/BLOOD_GUIDE.md): every hole we fell into, so you can fall into different ones
 - [The Blood repository](https://github.com/anomalyco/blood) and [its list of known traps](https://github.com/anomalyco/blood/blob/v0.0.19/docs/guide/traps.md)
 - [The interview with Kit Langton](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/): where the ideas came from

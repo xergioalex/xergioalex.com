@@ -1,0 +1,25 @@
+{
+  "folder": "public/images/blog/posts/what-comes-next-after-the-earthquake",
+  "style": "warm editorial illustration on sepia paper (#F0C469 sky, dark umber #3A1A0C ink), detailed and realistic Andean Colombian city at golden light, thin concentric seismograph lines printed over the sky, sober and hopeful, never catastrophic. Bold dark umber sans-serif headline.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "What Comes Next, in two lines",
+      "scene": "Months later, in the late afternoon: a street of an Andean city where half of the houses are already painted in bright colors and the other half still has bamboo scaffolds. A neighbor on a ladder paints a door, two others mix cement, and a news van drives away small in the distance. The sky on the upper left is quiet for the headline.",
+      "ref": [
+        "public/images/blog/posts/pereira-colombia-earthquake-2026/hero-en.webp"
+      ]
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "Lo que sigue, in two lines",
+      "scene": "Months later, in the late afternoon: a street of an Andean city where half of the houses are already painted in bright colors and the other half still has bamboo scaffolds. A neighbor on a ladder paints a door, two others mix cement, and a news van drives away small in the distance. The sky on the upper left is quiet for the headline.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    }
+  ]
+}

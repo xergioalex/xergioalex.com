@@ -1,0 +1,41 @@
+{
+  "folder": "public/images/blog/posts/the-paradoxes-of-time-travel",
+  "style": "vintage science-fiction paperback cover of the sixties, painted gouache with visible brush and paper grain, deep midnight blue (#101B3B) and teal, warm brass (#D9A441) as the only bright color, elegant geometric shapes, big quiet spaces, a sense of wonder. The same small traveler in a long coat, seen from behind, appears in each cover. Tall elegant art-deco lettering painted on the cover.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "THE PARADOXES OF TIME TRAVEL in brass, large",
+      "scene": "A long corridor of old family portraits that curves until it bites its own tail like a ring. One of the portraits is fading into empty canvas, and the small traveler, holding a brass lantern, is fading in the same places. The upper center is quiet for the title.",
+      "ref": [
+        "tmp/visuals/playing-with-time/hero-en.png"
+      ]
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "LAS PARADOJAS DEL VIAJE EN EL TIEMPO in brass, large",
+      "scene": "A long corridor of old family portraits that curves until it bites its own tail like a ring. One of the portraits is fading into empty canvas, and the small traveler, holding a brass lantern, is fading in the same places. The upper center is quiet for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    },
+    {
+      "id": "the-score",
+      "aspect": "3:2",
+      "scene": "A candle-lit music room of around 1800. A young composer at a piano, seen from behind, and the small traveler in the long coat give each other the same sheet of music at the same time: the sheet passes from hand to hand in a ring of light that goes out of the window, turns around in the night sky and comes back in through the door. On the paper there are only abstract dots and lines.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "A traveler and a composer at the piano hand each other the same score, which turns between them in an endless ring of light.",
+        "es": "Un viajero y un compositor al piano se entregan la misma partitura, que gira entre los dos en un anillo de luz sin fin."
+      },
+      "caption": {
+        "en": "The score goes around forever. The person who wrote it is missing.",
+        "es": "La partitura da vueltas para siempre. Falta quien la escribió."
+      }
+    }
+  ]
+}

@@ -2,7 +2,8 @@
 title: "Migrando a Astro 7: el compilador de Rust vino por mi Markdown"
 description: "Migré XergioAleX.com a Astro 7 y a Sätteri, el nuevo compilador de Markdown en Rust: qué se rompió y por qué mis plugins de rehype tuvieron que mudarse."
 pubDate: "2026-09-07"
-heroLayout: "none"
+heroImage: "/images/blog/posts/migrating-to-astro-7/hero.webp"
+heroLayout: "side-by-side"
 tags: ["tech", "web-development", "javascript", "astro"]
 keywords: ["guía migración Astro 7", "compilador Markdown Satteri Astro", "Astro 7 Markdown MDX en Rust", "portar plugins rehype a hastPlugins Satteri", "Astro 7 Vite 8 Rolldown", "actualizar Astro 6 a 7", "procesador markdown satteri astro", "ejemplo defineHastPlugin"]
 series: "building-xergioalex"

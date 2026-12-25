@@ -2,8 +2,8 @@
 title: 'Universos paralelos: la salida de las líneas temporales que se bifurcan'
 description: 'Ante las paradojas, la ficción recurre a un truco: la línea temporal se parte. Elegante, con física real detrás — y cuesta más de lo que parece.'
 pubDate: '2026-09-07'
-heroImage: '/images/blog/posts/parallel-universes-and-branching-timelines/hero.webp'
-heroLayout: 'banner'
+heroImage: "/images/blog/posts/parallel-universes-and-branching-timelines/hero-es.webp"
+heroLayout: "side-by-side"
 tags: ['science-fiction', 'physics', 'time-travel']
 keywords: ['universos paralelos viaje en el tiempo', 'líneas temporales que se bifurcan', 'interpretación de los muchos mundos', 'reglas del viaje en el tiempo de Avengers Endgame', 'líneas temporales alternativas ficción', 'cambiar el pasado crea una nueva línea temporal']
 series: 'playing-with-time'
@@ -55,6 +55,11 @@ Pero aquí es donde el hilo de toda esta serie se muestra. La bifurcación no re
 - **Rompe en silencio las apuestas dramáticas.** Si cada elección simplemente bifurca un mundo nuevo donde salió al revés, entonces nada se pierde ni se gana de verdad — todo está pasando en algún lado. Los escritores tienen que esforzarse para mantener viva la tensión contra un fondo donde cada resultado es técnicamente real.
 
 Ese es el trato. La bifurcación te compra consistencia lógica y la paga con peso emocional y complejidad descontrolada. Te metes con el tiempo, y el tiempo te golpea de vuelta — esta vez no con una paradoja, sino con un abanico de líneas temporales que ahora tienes que contabilizar, y un hogar que nunca podrás volver a salvar.
+
+<figure>
+<img src="/images/blog/posts/parallel-universes-and-branching-timelines/two-homes.webp" alt="Un viajero cruza un puente desde un pueblo lleno de luz, de vuelta al mismo pueblo en ruinas." width="1400" height="933" loading="lazy" />
+<figcaption>El mundo que se salvó es el de al lado. La casa sigue como estaba.</figcaption>
+</figure>
 
 ---
 

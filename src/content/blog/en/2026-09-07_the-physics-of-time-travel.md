@@ -2,8 +2,8 @@
 title: 'The Physics of Time Travel: What Science Really Says'
 description: 'General relativity does not forbid traveling to the past. It just demands wormholes, exotic matter, and energy beyond cosmic scale. The real physics, honestly.'
 pubDate: '2026-09-07'
-heroImage: '/images/blog/posts/the-physics-of-time-travel/hero.webp'
-heroLayout: 'banner'
+heroImage: "/images/blog/posts/the-physics-of-time-travel/hero-en.webp"
+heroLayout: "side-by-side"
 tags: ['science-fiction', 'physics', 'time-travel']
 keywords: ['physics of time travel', 'closed timelike curves explained', 'wormhole time machine', 'exotic matter negative energy', 'chronology protection conjecture', 'is time travel scientifically possible']
 series: 'playing-with-time'
@@ -56,6 +56,11 @@ But — and I love this detail, because it quietly defuses a lot of paradoxes �
 So why don't we have one? Because every known route to the past demands at least one of three things we cannot supply: **infinite size**, **infinite or negative energy**, or **exotic matter that may not exist**.
 
 The energy estimates are not "a lot." They're astronomical. For the warp drive, a 1997 calculation put the negative energy required at roughly *ten orders of magnitude more than the mass of the entire visible universe*. ([Pfenning and Ford's result, as summarized in a review of exotic solutions](https://arxiv.org/pdf/0710.4474))
+
+<figure>
+<img src="/images/blog/posts/the-physics-of-time-travel/the-bill.webp" alt="A traveler with an empty purse receives an endless bill where suns and galaxies are listed instead of prices." width="1400" height="933" loading="lazy" />
+<figcaption>Physics does not say no. It brings the bill.</figcaption>
+</figure>
 
 And this isn't just engineering pessimism. Stephen Hawking proved a sharper point **[established, inside classical general relativity]**: you **cannot build a time machine in any finite region of space without exotic matter**. ([Hawking, 1992](https://doi.org/10.1103/PhysRevD.46.603)) The infinities in Gödel's universe and Tipler's cylinder aren't sloppy bookkeeping — they're the universe charging you a price that scales to forever. The cosmic-string version dodges the exotic matter but swaps in infinite strings. There is always a catch, and the catch is always enormous.
 

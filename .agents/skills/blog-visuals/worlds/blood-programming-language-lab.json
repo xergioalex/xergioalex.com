@@ -1,0 +1,23 @@
+{
+  "folder": "public/images/blog/posts/blood-programming-language-lab",
+  "style": "scratchboard engraving on black board: dense fine ivory hatching (#F3E9D8) on near-black (#0B0B0D), strong contrast, retro-computing editorial illustration with dry humor. One single glowing color, signal red #E5383B, used only for what matters in the story and for one word of the title. Heavy condensed poster lettering cut in the same engraving, integrated with the scene.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "the huge word BLOOD in glowing red, and under it, smaller, FUNCTIONS THAT CONFESS in ivory",
+      "scene": "An old police interrogation office at night under one lamp. A line of small nervous robots with a clock, a floppy disk and an envelope drawn on their chests waits its turn. The first one confesses in front of a patient detective robot who writes on a sheet, and one single glowing red thread ties all of them together and ends in the pen. Comic, no violence, no liquids. The dark upper left is empty for the title.",
+      "file": "hero"
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "the huge word BLOOD in glowing red, and under it, smaller, FUNCIONES QUE CONFIESAN in ivory",
+      "scene": "An old police interrogation office at night under one lamp. A line of small nervous robots with a clock, a floppy disk and an envelope drawn on their chests waits its turn. The first one confesses in front of a patient detective robot who writes on a sheet, and one single glowing red thread ties all of them together and ends in the pen. Comic, no violence, no liquids. The dark upper left is empty for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    }
+  ]
+}

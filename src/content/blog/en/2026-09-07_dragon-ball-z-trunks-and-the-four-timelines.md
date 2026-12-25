@@ -2,8 +2,8 @@
 title: 'Dragon Ball Z: Trunks and the Four Timelines'
 description: 'Trunks travels back to save his friends and accidentally creates four timelines — the perfect, messy finale for a series about messing with time.'
 pubDate: '2026-09-07'
-heroImage: '/images/blog/posts/dragon-ball-z-trunks-and-the-four-timelines/hero.webp'
-heroLayout: 'banner'
+heroImage: "/images/blog/posts/dragon-ball-z-trunks-and-the-four-timelines/hero-en.webp"
+heroLayout: "side-by-side"
 tags: ['science-fiction', 'time-travel', 'personal']
 keywords: ['Dragon Ball Z timelines explained', 'Future Trunks timeline', 'four timelines Dragon Ball Z', 'Trunks time travel Cell', 'Dragon Ball branching timelines', 'how many timelines in DBZ']
 series: 'playing-with-time'
@@ -46,6 +46,11 @@ The short version: counting every trip across time, *Dragon Ball Z* runs on **fo
 **Timeline 3 — the main series.** Both travelers end up here, and Cell gets there first: a year ahead of Trunks, as an egg in the stolen machine. Then Trunks arrives with his medicine and his warning, and we get the timeline we actually watch across the Android and Cell sagas. Here the Z Fighters have years to prepare, Goku pulls through the virus, and in the end Gohan destroys Cell. This is the "good" timeline — the one the whole show is set in — and it only exists because someone reached back from a broken future.
 
 **Timeline 4 — the one nobody shows.** Here's the wrinkle that pushes the count to four, and it's beautiful. Remember the Trunks from Timeline 1? His trips to the past didn't land in the timeline we watch. They landed in a fourth history we never see, where that past's Z Fighters managed to beat the androids. No Cell Games there, no stolen time machine. We only know it exists because Timeline 1's Trunks came home with a way to shut his androids down.
+
+<figure>
+<img src="/images/blog/posts/dragon-ball-z-trunks-and-the-four-timelines/timelines-en.webp" alt="Diagram of four timelines. From timeline 1, Trunks arrives in timeline 4 and Cell arrives in timeline 3. From timeline 2, another Trunks arrives in timeline 3, a year after Cell." width="1600" height="900" loading="lazy" />
+<figcaption>Same hero, two different trips. The main series only receives one of them.</figcaption>
+</figure>
 
 Four histories, all sprouting from one act of mercy. A young man tried to save his friends, and the timeline kept splitting under his feet.
 

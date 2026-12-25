@@ -2,7 +2,8 @@
 title: "Behind dailybot.com's Astro migration: the engineer's view"
 description: "I led dailybot.com's migration from a visual-editor CMS to Astro. The team's story is on the dailybot.com blog. Here's the engineering underneath it."
 pubDate: "2026-09-07"
-heroLayout: "none"
+heroImage: "/images/blog/posts/behind-dailybot-astro-migration/hero-en.webp"
+heroLayout: "side-by-side"
 tags: ["portfolio", "tech", "web-development", "dailybot", "astro"]
 keywords:
   - "dailybot astro migration engineer"

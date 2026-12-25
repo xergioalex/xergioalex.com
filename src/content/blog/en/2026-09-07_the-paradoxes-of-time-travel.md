@@ -2,8 +2,8 @@
 title: 'The Paradoxes of Time Travel: Grandfathers, Bootstraps, and Loops'
 description: 'If you could reach the past, logic itself would start to break. The grandfather paradox, the bootstrap loop, and the serious physics proposed to resolve them.'
 pubDate: '2026-09-07'
-heroImage: '/images/blog/posts/the-paradoxes-of-time-travel/hero.webp'
-heroLayout: 'banner'
+heroImage: "/images/blog/posts/the-paradoxes-of-time-travel/hero-en.webp"
+heroLayout: "side-by-side"
 tags: ['science-fiction', 'physics', 'time-travel']
 keywords: ['time travel paradoxes explained', 'grandfather paradox', 'bootstrap paradox', 'Novikov self-consistency principle', 'can you change the past', 'predestination paradox']
 series: 'playing-with-time'
@@ -34,6 +34,11 @@ The grandfather paradox is about destroying the past. The **bootstrap paradox** 
 Here's how it goes. You're a music lover. You travel back to meet a young, struggling Beethoven and, to inspire him, you hand him the score of his own Ninth Symphony — which you brought from the future, where it's famous. He copies it down and publishes it. Centuries later, you buy that score, memorize it, and carry it back to give to him.
 
 So who *wrote* the Ninth Symphony? Beethoven copied it from you. You copied it from him. The music exists, it's real, you can hum it — but at no point did anyone actually *compose* it. The information has no source. It just loops, uncreated, forever. ([Causal loop — Wikipedia](https://en.wikipedia.org/wiki/Causal_loop))
+
+<figure>
+<img src="/images/blog/posts/the-paradoxes-of-time-travel/the-score.webp" alt="A traveler and a composer at the piano hand each other the same score, which turns between them in an endless ring of light." width="1400" height="933" loading="lazy" />
+<figcaption>The score goes around forever. The person who wrote it is missing.</figcaption>
+</figure>
 
 Unlike the grandfather paradox, nothing here is logically contradictory — the loop is perfectly self-consistent. It's just deeply weird. Something came from nothing. (If you've seen *Interstellar* or read enough Heinlein, you've met this one before.)
 

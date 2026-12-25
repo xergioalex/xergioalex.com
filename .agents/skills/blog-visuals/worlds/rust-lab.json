@@ -1,0 +1,96 @@
+{
+  "folder": "../rust-lab/site/public/art",
+  "style": "scratchboard engraving on black board: dense fine ivory hatching (#F3E9D8) on near-black (#0F0A05), strong contrast, retro-computing editorial illustration with dry humor. One single glowing color, oxide orange #E8632F, used only for what matters in the story. The scene is centered and fades into plain black toward all the edges.",
+  "images": [
+    {
+      "id": "text",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A librarian on roller skates flies along an endless shelf and pulls out exactly one book, which glows. A trail of loose pages floats behind.",
+      "ref": [
+        "public/images/blog/posts/the-rust-fever/hero.webp"
+      ]
+    },
+    {
+      "id": "data",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A darkroom of the fifties crossed with an archive: photographs hang to dry from a rope, reels and small drawers all around, and one photograph is appearing with light in its tray.",
+      "ref": [
+        "public/images/blog/posts/the-rust-fever/hero.webp"
+      ]
+    },
+    {
+      "id": "worlds",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A watchmaker with a magnifying glass leans over a glass dome with a complete tiny world inside: clouds, birds, a small volcano, a lighthouse. The light of the volcano shines on the watchmaker's face.",
+      "ref": [
+        "public/images/blog/posts/the-rust-fever/hero.webp"
+      ]
+    },
+    {
+      "id": "spectacle",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "Backstage of a small theater: someone pulls many ropes at the same time, and on the stage a galaxy, sparks and waves of light made of paper and wire come alive for a full audience in shadow.",
+      "ref": [
+        "public/images/blog/posts/the-rust-fever/hero.webp"
+      ]
+    },
+    {
+      "id": "hello",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A small friendly workshop opens its door at dawn. On the bench there are eight strange little tools in a row, and the first one glows. A curious visitor with a backpack looks in from the door.",
+      "ref": [
+        "public/images/blog/posts/the-rust-fever/hero.webp"
+      ]
+    },
+    {
+      "id": "ownership",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "The cloakroom of an elegant theater. A strict but kind doorman gives one single glowing ticket to a person who hands over a coat, and with the other hand politely stops another person who wants the same coat.",
+      "ref": [
+        "public/images/blog/posts/the-rust-fever/hero.webp"
+      ]
+    },
+    {
+      "id": "design",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A child's toy with holes of different shapes, enormous like a monument. A worker tries to push a cube through a round hole and it does not enter, while next to it the correct piece slides in and the edge of its hole glows.",
+      "ref": [
+        "public/images/blog/posts/the-rust-fever/hero.webp"
+      ]
+    },
+    {
+      "id": "proof",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A detective with a lantern follows tiny glowing footprints of an insect along the floor of a huge library of machines. Behind, a line of small mechanical dogs sniffs in all the corners.",
+      "ref": [
+        "public/images/blog/posts/the-rust-fever/hero.webp"
+      ]
+    },
+    {
+      "id": "time",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "The kitchen of a big restaurant at the busiest hour: many cooks work at the same time without touching each other, and one single glowing pan passes from hand to hand in a perfect line.",
+      "ref": [
+        "public/images/blog/posts/the-rust-fever/hero.webp"
+      ]
+    },
+    {
+      "id": "fever",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A doctor with a thermometer as big as a ladder measures the temperature of a small house-shaped computer that is wrapped in a scarf. The thermometer glows to the top. A long line of other little machines waits in the hall.",
+      "ref": [
+        "public/images/blog/posts/the-rust-fever/hero.webp"
+      ]
+    }
+  ]
+}

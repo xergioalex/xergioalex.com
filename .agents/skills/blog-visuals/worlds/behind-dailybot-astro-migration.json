@@ -1,0 +1,22 @@
+{
+  "folder": "public/images/blog/posts/behind-dailybot-astro-migration",
+  "style": "isometric technical illustration printed like a blueprint: deep blue paper (#123A63), fine white construction lines, some areas painted in warm cream and one accent, safety yellow #FFC83D, used only for the floor that holds everybody and for one word of the title. Precise, friendly, with small human details. Clean engineering lettering.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "BUILD THE FLOOR, NOT THE CEILING, large, with the word FLOOR in yellow",
+      "scene": "The cutaway of a building under construction. At the bottom, an engineer finishes a solid illuminated yellow floor with guard rails, cables and checks. Over that floor, four people who are not engineers, with a paint roller, a notebook, a megaphone and a plant, calmly put up their own rooms like modular blocks. Behind, a crane carries away an old heavy facade. The upper left is quiet for the title."
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "CONSTRUIR EL PISO, NO EL TECHO, large, with the word PISO in yellow",
+      "scene": "The cutaway of a building under construction. At the bottom, an engineer finishes a solid illuminated yellow floor with guard rails, cables and checks. Over that floor, four people who are not engineers, with a paint roller, a notebook, a megaphone and a plant, calmly put up their own rooms like modular blocks. Behind, a crane carries away an old heavy facade. The upper left is quiet for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    }
+  ]
+}

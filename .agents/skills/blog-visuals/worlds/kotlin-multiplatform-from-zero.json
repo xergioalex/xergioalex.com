@@ -1,0 +1,22 @@
+{
+  "folder": "public/images/blog/posts/kotlin-multiplatform-from-zero",
+  "style": "flat screen-print poster in the style of alpine travel posters: big clean shapes, paper grain, a gradient sky from violet #6B4EFF to warm orange #FF8A3D, dark plum shadows, cream light. Rounded bold travel-poster lettering.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "KOTLIN MULTIPLATFORM in cream, large, and under it, smaller, FROM ZERO",
+      "scene": "Two lighthouses of clearly different architecture, one round and one square, stand on the same mountain, and the cutaway of the rock shows that both share one luminous foundation: one single stair, one library, one generator. A hiker with a backpack starts the path at the bottom. The sky above is quiet for the title."
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "KOTLIN MULTIPLATFORM in cream, large, and under it, smaller, DESDE CERO",
+      "scene": "Two lighthouses of clearly different architecture, one round and one square, stand on the same mountain, and the cutaway of the rock shows that both share one luminous foundation: one single stair, one library, one generator. A hiker with a backpack starts the path at the bottom. The sky above is quiet for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    }
+  ]
+}
