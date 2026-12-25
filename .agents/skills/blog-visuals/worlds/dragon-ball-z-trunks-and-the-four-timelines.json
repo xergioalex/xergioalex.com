@@ -20,6 +20,22 @@
         "hero-en"
       ],
       "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    },
+    {
+      "id": "second-machine",
+      "aspect": "3:2",
+      "scene": "A clearing in a deep forest at blue dusk. In the center, half sunk in ferns, stands a small egg-shaped time machine of brass and glass, the same machine as in the reference, but very old: covered with moss, with vines on its legs and a hole melted in its glass dome. On the seat inside lie the two halves of a big broken purple-grey eggshell. The small traveler in the long coat, seen from behind, with a sword on the back and short windblown hair, holds up a brass lantern, and its warm light falls on the glass and on the shell. An original character and an original machine, not from any existing series.",
+      "ref": [
+        "public/images/blog/posts/dragon-ball-z-trunks-and-the-four-timelines/hero-en.webp"
+      ],
+      "alt": {
+        "en": "A traveler in a long coat lights up, with a lantern, a machine shaped like a pocket watch, covered in vines in the middle of a forest, with a broken eggshell inside.",
+        "es": "Un viajero de abrigo largo ilumina con un farol una máquina con forma de reloj de bolsillo, cubierta de enredaderas en medio de un bosque, con un cascarón roto adentro."
+      },
+      "caption": {
+        "en": "Finding your own machine, and finding it older, is never a good sign.",
+        "es": "Encontrarse uno la propia máquina, y más vieja, nunca es buena señal."
+      }
     }
   ]
 }

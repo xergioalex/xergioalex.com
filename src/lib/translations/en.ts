@@ -1118,7 +1118,7 @@ I currently focus on AI applications, developer productivity, and high-impact pr
     'the-agi-race':
       "The frontier-model race toward artificial general intelligence — from Anthropic's too-dangerous-to-release Mythos to China's challengers and OpenAI's answer, and what it means for the rest of us.",
     'playing-with-time':
-      'Science, paradoxes, and fiction — what really happens when you mess with time. From relativistic time dilation and wormholes to the tangled timelines of Dragon Ball Z.',
+      'What happens when you mess with time, according to science and according to fiction. From clocks that flew around the world to wormholes and the four timelines of Dragon Ball Z.',
     'colombia-earthquake-2026':
       'A magnitude 7.4 earthquake hit western Colombia on August 10, 2026. Among the cities affected, Pereira, my city, was one of the hardest hit. What happened, why the buildings that fell fell, and how developers answered with solutions in a matter of hours.',
   },

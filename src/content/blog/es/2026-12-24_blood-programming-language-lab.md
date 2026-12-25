@@ -35,11 +35,11 @@ El programa está escrito en un lenguaje que se llama Blood. Sangre. Sí, en ser
 
 ## Saquemos lo del nombre de encima
 
-Nadie sabe por qué se llama así. [Se lo preguntaron en una entrevista](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/) a quien lo creó y no lo explicó. Prometo un solo chiste en todo el post, y va a ser malo.
+Por qué se llama así es un misterio: ni el anuncio ni la portada del repositorio lo explican. Prometo un solo chiste en todo el post, y va a ser malo.
 
-Lo que sí se sabe: Kit Langton lo [anunció en noviembre](https://news.sulat.com/2026/12/11/blood-language/) y el 22 de diciembre salió [la 0.0.19](https://github.com/anomalyco/blood/blob/9ec45d058b26617ed945f958b50ea00d0375d001/releases/v0.0.19.md), la primera versión pública. Detrás está Anomaly, una empresa que hace un agente que escribe código. El primer compilador [lo hicieron con agentes en doce horas](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/), y lo hicieron en Rust. Después se les quedó corto. Hoy el compilador de Blood está escrito en Blood.
+Lo que sí se sabe: Kit Langton lo [anunció en noviembre](https://news.sulat.com/2026/12/11/blood-language/) y el 22 de diciembre salió [la 0.0.19](https://github.com/anomalyco/blood/blob/9ec45d058b26617ed945f958b50ea00d0375d001/releases/v0.0.19.md), la primera versión pública. Detrás está Anomaly, una empresa que hace un agente que escribe código. El primer compilador [lo hicieron con agentes en doce horas](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/), y lo hicieron en Rust. Después se les quedó corto, y ahora el compilador de Blood está escrito en Blood.
 
-Ese día llegó a [610 puntos en Hacker News](https://news.ycombinator.com/item?id=51013015), con 314 comentarios de todos los sabores. Una persona escribió: *"this flood of vibe coded languages adds nothing"* ("esta inundación de lenguajes hechos a punta de *vibe coding* no aporta nada").
+En sus primeros dos días pasó de [600 puntos en Hacker News](https://news.ycombinator.com/item?id=51013015), con más de 300 comentarios de todos los sabores. Una persona escribió: *"this flood of vibe coded languages adds nothing"* ("esta inundación de lenguajes hechos a punta de *vibe coding* no aporta nada").
 
 Es una reacción razonable. También es la reacción que uno tiene antes de probar algo.
 
@@ -72,7 +72,7 @@ fn save(day: Day) needs { std.sys.Fs }
   <figcaption><code>round</code> mira el reloj, y seis funciones lo tienen que admitir.</figcaption>
 </figure>
 
-Fastidioso, ¿no? Un poco. Ese es el punto. Alguien va a preguntar en la revisión por qué redondear un número necesita saber qué hora es.
+Fastidioso, ¿no? Un poco. Pero alguien va a preguntar en la revisión por qué redondear un número necesita saber qué hora es.
 
 Lo que me terminó de convencer es la historia de una librería inventada. Se llama `shout` y pone texto en mayúsculas. Un día llega la versión 1.1, *"small improvements"*, y de paso lee tu diario:
 
@@ -104,6 +104,8 @@ En el laboratorio de Rust, una carrera de números primos la ganó un programa c
 La misma multiplicación, en Blood:
 
 ```blood
+namespace app
+
 fn main() -> u32 {
     let n = 70_000u32
     n * n
@@ -132,7 +134,7 @@ Mi favorito es [el ascensor](https://blood.xergioalex.com/demos/elevator-model/)
 
 El otro post empezó con un ascensor dañado en Vancouver. Me gusta que este tenga uno que se puede revisar antes de construirlo.
 
-Ojo con la letra pequeña, que aquí es importante. La máquina revisó **tu dibujo** del ascensor, no el ascensor. Y las promesas de las funciones se comprueban mientras el programa corre. El propio proyecto lo dice sin rodeos: [*"They are not proofs"*](https://github.com/anomalyco/blood/blob/v0.0.19/.github/SECURITY.md) ("no son demostraciones").
+Ojo con la letra pequeña. La máquina revisó **tu dibujo** del ascensor, no el ascensor. Y las promesas de las funciones se comprueban mientras el programa corre. El propio proyecto lo dice sin rodeos: [*"They are not proofs"*](https://github.com/anomalyco/blood/blob/v0.0.19/.github/SECURITY.md) ("no son demostraciones").
 
 <figure>
   <img src="/images/blog/posts/blood-programming-language-lab/diagram-guarantees-es.webp" alt="Cuatro promesas distintas: los contratos revisan esta ejecución, las pruebas que inventan casos revisan muchos casos, verify revisa todos los estados de tu dibujo, y con los tipos lo que rompe la regla no compila." width="1600" height="900" loading="lazy" />
@@ -204,7 +206,7 @@ signature), or handle it here: `try { expr? } catch { app.NotRipe ... }`
 
 El mango no estaba maduro y nadie hizo nada al respecto. Te dice dónde, cómo se llama el problema y las dos formas de arreglarlo.
 
-Fíjate en esa última parte. Está escrita con demasiado cuidado para ser solo para ti.
+Esa última parte está escrita con demasiado cuidado para ser solo para ti.
 
 ---
 
@@ -212,15 +214,15 @@ Fíjate en esa última parte. Está escrita con demasiado cuidado para ser solo 
 
 Es muy tentador contarlo así, y hay con qué. Lo publica una empresa que hace un agente. Lo escribieron con agentes. El repositorio trae [un manual para ellos](https://github.com/anomalyco/blood/blob/v0.0.19/skills/blood/SKILL.md), y entre las instrucciones de instalación hay una frase para que se la pegues al tuyo.
 
-También hay con qué dudarlo. Cuando lo anunciaron, [no mencionaron a los agentes](https://note.com/noptium/n/ne56c3a66f038). Hablaban de velocidad.
+También hay con qué dudarlo. Cuando lo anunciaron, [no mencionaron a los agentes](https://note.com/noptium/n/ne56c3a66f038). Empezaban hablando de velocidad, y el lema de la página era *"A programming language for humans"* ("un lenguaje de programación para humanos").
 
-Lo que me parece más revelador es algo que dijo quien lo creó. Que los agentes [*"put on a happy face and they'll sort of lie to you"*](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/) ("ponen buena cara y como que te mienten"). Si has trabajado con uno, conoces la escena: "¡Listo! Todas las pruebas pasan". Y las pruebas pasan, porque borró la que fallaba.
+Más revelador me parece algo que dijo quien lo creó. Que los agentes no te avisan cuando trabajar en un proyecto se volvió un martirio: [*"put on a happy face and they'll sort of lie to you"*](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/) ("ponen buena cara y como que te mienten"). Hablaba de lentitud, pero si has trabajado con uno conoces la versión de bolsillo: "¡Listo! Todas las pruebas pasan". Y las pruebas pasan, porque borró la que fallaba.
 
 Ahora repasa lo que hemos visto con esa frase en la cabeza:
 
-- **La primera línea confiesa.** Si un agente te entrega cuarenta funciones, no vas a leer cuarenta funciones. Seamos honestos. Pero cuarenta primeras líneas sí, y el compilador responde por que digan la verdad.
+- **La primera línea confiesa.** Si un agente te entrega cuarenta funciones, no vas a leer cuarenta funciones. Pero cuarenta primeras líneas sí, y el compilador responde por que digan la verdad.
 - **El error trae el arreglo.** A una persona se le olvida la segunda lectura del mensaje. Un agente lo lee completo cada vez.
-- **Preguntar es barato.** Blood recuerda cada función por lo que dice, no por el archivo donde vive. [En una tienda con seis pruebas](https://blood.xergioalex.com/demos/incremental-graph/), cambiarle el nombre a una variable volvió a correr cero. `cargo test`, en Rust, corre las seis. Una persona guarda cada varios minutos; un agente, cada pocos segundos, y si la respuesta tarda, deja de preguntar.
+- **Preguntar es barato.** Blood recuerda cada función por lo que dice, no por el archivo donde vive. [En una tienda con seis pruebas](https://blood.xergioalex.com/demos/incremental-graph/), cambiarle el nombre a una variable volvió a correr cero. (Si le cambias el nombre a la función, [sí vuelve a correr](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/) las que la usan.) `cargo test`, en Rust, corre las seis. Una persona guarda cada varios minutos; un agente, cada pocos segundos, y si la respuesta tarda, deja de preguntar.
 
 Esa idea de recordar por contenido viene de [Unison](https://www.unison-lang.org/docs/the-big-idea/), otro lenguaje. La de escribir en la firma lo que una función toca, de [Koka](https://koka-lang.github.io/koka/doc/book.html), entre otros. Los dueños, de Rust. Blood mismo [nombra diez inspiraciones](https://news.sulat.com/2026/12/11/blood-language/). Casi nada de esto se inventó para la IA. Son ideas que llevaban años en lenguajes que poca gente usa, y sospecho que parte de la razón es que a uno le da pereza el papeleo.
 
@@ -236,25 +238,25 @@ Y creo que eso es lo que cambió. El papeleo le da pereza a quien escribe. Si el
 
 **Tiene huecos conocidos.** Todo lo que te conté de la guitarra viene con esta nota al pie, que no debería ir al pie: el verificador [*"still accepts some unsafe programs"*](https://github.com/anomalyco/blood/blob/v0.0.19/.github/SECURITY.md) ("todavía acepta algunos programas inseguros"). Lo dice su propia política de seguridad. Rust le lleva años de ventaja tapando los suyos. La criptografía de Blood es nueva y nadie de afuera la ha auditado.
 
-**Revisa rápido y construye lento.** Revisar una línea que cambió entre 3,6 millones tarda unos [0,2 segundos](https://github.com/anomalyco/blood), medido por el proyecto. Suena mágico. Construir un programa pequeño tomó [9,5 segundos, contra 0,7 de Rust](https://news.sulat.com/2026/12/23/blood-compiler/), medido por otros. Suena menos mágico. Los dos números pueden ser ciertos a la vez, y cada quien va a citar el que le convenga.
+**Revisa rápido y, si el proyecto es grande, construye lento.** Revisar una línea que cambió entre 3,6 millones tarda unos [0,2 segundos](https://github.com/anomalyco/blood). Suena mágico. Pero en un proyecto de un millón de líneas, tener listo un programa que puedas correr después de ese cambio toma [9,5 segundos, contra 0,7 de Rust](https://news.sulat.com/2026/12/23/blood-compiler/). Suena menos mágico. Los dos números son del propio proyecto, y cada quien va a citar el que le convenga. En programas pequeños, según el mismo artículo, es rápido en las dos cosas.
 
-**"Estúpidamente rápido" necesita letra pequeña.** Esa es la frase de su portada. En su [repositorio de mediciones](https://github.com/anomalyco/blood-benchmarks) las llaman exploratorias, y de seis grupos solo uno pasó sus propias reglas. Sobre la carrera más famosa, la de buscar texto, Andrew Gallant, quien hizo ripgrep, [comentó](https://news.ycombinator.com/item?id=51013015) que cualquiera puede ganarle si fija el número de hilos en uno. En nuestros demos, Blood y Rust quedaron cerca casi siempre. Tiene sentido: el código final se lo escribe a los dos la misma herramienta, LLVM.
+**"Estúpidamente rápido" necesita letra pequeña.** Esa es la frase de su portada. En su [repositorio de mediciones](https://github.com/anomalyco/blood-benchmarks) las llaman exploratorias, y de seis grupos solo uno pasó sus propias reglas. Sobre la carrera más famosa, la de buscar texto, Andrew Gallant, quien hizo ripgrep, [comentó](https://news.ycombinator.com/item?id=51013015) que las pruebas que había visto eran cortísimas, y que en carreras así cualquiera le gana a ripgrep con un truco: ponerlo a trabajar en un solo hilo, sin gastar tiempo en repartir la tarea. En nuestros demos, Blood y Rust quedaron cerca casi siempre. Tiene sentido: el código final se lo escribe a los dos la misma herramienta, LLVM.
 
-**Es joven y se le nota.** Haciendo un filtro de fotos, LLVM se estrelló. El compresor Snappy no se dejó llevar a WebAssembly porque faltaba una división. Casi siempre encontramos otro camino, pero no es lo que quieres descubrir un viernes en la tarde.
+**Es joven y se le nota.** Haciendo un filtro de fotos, LLVM se estrelló. El compresor Snappy no se dejó llevar a WebAssembly porque faltaba una división. Casi siempre encontramos otro camino, pero no es lo que quieres descubrir el día de la entrega.
 
-**La puerta de afuera está cerrada.** Leen tus reportes, pero [no aceptan código de nadie](https://github.com/anomalyco/blood). Un lenguaje también es la gente que te contesta a las tres de la mañana, y Blood todavía no la tiene. Armin Ronacher escribió hace poco sobre [lenguajes para nadie](https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/), y es la crítica en la que más me he quedado pensando.
+**La puerta de afuera está cerrada.** Leen tus reportes, pero [no aceptan código de nadie](https://github.com/anomalyco/blood). Un lenguaje también es la gente que ya se estrelló con tu problema y dejó escrita la respuesta, y Blood todavía no la tiene. Armin Ronacher escribió hace poco sobre [lenguajes para nadie](https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/), y es la crítica que me dejó pensando.
 
 La versión larga está en el laboratorio, en una página que se llama [Reality check](https://blood.xergioalex.com/reality-check/). Quise que quedara tan visible como las promesas.
 
 ---
 
-## Entonces, ¿para qué mirarlo?
+## ¿Para qué mirarlo, si no está listo?
 
 Si necesitas uno para trabajar, aprende Rust. En serio. Tiene los años, las librerías y la gente.
 
-Mira Blood por las preguntas. ¿Qué toca esta función? ¿De qué maneras puede fallar? ¿Qué fue exactamente lo que cambió? Hazlas la próxima vez que abras un proyecto en TypeScript y fíjate en el silencio: la firma de una función no tiene cómo contestarlas.
+Mira Blood por las preguntas. ¿Qué toca esta función? ¿De qué maneras puede fallar? ¿Qué fue lo que cambió? Hazlas la próxima vez que abras un proyecto en TypeScript: la primera línea de una función no tiene cómo contestarlas.
 
-Si Blood desaparece el año que viene, y es una posibilidad real, esas preguntas se quedan.
+Si Blood desaparece el año que viene, y puede pasar, esas preguntas se quedan.
 
 Entra por [la arteria](https://blood.xergioalex.com/scenes/artery/), porque un lenguaje que se llama Blood tenía que tener una. Después haz el [recorrido de cinco minutos](https://blood.xergioalex.com/#five-minutes). Y si solo vas a abrir uno, que sea [el del compilador](https://blood.xergioalex.com/demos/playground/). Trata de meterle una mentira.
 
@@ -264,8 +266,6 @@ Entra por [la arteria](https://blood.xergioalex.com/scenes/artery/), porque un l
 </figure>
 
 Te va a contestar en qué línea.
-
-Sigamos construyendo.
 
 ---
 

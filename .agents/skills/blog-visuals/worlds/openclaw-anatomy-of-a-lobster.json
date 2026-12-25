@@ -1,0 +1,104 @@
+{
+  "folder": "public/images/blog/posts/openclaw-anatomy-of-a-lobster",
+  "style": "hand-colored antique natural history plate, 19th century copperplate engraving: fine dark umber lines (#2B1A14) with dense cross-hatching on aged cream paper (#F1E4C8), a thin double border and light foxing. One single watercolor ink, scarlet #C8321F, used only for the living lobster; a little dull brass #A9772F for the machine parts. Each organ of the lobster is half anatomy, half patient workshop machine. Dry humor, drawn with a completely serious scientific face. It is the calm paper cousin of a dramatic scarlet armored lobster: same heavy claws and plated shell. No numbers, letters or handwriting anywhere except the title of the hero.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "ANATOMY OF A LOBSTER in engraved serif capitals of dark umber, two lines, large, with LOBSTER in scarlet",
+      "scene": "A naturalist's desk seen from above, covered by one large engraved plate. On the right two thirds of the plate, a huge scarlet lobster lies in profile with heavy claws, and half of its shell is drawn as a cutaway: inside there are gears, a small boiler, a switchboard, a pendulum clock and seven little drawers, two of them empty. A tiny engraver on a ladder leans on the shell, still drawing the last leg, and looks surprised because one claw has taken the pencil. Soft morning light from the upper left. The left third of the plate is quiet empty cream paper for the title."
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "ANATOMÍA DE UNA LANGOSTA in engraved serif capitals of dark umber, two or three lines, large, with LANGOSTA in scarlet, and the accent on the I of ANATOMÍA",
+      "scene": "A naturalist's desk seen from above, covered by one large engraved plate. On the right two thirds of the plate, a huge scarlet lobster lies in profile with heavy claws, and half of its shell is drawn as a cutaway: inside there are gears, a small boiler, a switchboard, a pendulum clock and seven little drawers, two of them empty. A tiny engraver on a ladder leans on the shell, still drawing the last leg, and looks surprised because one claw has taken the pencil. Soft morning light from the upper left. The left third of the plate is quiet empty cream paper for the title.",
+      "ref": ["hero-en"],
+      "keep": "Same picture as the reference: same composition, lobster, engraver, colors and lettering style. Only the text changes, and it adapts to the space."
+    },
+    {
+      "id": "body-caparazon",
+      "aspect": "3:2",
+      "scene": "The scarlet lobster in profile fills the plate, calm, on blank cream paper. One big plate of its shell stands open on brass hinges like the hatch of a ship. Inside, in one single compact room, there are gears, pipes and a small boiler with a warm glow, and everything connects to the same central shaft. An oil can waits on the floor next to one leg. Even light from the upper left. No text.",
+      "ref": ["hero-en"],
+      "alt": {
+        "en": "Antique engraving of a scarlet lobster in profile. One plate of its shell stands open like a hinged hatch, showing gears, pipes and a small boiler inside.",
+        "es": "Grabado antiguo de una langosta escarlata vista de perfil. Una placa del caparazón está abierta como una compuerta con bisagras y deja ver engranajes, tubos y una pequeña caldera."
+      },
+      "caption": {
+        "en": "One shell, and everything else lives inside it.",
+        "es": "Un solo caparazón, y todo lo demás vive adentro."
+      }
+    },
+    {
+      "id": "body-sistema-nervioso",
+      "aspect": "3:2",
+      "scene": "Close view of the head of the scarlet lobster, front and slightly from the side. Its very long antennae leave in elegant curves and end in different old devices: a candlestick telephone, a brass bell, a mailbox and a gramophone horn. Thin brass wires go down the antennae to a ring of small old switchboards around its throat, where every plug is connected. The lobster looks at the telephone, which is ringing, with patience. No text, blank dials.",
+      "ref": ["hero-en"],
+      "alt": {
+        "en": "Engraving of a lobster's head with very long antennae that end in an old telephone, a bell, a mailbox and a horn. The wires run to a ring of small switchboards around its throat.",
+        "es": "Grabado de la cabeza de una langosta con antenas larguísimas que terminan en un teléfono viejo, una campana, un buzón y una bocina. Los cables llegan a un anillo de pequeños conmutadores alrededor de la garganta."
+      },
+      "caption": {
+        "en": "Plenty of antennae, and a single ring that decides.",
+        "es": "Muchas antenas, un solo anillo que decide."
+      }
+    },
+    {
+      "id": "body-siete-organos",
+      "aspect": "3:2",
+      "scene": "The lobster seen exactly from above, symmetrical, with its back open like an anatomical plate. Inside there are exactly seven rounded compartments in a clear arrangement. Five hold one small mechanical object each in scarlet and brass: a theater mask, a blank name tag, a hand mirror, a compass and a small chest with a lock. The other two compartments are empty: only a dotted outline on bare paper, with a little dust. No text.",
+      "ref": ["hero-en"],
+      "alt": {
+        "en": "Antique plate of an open lobster seen from above. Inside are seven compartments: five hold small mechanical objects in scarlet and two are empty, only a dotted outline.",
+        "es": "Lámina antigua de una langosta abierta vista desde arriba. En su interior hay siete compartimentos: cinco guardan pequeños objetos mecánicos en escarlata y dos están vacíos, con solo el contorno punteado."
+      },
+      "caption": {
+        "en": "April's plate showed seven. Two are down to an outline.",
+        "es": "La lámina de abril mostraba siete. Dos quedaron en contorno."
+      }
+    },
+    {
+      "id": "body-pinzas",
+      "aspect": "3:2",
+      "scene": "A wooden workbench in front of plain cream paper. Two scarlet lobster claws come in from the left. The big crusher claw is also a heavy screw press. The small claw opens like a pocket knife, with little wrenches, scissors and a magnifying glass that fold out of it. From the right edge, a small polite crab in brown ink holds out a borrowed hammer with both pincers. Light from the upper left. No text.",
+      "ref": ["hero-en"],
+      "alt": {
+        "en": "Engraving of two lobster claws on a workbench. The big one is a screw press and the small one opens like a pocket knife with wrenches, scissors and a magnifying glass. A crab offers it a tool on loan.",
+        "es": "Grabado de dos pinzas de langosta sobre una mesa de trabajo. La grande es una prensa con tornillo y la pequeña se abre como una navaja suiza con llaves, tijeras y una lupa. Un cangrejo le ofrece una herramienta prestada."
+      },
+      "caption": {
+        "en": "Some come in the box, some are learned, and some are borrowed.",
+        "es": "Unas vienen de fábrica, otras se aprenden y otras se piden prestadas."
+      }
+    },
+    {
+      "id": "body-metabolismo",
+      "aspect": "3:2",
+      "scene": "Night on the engraved plate, with darker hatching around the edges. The scarlet lobster sleeps on its side on a bed of seaweed, with a striped nightcap. Its abdomen is open like a cabinet, and inside a brass pendulum clock keeps swinging, the only warm light of the picture. One of its small legs, awake on its own, goes through a stack of sealed letters next to the bed. The clock face has only marks, no numbers. No text.",
+      "ref": ["hero-en"],
+      "alt": {
+        "en": "Engraving of a lobster asleep on a bed of seaweed, wearing a nightcap. In its open abdomen a pendulum clock keeps running, and one of its legs goes through a stack of letters in the dark.",
+        "es": "Grabado de una langosta dormida en una cama de algas, con gorro de dormir. En su abdomen abierto un reloj de péndulo sigue andando y una de sus patas revisa, a oscuras, una pila de cartas."
+      },
+      "caption": {
+        "en": "Asleep, but going through the mail.",
+        "es": "Dormida, pero revisando el correo."
+      }
+    },
+    {
+      "id": "body-muda",
+      "aspect": "3:2",
+      "scene": "On a dinner table with a cream tablecloth, a bright clean scarlet lobster climbs out backwards from its old shell, which is grey, dull and mended with patches, bolts and a piece of string. In front of the lobster there is a plate with one piece of the old grey shell, a folded napkin, a knife and a fork. The lobster already holds the fork. Light from the upper left. No text.",
+      "ref": ["hero-en"],
+      "alt": {
+        "en": "Engraving of a bright scarlet lobster climbing out of its old shell, which is grey and mended with patches and bolts. On the table there is a plate with a piece of the old shell, a napkin and cutlery.",
+        "es": "Grabado de una langosta de escarlata brillante que sale de su concha vieja, gris y remendada con parches y tornillos. En la mesa hay un plato con un trozo de la concha vieja, servilleta y cubiertos."
+      },
+      "caption": {
+        "en": "The old shell doesn't get thrown away. It's dinner.",
+        "es": "La concha vieja no se bota: se come."
+      }
+    }
+  ]
+}

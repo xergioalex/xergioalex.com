@@ -1129,7 +1129,7 @@ Actualmente estoy enfocado en aplicaciones de IA, productividad para developers 
     'the-agi-race':
       'La carrera de modelos frontera hacia la inteligencia artificial general — desde el Mythos de Anthropic, "demasiado peligroso para liberar", hasta los retadores chinos y la respuesta de OpenAI, y lo que significa para el resto de nosotros.',
     'playing-with-time':
-      'Ciencia, paradojas y ficción — qué pasa de verdad cuando te metes con el tiempo. Desde la dilatación temporal y los agujeros de gusano hasta las enredadas líneas temporales de Dragon Ball Z.',
+      'Qué pasa cuando te metes con el tiempo, según la ciencia y según la ficción. De unos relojes que viajaron en avión a los agujeros de gusano y las cuatro líneas temporales de Dragon Ball Z.',
     'colombia-earthquake-2026':
       'El 10 de agosto de 2026 un terremoto de magnitud 7,4 golpeó el occidente de Colombia. Entre las ciudades afectadas, Pereira, mi ciudad, fue una de las más golpeadas. Qué pasó, por qué se cayó lo que se cayó, y cómo los desarrolladores respondieron con soluciones en cuestión de horas.',
   },

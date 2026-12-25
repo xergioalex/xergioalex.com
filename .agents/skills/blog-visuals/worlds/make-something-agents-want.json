@@ -1,0 +1,38 @@
+{
+  "folder": "public/images/blog/posts/make-something-agents-want",
+  "style": "Warm woodcut and gouache street illustration of a night market with stone arches: visible printed grain, chunky simplified shapes, soft carved shadows. Deep night blue (#0D1B2E) and slate against warm orange (#F47B20) light, cream (#F6E9D2) highlights and muted olive green vines; striped awnings, hanging lanterns, cobblestones, small wooden stalls. The agents are small friendly cream robots with round helmets, a dark visor with two amber oval eyes, and an orange canvas backpack. Orange light marks what is open or for sale. No words, letters or numbers inside the illustrations, only simple icons.",
+  "images": [
+    {
+      "id": "window-shoppers",
+      "aspect": "3:2",
+      "ref": [
+        "public/images/blog/posts/make-something-agents-want/hero.webp"
+      ],
+      "scene": "A stone street of the night market, seen at eye level. Dozens of small cream robots with orange backpacks crowd in front of a row of brightly lit shop windows, helmets pressed against the glass, looking at plain everyday goods: shoes, a lamp, a pair of windshield wipers. In the foreground on the right, behind her wooden counter, a shopkeeper with an apron looks down, puzzled, into an open and almost empty wooden cash box with one single glowing orange coin. No robot is at her counter. Warm orange light comes from the windows, and the rest of the street is deep blue night.",
+      "alt": {
+        "en": "Dozens of small robots press their faces against the lit windows of a night market while a shopkeeper looks into an almost empty cash box.",
+        "es": "Decenas de robots pequeños pegan la cara a las vitrinas iluminadas de un mercado nocturno mientras una vendedora mira una caja de madera casi vacía."
+      },
+      "caption": {
+        "en": "A full street, and one coin in the box.",
+        "es": "Mucho cliente en la vitrina y una sola moneda en la caja."
+      }
+    },
+    {
+      "id": "closed-shutter",
+      "aspect": "3:2",
+      "ref": [
+        "public/images/blog/posts/make-something-agents-want/hero.webp"
+      ],
+      "scene": "Two neighboring stalls under one stone arch of the night market. The left stall is closed with a grey metal shutter, in blue shadow; one small cream robot with an orange backpack stands in front of it and waits, holding a paper shopping list with simple drawings of a shoe and a windshield wiper. The right stall is open and full of orange light, and a shopkeeper with rolled-up sleeves lifts the wooden counter flap to let another small robot in. The light of the open stall reaches the feet of the robot that waits, and its head is starting to turn towards it.",
+      "alt": {
+        "en": "A robot with a backpack and a shopping list waits in front of a closed shutter, while at the next stall a shopkeeper opens up for another robot.",
+        "es": "Un robot con morral y lista de compras espera frente a una persiana cerrada, mientras en el puesto de al lado un vendedor le abre a otro robot."
+      },
+      "caption": {
+        "en": "Same market, same night. It depends on which stall you walk up to.",
+        "es": "El mismo mercado, la misma noche. Depende de a qué puesto llegues."
+      }
+    }
+  ]
+}

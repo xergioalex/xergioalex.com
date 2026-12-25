@@ -20,6 +20,38 @@
         "hero-en"
       ],
       "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    },
+    {
+      "id": "paper-wall",
+      "aspect": "3:2",
+      "scene": "Early morning on a sidewalk of a green Andean city without power. A long plaster wall is covered with dozens of handwritten sheets held with tape, drawn only as loose illegible scribbles. A young volunteer in a yellow vest presses one more sheet on the wall, five neighbors read with a finger on the paper, and an older man next to them holds a small battery radio to his ear. The street lamps are off and warm low sun comes from the left; the faces are small and generic, attentive and calm. No text, letters or numbers anywhere in the picture.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "Sepia illustration of a group of neighbors in front of a wall covered with handwritten sheets, while a volunteer tapes up another one and a man listens to a battery radio",
+        "es": "Ilustración en tonos sepia de un grupo de vecinos frente a una pared cubierta de hojas escritas a mano, mientras una voluntaria pega otra hoja y un hombre escucha un radio de pilas"
+      },
+      "caption": {
+        "en": "The first database of the emergency was paper and tape.",
+        "es": "La primera base de datos de la emergencia fue de papel y cinta."
+      }
+    },
+    {
+      "id": "last-hop",
+      "aspect": "3:2",
+      "scene": "Late afternoon at the wide entrance of a municipal sports hall used as a shelter, with blankets folded in order and a few mattresses inside. A volunteer in a vest, just arrived on foot with dusty boots and a backpack, reads aloud from a small open notebook. Three families sit on benches and on the steps and listen; a girl leans forward, a grandmother holds a cup. No one has a phone in the hand. Golden light enters through the open doors, and the green mountains are behind. No text, letters or numbers anywhere in the picture.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "Sepia illustration of a volunteer in a vest reading aloud from a notebook to several families sitting at the entrance of a sports hall used as a shelter",
+        "es": "Ilustración en tonos sepia de una voluntaria con chaleco que lee en voz alta una libreta a varias familias sentadas a la entrada de un coliseo usado como albergue"
+      },
+      "caption": {
+        "en": "The end user often isn't holding the phone. Someone is reading it to them.",
+        "es": "El usuario final muchas veces no tiene el celular en la mano. Tiene a alguien que le lee."
+      }
     }
   ]
 }

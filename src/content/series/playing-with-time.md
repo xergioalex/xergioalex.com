@@ -1,7 +1,7 @@
 ---
 name: "playing-with-time"
 title: "Jugando con el Tiempo"
-description: "Ciencia, paradojas y ficción — qué pasa de verdad cuando te metes con el tiempo. Desde la dilatación temporal y los agujeros de gusano hasta las líneas temporales de Dragon Ball Z."
+description: "Qué pasa cuando te metes con el tiempo, según la ciencia y según la ficción. De unos relojes que viajaron en avión a los agujeros de gusano y las cuatro líneas temporales de Dragon Ball Z."
 order: 10
 heroImage: "/images/blog/series/playing-with-time/hero-en.webp"
 heroImageEs: "/images/blog/series/playing-with-time/hero-es.webp"

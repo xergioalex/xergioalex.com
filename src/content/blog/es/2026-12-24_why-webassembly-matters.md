@@ -22,7 +22,7 @@ instance.exports.add(2, 40);
 
 Te debería responder `42`.
 
-(Si tu navegador se pone paranoico y te pide permiso para pegar, hace bien. No pegues en la consola cosas que te manda un desconocido en internet. Hoy hacemos una excepción, y en un minuto vamos a leer ese programa completo para que veas que no te robé nada.)
+(La consola suele abrirse con F12. Si tu navegador se pone paranoico y te pide permiso para pegar, hace bien: no pegues ahí cosas que te manda un desconocido en internet. Hagamos una excepción, y en un minuto vamos a leer ese programa completo para que veas que no te robé nada.)
 
 Lo que acabas de ejecutar no es JavaScript. JavaScript solo hizo de portero. Es un programa entero, con su encabezado, sus tipos y su función, y pesa **41 bytes**. Este párrafo pesa más.
 
@@ -32,7 +32,7 @@ Se llama WebAssembly, Wasm para los amigos. Lleva años metido en tu navegador, 
 
 ## Leamos los 41 bytes
 
-Una de las cosas que me gustan de Wasm es que se puede leer completo. Este es el programa de arriba, sin quitarle nada:
+Un programa así de pequeño se puede leer completo. Este es el de arriba, sin quitarle nada:
 
 ```text
 00 61 73 6d               "\0asm", para que todos sepan qué es
@@ -69,24 +69,24 @@ Falta un detalle, y es el que explica casi todo lo que viene después: **por la 
   <figcaption>Los números por la ventanilla, todo lo demás en la despensa.</figcaption>
 </figure>
 
-¿Quieres pasarle un texto? No cabe. Lo conviertes en números, lo dejas en la despensa (la memoria del módulo) y le dices por la ventanilla en qué estante quedó y cuánto mide. Para recoger la respuesta, el camino contrario. Guarda esa imagen de la despensa, que más adelante la vamos a cronometrar.
+¿Quieres pasarle un texto? No cabe. Lo conviertes en números, lo dejas en la despensa (la memoria del módulo) y le dices por la ventanilla en qué estante quedó y cuánto mide. Para recoger la respuesta, el camino contrario. Más adelante vamos a cronometrar todo ese trajín.
 
 ---
 
 ## Cuatro rivales se ponen de acuerdo
 
-Lo raro de WebAssembly no es la tecnología. Es que exista.
+Lo más raro de WebAssembly es que exista.
 
 En 2013, gente de Mozilla hizo una travesura llamada [asm.js](https://en.wikipedia.org/wiki/Asm.js): un pedacito de JavaScript tan aburrido y tan predecible que el navegador podía correrlo casi como código compilado. Servía para meter programas de C en una página, disfrazados. Funcionaba, pero era un disfraz.
 
-En junio de 2015, Luke Wagner, de Mozilla, contó que ya estaban trabajando [con ingenieros de Chromium, Edge y WebKit](https://blog.mozilla.org/luke/2015/06/17/webassembly/) en algo sin disfraz. Léelo otra vez: los equipos de Firefox, Chrome, Edge y Safari, que compiten por la misma ventana de tu computador, sentados en la misma mesa. Para [febrero de 2017](https://lists.w3.org/Archives/Public/public-webassembly/2017Feb/0002.html) los cuatro tenían una primera versión lista para encender. En 2019 el W3C, la organización que cuida los estándares de la web, la declaró [el cuarto lenguaje de la web](https://www.w3.org/2019/12/pressrelease-wasm-rec.html.en), después de HTML, CSS y JavaScript.
+En junio de 2015, Luke Wagner, de Mozilla, contó que ya estaban trabajando [con ingenieros de Chromium, Edge y WebKit](https://blog.mozilla.org/luke/2015/06/17/webassembly/) en algo sin disfraz. O sea, los equipos de Firefox, Chrome, Edge y Safari, que compiten por la misma ventana de tu computador, sentados en la misma mesa. Para [febrero de 2017](https://lists.w3.org/Archives/Public/public-webassembly/2017Feb/0002.html) los cuatro tenían una primera versión lista para encender. En 2019 el W3C, la organización que cuida los estándares de la web, la declaró [el cuarto lenguaje de la web](https://www.w3.org/2019/12/pressrelease-wasm-rec.html.en), después de HTML, CSS y JavaScript.
 
 <figure>
   <img src="/images/blog/posts/why-webassembly-matters/diagram-timeline-es.webp" alt="La historia de WebAssembly desde asm.js en 2013 hasta WASI 0.3 en 2026." width="1600" height="900" loading="lazy" />
   <figcaption>De una travesura a un estándar, en seis años.</figcaption>
 </figure>
 
-Y no se quedó quieta. La [versión 3.0](https://webassembly.org/news/2025-09-17-wasm-3.0/) salió en septiembre de 2025 con recolección de basura incluida. Suena a detalle de plomería, pero les abre la puerta a los lenguajes que la necesitan, como Kotlin o Dart, que antes tenían que llevar su propia aspiradora en la maleta.
+Y no se quedó quieta. La [versión 3.0](https://webassembly.org/news/2025-09-17-wasm-3.0/) salió en septiembre de 2025 con recolección de basura incluida, que es el servicio que limpia la memoria que un programa ya no usa. Suena a detalle de plomería, pero les abre la puerta a los lenguajes que dependen de él, como Kotlin o Dart, que antes tenían que cargar con el suyo.
 
 ---
 
@@ -101,13 +101,13 @@ Unos cuantos sitios donde el cocinero está trabajando ahora mismo:
 - **[SQLite](https://sqlite.org/wasm/doc/trunk/index.md), [FFmpeg](https://ffmpegwasm.netlify.app/docs/overview), [Python](https://pyodide.org/en/stable/) y [hasta WordPress](https://developer.wordpress.org/playground/)** corriendo completos dentro de una pestaña, sin servidor.
 - **Modelos de IA.** Transformers.js, de Hugging Face, corre modelos en tu navegador y [por defecto usa Wasm](https://huggingface.co/docs/transformers.js/index).
 
-Fíjate en el patrón. Casi ninguno es "hicimos algo nuevo en WebAssembly". Son programas que ya existían, con décadas encima, que por fin pudieron entrar a la web sin que nadie tuviera que volver a escribirlos.
+Casi ninguno es "hicimos algo nuevo en WebAssembly". Son programas que ya existían, algunos con décadas encima, que por fin pudieron entrar a la web sin que nadie tuviera que volver a escribirlos.
 
 ### Y también está en esta página
 
 Buscando ejemplos me puse a escarbar en este sitio. No te mando ni un solo archivo Wasm, eso lo revisé. Pero ¿viste los colores de los bloques de código de arriba?
 
-Los pone [Shiki](https://github.com/shikijs/shiki), la herramienta que trae Astro. Shiki entiende los lenguajes con las mismas reglas de VS Code, esas reglas son expresiones regulares, y el motor que las ejecuta es Oniguruma, una librería escrita en C. ¿Cómo corre C dentro de una herramienta de JavaScript, en cualquier sistema operativo, sin instalar nada? En un archivo `onig.wasm` de 466 KB que está en mi `node_modules` y que nadie instaló a propósito.
+Los pone [Shiki](https://github.com/shikijs/shiki), la herramienta que trae Astro. Shiki entiende los lenguajes con las mismas reglas de VS Code, esas reglas son expresiones regulares (patrones para buscar texto), y el motor que las ejecuta es Oniguruma, una librería escrita en C. ¿Cómo corre C dentro de una herramienta de JavaScript, en cualquier sistema operativo, sin instalar nada? En un archivo `onig.wasm` de 466 KB que está en mi `node_modules` y que nadie instaló a propósito.
 
 Los colores del programa de 41 bytes los pintó otro programa de Wasm. Eso es lo que quiero decir con silencioso.
 
@@ -128,7 +128,7 @@ El mismo truco aparece en todas partes. El editor [Zed](https://zed.dev/docs/ext
 
 De ahí salió la frase más famosa sobre el tema. En 2019, Solomon Hykes, uno de los creadores de Docker, [escribió](https://en.wikipedia.org/wiki/WebAssembly) que si WebAssembly y WASI hubieran existido en 2008, no habrían necesitado crear Docker. (WASI es el acuerdo sobre qué ventanillas adicionales puede tener la cocina cuando no está en un navegador: una para archivos, otra para el reloj, otra para la red.)
 
-La frase se volvió profecía, y las profecías envejecen raro. Hoy Docker Desktop tiene su soporte de Wasm [marcado para eliminar](https://docs.docker.com/desktop/features/wasm/). WASI sigue avanzando (la [0.3](https://bytecodealliance.org/articles/WASI-0.3) salió en junio de 2026), pero fíjate en el número: empieza por cero. Creo que el futuro de Wasm en servidores va a parecerse más a Shopify que a Docker. Menos "reemplaza tus contenedores" y más "deja que otros enchufen código sin que te dé miedo". Puede que me equivoque.
+La frase se volvió profecía, y las profecías envejecen raro. A diciembre de 2026, el propio Docker Desktop tiene su soporte de Wasm [marcado para eliminar](https://docs.docker.com/desktop/features/wasm/). WASI sigue avanzando (la [0.3](https://bytecodealliance.org/articles/WASI-0.3) salió en junio de 2026), pero el número todavía empieza por cero. Creo que el futuro de Wasm en servidores va a parecerse más a Shopify que a Docker. Menos "reemplaza tus contenedores" y más "deja que otros enchufen código sin que te dé miedo". Puede que me equivoque.
 
 ---
 
@@ -154,18 +154,18 @@ Mira la primera fila. Un millón de viajes por la ventanilla cuesta poco más de
 
 Mira la segunda. JavaScript gana por más de seis veces. No porque sume letras mejor, sino porque a cada frase hay que convertirla en números, llevarla a la despensa, traer la respuesta y volverla texto otra vez. **El viaje es barato. Lo que cuesta es el equipaje.** Y de paso, el `toUpperCase` de JavaScript no es JavaScript: es código compilado que el navegador ya trae.
 
-Solo en la última fila, un cálculo largo que entra una vez y sale una vez, Wasm se cobra lo suyo. Y no es diez veces más rápido. Es una vez y media. La primera vuelta, además, la ganó JavaScript.
+Solo en la última fila, un cálculo largo que entra una vez y sale una vez, Wasm se cobra lo suyo: una vez y media más rápido, no diez. Y la primera vuelta la ganó JavaScript.
 
 <figure>
   <img src="/images/blog/posts/why-webassembly-matters/diagram-border-es.webp" alt="Milisegundos de tres trabajos. Un millón de sumas: JavaScript 5,7, Rust 7,1. Una línea corta, 20.000 veces: 1,2 y 8,0. Un cálculo largo: 25,7 y 17,0." width="1600" height="900" loading="lazy" />
   <figcaption>Las mismas tres pruebas, dibujadas a escala.</figcaption>
 </figure>
 
-El equipo de OpenUI lo aprendió con un producto de verdad. Tenían un parser en Rust compilado a Wasm, [lo reescribieron en TypeScript](https://www.openui.com/blog/rust-wasm-parser) y quedó entre 2,2 y 4,6 veces más rápido por llamada. El parser nunca fue el problema. Eran las maletas.
+El equipo de OpenUI lo aprendió con su propio producto. Tenían un *parser* (la pieza que lee un texto y entiende su estructura) en Rust compilado a Wasm, [lo reescribieron en TypeScript](https://www.openui.com/blog/rust-wasm-parser) y quedó entre 2,2 y 4,6 veces más rápido por llamada. Las maletas otra vez.
 
-Si quieres sentir las dos caras, en el laboratorio de Rust hay un [Mandelbrot](https://rust.xergioalex.com/demos/mandelbrot/), que es puro cálculo y donde Wasm está feliz, y un [duelo](https://rust.xergioalex.com/demos/duel/) donde puedes apostar antes de cada ronda. Perder la apuesta enseña más que leer esta tabla.
+Las dos caras se pueden tocar en el laboratorio que hice para el post de Rust: hay un [Mandelbrot](https://rust.xergioalex.com/demos/mandelbrot/), un fractal que es puro cálculo y donde Wasm está feliz, y un [duelo](https://rust.xergioalex.com/demos/duel/) donde puedes apostar antes de cada ronda. Perder la apuesta enseña más que leer esta tabla.
 
-Y si prefieres verlo con tus propios ojos, hice [un laboratorio con siete escenas](https://wasm.xergioalex.com/). En una de ellas, [un millón de partículas](https://wasm.xergioalex.com/million/) huyen de tu mouse, y un botón cambia quién hace las cuentas. En mi máquina, cada paso tarda 9,9 milisegundos con Rust en WebAssembly y 33 con JavaScript. Hay un truco detrás de esa diferencia: Rust puede usar instrucciones que procesan cuatro números a la vez, y JavaScript no tiene nada parecido. Y otro que ya conoces: el trabajo es largo, y el equipaje se queda en la despensa.
+Para este post hice otro, [con siete escenas](https://wasm.xergioalex.com/). En una de ellas, [un millón de partículas](https://wasm.xergioalex.com/million/) huyen de tu mouse, y un botón cambia quién hace las cuentas. En mi máquina, cada paso tarda 9,9 milisegundos con Rust en WebAssembly y 33 con JavaScript. Hay un truco detrás de esa diferencia: Rust puede usar instrucciones que procesan cuatro números a la vez, y JavaScript no tiene nada parecido. Y otro que ya conoces: el trabajo es largo, y el equipaje se queda en la despensa.
 
 ---
 
@@ -181,13 +181,13 @@ Y si prefieres verlo con tus propios ojos, hice [un laboratorio con siete escena
 
 **Y sigue siendo de segunda.** No lo digo yo, lo dice Mozilla, que lo inventó con los demás: [*"WebAssembly is a second-class language on the web"*](https://hacks.mozilla.org/2026/02/making-webassembly-a-first-class-language-on-the-web/) ("WebAssembly es un lenguaje de segunda clase en la web"). Para tocar un botón de la página tiene que pedirle el favor a JavaScript.
 
-Tal vez por eso casi nadie lo ve. En la última medición grande, apenas [el 0,35% de los sitios](https://almanac.httparchive.org/en/2025/webassembly) tenía un módulo a la vista. Suena a fracaso hasta que recuerdas que uno de esos sitios es Figma, y que lo que más se usa de Wasm va escondido adentro de otra cosa.
+Tal vez por eso casi nadie lo ve. En la última medición grande, la de 2025, apenas [el 0,35% de los sitios](https://almanac.httparchive.org/en/2025/webassembly) tenía un módulo a la vista. Suena a fracaso hasta que recuerdas que esa cuenta recorre páginas públicas, sin iniciar sesión en ninguna parte, y que el editor de Figma está detrás de una cuenta. Y que mucho Wasm, como el que pintó los colores de esta página, trabaja antes de que tú llegues.
 
 ---
 
 ## ¿Y yo cuándo lo uso?
 
-La pregunta útil no es "¿es más rápido?". Es **"¿cuántas veces tiene que cruzar la ventanilla, y con cuántas maletas?"**
+Antes de preguntar si es más rápido, pregunta esto: **¿cuántas veces tiene que cruzar la ventanilla, y con cuántas maletas?**
 
 Vale la pena cuando:
 
@@ -196,7 +196,7 @@ Vale la pena cuando:
 - Vas a ejecutar código de gente en la que no confías.
 - Quieres que los datos no salgan del navegador. Si la foto se procesa en tu pestaña, nadie más la ve.
 
-Déjalo pasar cuando vas a mover botones, validar un formulario o transformar textos cortos. Ahí JavaScript no es el plan B. Es el que gana.
+Déjalo pasar cuando vas a mover botones, validar un formulario o transformar textos cortos. Ahí gana JavaScript.
 
 Y si llegas hasta allá, empieza por medir. Yo escribiría primero la versión aburrida en JavaScript. Con suerte, ahí se acaba el proyecto.
 
@@ -204,13 +204,11 @@ Y si llegas hasta allá, empieza por medir. Yo escribiría primero la versión a
 
 ## Lo que viene
 
-Hay [varias propuestas en camino](https://github.com/WebAssembly/proposals). La que más me gusta es la más modesta: poder escribir `import` y el nombre de un archivo `.wasm`, igual que con cualquier otro. Hoy hace falta un pequeño ritual, como el que pegaste en la consola. El día que desaparezca el ritual, desaparece también la última pista de que el invitado estaba ahí.
+Hay [varias propuestas en camino](https://github.com/WebAssembly/proposals). La que más me gusta es la más modesta: poder escribir `import` y el nombre de un archivo `.wasm`, igual que con cualquier otro. Por ahora hace falta un pequeño ritual, como el que pegaste en la consola. El día que desaparezca el ritual, desaparece también la última pista de que el invitado estaba ahí.
 
-Hay otra cosa que me tiene pensando. Cada vez más código lo escribe un agente, y a veces lo quieres ejecutar *ya*, sin haberlo leído. Llevamos años buscando dónde correr código de alguien en quien no confías del todo. Resulta que hay una cocina sin puertas instalada en casi todos los navegadores del planeta.
+Hay otra cosa que me tiene pensando. Cada vez más código lo escribe un agente, y a veces lo quieres ejecutar *ya*, sin haberlo leído. Llevamos años buscando dónde correr código de alguien en quien no confías del todo, y hay una cocina sin puertas instalada en casi todos los navegadores del planeta.
 
 No sé si ese va a ser su gran momento. Sería muy de WebAssembly que lo fuera y que nadie se diera cuenta.
-
-Sigamos construyendo.
 
 ---
 

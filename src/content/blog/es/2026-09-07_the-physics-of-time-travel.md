@@ -1,6 +1,6 @@
 ---
-title: 'La física del viaje en el tiempo: lo que dice de verdad la ciencia'
-description: 'La relatividad general no prohíbe viajar al pasado. Solo exige agujeros de gusano, materia exótica y energía a escala cósmica. La física real, sin adornos.'
+title: 'La física del viaje en el tiempo: lo que permiten las ecuaciones'
+description: 'Hawking dio una fiesta para viajeros del tiempo y no llegó nadie. Qué permite la relatividad, cómo funcionaría la máquina y por qué la cuenta sale tan cara.'
 pubDate: '2026-09-07'
 heroImage: "/images/blog/posts/the-physics-of-time-travel/hero-es.webp"
 heroLayout: "side-by-side"
@@ -11,86 +11,80 @@ seriesOrder: 2
 draft: true
 ---
 
-Este es el artículo que más ganas tenía de escribir, y también el que más nervios me daba — porque es fácil hablar mal de la física del viaje en el tiempo. O la conviertes en magia ("¡es cuántico!") o la aplastas en un "no" rotundo. La verdad es más interesante que las dos cosas, y vive en una franja estrecha y honesta entre lo *prohibido* y lo *construible*.
+El 28 de junio de 2009, Stephen Hawking [dio una fiesta en Cambridge](https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party). Había globos, champaña y pasabocas. Hawking esperó unas horas y no llegó nadie, lo cual era de esperarse, porque las invitaciones las mandó al día siguiente.
 
-Así que antes de nada, tres etiquetas que voy a usar todo el camino:
+La fiesta era para viajeros del tiempo. Si alguna vez alguien inventaba la máquina y encontraba una de esas invitaciones, sabría a dónde ir y a qué hora. Hawking lo llamó evidencia experimental de que no se puede viajar al pasado.
 
-- **Comprobado** — medido, aceptado, fuera de duda.
-- **Compatible con la relatividad** — permitido por las matemáticas de la relatividad general, pero exige ingredientes que nunca hemos observado o que jamás podríamos ensamblar.
-- **Conjetura** — una propuesta seria que nadie ha demostrado.
-
-Lo más importante que hay que entender sobre el viaje al pasado es que cae casi por completo en las dos últimas categorías. Las ecuaciones dejan una puerta abierta. Cruzarla es otra historia muy distinta.
+Es un chiste buenísimo y un argumento con un hueco. El hueco está en cómo funcionaría la máquina, y para verlo hay que hablar de física. Una advertencia antes: todo lo que conté sobre [viajar al futuro](/es/blog/is-time-travel-possible/) está medido con relojes. De aquí en adelante casi nada lo está. Son cosas que las ecuaciones permiten, y entre "las ecuaciones lo permiten" y "se puede hacer" cabe el universo entero.
 
 ---
 
-## La relatividad general deja una puerta abierta
+## Gödel y el universo que da vueltas
 
-En la física cotidiana, el tiempo es una calle de un solo sentido. En la relatividad general de Einstein, el tiempo está tejido en la geometría del espacio-tiempo — y la geometría se puede curvar. Cúrvala lo suficiente y puedes, sobre el papel, crear una **curva temporal cerrada** (closed timelike curve): un camino por el espacio-tiempo que localmente siempre avanza (como tu propio reloj siempre avanza) pero que regresa a donde — y *cuando* — empezó. Recórrela y vuelves a tu propio pasado. ([Estudio: de Gödel a la protección de la cronología](https://www.mdpi.com/2218-1997/7/1/12))
+En la relatividad general el espacio y el tiempo son una sola tela, y la materia la dobla. Dobla la tela lo suficiente y aparece una curva temporal cerrada: un camino en el que tu reloj siempre avanza, como debe ser, y que sin embargo te devuelve al momento en que saliste.
 
-No es una idea marginal. El primer ejemplo que alguien reconoció vino de Kurt Gödel — sí, el lógico — que en 1949 encontró una solución exacta de las ecuaciones de Einstein que describe un **universo en rotación** plagado de curvas temporales cerradas **[compatible con la relatividad]**. Nuestro universo no rota como el suyo, así que no es un plano de construcción. Pero demostró algo profundo: nada en la relatividad misma prohíbe el pasado.
+El primero en ver lo que eso significaba no fue un físico. Fue Kurt Gödel, el lógico, el mismo que demostró que en matemáticas hay verdades que no se pueden probar. En 1949 [encontró una solución exacta](https://www.mdpi.com/2218-1997/7/1/12) a las ecuaciones de Einstein: un universo entero que rota y donde el pasado es un lugar al que se puede llegar. El nuestro no rota así, de modo que no sirve como plano de construcción. Sirve para otra cosa. Deja claro que la relatividad, por sí sola, no prohíbe volver.
 
-Desde entonces, los físicos han hallado otras soluciones con la misma propiedad:
+Después [aparecieron más](https://arxiv.org/pdf/1008.1127). Frank Tipler describió en 1974 un cilindro que gira tan rápido que arrastra el tiempo a su alrededor; necesita ser infinitamente largo. J. Richard Gott propuso en 1991 dos cuerdas cósmicas que se cruzan a toda velocidad; también son infinitas, y además nadie ha visto nunca una cuerda cósmica. Dentro de un agujero negro que rota también hay curvas de estas, para quien logre llegar vivo.
 
-- La singularidad en forma de anillo dentro de un **agujero negro de Kerr** (en rotación) admite caminos que enhebran curvas temporales cerradas **[compatible con la relatividad]** — aunque alcanzarlos implica sobrevivir al interior de un agujero negro, que es un problema en sí mismo.
-- Un **cilindro de Tipler** — un cilindro que gira, según un cálculo popular, a unos miles de millones de revoluciones por minuto — genera curvas temporales cerradas a su alrededor **[compatible con la relatividad]**. Frank Tipler lo planteó en 1974. La trampa fatal: su construcción necesita que el cilindro sea *infinitamente largo* para funcionar de verdad. ([Cilindro de Tipler — Wikipedia](https://en.wikipedia.org/wiki/Tipler_cylinder); [cifra de rotación — Futurism](https://futurism.com/how-can-we-travel-through-time))
-- Un par de **cuerdas cósmicas** pasando una junto a la otra, planteado por J. Richard Gott en 1991, produce curvas temporales cerradas *sin* materia exótica — pero necesita cuerdas cósmicas infinitamente largas, que nunca hemos detectado. ([Curvas temporales cerradas y violación de la causalidad](https://arxiv.org/pdf/1008.1127); [cuerdas cósmicas — Wikipedia](https://en.wikipedia.org/wiki/Cosmic_string))
-
-Fíjate en el patrón. Cada una de estas es matemáticamente real y físicamente absurda. La puerta está abierta; solo que detrás hay un muro de infinitos.
+Son máquinas del tiempo en el mismo sentido en que el plano de un yate es un yate: el dibujo está bien hecho.
 
 ---
 
-## El agujero de gusano: la máquina del tiempo más famosa
+## El túnel
 
-La propuesta más concreta — y la que tomaron prestada tanto [*Interstellar* como *Contact*](https://en.wikipedia.org/wiki/Interstellar_%28film%29) — es el **agujero de gusano transitable** (traversable wormhole). En 1988, Kip Thorne y su estudiante Mike Morris describieron un túnel a través del espacio-tiempo que en principio podrías atravesar: sin singularidad que te aplaste, sin horizonte de sucesos, solo un atajo de aquí a allá. ([Agujero de gusano — Wikipedia](https://en.wikipedia.org/wiki/Wormhole))
+La propuesta que más se parece a algo que uno podría usar tiene una novela en el árbol genealógico. Carl Sagan estaba armando el esquema de *Contact* y su amigo Kip Thorne, el mismo que años después asesoraría *Interstellar*, [le dio ideas sobre agujeros de gusano](https://en.wikipedia.org/wiki/Contact_%28novel%29). En 1988 Thorne y su estudiante Michael Morris publicaron la descripción de [uno por el que se podría pasar](https://en.wikipedia.org/wiki/Wormhole): un túnel entre dos lugares, sin nada en la mitad que te aplaste.
 
-Tiene un precio, y es alto. Para mantener abierta la garganta del agujero de gusano contra su propia gravedad necesitas **materia exótica** — algo con densidad de energía *negativa*, que viola lo que los físicos llaman la condición de energía nula. La energía negativa no es pura fantasía (efectos cuánticos como el efecto Casimir producen cantidades minúsculas), pero las reglas cuánticas que la permiten también ponen un límite a cuánta puedes reunir y por cuánto tiempo, y quienes analizan esos límites concluyen que un agujero de gusano por el que quepa caminar es muy improbable. ([Soluciones exóticas en la relatividad general](https://arxiv.org/pdf/0710.4474)) **[Compatible con la relatividad, ingrediente no observado.]**
+Ese mismo año, junto con Ulvi Yurtsever, [mostraron](https://link.aps.org/doi/10.1103/PhysRevLett.61.1446) que quien tenga un túnel así tiene también una máquina del tiempo. El truco es el de los gemelos del capítulo anterior, solo que en vez de gemelos usas las dos bocas del túnel.
 
-Aquí es donde se convierte en una máquina del *tiempo*. Morris, Thorne y Ulvi Yurtsever mostraron que si tomas una boca del agujero de gusano y la aceleras en un viaje de ida y vuelta a casi la velocidad de la luz, la dilatación del tiempo desincroniza los dos extremos — y el agujero de gusano se vuelve un túnel entre dos *tiempos distintos*. Entras por una boca, sales en el pasado. ([Agujero de gusano — Wikipedia](https://en.wikipedia.org/wiki/Wormhole))
+Digamos que lo construyes en 2050 y dejas quieta la boca A. A la boca B la sacas a pasear al 90 % de la velocidad de la luz y la traes de vuelta en 2060. Afuera pasaron diez años, pero el reloj de B dice que apenas va por 2054. Hasta ahí, nada nuevo. Lo raro es que por dentro del túnel las dos bocas nunca se separaron, y [vistas por ahí sus relojes siguen de acuerdo](https://arxiv.org/pdf/1008.1127). Así que si en 2060 te metes por B, cuando su reloj marca 2054, sales por A cuando el suyo marca lo mismo. Sales en 2054.
 
-Pero — y me encanta este detalle, porque desactiva en silencio muchas paradojas — nunca puedes viajar a un momento *anterior al encendido de la máquina*. El agujero de gusano es una puerta que solo conecta instantes posteriores a su propia creación. No hay forma de volver a matar a Hitler con una máquina construida en 2050; lo más atrás que podrías llegar es a 2050. El mismo problema de la materia exótica persigue al **motor de Alcubierre** (1994), la otra solución famosa "imposible" de la relatividad.
+<figure>
+<img src="/images/blog/posts/the-physics-of-time-travel/wormhole-es.webp" alt="Diagrama en tres pasos: en 2050 las dos bocas del túnel marcan la misma hora; la boca B viaja y regresa en 2060 con un reloj que dice 2054; quien entra por B en 2060 sale por A en 2054." width="1600" height="900" loading="lazy" />
+<figcaption>Los gemelos otra vez, ahora con un túnel entre los dos.</figcaption>
+</figure>
+
+Y aquí aparece el hueco de la fiesta. Con esta máquina puedes volver a 2054, pero nunca antes de 2050, porque [antes de que existiera el túnel no hay por dónde salir](https://plato.stanford.edu/entries/time-travel/). Nadie va a usarla para visitar a Cleopatra. Tampoco para llegar a Cambridge en 2009, si en 2009 no había ninguna construida. La casa vacía de Hawking demuestra que nadie había hecho la máquina todavía. Que no se pueda hacer es otra cosa.
 
 ---
 
 ## Llega la cuenta
 
-¿Entonces por qué no tenemos una? Porque toda ruta conocida hacia el pasado exige al menos una de tres cosas que no podemos dar: **tamaño infinito**, **energía infinita o negativa**, o **materia exótica que quizá no existe**.
+¿Y entonces por qué no la construimos? Porque el túnel se cierra. Su propia gravedad lo aplasta antes de que pase nadie, y para sostenerlo abierto hace falta algo que empuje al revés: energía negativa, que los físicos llaman materia exótica.
 
-Las estimaciones de energía no son "mucha". Son astronómicas. Para el motor de Alcubierre, un cálculo de 1997 situó la energía negativa necesaria en torno a *diez órdenes de magnitud por encima de la masa de todo el universo visible*. ([El resultado de Pfenning y Ford, resumido en una revisión de soluciones exóticas](https://arxiv.org/pdf/0710.4474))
+No es pura fantasía. Existe en cantidades diminutas, en ciertos efectos cuánticos entre dos placas de metal muy juntas. El problema es juntarla. Las mismas reglas que la permiten limitan cuánta puedes tener y por cuánto tiempo, y [quienes hicieron las cuentas](https://arxiv.org/pdf/0710.4474) concluyeron que un túnel del tamaño de una persona es muy improbable.
+
+Para darse una idea de los precios sirve otro aparato que también corre con energía negativa, el motor de Alcubierre, ese que en teoría mueve una nave más rápido que la luz encogiendo el espacio por delante. En 1997 [Michael Pfenning y Larry Ford calcularon](https://arxiv.org/abs/gr-qc/9702026) cuánta haría falta para una burbuja de cien metros de radio, lo justo para meter una nave. Les dio unos diez mil millones de veces la masa de todo el universo visible. Con otra pared, más gruesa y físicamente prohibida según sus propias cuentas, bajaba a un cuarto de la masa del Sol. Lo describieron como más práctico, pero todavía inalcanzable.
 
 <figure>
 <img src="/images/blog/posts/the-physics-of-time-travel/the-bill.webp" alt="Un viajero con la billetera vacía recibe una cuenta interminable donde, en vez de precios, hay soles y galaxias." width="1400" height="933" loading="lazy" />
 <figcaption>La física no dice que no. Trae la cuenta.</figcaption>
 </figure>
 
-Y esto no es solo pesimismo de ingeniería. Stephen Hawking demostró algo más afilado **[comprobado, dentro de la relatividad clásica]**: **no puedes construir una máquina del tiempo en ninguna región finita del espacio sin materia exótica**. ([Hawking, 1992](https://doi.org/10.1103/PhysRevD.46.603)) Los infinitos del universo de Gödel y del cilindro de Tipler no son una contabilidad descuidada — son el universo cobrándote un precio que se extiende hasta el infinito. La versión de las cuerdas cósmicas esquiva la materia exótica, pero a cambio mete cuerdas infinitas. Siempre hay una trampa, y la trampa siempre es enorme.
+¿Se puede evitar esa energía? Hawking se hizo la pregunta y [en 1992 demostró](https://doi.org/10.1103/PhysRevD.46.603) que no, si la máquina ocupa un espacio limitado dentro de un universo que no lo es. O pagas con energía negativa o pagas con infinitos, como el cilindro de Tipler y las cuerdas de Gott. Es un teorema, con [sus condiciones y sus críticos](https://plato.stanford.edu/entries/time-machine/), y descarta cualquier versión de garaje.
 
 ---
 
-## Tal vez el universo simplemente dice que no
+## La Agencia de Protección de la Cronología
 
-Hay una posibilidad más, y puede ser la más profunda. ¿Y si la razón por la que nunca hemos visto una máquina del tiempo es que **el universo las impide activamente?**
+En ese mismo artículo Hawking fue más lejos. Sospechaba que, aunque consiguieras la energía, el universo no te iba a dejar. Justo cuando el túnel está a punto de volverse máquina del tiempo, las fluctuaciones del vacío pueden darle la vuelta, alcanzarse a sí mismas y sumarse una y otra vez, como un micrófono frente a su propio parlante. El chillido destruye el túnel.
 
-Esa es la **conjetura de protección de la cronología** de Stephen Hawking (1992). La idea: en el instante en que una curva temporal cerrada está a punto de formarse, los efectos cuánticos del vacío (partículas virtuales, campos fluctuantes) se acumulan justo en ese punto y revientan la máquina antes de que pueda cerrar el bucle. Hawking lo dijo de forma memorable: *"It seems that there is a Chronology Protection Agency which prevents the appearance of closed timelike curves and so makes the universe safe for historians."* ("Parece que hay una Agencia de Protección de la Cronología que impide la aparición de curvas temporales cerradas y así deja el universo a salvo para los historiadores.") ([Conjetura de protección de la cronología — Wikipedia](https://en.wikipedia.org/wiki/Chronology_protection_conjecture))
+A eso lo llamó conjetura de protección de la cronología, y lo explicó con una frase que ya quisiera cualquier guionista: *"It seems that there is a Chronology Protection Agency which prevents the appearance of closed timelike curves and so makes the universe safe for historians"* ("Parece que hay una Agencia de Protección de la Cronología que impide la aparición de curvas temporales cerradas y así deja el universo a salvo para los historiadores").
 
-Pero — y por esto lleva la etiqueta de **[conjetura]** — nadie la ha demostrado, porque una demostración real necesita una teoría funcional de gravedad cuántica, y no la tenemos. Algunos cálculos la respaldan; otros encuentran resquicios. ([La física cuántica de la protección de la cronología](https://arxiv.org/pdf/gr-qc/0204022)) Es el posible "no" del universo, escrito en un idioma que todavía no sabemos leer del todo.
+Es una conjetura, no una ley. Para saber si se cumple hace falta una teoría que junte la relatividad con la mecánica cuántica, y esa teoría no la tenemos. En 2002, en un congreso por los sesenta años de Hawking, el físico Matt Visser [repasó el asunto](https://arxiv.org/pdf/gr-qc/0204022) y resumió el ambiente: no se sabe con certeza, pero la mayoría de los que trabajan en el tema cree que algo parecido a la conjetura va a terminar salvando el día.
 
----
+Así queda la cuenta, entonces. Las ecuaciones dejan volver. El precio va de "más masa que el universo" a "infinito". Y es posible que, incluso pagando, la máquina explote al prenderla.
 
-## Entonces — ¿podríamos construir una?
-
-Esta es la cuenta honesta. La relatividad general **no** prohíbe viajar al pasado; varias soluciones reales de las ecuaciones de Einstein contienen curvas temporales cerradas. Pero cada una de ellas exige condiciones — estructuras infinitas, materia exótica, energías más allá de la escala cósmica — que van desde "muchísimo más allá de la tecnología actual" hasta "posiblemente imposible en principio". Y la mecánica cuántica podría prohibir toda la empresa de plano, mediante la protección de la cronología.
-
-"No está prohibido por las ecuaciones" es una afirmación real y fascinante. También está a una distancia enorme de "lo podemos construir". Ese hueco — entre el permiso matemático y la realidad física — es justo donde vive la mejor ficción de viajes en el tiempo, y es donde empieza el *verdadero* problema. Porque supón que, a pesar de todo esto, *pudieras* alcanzar el pasado. Te estrellarías de inmediato contra un problema que ninguna cantidad de materia exótica puede arreglar: las paradojas. Ahí vamos a continuación.
-
-A seguir explorando.
+Con todo, si alguna vez alguien construye una y encuentra una invitación vieja en un cajón, ojalá haya un segundo túnel que nadie nos contó. Quedó champaña.
 
 ---
 
 ## Recursos
 
-- [De Gödel a la protección de la cronología — estudio (Universe, MDPI)](https://www.mdpi.com/2218-1997/7/1/12)
-- [Agujero de gusano — Wikipedia](https://en.wikipedia.org/wiki/Wormhole)
-- [Cilindro de Tipler — Wikipedia](https://en.wikipedia.org/wiki/Tipler_cylinder)
-- [Masa y velocidad de rotación del cilindro de Tipler — Futurism (2013)](https://futurism.com/how-can-we-travel-through-time)
-- [Conjetura de protección de la cronología — Wikipedia](https://en.wikipedia.org/wiki/Chronology_protection_conjecture)
-- [Chronology protection conjecture — el artículo de Hawking de 1992 (Physical Review D)](https://doi.org/10.1103/PhysRevD.46.603)
+- [La fiesta de Hawking para viajeros del tiempo (Wikipedia)](https://en.wikipedia.org/wiki/Hawking%27s_time_traveller_party)
+- [Wormholes, Time Machines, and the Weak Energy Condition: Morris, Thorne y Yurtsever, 1988 (Physical Review Letters)](https://link.aps.org/doi/10.1103/PhysRevLett.61.1446)
+- [Chronology protection conjecture: Hawking, 1992 (Physical Review D)](https://doi.org/10.1103/PhysRevD.46.603)
+- [The unphysical nature of "warp drive": Pfenning y Ford, 1997 (arXiv)](https://arxiv.org/abs/gr-qc/9702026)
+- [Closed timelike curves and causality violation: panorama de Francisco Lobo (arXiv)](https://arxiv.org/pdf/1008.1127)
+- [De Gödel a la protección de la cronología (*Universe*, MDPI)](https://www.mdpi.com/2218-1997/7/1/12)
+- [Time Machines (Stanford Encyclopedia of Philosophy)](https://plato.stanford.edu/entries/time-machine/)

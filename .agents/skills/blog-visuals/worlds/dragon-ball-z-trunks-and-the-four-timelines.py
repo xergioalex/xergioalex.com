@@ -14,7 +14,7 @@ for k, lang in enumerate(['en', 'es']):
           L('Four horizontal lines. From timeline 1, Trunks arrives in timeline 4 and Cell arrives in timeline 3. From timeline 2, another Trunks arrives in timeline 3, a year after Cell.',
             'Cuatro líneas horizontales. Desde la línea 1, Trunks llega a la línea 4 y Cell llega a la línea 3. Desde la línea 2, otro Trunks llega a la línea 3, un año después de Cell.'))
     rows = [
-        (4, 235, L('The one nobody shows', 'La que nadie muestra'), L('Its fighters beat the androids', 'Sus guerreros vencen a los androides')),
+        (4, 235, L('The one nobody shows', 'La que nadie muestra'), L('Trunks takes the blueprints home', 'Trunks se lleva los planos a casa')),
         (1, 400, L('The original', 'La original'), L('Cell steals the machine', 'Cell roba la máquina')),
         (3, 565, L('The main series', 'La serie principal'), L('Gohan destroys Cell', 'Gohan destruye a Cell')),
         (2, 730, L("Trunks' future", 'El futuro de Trunks'), L('He comes home, strong enough', 'Vuelve a casa, ya más fuerte')),

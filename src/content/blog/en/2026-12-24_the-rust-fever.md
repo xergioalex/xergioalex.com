@@ -11,9 +11,9 @@ draft: true
 
 This site has zero lines of Rust. I counted: I asked git for `.rs` files and it said `0`.
 
-Then I opened the lockfile. The compiler that turns my pages into HTML is Rust. So is the one that processed the paragraph you're reading. The bundler. The thing that squeezes the CSS. The linter, which checks 700 files in about the time it takes you to blink.
+Then I opened the lockfile, the list of everything that has to be downloaded to build it. The compiler that turns my pages into HTML is Rust. So is the one that processed the paragraph you're reading. The thing that packs the JavaScript. The thing that squeezes the CSS. The one that looks for mistakes in my code, which checks 700 files in about the time it takes you to blink.
 
-One day I [flipped a flag in Astro](/blog/migrating-to-astro-6/) and my dev server went from eleven seconds to under three. Another day I got tired of fighting ESLint and [moved to Biome](/blog/why-i-ditched-eslint-prettier-for-biome/). Neither time was I choosing a language. I was choosing not to wait.
+One day I [flipped an experimental switch in Astro](/blog/migrating-to-astro-6/) (the tool this site is made with) and my dev server went from eleven seconds to under three. Another day I got tired of fighting ESLint and [moved to Biome](/blog/why-i-ditched-eslint-prettier-for-biome/). Neither time was I choosing a language. I was choosing not to wait.
 
 That's how you catch the Rust fever: by the time you notice, you already have it.
 
@@ -58,16 +58,16 @@ C does exactly what you asked. It reads your five letters and keeps walking, bec
 
 In 2014 that slip had a name: [Heartbleed](https://heartbleed.com/), inside the library that protected a large part of the web.
 
-It's no relic, either. Around [70% of Chromium's serious security bugs](https://www.chromium.org/Home/chromium-security/memory-safety/) (Chromium is what Chrome is built on) are memory problems. These are very good teams, with reviews, tests and expensive tooling. They don't lack discipline. The trouble is that the plan depends on nobody ever getting distracted.
+It's no relic, either. Around [70% of Chromium's serious security bugs](https://www.chromium.org/Home/chromium-security/memory-safety/) (Chromium is what Chrome is built on) are memory problems. These are very good teams, with reviews, tests and expensive tooling. They have discipline to spare. But the plan depends on nobody ever getting distracted.
 
 For a long time there were two ways out:
 
 - **Clean up by hand**, as in C. Fast, and the day you clean the same thing twice, or too early, you've opened a hole.
 - **Pay somebody to clean while you work.** That's a garbage collector, and JavaScript, Python, Java and Go all have one. Life is easy, except that every so often you have to lift your feet for the vacuum.
 
-Almost nobody notices the vacuum. Discord did. They had a Go service with [latency spikes about every two minutes](https://discord.com/blog/why-discord-is-switching-from-go-to-rust), regular as a clock: the collector was going over a huge chunk of memory with almost nothing in it to throw away. The Rust version didn't have them.
+Almost nobody notices the vacuum. Discord did. In 2020 they wrote about a Go service with [latency spikes about every two minutes](https://discord.com/blog/why-discord-is-switching-from-go-to-rust), regular as a clock: the collector was going over a huge chunk of memory with almost nothing in it to throw away. The Rust version didn't have them.
 
-Rust offered a third way out. And the easiest way to explain it is with a guitar.
+Rust offered a third way out, and the easiest way to explain it is with a guitar.
 
 ---
 
@@ -107,7 +107,7 @@ error[E0382]: borrow of moved value: `ana`
 help: consider cloning the value if the performance cost is acceptable
 ```
 
-Read it again, even if you don't write Rust. It tells you on which line Ana handed over the guitar, on which line Ana tried to play it afterwards, and what to do if you really need two. That message isn't a bump on the way to the product. That message *is* the product.
+It's full of arrows, but you can read it even if you don't program. It tells you on which line Ana handed over the guitar, on which line Ana tried to play it afterwards, and what to do if you need two. It looks like an obstacle between you and your program. In Rust, that obstacle *is* the product.
 
 The whole rule fits in three sentences:
 
@@ -120,11 +120,11 @@ The whole rule fits in three sentences:
   <figcaption>The whole rule, with one guitar.</figcaption>
 </figure>
 
-In the [borrow playground](https://rust.xergioalex.com/demos/borrow-playground/) you can try to cheat. The difference with other languages isn't a bouncer watching the door while the party goes on. It's that somebody read the guest list the night before, and if it didn't add up, there was no party.
+In the [borrow playground](https://rust.xergioalex.com/demos/borrow-playground/) you can try to cheat. Other languages put a bouncer at the door while the party goes on. Here somebody read the guest list the night before, and if it didn't add up, there was no party.
 
 ### Same rule, two threads
 
-This is the part I find most elegant. Take C, and have four threads count visits, a million each. You should get four million. In our runs we got [between 1.16 and 1.67 million](https://rust.xergioalex.com/demos/data-race/). If you want to watch it go wrong, [thousands of workers](https://rust.xergioalex.com/scenes/hands/) try to build one word together.
+A program can do several things at once, split into *threads*, like four doormen sharing one board. Take C, and have four threads count visits, a million each. You should get four million. In our runs we got [between 1.16 and 1.67 million](https://rust.xergioalex.com/demos/data-race/). If you want to watch it go wrong, [thousands of workers](https://rust.xergioalex.com/scenes/hands/) try to build one word together.
 
 Where did the rest go? Two threads read "10" off the board at the same moment, each adds one, and both write "11". Two visits, one count. It's a cruel bug, because with light traffic the number is often right, and then it fails in production, on a Friday.
 
@@ -142,7 +142,7 @@ It shows up in Android, and that's the evidence I find hardest to argue with.
 
 In 2019, 76% of Android's vulnerabilities were memory bugs. [In 2024, 24%](https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html). A year later they [dropped below 20%](https://blog.google/security/rust-in-android-move-fast-fix-things/) for the first time.
 
-The nice part is how. They didn't rewrite Android. They left the old code alone and decided that the *new* code would be written in safe languages. It turns out memory bugs live mostly in code that just arrived; the old stuff has years of bruises on it.
+And they didn't rewrite Android. They left the old code alone and decided that the *new* code would be written in safe languages. Memory bugs live mostly in code that just arrived; the old stuff has years of bruises on it.
 
 <figure>
   <img src="/images/blog/posts/the-rust-fever/diagram-android-en.webp" alt="Share of Android vulnerabilities that are memory bugs: 76% in 2019 and 24% in 2024." width="1600" height="900" loading="lazy" />
@@ -151,15 +151,15 @@ The nice part is how. They didn't rewrite Android. They left the old code alone 
 
 They also report something that goes against intuition: medium and large changes in Rust [get rolled back about four times less](https://blog.google/security/rust-in-android-move-fast-fix-things/) than the C++ ones, and spend around 25% less time in review. That's Google measuring Google, so add salt. But it turns the usual complaint on its head, the one that goes "Rust is safe, but slow to write."
 
-The other famous case is Pingora, the proxy Cloudflare uses to [serve more than a trillion requests a day](https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/) with 70% less CPU than its previous service. This one comes with an asterisk, and Cloudflare is the one who puts it there: part of the gain comes from redesigning how connections are shared. The language helped. So did thinking the problem through again.
+The other famous case is Pingora, the go-between Cloudflare uses to [serve more than a trillion requests a day](https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/) with 70% less CPU than its previous service. This one comes with an asterisk, and Cloudflare is the one who puts it there: part of the gain comes from redesigning how connections are shared. The language helped. So did thinking the problem through again.
 
-Hold on to that asterisk. We'll need it.
+That asterisk will be back.
 
 ---
 
 ## The fever
 
-There's an old internet joke: somebody publishes a program, any program, and a stranger shows up in the comments to ask if they've considered rewriting it in Rust. The community makes fun of itself with the ["Rust Evangelism Strike Force"](https://users.rust-lang.org/t/twir-quote-of-the-week/328/389). When the fish shell moved from C++ to Rust, a job of about two years, the pull request was titled [*"Rewrite it in Rust"*](https://fishshell.com/blog/rustport/).
+There's an old internet joke: somebody publishes a program, any program, and a stranger shows up in the comments to ask if they've considered rewriting it in Rust. The community makes fun of itself with the ["Rust Evangelism Strike Force"](https://users.rust-lang.org/t/twir-quote-of-the-week/328/389). When the fish shell moved from C++ to Rust, a job of about two years, the proposed change was titled [*"Rewrite it in Rust"*](https://fishshell.com/blog/rustport/).
 
 At some point it stopped being a joke. If you do web, your [Vite ships with Rolldown](https://vite.dev/blog/announcing-vite8). If you use Next.js, your code goes through [SWC](https://swc.rs/). If you write Python, you probably install things with [uv](https://github.com/astral-sh/uv) by now. If you search text in a big project, you may be using [ripgrep](https://burntsushi.net/ripgrep/) without knowing it. All Rust. And most of the people who use it every day have never written a line.
 
@@ -170,9 +170,9 @@ At some point it stopped being a joke. If you do web, your [Vite ships with Roll
 
 Then 2026 got delirious. Two stories.
 
-**TypeScript.** In March 2025, Microsoft announced it would port its compiler to make it ten times faster. Half the internet expected Rust. [They picked Go](https://devblogs.microsoft.com/typescript/typescript-native-port/), for [good reasons](https://github.com/microsoft/typescript-go/discussions/411): it looked more like the code they already had, and the garbage collector wasn't in their way. Case closed. In October 2026, [a port of the compiler to Rust](https://blog.cloudflare.com/typescript-rust-port) showed up, with people from Cloudflare and VoidZero (the company behind Vite), working closely with the TypeScript team. My favorite part is that some of its optimizations traveled back to the Go version, which between those and other improvements got up to 2.5 times faster than the previous one. The rivals copied each other's homework and both passed.
+**TypeScript.** In March 2025, Microsoft announced it would port its compiler to make it ten times faster. Half the internet expected Rust. [They picked Go](https://devblogs.microsoft.com/typescript/typescript-native-port/), for [good reasons](https://github.com/microsoft/typescript-go/discussions/411): it looked more like the code they already had, and the garbage collector wasn't in their way. Case closed. In October 2026, [a port of the compiler to Rust](https://blog.cloudflare.com/typescript-rust-port) showed up, with people from Cloudflare and VoidZero (the company behind Vite), working closely with the TypeScript team. My favorite part is that some of its optimizations traveled back to the Go version, which between those and other improvements got up to 2.5 times faster than the previous one. The rivals copied each other's homework and both passed. The Rust version [went stable](https://oxc.rs/blog/2026-12-18-tsrs-7-1) on December 18.
 
-**Bun.** The JavaScript runtime had [more than half a million lines of Zig](https://bun.com/blog/bun-in-rust). They became Rust in about eleven days. No person typed them: AI agents did, working around the clock. The creator of Zig [was not exactly delighted](https://www.theregister.com/devops/2026/07/14/zig-creator-calls-buns-claude-rust-rewrite-unreviewed-slop/5270743), and criticized that nobody had really reviewed that code. In August, [Bun 1.4](https://bun.com/blog/bun-v1.4) came out, the first release in Rust.
+**Bun.** It's a program for running JavaScript outside the browser, and it had [more than half a million lines of Zig](https://bun.com/blog/bun-in-rust). They became Rust in about eleven days. AI agents wrote them, working around the clock, while the creator of Bun kept watch. The creator of Zig [was not exactly delighted](https://www.theregister.com/devops/2026/07/14/zig-creator-calls-buns-claude-rust-rewrite-unreviewed-slop/5270743), and criticized shipping a million lines without review. In August, [Bun 1.4](https://bun.com/blog/bun-v1.4) came out, the first release in Rust.
 
 (A disclosure, because it matters: Bun belongs to Anthropic, and that rewrite used Claude. My lab was also built with Claude. I'm not a neutral observer in this story, and you should know that.)
 
@@ -180,13 +180,13 @@ Then 2026 got delirious. Two stories.
 
 ## It isn't fast *because* it's Rust
 
-Remember the asterisk?
+Here's the asterisk again.
 
-uv, the Python installer that blew everybody's mind, is the example people quote most. Andrew Nesbitt sat down to look at [why it's so fast](https://nesbitt.io/2025/12/26/how-uv-got-so-fast), and a good part of the answer isn't the language: it relies on newer standards, drops old compatibility, and downloads in parallel. Rust contributes its share, but "it's fast because it's Rust" skips the most interesting bits.
+uv, the package installer for Python, is the example people quote most. Andrew Nesbitt sat down to look at [why it's so fast](https://nesbitt.io/2025/12/26/how-uv-got-so-fast), and a good part of the answer isn't the language: it relies on newer standards, drops old compatibility, and downloads in parallel. Rust contributes its share, but "it's fast because it's Rust" skips the most interesting bits.
 
-Then there's the trip in the other direction. Prisma, the database library, had its engine in Rust and [moved it back to TypeScript](https://www.prisma.io/blog/from-rust-to-typescript-a-new-chapter-for-prisma-orm). The bundle went from about 14 MB to 1.6 MB, and in one of their benchmarks queries got 3.4 times faster. How can *removing* Rust be faster? Because the time wasn't going into computing. It was going into the border: every piece of data had to pack its bags, clear customs, and unpack on the other side.
+Then there's the trip in the other direction. Prisma, the database library, had its engine in Rust and [moved it back to TypeScript](https://www.prisma.io/blog/from-rust-to-typescript-a-new-chapter-for-prisma-orm). The bundle went from about 14 MB to 1.6 MB, and in one of their benchmarks queries got 3.4 times faster. How can *removing* Rust be faster? Because the time wasn't going into computing. It was going into translation: Rust and TypeScript store things in different ways, and every piece of data needed an interpreter, both going and coming back.
 
-You can feel that one in the [duel](https://rust.xergioalex.com/demos/duel/), where Rust and JavaScript compete in your own browser. In our runs, Rust was twice as fast at moving planets. Not a hundred times, twice: modern JavaScript engines are very good. And in the short sentences round, JavaScript won by about *sixty* times, because WebAssembly doesn't know what a string is, so you have to take each one through customs, sentence by sentence.
+You can feel that one in the [duel](https://rust.xergioalex.com/demos/duel/), where Rust and JavaScript compete in your own browser. In our runs, Rust was twice as fast at moving planets. Not a hundred times, twice: modern JavaScript engines are very good. And in the short sentences round, JavaScript won by more than *fifty* times. To run in a browser, Rust becomes [WebAssembly](/blog/why-webassembly-matters/), which doesn't know what text is, so you have to translate for it, sentence by sentence.
 
 ### Rust won the race with the wrong answer
 
@@ -230,7 +230,7 @@ It isn't science, it's an opinion written as code, and you can read it. The reas
 
 For a web page, the answer is almost always JavaScript. This very blog, with all its Rust machinery underneath, sends you HTML and a little JavaScript.
 
-Where I would think about it: a piece that computes a lot and is costing you money or patience; something that reads files sent by strangers; a command-line tool; a new part inside an old C or C++ system. Notice there's hardly a rewrite on that list. There are pieces. It's less heroic, and you can undo it.
+Where I would think about it: a piece that computes a lot and is costing you money or patience; something that reads files sent by strangers; a command-line tool; a new part inside an old C or C++ system. There's hardly a rewrite on that list, just pieces. It's less heroic, and you can undo it.
 
 ---
 
@@ -238,7 +238,7 @@ Where I would think about it: a piece that computes a lot and is costing you mon
 
 For years, the strict compiler was the price of Rust. You paid it to get everything else.
 
-Look at the Bun story again, but this time look at the reason they gave. It wasn't speed. It was that certain memory bugs became compiler errors, and that *"compiler errors are a better feedback loop than a style guide."* You can leave an agent a document that says "please don't use memory you already freed." Or you can give it a compiler that won't let it through.
+The Bun story turns that around. The reason they gave for moving was that certain memory bugs became compiler errors, and that *"compiler errors are a better feedback loop than a style guide."* You can leave an agent a document that says "please don't use memory you already freed." Or you can give it a compiler that won't let it through.
 
 A person gets fed up with the compiler around the tenth correction. An agent doesn't. It fixes, comes back, fixes, comes back, at three in the morning. [Armin Ronacher](https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/), the creator of Flask, sees the same thing: people moving to Rust because it lets the agent verify more along the way. Ronacher also sees the cost, because now many more people are waiting on those slow builds.
 
@@ -249,7 +249,7 @@ It isn't all upside. [A study from this year](https://arxiv.org/abs/2607.13921) 
   <figcaption>The one who never gets tired of saying no.</figcaption>
 </figure>
 
-Even so, I think that's where things flipped. When a person typed almost all the code, a compiler this demanding was a luxury for certain projects. Now that a growing share is typed by something that doesn't get tired, and doesn't answer for it either, I want the pickiest reviewer in existence at the door.
+Even so, I think that's where things flipped. When a person typed almost all the code, a compiler this demanding was a luxury for certain projects. Now that a growing share is typed by something that doesn't get tired, and doesn't answer for it either, I want the pickiest reviewer in existence.
 
 And one question keeps going around in my head. Rust knows who owns each thing and who has it on loan. It doesn't know whether a function is about to go out to the internet, or whether the result makes sense, or that `n * n` won't fit. What if the compiler could know even more?
 

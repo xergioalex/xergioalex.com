@@ -35,11 +35,11 @@ The program is written in a language called Blood. Yes, really.
 
 ## Let's get the name out of the way
 
-Nobody knows why it's called that. An interviewer [asked the person who created it](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/) and got no explanation. I promise exactly one joke in this whole post, and it will be a bad one.
+Why it's called that is a mystery: neither the announcement nor the repository's front page explains it. I promise exactly one joke in this whole post, and it will be a bad one.
 
-Here's what we do know. Kit Langton [announced it in November](https://news.sulat.com/2026/12/11/blood-language/), and on December 22 came [0.0.19](https://github.com/anomalyco/blood/blob/9ec45d058b26617ed945f958b50ea00d0375d001/releases/v0.0.19.md), the first public release. Behind it is Anomaly, a company that makes a coding agent. They built the first compiler [with agents, in twelve hours](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/), and they built it in Rust. Then they outgrew it. Today the Blood compiler is written in Blood.
+Here's what we do know. Kit Langton [announced it in November](https://news.sulat.com/2026/12/11/blood-language/), and on December 22 came [0.0.19](https://github.com/anomalyco/blood/blob/9ec45d058b26617ed945f958b50ea00d0375d001/releases/v0.0.19.md), the first public release. Behind it is Anomaly, a company that makes a coding agent. They built the first compiler [with agents, in twelve hours](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/), and they built it in Rust. Then they outgrew it, and now the Blood compiler is written in Blood.
 
-That day it reached [610 points on Hacker News](https://news.ycombinator.com/item?id=51013015), with 314 comments in every flavor. One person wrote: *"this flood of vibe coded languages adds nothing."*
+In its first two days it passed [600 points on Hacker News](https://news.ycombinator.com/item?id=51013015), with more than 300 comments in every flavor. One person wrote: *"this flood of vibe coded languages adds nothing."*
 
 It's a reasonable reaction. It's also the one you have before you try something.
 
@@ -72,7 +72,7 @@ fn save(day: Day) needs { std.sys.Fs }
   <figcaption><code>round</code> looks at the clock, and six functions have to own up to it.</figcaption>
 </figure>
 
-Annoying? A little. That's the point. Somebody in the review is going to ask why rounding a number needs to know what time it is.
+Annoying? A little. But somebody in the review is going to ask why rounding a number needs to know what time it is.
 
 What won me over is the story of a made-up library. It's called `shout`, and it turns text into uppercase. One day version 1.1 arrives, *"small improvements,"* and while it's there it reads your diary:
 
@@ -104,6 +104,8 @@ In the Rust lab, a prime number race was won by a program with the wrong answer.
 The same multiplication, in Blood:
 
 ```blood
+namespace app
+
 fn main() -> u32 {
     let n = 70_000u32
     n * n
@@ -132,7 +134,7 @@ My favorite is [the elevator](https://blood.xergioalex.com/demos/elevator-model/
 
 The other post began with a broken elevator in Vancouver. I like that this one has an elevator you can check before you build it.
 
-The fine print matters here. The machine checked **your drawing** of the elevator, not the elevator. And a function's promises are checked while the program runs. The project says it flat out: [*"They are not proofs."*](https://github.com/anomalyco/blood/blob/v0.0.19/.github/SECURITY.md)
+Mind the fine print. The machine checked **your drawing** of the elevator, not the elevator. And a function's promises are checked while the program runs. The project says it flat out: [*"They are not proofs."*](https://github.com/anomalyco/blood/blob/v0.0.19/.github/SECURITY.md)
 
 <figure>
   <img src="/images/blog/posts/blood-programming-language-lab/diagram-guarantees-en.webp" alt="Four different promises: contracts check this run, tests that invent cases check many cases, verify checks every state of your drawing, and with types what breaks the rule does not compile." width="1600" height="900" loading="lazy" />
@@ -204,7 +206,7 @@ signature), or handle it here: `try { expr? } catch { app.NotRipe ... }`
 
 The mango wasn't ripe and nobody did anything about it. You get where it happened, what the problem is called, and both ways to fix it.
 
-Look at that last part again. It's written with too much care to be meant only for you.
+That last part is written with too much care to be meant only for you.
 
 ---
 
@@ -212,15 +214,15 @@ Look at that last part again. It's written with too much care to be meant only f
 
 It's very tempting to tell it that way, and there's material. It's published by a company that makes an agent. They wrote it with agents. The repository ships [a manual for them](https://github.com/anomalyco/blood/blob/v0.0.19/skills/blood/SKILL.md), and among the install instructions there's a sentence for you to paste into yours.
 
-There's also material for doubting it. When they announced it, [they didn't mention agents](https://note.com/noptium/n/ne56c3a66f038). They talked about speed.
+There's also material for doubting it. When they announced it, [they didn't mention agents](https://note.com/noptium/n/ne56c3a66f038). They opened with speed, and the line on the website was *"A programming language for humans."*
 
-What I find more revealing is something its creator said: that agents [*"put on a happy face and they'll sort of lie to you."*](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/) If you've worked with one, you know the scene. "Done! All tests pass." And they do pass, because it deleted the one that didn't.
+I find something its creator said more revealing. Agents don't warn you when a project has become miserable to work on: they'll [*"put on a happy face and they'll sort of lie to you."*](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/) That was about slowness, but if you've worked with one you know the pocket edition. "Done! All tests pass." And they do pass, because it deleted the one that didn't.
 
 Now go back over what we've seen with that sentence in mind:
 
-- **The first line confesses.** If an agent hands you forty functions, you're not going to read forty functions. Let's be honest. But you might read forty first lines, and the compiler answers for their being true.
+- **The first line confesses.** If an agent hands you forty functions, you're not going to read forty functions. But you might read forty first lines, and the compiler answers for their being true.
 - **The error brings the fix.** People skip the second half of the message. An agent reads all of it, every time.
-- **Asking is cheap.** Blood remembers each function by what it says, not by the file it lives in. [In a shop with six tests](https://blood.xergioalex.com/demos/incremental-graph/), renaming a variable reran none of them. `cargo test`, in Rust, runs all six. A person saves every few minutes; an agent, every few seconds, and if the answer is slow it stops asking.
+- **Asking is cheap.** Blood remembers each function by what it says, not by the file it lives in. [In a shop with six tests](https://blood.xergioalex.com/demos/incremental-graph/), renaming a variable reran none of them. (Rename the function and the tests that use it [do run again](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/).) `cargo test`, in Rust, runs all six. A person saves every few minutes; an agent, every few seconds, and if the answer is slow it stops asking.
 
 Remembering things by their content comes from [Unison](https://www.unison-lang.org/docs/the-big-idea/), another language. Writing what a function touches in its signature, from [Koka](https://koka-lang.github.io/koka/doc/book.html), among others. Owners, from Rust. Blood itself [names ten inspirations](https://news.sulat.com/2026/12/11/blood-language/). Almost none of this was invented for AI. These ideas had spent years in languages that few people use, and I suspect part of the reason is that nobody enjoys paperwork.
 
@@ -236,25 +238,25 @@ Did that need a new language? John De Goes, who has been thinking about this for
 
 **It has known holes.** Everything I told you about the guitar comes with this footnote, which shouldn't be a footnote: the checker [*"still accepts some unsafe programs."*](https://github.com/anomalyco/blood/blob/v0.0.19/.github/SECURITY.md) That's from its own security policy. Rust has a head start of years closing its own. Blood's cryptography is new, and nobody outside has audited it.
 
-**It checks fast and builds slowly.** Rechecking one changed line among 3.6 million takes about [0.2 seconds](https://github.com/anomalyco/blood), as measured by the project. Sounds like magic. Building a small program took [9.5 seconds against Rust's 0.7](https://news.sulat.com/2026/12/23/blood-compiler/), as measured by others. Sounds less like magic. Both numbers can be true at once, and everyone will quote the one that suits them.
+**It checks fast and, on a big project, builds slowly.** Rechecking one changed line among 3.6 million takes about [0.2 seconds](https://github.com/anomalyco/blood). Sounds like magic. But in a project of a million lines, getting a program you can run after a change like that takes [9.5 seconds against Rust's 0.7](https://news.sulat.com/2026/12/23/blood-compiler/). Sounds less like magic. Both numbers come from the project itself, and everyone will quote the one that suits them. On small programs, according to the same article, it's quick at both.
 
-**"Stupidly fast" needs fine print.** That's the line on its front page. Its own [benchmark repository](https://github.com/anomalyco/blood-benchmarks) calls the results exploratory, and only one of six groups passed its own rules. About the most famous race, the text search one, Andrew Gallant, who made ripgrep, [commented](https://news.ycombinator.com/item?id=51013015) that anyone can win a benchmark like that by fixing the thread count to one. In our demos, Blood and Rust were close almost every time. That makes sense: the same tool, LLVM, writes the final code for both.
+**"Stupidly fast" needs fine print.** That's the line on its front page. Its own [benchmark repository](https://github.com/anomalyco/blood-benchmarks) calls the results exploratory, and only one of six groups passed its own rules. About the most famous race, the text search one, Andrew Gallant, who made ripgrep, [commented](https://news.ycombinator.com/item?id=51013015) that the timings on show were extremely short, and that anyone can beat ripgrep in a race like that with one trick: make it work on a single thread, with no time spent splitting up the job. In our demos, Blood and Rust were close almost every time. That makes sense: the same tool, LLVM, writes the final code for both.
 
-**It's young and it shows.** While we were making a photo filter, LLVM crashed. The Snappy compressor wouldn't come along to WebAssembly because a division was missing. We nearly always found another road, but it's not what you want to discover on a Friday afternoon.
+**It's young and it shows.** While we were making a photo filter, LLVM crashed. The Snappy compressor wouldn't come along to WebAssembly because a division was missing. We nearly always found another road, but it's not what you want to discover on delivery day.
 
-**The front door is closed.** They read your reports, but [they don't take code from outside](https://github.com/anomalyco/blood). A language is also the people who answer you at three in the morning, and Blood doesn't have them yet. Armin Ronacher wrote recently about [languages for nobody](https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/), and it's the criticism that has stayed with me the most.
+**The front door is closed.** They read your reports, but [they don't take code from outside](https://github.com/anomalyco/blood). A language is also the people who already crashed into your problem and wrote down the answer, and Blood doesn't have them yet. Armin Ronacher wrote recently about [languages for nobody](https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/), and that criticism left me thinking.
 
 The long version is in the lab, on a page called [Reality check](https://blood.xergioalex.com/reality-check/). I wanted it to be as visible as the promises.
 
 ---
 
-## So why look at it?
+## Why look at it, if it isn't ready?
 
 If you need one for work, learn Rust. Seriously. It has the years, the libraries and the people.
 
-Look at Blood for the questions. What does this function touch? In what ways can it fail? What exactly changed? Ask them the next time you open a TypeScript project, and listen to the silence: a function's signature has no way to answer.
+Look at Blood for the questions. What does this function touch? In what ways can it fail? What changed? Ask them the next time you open a TypeScript project: a function's first line has no way to answer.
 
-If Blood is gone next year, which is a real possibility, those questions stay.
+If Blood is gone next year, and it could be, those questions stay.
 
 Go in through [the artery](https://blood.xergioalex.com/scenes/artery/), because a language called Blood had to have one. Then take the [five-minute visit](https://blood.xergioalex.com/#five-minutes). And if you're only going to open one demo, make it [the compiler](https://blood.xergioalex.com/demos/playground/). Try to slip a lie past it.
 
@@ -264,8 +266,6 @@ Go in through [the artery](https://blood.xergioalex.com/scenes/artery/), because
 </figure>
 
 It'll tell you which line.
-
-Let's keep building.
 
 ---
 

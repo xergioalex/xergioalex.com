@@ -1,6 +1,6 @@
 ---
 title: "Detrás de la migración de dailybot.com a Astro: la vista del ingeniero"
-description: "Lideré la migración de dailybot.com de un CMS visual a Astro. La historia del equipo está en el blog de DailyBot. Acá va la ingeniería de abajo."
+description: "Lideré la migración de dailybot.com de Webflow a Astro. Esta es la ingeniería de abajo: esquemas, pruebas y dos horas de clase para que otros publiquen."
 pubDate: "2026-09-07"
 heroImage: "/images/blog/posts/behind-dailybot-astro-migration/hero-es.webp"
 heroLayout: "side-by-side"
@@ -16,46 +16,47 @@ keywords:
 draft: true
 ---
 
-La migración de [dailybot.com](https://www.dailybot.com) desde Webflow — un CMS con editor visual que nos había servido bien durante cuatro años — hacia [Astro](https://astro.build) tomó seis semanas, y la lideré yo. La historia del equipo está en el blog de DailyBot: [Reconstruimos dailybot.com para la era de los agentes: de un CMS de edición visual a Astro](https://www.dailybot.com/es/blog/how-we-migrated-dailybot-to-astro/), publicado el 20 de abril de 2026. Ese texto es el "nosotros" — por qué nos movimos, qué cambió en el ritmo de la compañía, qué significó para el equipo. A diciembre de 2026, los sitemaps del sitio siguen listando alrededor de 700 páginas por idioma, y la etiqueta generator de su HTML dice `Astro v7.4.7`.
+Un martes cualquiera, nuestro product manager abre un pull request con una entrada nueva del changelog. La diseñadora ajusta el espaciado de un plan en la página de precios. El growth lead cambia el texto de una landing. Los tres cambios pasan las pruebas, alguien los revisa y salen a producción, a veces esa misma tarde. Casi siempre sin un solo mensaje para mí.
 
-Este post es el "yo". La ingeniería que está debajo, y la parte que cuesta más meter en un post corporativo: lo que una migración así le hace a la forma en que un ingeniero piensa sobre su propio trabajo. El andamiaje que dejó que cuatro personas no ingenieras desplegaran a producción sin pasar por mí, las piezas específicas que le recomendaría construir a otro ingeniero a punto de hacer lo mismo — y por qué, a seis semanas, me importaban más las partes aburridas que el sitio en sí.
+Ninguno de los tres es ingeniero. Y hasta hace unos meses, [dailybot.com](https://www.dailybot.com) vivía en Webflow.
 
-Ya escribí el argumento largo sobre [Astro y Svelte](/es/blog/astro-and-svelte-the-future-of-web-development/) en este blog. No lo voy a repetir acá. Si quieres el "por qué Astro", lee ese. Este post es el "cómo construí el piso" — y lo que construir el piso en vez del techo me terminó enseñando.
+La migración a [Astro](https://astro.build) tomó seis semanas y la lideré yo. La historia del equipo la conté en el [blog de DailyBot](https://www.dailybot.com/es/blog/how-we-migrated-dailybot-to-astro/), el 20 de abril de 2026: por qué nos fuimos, qué cambió en la compañía. Aquí va lo que quedó por debajo, que en un post corporativo aburre y a otro ingeniero le puede ahorrar un par de semanas.
 
----
+(El "por qué Astro" ya lo [discutí largo](/es/blog/astro-and-svelte-the-future-of-web-development/) en este blog. No lo repito.)
 
-## La forma del problema que me cayó en el escritorio
+## Lo que había sobre la mesa
 
-Esto es lo que tenía sobre la mesa al cerrar el Q1:
+A comienzos de 2026 el problema se veía así:
 
-- **16 tipos de página × 3 idiomas ≈ 700 páginas por idioma.** Blog, academia, centro de ayuda, integraciones, plantillas, changelog, carreras, páginas legales, developers y más — cada una con su propia forma.
-- **Un rebrand completo aterrizando en la misma ventana.** Nueva identidad, nueva escala tipográfica, nuevo sistema de espaciado, una librería de componentes redibujada. No antes de la migración, no después — durante.
-- **Un equipo de cinco: un ingeniero, cuatro no ingenieros.** Un product manager, una diseñadora, un growth lead y una líder de contenido. La migración no iba a funcionar si yo era el cuello de botella en cada cambio.
-- **Un trimestre.** Eso era todo.
+- **16 tipos de página en 3 idiomas**, unas 700 páginas por idioma: blog, academia, centro de ayuda, integraciones, plantillas, legales y lo demás.
+- **Un rebrand completo** que tenía que salir en la misma ventana, con identidad, tipografía, espaciado y componentes nuevos.
+- **Cinco personas**: producto, diseño, growth, contenido y yo, el único ingeniero.
+- **Un trimestre.**
 
-La brecha no era de rendimiento — el sitio viejo iba bien. La brecha era de velocidad. Todas las demás superficies de la compañía ya se movían a ritmo de agente. El sitio de marketing se movía a ritmo de CMS. Un ajuste de layout que eran cinco minutos en nuestra app de producto era un ejercicio de varios días en el editor visual. Ese era el problema que estaba resolviendo de verdad.
+El sitio viejo no era lento. Lentos éramos nosotros moviéndolo. Un ajuste de layout que en nuestra app de producto tomaba cinco minutos, en el editor visual se volvía un ejercicio de varios días, porque había que repetirlo página por página.
 
-Tampoco saltamos directo a una reescritura. Primero pasamos dos semanas intentando aterrizar el rebrand dentro de Webflow — el camino más barato, en el papel. No nos dio la velocidad que buscábamos, y dejó obvio el verdadero límite: el cuello de botella no era el acabado de la herramienta, era que cada cambio seguía teniendo que pasar por una superficie que solo una o dos personas podían operar. Ahí "reconstruir" dejó de ser una opción en una diapositiva y se volvió el plan.
+Primero intentamos quedarnos. Pasamos unas dos semanas montando el rebrand dentro de Webflow, que en el papel era el camino barato. A ese ritmo, solo el rebrand se comía el trimestre.
 
----
+Entonces me senté con Cursor y Claude Code a probar la otra opción. En dos días tenía portados el sistema de diseño nuevo y varias de las páginas principales. No estaba listo para producción, pero se podía abrir en un navegador. Si ese prototipo me hubiera tomado dos semanas, habría defendido quedarnos en Webflow. Llegué a la reunión de planeación con una vista previa funcionando, y esos dos días pagaron la reconstrucción.
 
-## Qué optimicé, y qué deliberadamente no
+Decidimos reconstruir en vez de portar: conservamos las URLs y el contenido, y todo lo demás se hizo de nuevo.
 
-La decisión más importante que tomé temprano fue **reconstruir, no portar**. Una traducción componente a componente habría preservado decisiones que ya queríamos revisar. Conservamos las URLs y el contenido; reconstruimos todo lo demás. Había tomado una versión mucho más pequeña de esta decisión cuando [armé mi sitio personal desde cero](/es/blog/building-xergioalex-website/) — un sitio de una persona es un animal muy diferente a uno de cinco personas y tres idiomas, pero el instinto era el mismo: si vas a hacer el trabajo, haz la reconstrucción.
+## El piso
 
-Lo que hizo segura esa decisión fue un spike de dos días. Antes de comprometer el trimestre, me senté con Cursor y Claude Code y porté el nuevo sistema de diseño más un puñado de tipos de página centrales en dos días. No listo para producción, pero lo bastante real como para probar que la reconstrucción no era un hueco de seis meses. Si el prototipo hubiera tomado dos semanas, habría defendido quedarnos en Webflow. Tomó dos días. Ese número fue el que pagó la reconstrucción — entré a la reunión de planeación con una vista previa funcionando en vez de con un pitch.
+Mi instinto de ingeniero es construir el techo, la parte que uno le muestra a la gente. Este trabajo pedía lo contrario: un piso donde otras cuatro personas pudieran pararse sin caerse. El modelo de contenido, los esquemas, las pruebas, la puesta a punto de cada computador. Nadie le toma un pantallazo a un esquema de Zod.
 
-La segunda decisión fue más difícil, porque iba tanto de ego como de arquitectura. Mi instinto como ingeniero es construir el techo — la parte impresionante, la que mostrarías en un screenshot. El trabajo que tenía enfrente era el opuesto: **construir el piso** (el modelo de contenido, los esquemas, el CI, el onboarding) para que otras cuatro personas pudieran pararse encima y publicar. El piso es invisible. Nadie le toma un screenshot a un esquema de Zod. Aun así pasé encima de él la mayor parte de las seis semanas, y en algún punto de la segunda semana hice las paces con que el mejor trabajo de toda la migración sería un trabajo que nadie iba a ver nunca.
+En algún punto de la segunda semana hice las paces con eso.
 
-Lo que deliberadamente no perseguí: un page builder visual a medida, un DSL propietario para autoría, o cualquier "magia" que hubiera que mantener para siempre. Astro + TypeScript + Zod cubrió todas las necesidades reales de autoría que teníamos.
+<figure>
+<img src="/images/blog/posts/behind-dailybot-astro-migration/floor-es.webp" alt="Diagrama de cinco capas apiladas. Arriba, producto, diseño, growth, contenido e ingeniería. Debajo, Cursor y un agente que convierten instrucciones en cambios de código. En amarillo, las cinco pruebas de cada pull request. Después, las 12 colecciones con esquema y, en la base, Astro, que genera HTML y Markdown." width="1600" height="900" loading="lazy" />
+<figcaption>El piso visto de lado. Desde la calle solo se ve lo que sale por debajo.</figcaption>
+</figure>
 
----
+También hubo cosas que no construí: un editor visual a medida, un lenguaje propio para escribir páginas, nada que después hubiera que mantener para siempre. Con Astro, TypeScript y Zod alcanzó.
 
-## Las Content Collections como modelo de contenido
+## Doce esquemas que dicen que no
 
-Lo más valioso que construí es también lo menos vistoso: un `src/content.config.ts` con **12 Content Collections de Astro tipadas**, una por superficie: `blog`, `series`, `changelog`, `tags`, `templates`, `academy`, `integrations`, `skills`, `careers`, `helpCenter`, `pages`, `authors`. Cada una tiene su propio esquema de Zod. Cada entrada (un post de blog, un artículo de ayuda, una página de integración) es un archivo en disco con un frontmatter que se valida en tiempo de build.
-
-La forma es aburrida a propósito. El esquema del blog se ve más o menos así:
+La pieza que más ayudó a pagar la migración es un archivo, `src/content.config.ts`, con doce colecciones de contenido: `blog`, `series`, `changelog`, `tags`, `templates`, `academy`, `integrations`, `skills`, `careers`, `helpCenter`, `pages` y `authors`. Cada post, cada artículo de ayuda y cada integración es un archivo, y su encabezado se valida al construir el sitio. El esquema del blog se parece a esto:
 
 ```typescript
 const blog = defineCollection({
@@ -72,105 +73,88 @@ const blog = defineCollection({
 });
 ```
 
-Nada ingenioso ahí. Pero ese `min(130).max(160)` en `description` significa que un compañero literalmente no puede fusionar un post con una meta description que le haría daño al SEO, y ese `z.enum(['en', 'es', 'pt'])` significa que un idioma mal escrito es una X roja en CI, no una página rota que un usuario encuentra tres semanas después. El esquema es donde codifiqué cada regla que antes hacía cumplir revisando a mano.
+No tiene ninguna gracia, y por eso funciona. ¿La descripción quedó tan corta que le hace daño al SEO? El build falla. ¿Falta la imagen de portada? Falla. ¿Alguien escribió mal el idioma? Falla ahí, y no tres semanas después, cuando un usuario encuentra la página rota. Todo lo que yo antes corregía revisando a mano quedó escrito en un lugar que no se cansa ni sale a vacaciones.
 
-Esta es la jugada que pagó el costo de la migración. Con 700 páginas por idioma, la pregunta "¿están los tres idiomas sincronizados?" deja de ser algo que una persona revisa en una hoja de cálculo y se convierte en un **error de compilación**. ¿Faltó un `description` en portugués? Build falla. ¿Se escribió mal un `tag`? Build falla. ¿Se olvidó la imagen de portada en un nuevo artículo de academia? Build falla. Cada invariante de contenido que yo vigilaba a mano, ahora lo vigila el esquema — y lo hace también para cada persona no ingeniera que edita archivos por su cuenta.
+<figure>
+<img src="/images/blog/posts/behind-dailybot-astro-migration/schema-gate.webp" alt="Ilustración tipo plano: en la entrada de una obra, una compuerta amarilla con la forma exacta de una caja deja pasar las cajas completas y detiene una a la que le falta una pieza; un hombre con un cuaderno la mira y busca la pieza en su bolsillo." width="1400" height="933" loading="lazy" />
+<figcaption>Un esquema es un portero sin amigos: a mí también me devuelve cajas.</figcaption>
+</figure>
 
-Ya escribí sobre este patrón a una escala más pequeña en [Construyendo un sitio multilenguaje](/es/blog/building-multilingual-website/). Mismo patrón. Escala diferente. Pasar de 2 idiomas × un tipo de sitio a 3 idiomas × 16 superficies es donde el esquema deja de ser "buena idea" y pasa a ser la única forma realista de detectar divergencias.
+Un esquema mira un archivo a la vez, eso sí. Para saber si los tres idiomas están completos hace falta otra revisión que los compare, y también corre durante el build. Entre las dos, la pregunta "¿está todo sincronizado?" salió de la hoja de cálculo. Es el mismo patrón que uso en [este blog](/es/blog/building-multilingual-website/) con dos idiomas. Con tres idiomas y dieciséis tipos de página ya no me imagino otra forma.
 
-Una cosa honesta: dejar los doce esquemas en su punto me tomó más de lo presupuestado. No porque los esquemas sean difíciles — no lo son — sino porque cada decisión de esquema restringe lo que los autores pueden escribir. Demasiado flojo y no atrapa nada; demasiado estricto y creas fricción para la gente que estás tratando de habilitar. Reescribí el esquema del blog tres veces antes de sentir que estaba bien.
+Me tomó más de lo que había presupuestado. Un esquema flojo no atrapa nada, y uno demasiado estricto le estorba a la gente a la que supuestamente estás ayudando. El del blog lo reescribí tres veces.
 
----
+## Cada página, dos veces
 
-## El pipeline del gemelo markdown
-
-Cada página HTML de dailybot.com también se publica como markdown limpio. Pide cualquier URL con `Accept: text/markdown`, o simplemente añade `.md` al path, y recibes la misma página como markdown plano (el formato que los agentes de IA leen con más naturalidad):
+Todas las páginas de dailybot.com existen también en Markdown, que es el formato que mejor le cae a un agente de IA. Se pueden pedir de dos maneras:
 
 ```bash
 curl -H 'Accept: text/markdown' https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/
 curl https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro.md
 ```
 
-Dos formas equivalentes de recuperar la misma página. Los agentes no tienen que parsear HTML; las personas nunca ven la diferencia.
+El porqué está en [AEO: Markdown para agentes](/es/blog/aeo-markdown-for-agents/). Lo que me importa contar aquí es cómo se sostiene. Una promesa como "cada página tiene su gemela" dura hasta el primer viernes con afán, a menos que algo la revise. Ese algo es un script, `check-md-parity.mjs`, que recorre las páginas que produjo el build y verifica que cada una tenga su versión en Markdown. Si alguien agrega un tipo de página nuevo y se le olvida la gemela, el pull request no pasa.
 
-La pieza que hace que sea seguro confiar en esto es `scripts/check-md-parity.mjs`. Recorre cada ruta HTML que produce el build y verifica que exista un gemelo markdown que le corresponda. Corre en CI en cada PR. Si un PR agrega un tipo de página nuevo y se olvida de conectar la versión markdown, el build falla — antes de que cualquier cosa toque producción.
+El script es pegamento, no tiene nada de brillante. Este blog usa uno con el mismo nombre y el mismo oficio, y [ese sí es público](https://github.com/xergioalex/xergioalex.com/blob/main/scripts/check-md-parity.mjs), por si te sirve de punto de partida. En abril, cuando lanzamos, dailybot.com sacó 100 en [isitagentready.com](https://isitagentready.com/), y esta fue una de las razones.
 
-Ya escribí el lado conceptual de esto en [AEO: markdown para agentes](/es/blog/aeo-markdown-for-agents/). Lo que quiero subrayar acá es la disciplina del pipeline: una característica como "cada página tiene un gemelo markdown" solo se mantiene verdadera si algo la vigila automáticamente. En el momento en que dependes de una lista de chequeo, ya perdiste. `check-md-parity` son trescientas líneas de pegamento aburrido. Es también una de las razones por las que dailybot.com sacó un 100 limpio en [isitagentready.com](https://isitagentready.com/) en el lanzamiento, en abril de 2026, sin ningún sprint de último minuto — el pipeline ya venía pagando ese impuesto en silencio.
+## Entregar las llaves
 
----
+Cada pull request, venga de producto, de diseño o de mí, pasa por lo mismo antes de poder mezclarse:
 
-## El piso de CI que dejó publicar a los no ingenieros
+1. Revisión de tipos de TypeScript.
+2. Biome, para estilo y formato ([aquí conté](/es/blog/why-i-ditched-eslint-prettier-for-biome/) por qué dejé ESLint y Prettier).
+3. Las pruebas de Vitest.
+4. Lighthouse CI, con un puntaje mínimo en rendimiento, accesibilidad, buenas prácticas y SEO.
+5. Un build de producción limpio.
 
-Este es del que estoy más orgulloso. Y también el que nunca se ve desde afuera.
+De Lighthouse nos importa el mínimo. Un 100 esta semana y un 98 la otra siguen siendo un sitio rápido. Lo que no puede pasar es que un script pesado se cuele en un layout y nadie se entere.
 
-Cada PR en dailybot.com — míos, del PM, de la diseñadora — tiene que pasar la misma pipeline antes de poder fusionarse:
+Con eso puesto, darle permisos al PM dejó de sonar temerario: lo peor que puede hacer un mal pull request es quedarse en rojo. A mí me ha frenado al menos tantas veces como a los demás. Una de ellas iba a publicar una interacción lenta en la página de precios, en móvil, que a ojo no habría visto nunca.
 
-1. Chequeo de tipos de TypeScript.
-2. Biome lint + format (una sola herramienta para las dos — las razones por las que [reemplacé ESLint y Prettier por Biome](/es/blog/why-i-ditched-eslint-prettier-for-biome/) aplican acá por diez).
-3. Suite de pruebas de Vitest.
-4. Una corrida de Lighthouse CI contra el build, forzando un **piso** de puntaje en rendimiento, accesibilidad, best practices y SEO.
-5. Un build de producción de Astro limpio.
+Un build completo tarda unos 100 segundos en CI. Por eso el proceso se siente rápido y no como un trámite.
 
-El piso de Lighthouse es el sutil. No nos importa el techo — si dailybot.com saca 100 limpio una semana y 98 la siguiente, sigue siendo un sitio rápido. Lo que me importa es que un PR no pueda regresar el piso. En el momento en que un script bloqueante se cuela en un layout o alguien introduce una regresión de alt-text, el check falla y el PR se detiene.
+## Dos horas de clase
 
-Esto fue lo que hizo que entregarle las llaves al PM no fuera una imprudencia. Lo peor que un PR malo puede hacer es fallar un check y pedir una corrección. Nada sale a producción que no haya pasado la misma barra que tiene que pasar mi propio trabajo. Y siendo honesto, ese piso me atrapó a mí al menos tantas veces como atrapó a cualquier otro — una vez en un commit que habría publicado una interacción lenta en móvil en la página de pricing, algo que nunca habría detectado a ojo.
+Faltaba lo más raro: que gente que no vive en git publicara a través de git.
 
-Una corrida completa de CI tarda unos 100 segundos. Ese número es la razón entera por la que el flujo se siente rápido en vez de burocrático.
+La respuesta fue Cursor, usado como editor visual. Abres la vista previa del sitio al lado, señalas con el inspector el elemento que quieres cambiar y le dices al agente qué hacer. Por debajo hay código y cada cambio es un diff, pero no tienes que mirarlo para trabajar.
 
----
+El entrenamiento duró dos horas: lo básico de git, cómo funciona Cursor, cómo darle una instrucción clara a un agente. Luego dejamos listo el computador de cada quien. Al día siguiente, producto, diseño y growth estaban abriendo pull requests.
 
-## Cursor como CMS, en la práctica
+Hay tres cosas en el repositorio que sostienen eso:
 
-La pregunta técnica más difícil de la migración nunca fue una pregunta técnica. Fue: *¿cómo hacen cuatro personas no ingenieras para publicar a través de un repo de git todos los días?*
+- **Un `AGENTS.md`** con las convenciones, la guía de voz y las reglas del proyecto. Lo leen las personas y lo leen los agentes. Es el documento que cuido con más terquedad.
+- **Un índice de skills y agentes** que se genera solo, para que un agente de código sepa qué tiene a la mano sin que yo se lo explique.
+- **Un catálogo de skills**, como `add-blog-post`, `translate-sync` u `optimize-image`. Cada tarea que se repite está escrita una vez, y nadie se tiene que aprender el procedimiento.
 
-La respuesta fue Cursor. No como IDE — como el editor visual literal del sitio.
+Hace dos años esto no habría funcionado. Sin agentes capaces de convertir una frase como "dale más aire a esta tarjeta" en un diff, los demás habrían hecho fila en mi puerta y las seis semanas se habrían vuelto seis meses. Venía escribiendo sobre [ese cambio](/es/blog/from-programmer-to-orchestrator/) desde la teoría, y esta fue la primera vez que lo vi pasar en un equipo completo.
 
-El onboarding fue de dos horas. Una sesión corta de bases de git, una sesión corta de cómo funciona Cursor, una sesión corta de cómo **briefear** a un agente para que la instrucción aterrice. Luego ayudando a cada persona a dejar su entorno local listo. Eso fue todo. Al día siguiente, los tres — PM, diseñadora, growth lead — estaban abriendo pull requests.
+## Lo que haría antes
 
-Lo que hizo que hiciera clic no fue el editor. Fue el patrón que les dimos: abre la vista previa en vivo al lado del editor, usa el inspector para apuntar al elemento específico, dile al agente qué cambiar. Debajo de cada clic estaba el codebase real, y cada edición era un diff. La frase "Astro sigue siendo un CMS" del post de DailyBot no es un reencuadre — es literalmente cómo se ve la superficie de trabajo todo el día.
+**La revisión de las gemelas en Markdown.** La agregué en la semana tres, después de encontrar divergencias que llevaban días ahí. Arreglarlas tomó media hora. Si el script hubiera existido desde la primera página, no habrían aparecido.
 
-Tres piezas de andamiaje hicieron que eso funcionara a escala de equipo:
+**El mínimo de Lighthouse.** Lo puse en la semana dos. Antes de eso, una iteración del rebrand empeoró el rendimiento móvil del índice de plantillas, y me enteré solo porque corrí Lighthouse a mano a mitad de semana. No era público todavía. Fue una hora de limpieza que se habría ahorrado con un poco de configuración.
 
-- **`docs/AGENTS.md`** — una única fuente de verdad para cada agente trabajando en el repo. Convenciones del proyecto, orden de imports, guía de voz, todo. Cada agente, cada ingeniero, cada no ingeniero lee del mismo documento. Lo mantengo sincronizado con obsesión; es el documento con más apalancamiento del repo.
-- **`scripts/generate-agent-skills-index.mjs`** — genera automáticamente un índice legible por máquina de cada skill y agente del repo para que los agentes de código puedan descubrirlos sin que yo les diga qué buscar.
-- **Un catálogo de skills propias del proyecto** — `add-blog-post`, `translate-sync`, `optimize-image`, `audit-post` y una docena más. Cada tarea recurrente queda codificada como una skill. Los no ingenieros no memorizan procedimientos; invocan la skill.
+En los dos casos el error fue el mismo: construí primero las páginas y después lo que las vigila.
 
-Si hubiera intentado correr esta migración hace dos años, sin agentes capaces de traducir un brief en lenguaje natural a un diff, nada de esto habría funcionado. Yo habría sido el cuello de botella. Los no ingenieros me habrían esperado, y habríamos publicado el sitio en seis meses en vez de seis semanas. Este es el caso de estudio concreto de lo que vengo escribiendo en [De programador a orquestador](/es/blog/from-programmer-to-orchestrator/) y [El arte de dirigir agentes](/es/blog/the-art-of-directing-agents/). En la migración, la teoría se volvió el piso.
+## Los martes ahora
 
----
+A diciembre de 2026, los sitemaps de dailybot.com siguen listando unas 700 páginas por idioma y el sitio ya corre en Astro 7. Las URLs son las mismas de antes y el puntaje de Lighthouse subió unos puntos. Casi todas las semanas el sitio cambia sin que yo lo toque.
 
-## Qué haría diferente
+Pensé que eso se iba a sentir como una pérdida. Puse seis semanas de trabajo en algo que, si sale bien, se nota porque no me necesitan. No se siente así. Dejé de ser la persona que mueve el sitio y pasé a ser la que construye lo que lo mueve, y nunca mi trabajo había rendido tanto.
 
-Dos llamadas honestas, mirando hacia atrás.
+<figure>
+<img src="/images/blog/posts/behind-dailybot-astro-migration/quiet-tuesday.webp" alt="Ilustración tipo plano: debajo de un piso amarillo iluminado, un ingeniero aprieta un tornillo con una taza de café al lado; encima, tres personas pintan, mueven un mueble y cuelgan un cuadro sin mirar hacia abajo." width="1400" height="933" loading="lazy" />
+<figcaption>Un martes normal. Nadie ha preguntado por mí.</figcaption>
+</figure>
 
-**Debí construir `check-md-parity` antes de escribir cualquier página, no después de encontrar divergencias.** Lo agregué en la semana tres, después de detectar un post en inglés sin gemelo en español que llevaba varios días publicado. El arreglo fue de media hora; la divergencia nunca habría pasado si el script hubiera estado en CI desde el día uno. Error clásico de "la herramienta existía, solo que no la construí suficientemente temprano".
-
-**Debí poner el piso de Lighthouse en CI desde la semana uno, no la semana dos.** Publicamos una iteración del rebrand que regresó silenciosamente el rendimiento móvil en el índice de plantillas, y solo la detecté cuando corrí Lighthouse a mano a mitad de semana. Nada roto, nada público, pero una hora de limpieza que me habría ahorrado con el piso puesto desde el inicio.
-
-Ninguna de estas es lo bastante interesante como para haber entrado al post de la compañía. Son el tipo de cosa que un ingeniero solo le cuenta a otro ingeniero.
-
----
-
-## El entregable detrás del entregable
-
-El resultado real de esta migración no fue el nuevo dailybot.com. Fue el sistema que deja que cuatro personas no ingenieras publiquen a producción sin pasar por mí.
-
-En un martes normal, el PM abre un PR con una nueva entrada de changelog. La diseñadora ajusta el espaciado de un tier de pricing. El growth lead modifica copy en una landing. Cada uno pasa el CI, aterriza en preview, recibe revisión, se fusiona, sale en vivo — a veces la misma tarde, casi siempre sin un solo mensaje para mí.
-
-Hay una sensación rara en eso, y voy a ser honesto al respecto. El punto entero de la migración era volverme innecesario para el día a día, y funcionó — la mayoría de las semanas el sitio público se mueve sin que yo lo toque. Seis semanas de mi mejor ingeniería se fueron en construir algo cuyo éxito se ve exactamente como mi ausencia. Pensé que quizás se sentiría como una pérdida. No. Se siente como el mayor apalancamiento que he tenido: dejé de ser la persona que mueve el sitio y me convertí en la persona que construye lo que lo mueve. Esa es la parte que el post de la compañía no podía contener, y la parte que de verdad cambió cómo veo el trabajo.
-
-Esa es la migración que importó. La URL no cambió; el sitio se ve distinto pero se comporta igual; el puntaje de Lighthouse subió unos puntos. Nada de eso es la historia. La historia es que la forma de quién puede mover nuestra superficie pública cambió, porque los agentes finalmente se volvieron lo suficientemente buenos como para sentarse entre personas no ingenieras y un repo de git y traducir de uno al otro. Llevo un año escribiendo sobre [este cambio](/es/blog/from-programmer-to-orchestrator/). Correr esta migración es la primera vez que lo veo pasar a escala de equipo.
-
-Si tu equipo está donde estábamos nosotros a finales de 2025 — un CMS de editor visual que se mueve más lento que el resto de tu compañía — la decisión en realidad no va de Astro. Va de si quieres a un ingeniero moviendo tu superficie pública, o a todo el mundo.
-
-A seguir construyendo.
+Si tu equipo está donde estábamos nosotros a finales de 2025, con un sitio que se mueve más lento que el resto de la compañía, yo dejaría la discusión sobre el framework para después. Primero preguntaría quién quieres que pueda cambiar la página un martes cualquiera, y qué tendría que haber debajo para que puedas irte a almorzar tranquilo.
 
 ---
 
 ## Recursos
 
-- [Reconstruimos dailybot.com para la era de los agentes: de un CMS de edición visual a Astro — DailyBot](https://www.dailybot.com/es/blog/how-we-migrated-dailybot-to-astro/) (post oficial de la compañía)
-- [Astro](https://astro.build/)
-- [Cloudflare Pages](https://pages.cloudflare.com/)
+- [El post del equipo en el blog de DailyBot](https://www.dailybot.com/es/blog/how-we-migrated-dailybot-to-astro/)
+- [Content Collections de Astro](https://docs.astro.build/en/guides/content-collections/)
 - [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci)
 - [isitagentready.com](https://isitagentready.com/)

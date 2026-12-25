@@ -1,6 +1,6 @@
 ---
 title: "Behind dailybot.com's Astro migration: the engineer's view"
-description: "I led dailybot.com's migration from a visual-editor CMS to Astro. The team's story is on the dailybot.com blog. Here's the engineering underneath it."
+description: "I led dailybot.com's move from Webflow to Astro. This is the engineering underneath: schemas, checks and two hours of training so others can publish."
 pubDate: "2026-09-07"
 heroImage: "/images/blog/posts/behind-dailybot-astro-migration/hero-en.webp"
 heroLayout: "side-by-side"
@@ -16,46 +16,47 @@ keywords:
 draft: true
 ---
 
-The migration of [dailybot.com](https://www.dailybot.com) from Webflow — a visual-editor CMS that had served us well for four years — to [Astro](https://astro.build) took six weeks, and I led it. The team's side of that story is on the DailyBot blog: [Rebuilding dailybot.com for the agentic era: from a visual-editor CMS to Astro](https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/), published April 20, 2026. That piece is the "we" — why we moved, what the new pace feels like, what it changed for the company. As of December 2026 the site's sitemaps still list about 700 pages per language, and the generator tag in its HTML reads `Astro v7.4.7`.
+On any given Tuesday, our product manager opens a pull request with a new changelog entry. The designer adjusts the spacing of a tier on the pricing page. The growth lead rewrites some copy on a landing page. All three changes pass the checks, somebody reviews them and they go live, sometimes that same afternoon. Usually without a single message to me.
 
-This is the "I". The engineering underneath it, and the part that's harder to fit into a company post: what a migration like this does to how an engineer thinks about his own job. The scaffolding that let four non-engineers ship to production without me in the loop, the specific pieces I'd tell another engineer to build if they were about to do the same — and why, six weeks in, I cared more about the boring parts than the site itself.
+None of the three is an engineer. And until a few months ago, [dailybot.com](https://www.dailybot.com) lived in Webflow.
 
-I've already made the long argument for [Astro and Svelte](/blog/astro-and-svelte-the-future-of-web-development/) on this blog. I'm not going to re-argue it here. If you want the "why Astro", read that one. This post is the "how I built the floor" — and what building the floor instead of the ceiling taught me.
+The migration to [Astro](https://astro.build) took six weeks, and I led it. I told the team's story on the [DailyBot blog](https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/) on April 20, 2026: why we left, what changed in the company. This is what ended up underneath, which bores people in a company post and might save another engineer a couple of weeks.
 
----
+(I already argued [the "why Astro" part](/blog/astro-and-svelte-the-future-of-web-development/) at length on this blog. I won't repeat it.)
 
-## The shape of the problem I was handed
+## What was on the table
 
-Here's what was on my desk at the end of Q1:
+In early 2026 the problem looked like this:
 
-- **16 page types × 3 languages ≈ 700 pages per language.** Blog, academy, help center, integrations, templates, changelog, careers, legal pages, developers, and more — each with its own shape.
-- **A full rebrand landing in the same window.** New identity, new type ramp, new spacing, a redrawn component library. Not before the migration, not after — during.
-- **A team of five: one engineer, four non-engineers.** A product manager, a designer, a growth lead, and a content lead. The migration wasn't going to work if I was the bottleneck on every change.
-- **One quarter.** That was it.
+- **16 page types in 3 languages**, about 700 pages per language: blog, academy, help center, integrations, templates, legal and the rest.
+- **A full rebrand** that had to ship in the same window, with new identity, type, spacing and components.
+- **Five people**: product, design, growth, content and me, the only engineer.
+- **One quarter.**
 
-The gap wasn't performance — the old site was fine. The gap was velocity. Every other surface in the company had started moving at agent speed. The marketing site moved at CMS speed. A layout tweak that was five minutes in our product app was a multi-day exercise in the visual editor. That's the problem I was actually solving.
+The old site wasn't slow. We were slow at moving it. A layout tweak that took five minutes in our product app became a multi-day exercise in the visual editor, because it had to be repeated page by page.
 
-We didn't jump straight to a rewrite, either. We spent two weeks trying to land the rebrand inside Webflow first — the cheaper path, on paper. It didn't get us the velocity we were after, and it made the real constraint obvious: the bottleneck wasn't the tool's polish, it was that every change still had to pass through a surface only one or two people could operate. That's when "rebuild" stopped being an option on a slide and became the plan.
+First we tried to stay. We spent about two weeks building the rebrand inside Webflow, which on paper was the cheap road. At that pace, the rebrand alone would have eaten the quarter.
 
----
+So I sat down with Cursor and Claude Code to try the other option. In two days I had ported the new design system and several of the main pages. It wasn't ready for production, but you could open it in a browser. Had that prototype taken two weeks, I'd have argued for staying on Webflow. I walked into the planning meeting with a working preview, and those two days paid for the rebuild.
 
-## What I optimized for, and what I did not
+We decided to rebuild instead of porting: we kept the URLs and the content, and everything else was made again.
 
-The most important call I made early was **rebuild, don't port**. Component-for-component translation would have preserved decisions we already wanted to revisit. We kept URLs and content; we rebuilt everything else. I'd made a much smaller version of this call when I [built my personal site from scratch](/blog/building-xergioalex-website/) — a one-person site is a very different animal from a five-person, three-language one, but the instinct was the same: if you're going to do the work, do the rebuild.
+## The floor
 
-What made that call safe to make was a two-day spike. Before committing the quarter, I sat down with Cursor and Claude Code and ported the new design system plus a handful of core page types in two days. Not production-ready, but real enough to prove the rebuild wasn't a six-month hole. If the prototype had taken two weeks, I'd have argued for staying on Webflow. It took two days. That number is what bought the rebuild — I walked into the planning meeting with a working preview instead of a pitch.
+My instinct as an engineer is to build the ceiling, the part you show people. This job asked for the opposite: a floor where four other people could stand without falling through. The content model, the schemas, the checks, getting each computer ready. Nobody screenshots a Zod schema.
 
-The second call was harder, because it was about ego as much as architecture. My instinct as an engineer is to build the ceiling — the impressive thing, the part you'd screenshot. The job in front of me was the opposite: **build the floor** (the content model, the schemas, the CI, the onboarding) so that four other people could stand on it and ship. The floor is invisible. Nobody screenshots a Zod schema. I spent most of the six weeks on it anyway, and somewhere in week two I made peace with the fact that the best work I'd do on this migration was work nobody would ever see.
+Somewhere in the second week I made my peace with that.
 
-I did not chase: a custom visual page builder, a bespoke authoring DSL, or any "magic" that would have to be maintained forever. Astro + TypeScript + Zod covered every authoring need we actually had.
+<figure>
+<img src="/images/blog/posts/behind-dailybot-astro-migration/floor-en.webp" alt="Diagram of five stacked layers. On top, product, design, growth, content and engineering. Below, Cursor and an agent that turn instructions into code changes. In yellow, the five checks on every pull request. Then the 12 collections with a schema and, at the base, Astro, which generates HTML and Markdown." width="1600" height="900" loading="lazy" />
+<figcaption>The floor from the side. From the street you only see what comes out at the bottom.</figcaption>
+</figure>
 
----
+There were also things I didn't build: a custom visual editor, a homemade language for writing pages, anything that would need maintaining forever. Astro, TypeScript and Zod were enough.
 
-## Collections as the content model
+## Twelve schemas that say no
 
-The single most valuable thing I built is also the least glamorous: a `src/content.config.ts` with **12 typed Astro Content Collections**, one per surface: `blog`, `series`, `changelog`, `tags`, `templates`, `academy`, `integrations`, `skills`, `careers`, `helpCenter`, `pages`, `authors`. Each one has its own Zod schema. Each entry (a blog post, a help article, an integration page) is a file on disk with frontmatter validated at build time.
-
-The shape is boring on purpose. The blog schema looks roughly like this:
+The piece that did most to pay for the migration is one file, `src/content.config.ts`, with twelve content collections: `blog`, `series`, `changelog`, `tags`, `templates`, `academy`, `integrations`, `skills`, `careers`, `helpCenter`, `pages` and `authors`. Every post, help article and integration is a file, and its header is validated when the site builds. The blog schema looks something like this:
 
 ```typescript
 const blog = defineCollection({
@@ -72,105 +73,88 @@ const blog = defineCollection({
 });
 ```
 
-Nothing clever in there. But that `min(130).max(160)` on `description` means a teammate physically cannot merge a post with a meta description that would hurt SEO, and that `z.enum(['en', 'es', 'pt'])` means a typo'd locale is a red X in CI, not a broken page a user finds three weeks later. The schema is where I encoded every rule I used to enforce by reviewing.
+There's nothing clever in it, which is why it works. Is the description so short that it hurts SEO? The build fails. Missing the cover image? It fails. Did someone mistype the language? It fails right there, and not three weeks later when a user finds the broken page. Everything I used to correct by reviewing is now written down in a place that doesn't get tired or go on vacation.
 
-This is the move that paid back the migration cost. At 700 pages per language, the question "are the three languages in sync?" stops being something a human reviews in a spreadsheet and becomes a **compile error**. Miss a `description` in Portuguese? Build fails. Misspell a `tag`? Build fails. Forget a hero image on a new academy article? Build fails. Every content invariant I used to police by hand, the schema polices for me now — and for every non-engineer editing files on their own.
+<figure>
+<img src="/images/blog/posts/behind-dailybot-astro-migration/schema-gate.webp" alt="Blueprint-style illustration: at the entrance of a building site, a yellow gate shaped exactly like a box lets the complete boxes through and stops one that is missing a piece; a man with a notebook looks at it and searches his pocket for the piece." width="1400" height="933" loading="lazy" />
+<figcaption>A schema is a doorman with no friends: it sends my boxes back too.</figcaption>
+</figure>
 
-I've written about this pattern at a smaller scale in [Building a multilingual website](/blog/building-multilingual-website/). Same pattern. Different scale. Going from 2 languages × one site type to 3 languages × 16 surfaces is where the schema stops being "nice" and starts being the only way you'd ever catch drift.
+A schema looks at one file at a time, though. To know whether all three languages are complete you need another check that compares them, and that one runs during the build too. Between the two, the question "is everything in sync?" left the spreadsheet. It's the same pattern I use on [this blog](/blog/building-multilingual-website/) with two languages. With three languages and sixteen page types, I can't picture another way.
 
-One honest thing: getting all twelve schemas right took longer than I budgeted. Not because the schemas are hard — they aren't — but because every schema choice constrains what editors can author. Too loose and you catch nothing; too strict and you create friction for the people you're trying to enable. I rewrote the blog schema three times before it felt right.
+It took me longer than I had budgeted. A loose schema catches nothing, and an overly strict one gets in the way of the very people you're supposed to be helping. I rewrote the blog one three times.
 
----
+## Every page, twice
 
-## The markdown-twin pipeline
-
-Every HTML page on dailybot.com also ships as clean markdown. Request any URL with `Accept: text/markdown`, or just append `.md` to the path, and you get the same page as plain markdown (the format AI agents read most naturally):
+Every page on dailybot.com also exists as Markdown, the format that sits best with an AI agent. You can ask for it in two ways:
 
 ```bash
 curl -H 'Accept: text/markdown' https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/
 curl https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro.md
 ```
 
-Two equivalent ways to retrieve the same page. Agents don't have to parse HTML; humans never see the difference.
+The reasons are in [AEO: Markdown for agents](/blog/aeo-markdown-for-agents/). What I want to tell here is how it holds up. A promise like "every page has its twin" lasts until the first Friday in a hurry, unless something checks it. That something is a script, `check-md-parity.mjs`, which walks the pages the build produced and verifies that each has its Markdown version. If someone adds a new page type and forgets the twin, the pull request doesn't pass.
 
-The piece that makes this safe to rely on is `scripts/check-md-parity.mjs`. It walks every HTML route the build produces and asserts a matching markdown twin exists for it. It runs in CI on every PR. If a PR adds a new page type and forgets to wire up the markdown version, the build fails — before anything hits production.
+The script is glue, with nothing brilliant about it. This blog uses one with the same name and the same job, and [that one is public](https://github.com/xergioalex/xergioalex.com/blob/main/scripts/check-md-parity.mjs), in case you want a starting point. When we launched in April, dailybot.com scored 100 on [isitagentready.com](https://isitagentready.com/), and this was one of the reasons.
 
-I've written the concept side of this in [AEO: markdown for agents](/blog/aeo-markdown-for-agents/). What I want to flag here is the pipeline discipline: a feature like "every page has a markdown twin" only stays true if something enforces it automatically. The second you rely on a checklist, you've lost. `check-md-parity` is three hundred lines of boring glue. It's also one of the reasons dailybot.com scored a straight 100 on [isitagentready.com](https://isitagentready.com/) at launch, in April 2026, without any scramble at the end of the migration — the pipeline had already been quietly paying the tax.
+## Handing over the keys
 
----
-
-## The CI floor that let non-engineers ship
-
-This is the one I'm proudest of. It's also the one you'd never see from outside.
-
-Every PR on dailybot.com — mine, the PM's, the designer's — has to pass the same pipeline before it can merge:
+Every pull request, whether it comes from product, from design or from me, goes through the same thing before it can merge:
 
 1. TypeScript type check.
-2. Biome lint + format (one tool for both — the reasons [I replaced ESLint and Prettier with Biome](/blog/why-i-ditched-eslint-prettier-for-biome/) apply here tenfold).
-3. Vitest test suite.
-4. Lighthouse CI run against the build, enforcing a score **floor** on performance, accessibility, best practices, and SEO.
-5. A clean production Astro build.
+2. Biome, for style and formatting ([here's why](/blog/why-i-ditched-eslint-prettier-for-biome/) I left ESLint and Prettier).
+3. The Vitest suite.
+4. Lighthouse CI, with a minimum score for performance, accessibility, best practices and SEO.
+5. A clean production build.
 
-The Lighthouse floor is the subtle one. We don't care about the ceiling — if dailybot.com scores a straight 100 one week and a 98 the next, that's still a fast site. What I care about is that a PR can't regress the floor. The moment a render-blocking script sneaks into a layout or somebody introduces a missing-alt-text regression, the check fails and the PR stops.
+With Lighthouse, the minimum is what we care about. A 100 this week and a 98 the next is still a fast site. What can't happen is a heavy script slipping into a layout without anyone noticing.
 
-This is what made handing the keys to the PM not reckless. The worst a bad PR can do is fail a check and ask for a fix. Nothing ships to production that didn't clear the same bar my own work has to clear. And honestly, that floor caught me at least as often as it caught anyone else — once on a commit that would have shipped a slow mobile interaction on the pricing page, which I'd never have caught by eye.
+With that in place, giving the PM permissions stopped sounding reckless: the worst a bad pull request can do is stay red. It has stopped me at least as often as anybody else. One of those times I was about to ship a slow interaction on the pricing page, on mobile, that I'd never have caught by eye.
 
-A full CI run takes about 100 seconds. That number is the whole reason the workflow feels fast instead of bureaucratic.
+A full build takes about 100 seconds on CI. That's why the process feels fast and not like paperwork.
 
----
+## Two hours of class
 
-## Cursor-as-CMS, in practice
+The strangest part was still missing: getting people who don't live in git to publish through git.
 
-The hardest technical question of the migration was never a technical question. It was: *how do four non-engineers ship through a git repo every day?*
+The answer was Cursor, used as a visual editor. You open the site's preview next to it, point at the element you want to change with the inspector, and tell the agent what to do. Underneath there's code and every change is a diff, but you don't have to look at it to work.
 
-The answer was Cursor. Not as an IDE — as the literal visual editor for the site.
+The training lasted two hours: git basics, how Cursor works, how to give an agent a clear instruction. Then we got everybody's computer ready. The next day, product, design and growth were opening pull requests.
 
-The onboarding was two hours. A short session on git basics, a short session on how Cursor works, a short session on how to **brief** an agent so the instruction actually lands. Then helping each person set up their local environment. That's it. The next day, all three of them — PM, designer, growth lead — were opening pull requests.
+Three things in the repository hold that up:
 
-What made it click wasn't the editor. It was the pattern we gave them: open the live preview next to the editor, use the inspector to point at the specific element, tell the agent what to change. Underneath every click was the actual codebase, and every edit was a diff. The "Astro is still a CMS" reframe in the DailyBot post isn't a reframe — it's literally what the working surface looks like all day.
+- **An `AGENTS.md`** with the conventions, the voice guide and the project's rules. People read it and agents read it. It's the document I look after most stubbornly.
+- **An index of skills and agents** that generates itself, so a coding agent knows what it has at hand without me explaining it.
+- **A catalog of skills**, such as `add-blog-post`, `translate-sync` or `optimize-image`. Every recurring task is written down once, and nobody has to memorize the procedure.
 
-Three pieces of scaffolding made that work at team scale:
+Two years ago this wouldn't have worked. Without agents able to turn a sentence like "give this card more air" into a diff, the others would have queued at my door and the six weeks would have become six months. I'd been writing about [that shift](/blog/from-programmer-to-orchestrator/) from the theory side, and this was the first time I saw it happen across a whole team.
 
-- **`docs/AGENTS.md`** — one source of truth for every agent working on the repo. Project conventions, import order, voice guide, the works. Every agent, every engineer, every non-engineer reads from the same document. I keep it in sync across collaborators obsessively; it's the single highest-leverage doc in the repo.
-- **`scripts/generate-agent-skills-index.mjs`** — auto-generates a machine-readable index of every skill and agent in the repo so coding agents can discover them without me telling them what to look for.
-- **A catalog of project-specific skills** — `add-blog-post`, `translate-sync`, `optimize-image`, `audit-post`, and a dozen more. Every recurring task is encoded as a skill. The non-engineers don't memorize procedures; they invoke the skill.
+## What I'd do sooner
 
-If I'd tried to run this migration two years ago, without agents capable of translating natural-language briefs into diffs, none of this would have worked. I'd have been the bottleneck. The non-engineers would have waited on me, and we'd have shipped the site in six months instead of six weeks. This is the concrete case study of what I've been writing about in [From programmer to orchestrator](/blog/from-programmer-to-orchestrator/) and [The art of directing agents](/blog/the-art-of-directing-agents/). In the migration, the theory became the floor.
+**The Markdown twin check.** I added it in week three, after finding drift that had been sitting there for days. Fixing it took half an hour. Had the script existed from the first page, there would have been nothing to fix.
 
----
+**The Lighthouse minimum.** I added it in week two. Before that, one iteration of the rebrand hurt mobile performance on the templates index, and I only found out because I ran Lighthouse by hand in the middle of the week. It wasn't public yet. It was an hour of cleanup that a bit of configuration would have saved.
 
-## What I'd do differently
+The mistake was the same both times: I built the pages first and the thing that watches them second.
 
-Two honest calls, looking back.
+## Tuesdays now
 
-**I should have built `check-md-parity` before writing any page, not after finding drift.** I added it in week three, after spotting an English blog post without a Spanish twin that had been live for days. The fix was thirty minutes; the drift would never have happened if the script had been in CI from day one. Classic "the tool existed, I just didn't build it early enough" mistake.
+As of December 2026, dailybot.com's sitemaps still list about 700 pages per language, and the site already runs on Astro 7. The URLs are the same as before and the Lighthouse score went up a few points. Most weeks the site changes without me touching it.
 
-**I should have put the Lighthouse floor in CI from week one, not week two.** We shipped one iteration of the rebrand that quietly regressed mobile performance on the templates index, and I only caught it when I manually ran Lighthouse mid-week. Nothing broken, nothing public, but an hour of cleanup I'd have avoided with the floor in place from the start.
+I thought that might feel like a loss. I put six weeks of work into something that, when it goes well, shows in how little they need me. It doesn't. I stopped being the person who moves the site and became the one who builds what moves it, and my work has never gone this far.
 
-Neither of these are interesting enough to have made the company post. They're the kind of thing an engineer only tells another engineer.
+<figure>
+<img src="/images/blog/posts/behind-dailybot-astro-migration/quiet-tuesday.webp" alt="Blueprint-style illustration: under a lit yellow floor, an engineer tightens a bolt with a cup of coffee nearby; above, three people paint, move furniture and hang a picture without looking down." width="1400" height="933" loading="lazy" />
+<figcaption>A normal Tuesday. Nobody has asked for me.</figcaption>
+</figure>
 
----
-
-## The deliverable under the deliverable
-
-The real output of this migration wasn't the new dailybot.com. It was the system that lets four non-engineers ship to production without me in the loop.
-
-On a normal Tuesday, the PM opens a PR with a new changelog entry. The designer updates the spacing on a pricing tier. The growth lead tweaks copy on a landing page. Each one passes CI, hits preview, gets reviewed, merges, goes live — sometimes in the same afternoon, usually without a single message to me.
-
-There's a strange feeling in that, and I'll be honest about it. The whole point of the migration was to make myself unnecessary for the day-to-day, and it worked — most weeks now, the public site moves without me touching it. Six weeks of my best engineering went into building something whose success looks exactly like my absence from it. I thought that might feel like a loss. It doesn't. It feels like the most leverage I've ever had: I stopped being the person who moves the site and became the person who builds what moves it. That's the part the company post couldn't hold, and the part that actually changed how I see the work.
-
-That is the migration that mattered. The URL didn't change; the site looks different but behaves the same; the Lighthouse score went up a few points. None of that is the story. The story is that the shape of who can move our public surface changed, because the agents finally got good enough to sit between non-engineers and a git repo and translate one to the other. I've been writing about [this shift](/blog/from-programmer-to-orchestrator/) for a year. Running this migration is the first time I've watched it happen at team scale.
-
-If your team is where we were at the end of 2025 — a visual-editor CMS that's slower than the pace of the rest of your company — the call isn't really about Astro. It's about whether you want one engineer moving your public surface, or everyone.
-
-Let's keep building.
+If your team is where we were at the end of 2025, with a site that moves slower than the rest of the company, I'd leave the framework discussion for later. First I'd ask who you want to be able to change the page on any given Tuesday, and what would have to be underneath for you to go to lunch without worrying.
 
 ---
 
 ## Resources
 
-- [DailyBot company post — Rebuilding dailybot.com for the agentic era: from a visual-editor CMS to Astro](https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/)
-- [Astro](https://astro.build/)
-- [Cloudflare Pages](https://pages.cloudflare.com/)
+- [The team's post on the DailyBot blog](https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/)
+- [Astro content collections](https://docs.astro.build/en/guides/content-collections/)
 - [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci)
 - [isitagentready.com](https://isitagentready.com/)

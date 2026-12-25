@@ -1,6 +1,6 @@
 ---
 title: 'Universos paralelos: la salida de las líneas temporales que se bifurcan'
-description: 'Ante las paradojas, la ficción recurre a un truco: la línea temporal se parte. Elegante, con física real detrás — y cuesta más de lo que parece.'
+description: 'En la ficción reciente, cambiar el pasado abre otra línea temporal. Las tres reglas que usan las historias, lo que dice la física y el precio de esa salida.'
 pubDate: '2026-09-07'
 heroImage: "/images/blog/posts/parallel-universes-and-branching-timelines/hero-es.webp"
 heroLayout: "side-by-side"
@@ -11,71 +11,74 @@ seriesOrder: 4
 draft: true
 ---
 
-Hay una razón por la que casi toda historia moderna de viajes en el tiempo termina en el mismo lugar. Las paradojas son feroces — mata a tu abuelo y el universo se atraganta con la contradicción — y los escritores necesitan una salida que deje avanzar la trama sin colapsar en un sinsentido. El arreglo al que recurren, una y otra vez, es la idea más pragmática de toda la ciencia ficción: **la línea temporal simplemente se parte.**
+En *Avengers: Endgame* hay una escena en la que los superhéroes hacen una lista de películas de viajes en el tiempo. *Star Trek*, *Terminator*, *Hot Tub Time Machine*. Todos aprendieron de ahí cómo funciona el pasado, y Banner, que es Hulk pero con doctorado y gafas, les dice que todas están mal: *"If you travel to the past, that past becomes your future, and your former present becomes the past, which can't now be changed by your new future"* ("Si viajas al pasado, ese pasado se vuelve tu futuro, y tu antiguo presente se vuelve el pasado, que ya no puede cambiar por tu nuevo futuro").
 
-Vas al pasado, cambias algo, y la realidad no se rompe. Se *bifurca*. La historia original sigue su curso, intacta, y una rama nueva se desprende donde tu cambio echó raíces. Sin paradoja del abuelo, porque nunca borraste tu propio pasado — solo escribiste un segundo pasado al lado. Es limpio, es intuitivo y deja que la historia fluya de forma orgánica en lugar de anudarse.
+Alguien pregunta entonces, bastante dolido, si *Back to the Future* [es una completa mentira](https://scrapsfromtheloft.com/movies/avengers-endgame-transcript/). La palabra que usa es más fea.
 
-Honestamente, me parece ingenioso. También creo que es un poquito truco de magia — y vale la pena ver cómo funciona el truco, porque la trampa es justo de lo que trata esta serie.
-
----
-
-## Hay física real debajo de esto
-
-La idea de la bifurcación no es solo una comodidad del guionista. Tiene detrás una interpretación seria de la mecánica cuántica: la **interpretación de los muchos mundos** (many-worlds interpretation), propuesta por Hugh Everett en 1957. ([Interpretación de los muchos mundos — Wikipedia](https://en.wikipedia.org/wiki/Many-worlds_interpretation))
-
-En la teoría cuántica, una partícula puede existir en una superposición — varios estados posibles a la vez — hasta que se mide. La mayoría de las interpretaciones dicen que la medición de algún modo elige un resultado. Los muchos mundos dicen algo más audaz: *todos* los resultados ocurren, cada uno en su propia rama de la realidad, y el universo se parte constantemente en un árbol casi infinito de historias. Cada evento cuántico es una bifurcación en el camino, y todos los caminos se toman.
-
-Mete el viaje en el tiempo en ese cuadro y las paradojas se ablandan. ¿Recuerdas la versión cuántica de la paradoja del abuelo de David Deutsch del artículo anterior? Aterriza de forma natural aquí: la rama del "lo matas" y la del "no lo matas" son *ambas reales*, en mundos distintos. ([Mecánica cuántica del viaje en el tiempo — Wikipedia](https://en.wikipedia.org/wiki/Quantum_mechanics_of_time_travel)) La contradicción se evapora porque los dos resultados nunca tienen que compartir una sola línea temporal. Cada uno tiene la suya. (No todos los físicos leen a Deutsch así.)
-
-Así que cuando la ficción dice "cambiar el pasado crea una nueva línea temporal", está tomando prestado — de forma libre pero no infundada — de una de las ideas más discutidas de la física moderna.
+Esa escena marca un cambio de moda. La ficción lleva décadas buscando cómo volver al pasado sin que la trama se muerda la cola, y la respuesta que más se oye últimamente es que la línea del tiempo se parte. Vas, cambias algo, y en vez de una contradicción tienes dos historias. A mí me parece ingeniosa. También me parece un truco de magia, y da gusto mirarle las manos al mago.
 
 ---
 
-## Cómo la usa de verdad la ficción
+## Tres reglas para volver
 
-Una vez sabes qué buscar, ves el modelo de la bifurcación por todas partes — aunque las historias lo manejan con niveles de cuidado muy distintos.
+Casi cualquier historia de viajes en el tiempo se puede ordenar con una pregunta: vuelves al pasado y tocas algo, ¿qué le pasa al mundo del que saliste?
 
-- ***Avengers: Endgame*** es la más explícita. Banner deletrea las reglas: no puedes cambiar tu propio pasado, porque volver atrás y alterar algo solo genera una *nueva* línea temporal. Por eso su plan no es "arreglar" la historia sino tomar prestadas las Gemas del Infinito de puntos del pasado y devolverlas, evitando que las ramas se multipliquen. Es la teoría de los muchos mundos con capa. ([Las reglas de bifurcación de Endgame](https://selfawarepatterns.com/2021/09/19/loki/); [argumento — Wikipedia](https://en.wikipedia.org/wiki/Avengers:_Endgame))
-- ***Steins;Gate*** construye toda su trama sobre "líneas de mundo" (worldlines) y un medidor de divergencia — un solo mensaje de texto al pasado basta para deslizar la realidad a otra línea de mundo. Trata la bifurcación como algo que puedes medir y navegar. Con un giro, eso sí: la historia deja claro que solo existe una línea de mundo a la vez, y que el protagonista es el único que recuerda las que se dejaron atrás. ([World Line — Steins;Gate Wiki](https://steins-gate.fandom.com/wiki/World_Line))
-- ***Back to the Future*** (Volver al Futuro) es más desordenada. La fotografía que se desvanece es la pista: una sola línea temporal editable, no una bifurcación. El 1985 infernal que Biff construye con un almanaque deportivo parece una bifurcación en el camino, pero es el mismo 1985, sobrescrito, y Marty lo deshace quemando el almanaque. ([Back to the Future Part II — Wikipedia](https://en.wikipedia.org/wiki/Back_to_the_Future_Part_II); [Mutabilidad temporal en la ficción — TV Tropes](https://tvtropes.org/pmwiki/pmwiki.php/Main/TemporalMutability))
-- Y ***Dragon Ball Z*** funciona con esta regla de forma limpia: cada viaje de Trunks al pasado desprende una línea temporal paralela. (Esa tiene su propio artículo — es el final, y es gloriosamente enredada.)
+<figure>
+<img src="/images/blog/posts/parallel-universes-and-branching-timelines/three-rules-es.webp" alt="Diagrama de tres reglas. Una línea ya escrita, como en Interstellar. Una línea que se reescribe y pierde la anterior, como en Back to the Future. Una línea que se parte en dos, como en Avengers: Endgame y Dragon Ball Z." width="1600" height="900" loading="lazy" />
+<figcaption>Las tres reglas. Muchas películas cambian de una a otra cuando el guion lo necesita.</figcaption>
+</figure>
 
-El hilo común es lo que el aficionado que llevo dentro siempre nota primero: la bifurcación deja que las *consecuencias sigan fluyendo*. Nadie tiene que congelar la trama para evitar una paradoja. La historia respira.
+**No le pasa nada, porque ya estabas ahí.** Es la regla de la [bola de billar que se roza a sí misma](/es/blog/the-paradoxes-of-time-travel/). El papá de *Interstellar* no cambia nada: descubre que el fantasma siempre fue él.
+
+**Se borra y se escribe otro encima.** Es *Back to the Future*. Marty estorba el primer encuentro de sus papás y sus hermanos [empiezan a desvanecerse de una foto](https://en.wikipedia.org/wiki/Back_to_the_Future). En la segunda parte, Biff le entrega a su yo joven un almanaque de resultados deportivos y 1985 se vuelve un infierno con casino. Marty [quema el almanaque](https://en.wikipedia.org/wiki/Back_to_the_Future_Part_II) y el 1985 bueno vuelve. Siempre hay un solo 1985, el último que alguien editó.
+
+Asimov tiene una novela entera sobre eso, [*El fin de la eternidad*](https://en.wikipedia.org/wiki/The_End_of_Eternity), de 1955. Una organización que vive fuera del tiempo va corrigiendo la historia con cambios pequeños para que la humanidad sufra menos. Cada corrección mejora las cifras y deja a alguien sin el mundo donde nació. Es la versión de esta regla que más se parece a editar en producción.
+
+**Sigue igual, y aparece otro al lado.** Es *Endgame*. La que lo explica mejor no es Banner sino la Hechicera Suprema, cuando él le pide prestada una Gema del Infinito: si la sacas de su momento, el tiempo se parte y la rama que queda sin la gema paga las consecuencias. Por eso el plan incluye devolverlas todas. (Al final el Capitán América se queda viviendo en el pasado y aparece, ya viejo, en el presente de todos. Cómo llegó ahí desde otra rama es algo que la película no explica.)
+
+Hay historias que se paran en la mitad. En el anime *Steins;Gate*, cada mensaje de texto enviado al pasado [mueve el mundo a otra línea](https://en.wikipedia.org/wiki/Steins%3BGate), con un medidor que dice qué tan lejos quedó de la original. El protagonista es el único que se acuerda de las que dejó atrás. Ahí las ramas no son una salida. Son una lista de mundos donde a alguien que quieres le fue mal.
 
 ---
 
-## Por qué los escritores la aman (y por qué es un poco demasiado fácil)
+## Lo que dice la física, y lo que no
 
-La bifurcación es la salida porque elimina lo único que hace inescribible el viaje en el tiempo: la contradicción. Con una sola línea temporal, cada cambio tiene que reconciliarse con todo lo que ya pasó, y eso es una pesadilla de planear. Con la bifurcación, un cambio simplemente *abre una puerta*. El escritor queda libre.
+Es común leer que las ramas son ciencia porque existen los muchos mundos. Es cierto a medias.
 
-Pero aquí es donde el hilo de toda esta serie se muestra. La bifurcación no resuelve de verdad el problema de meterse con el tiempo. **Lo reubica.** Mira lo que en realidad compraste:
+En 1957 Hugh Everett propuso una lectura de la mecánica cuántica en la que, [cada vez que un experimento puede dar varios resultados, se dan todos](https://plato.stanford.edu/entries/qm-manyworlds/), cada uno en un mundo distinto. Tú solo ves uno porque la versión de ti que vio el otro quedó en el otro. Suena a ciencia ficción y es una interpretación seria, con físicos que la defienden y físicos que la detestan.
 
-- **No salvaste al mundo del que vienes.** En *Dragon Ball Z*, todo lo que Trunks arregla yendo al pasado se arregla en una rama *nueva*. Su propia historia queda tan rota como la dejó, y la línea temporal del propio Trunks del futuro conserva su cementerio. Ir atrás no rescata tu hogar; construye una copia más linda al lado y deja el tuyo donde estaba.
-- **El enredo se multiplica en lugar de desaparecer.** Un viaje hace dos líneas temporales. Un segundo viaje hace más. Personajes de ramas distintas empiezan a chocar. La paradoja no desapareció — se volvió contabilidad, una maraña siempre creciente de historias paralelas que la trama tiene que mantener en orden.
-- **Rompe en silencio las apuestas dramáticas.** Si cada elección simplemente bifurca un mundo nuevo donde salió al revés, entonces nada se pierde ni se gana de verdad — todo está pasando en algún lado. Los escritores tienen que esforzarse para mantener viva la tensión contra un fondo donde cada resultado es técnicamente real.
+Pero en Everett los mundos se separan todo el tiempo por su cuenta, por culpa de partículas y no de personas con remordimientos. Nadie abre una rama por salvar a su abuelo, y nadie puede pasar de una a otra. Para eso hay que agregarle una máquina del tiempo. David Deutsch, el de la [solución a medias](/es/blog/the-paradoxes-of-time-travel/) del capítulo anterior, defiende justamente esa combinación: si alguna vez alguien volviera, dice, llegaría al pasado de otro universo. Es una idea respetable y ningún experimento la respalda.
 
-Ese es el trato. La bifurcación te compra consistencia lógica y la paga con peso emocional y complejidad descontrolada. Te metes con el tiempo, y el tiempo te golpea de vuelta — esta vez no con una paradoja, sino con un abanico de líneas temporales que ahora tienes que contabilizar, y un hogar que nunca podrás volver a salvar.
+Los filósofos hacen además una pregunta que arruina la fiesta con mucha educación: si el lugar al que llegaste es otro universo, [¿viajaste en el tiempo?](https://plato.stanford.edu/entries/time-travel/) Quizás solo te fuiste a un sitio muy parecido al ayer.
+
+---
+
+## La letra pequeña
+
+Esa pregunta lleva al costo del truco. Con las ramas ya no hay contradicciones, el guionista queda libre y uno sale contento del cine. Hasta que se acuerda de los que se quedaron.
+
+Imagina que tu ciudad está en ruinas y tienes una máquina. Vuelves veinte años, avisas a tiempo y la ciudad se salva. Hay luces, hay jardines, hay una mesa larga con todos los que habías perdido. Y en esa mesa ya hay alguien sentado en tu puesto, porque ahí también naciste. Tu ciudad, la otra, sigue en ruinas. La gente que dejaste esperando sigue esperando.
 
 <figure>
 <img src="/images/blog/posts/parallel-universes-and-branching-timelines/two-homes.webp" alt="Un viajero cruza un puente desde un pueblo lleno de luz, de vuelta al mismo pueblo en ruinas." width="1400" height="933" loading="lazy" />
 <figcaption>El mundo que se salvó es el de al lado. La casa sigue como estaba.</figcaption>
 </figure>
 
----
+No rescataste tu casa, construiste una más bonita al lado. Eso no lo hace inútil, porque la gente de la segunda ciudad existe y te lo agradece. Pero no es lo que fuiste a hacer.
 
-## El caso de prueba perfecto
+El otro costo lo paga la historia misma. Si cada cambio abre un mundo, en alguno ganaron los buenos y en otro no, y cuesta llorar a un personaje que sigue vivo en la rama de enfrente. Se muere alguien y siempre queda la posibilidad de traerlo de otro universo, con distinto peinado.
 
-Si quieres ver todas estas tensiones jugándose a la vez — la elegancia, las ramas que se multiplican, el héroe que salva un mundo que no es el suyo — no hay mejor ejemplo que una de mis historias favoritas de todos los tiempos. En *Dragon Ball Z*, un joven toma la máquina del tiempo de su madre para rescatar un futuro ahogado en androides, viaja al pasado y, al hacerlo, convierte una sola historia en *cuatro* líneas temporales. Es la teoría de la bifurcación llevada al límite, en un anime shonen, y desenredarla es justo hacia donde va esta serie a continuación.
+Las ramas funcionan cuando el escritor se acuerda de la ciudad en ruinas. Cuando el héroe tiene que devolverse, sabiendo que allá nada cambió, y hacer algo con lo que aprendió.
 
-A seguir explorando.
+Conozco una historia que hace eso, y crecí con ella, entre gritos y bolas de energía. [Falta contar esa](/es/blog/dragon-ball-z-trunks-and-the-four-timelines/).
 
 ---
 
 ## Recursos
 
-- [Interpretación de los muchos mundos — Wikipedia](https://en.wikipedia.org/wiki/Many-worlds_interpretation)
-- [Mecánica cuántica del viaje en el tiempo — Wikipedia](https://en.wikipedia.org/wiki/Quantum_mechanics_of_time_travel)
-- [Avengers: Endgame y las líneas temporales que se bifurcan — Self-Aware Patterns](https://selfawarepatterns.com/2021/09/19/loki/)
-- [Avengers: Endgame — Wikipedia](https://en.wikipedia.org/wiki/Avengers:_Endgame)
-- [World Line — Steins;Gate Wiki](https://steins-gate.fandom.com/wiki/World_Line)
-- [Mutabilidad temporal en la ficción — TV Tropes](https://tvtropes.org/pmwiki/pmwiki.php/Main/TemporalMutability)
+- [La interpretación de los muchos mundos (Stanford Encyclopedia of Philosophy)](https://plato.stanford.edu/entries/qm-manyworlds/)
+- [Time Travel, con la discusión sobre universos paralelos (Stanford Encyclopedia of Philosophy)](https://plato.stanford.edu/entries/time-travel/)
+- [Transcripción de *Avengers: Endgame* (Scraps from the Loft)](https://scrapsfromtheloft.com/movies/avengers-endgame-transcript/)
+- [*Loki*, *Endgame* y sus reglas (Self-Aware Patterns)](https://selfawarepatterns.com/2021/09/19/loki/)
+- [*El fin de la eternidad*, de Isaac Asimov (Wikipedia)](https://en.wikipedia.org/wiki/The_End_of_Eternity)
+- [*Steins;Gate* (Wikipedia)](https://en.wikipedia.org/wiki/Steins%3BGate)
+- [Mutabilidad temporal en la ficción (TV Tropes)](https://tvtropes.org/pmwiki/pmwiki.php/Main/TemporalMutability)

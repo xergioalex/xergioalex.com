@@ -1,6 +1,6 @@
 ---
 title: 'What Comes Next'
-description: 'The rescue phase ends in weeks and reconstruction takes years. How to help now, how not to get scammed, and what actually survives once the cameras leave.'
+description: 'Four months after the Colombia earthquake: the numbers, the missing money, how to help without being scammed, and what is left of the emergency apps.'
 pubDate: '2026-09-07'
 heroImage: "/images/blog/posts/what-comes-next-after-the-earthquake/hero-en.webp"
 heroLayout: "side-by-side"
@@ -11,127 +11,124 @@ seriesOrder: 3
 draft: true
 ---
 
-The rescue phase of a disaster lasts about two weeks. Reconstruction lasts years, and almost nobody is watching by month three.
+On Sunday, November 29, 2026, [the Invico building came down in less than two seconds](https://www.infobae.com/colombia/2026/11/29/edificio-invico-en-pereira-ya-fue-demolido-asi-fue-la-implosion-que-pone-fin-al-dolor-del-terremoto-del-10-agosto/). It had stood on Pereira's Avenida Circunvalar for 53 years, the last three and a half months of them at risk of collapse. It's the building I wrote about in [the first chapter](/blog/pereira-colombia-earthquake-2026/), the one that lost its twelfth floor. It was the first large structure imploded in the cities the earthquake hit. More than a thousand buildings in Pereira still have to be demolished, according to the city's infrastructure secretary, and at least fifteen of them need a controlled blast.
 
-That gap is the thing I want to talk about, because everything in this series was built during the two weeks.
-
----
-
-## Where the reconstruction actually stands
-
-The government declared three days of national mourning on August 10 and a national disaster situation through [**Decree 1171 of August 11, 2026**](https://dapre.presidencia.gov.co/normativa/normativa/DECRETO%20No.%201171%20DEL%2011%20DE%20AGOSTO%20DE%202026.pdf), in force for twelve months and extendable for twelve more, followed by [an economic emergency announced on August 12](https://colombiaone.com/2026/08/12/de-la-espriella-announces-economic-emergency-and-creation-of-a-miracle-fund/) to fund rebuilding. Affected families were promised rent subsidies, the government paying their utility bills, and postponed tax deadlines.
-
-What it costs is still unsettled, and I want to show you the spread rather than pick a number:
-
-| Source | Estimate |
-|--------|----------|
-| BTG Pactual, first week ([Portafolio](https://www.portafolio.co/economia/reconstruir-a-colombia-tras-el-terremoto-tendria-un-costo-inicial-de-20-billones-segun-estimaciones-preliminares-500175), [La República](https://www.larepublica.co/especiales/catastrofe-nacional/la-reconstruccion-por-el-terremoto-costaria-us-6-350-millones-lo-que-equivale-a-1-del-pib-4457501)) | COP 20 trillion (US$6.35 billion), ~1% of GDP |
-| [Oxford Economics](https://colombiaone.com/2026/08/13/colombia-earthquake-economic-impact/), August 13 | US$990M – US$1.98B, 0.2–0.4% of GDP |
-| [USGS PAGER model](https://colombiaone.com/2026/08/13/colombia-earthquake-economic-impact/), first hours | 0–7% of GDP, worst case near US$40 billion |
-| [Government's first assessment](https://colombiaone.com/2026/08/18/colombia-releases-first-estimate-of-earthquake-damage-costs/), August 18 | nearly COP 30 trillion (about US$9.6 billion) |
-| [UNDP and UNGRD evaluation](https://www.eltiempo.com/economia/sectores/el-terremoto-dejo-danos-equivalentes-al-2-3-del-pib-segun-evaluacion-del-pnud-3582238), August 28 | COP 42.1 trillion, ~2.3% of GDP |
-
-Those numbers disagree by an order of magnitude, and the reason isn't that someone is lying. They measure different things. Some count direct physical damage; some count total economic loss including activity that won't happen; the USGS figures are automated probabilistic models published in the first hours, before any census existed. Anyone quoting one of them as *the* number is telling you more about their argument than about the damage.
-
-That was August. In October the estimate became a plan: the PAE, the national recovery plan, [programmed COP 58.29 trillion for 2026–2030](https://portal.gestiondelriesgo.gov.co/pae), with COP 8.21 trillion identified at the start. [El Colombiano, which obtained the full document](https://www.elcolombiano.com/colombia/terremoto-la-ruta-del-dinero-detras-de-la-brecha-financiera-para-apoyar-a-damnificados-PI42790825), put the financing gap at COP 43.25 trillion, and talked to victims three months in who were still waiting for the rent subsidy they had been promised. The tax relief that ran from September 17 to November 19 brought in [COP 3.17 trillion](https://www.portafolio.co/economia/dian-recaudo-3-17-billones-con-alivio-tributario-y-supero-en-17-2-la-meta-prevista-para-la-reconstruccion-507006), 17% above its target.
-
-Locally: the governor of Risaralda, Juan Diego Patiño Ochoa, [said he'd request](https://www.lafm.com.co/actualidad/risaralda-reconstruccion-viviendas-terremoto-colombia-2026-sesenta-y-siete-mil-millones-de-pesos-regalias-408019) around **COP 67 billion** from the royalties system, aimed mainly at housing and school infrastructure. Pereira's building census started August 12 and is the thing that will eventually turn all of this from estimate into fact. By late November the city counted more than a thousand buildings to demolish, at least fifteen of them by controlled blast. On November 29, 2026, [the Invico building was imploded](https://www.infobae.com/colombia/2026/11/29/edificio-invico-en-pereira-ya-fue-demolido-asi-fue-la-implosion-que-pone-fin-al-dolor-del-terremoto-del-10-agosto), the first large structure brought down in the cities hit by the quake.
-
-Nationally, [the UNGRD's count on August 15](https://www.eltiempo.com/colombia/otras-ciudades/balance-oficial-de-la-ungrd-este-15-de-agosto-tras-terremoto-de-7-4-en-colombia-294-fallecidos-3-935-heridos-320-desaparecidos-y-353-rescatados-3578602) was 81,506 homes damaged and 14,493 destroyed, along with 298 roads, 44 bridges, 59 aqueducts, 241 health centers and 2,612 educational institutions.
-
-Those last two categories are why this isn't over in a year. Four months later the numbers behind the [national recovery plan](https://portal.gestiondelriesgo.gov.co/pae) were 203,301 homes damaged, 51,778 destroyed and 5,309 school buildings affected, 547 of them needing to be rebuilt from scratch.
+I started this chapter in September, when people still talked about the earthquake all day long, with one worry: rescue takes weeks, reconstruction takes years, and almost everything we had built in software was built during the weeks. The figures below are current as of December.
 
 ---
 
-## If you're a neighbor
+## Four months later, in numbers
 
-Start from the category, not from a link somebody forwarded you. [The directory](https://corag.app/ecosystem/) is organized by what you actually need: direct aid, damage reporting, collection points and logistics, missing persons, pets.
+My first chapter closed with the August 21 count: 329 people dead and 247 missing. The [October consolidation in the national recovery plan](https://portal.gestiondelriesgo.gov.co/pae) records **358 dead, 98 missing and 4,238 injured**. I found no later official count. In October, ninety-eight people had still not been found.
 
-Two specific things worth knowing about that most people haven't heard of:
+The same document counts 778,281 people affected in 409 municipalities, 203,301 homes damaged and 51,778 destroyed. In mid-August [the destroyed ones stood at 14,493](https://www.eltiempo.com/colombia/otras-ciudades/balance-oficial-de-la-ungrd-este-15-de-agosto-tras-terremoto-de-7-4-en-colombia-294-fallecidos-3-935-heridos-320-desaparecidos-y-353-rescatados-3578602). There are also 5,309 school sites affected, and 547 have to be rebuilt completely.
 
-- **[PereiraVive](https://pereiravive.com/)** is a free community rental board, and it lets you **report price gouging**. If your rent just doubled, that's where it goes on the record.
-- **Encuentra tu mascota** was the lost-pet classifieds board. Fourteen animals were pulled from the rubble in Pereira by official crews alone. As of December 16, 2026, the address the directory listed for it returned a 404, and the site's newest listing dated from 2022.
-
-And check the date on anything operational before you act on it. A collection center's needs change in four hours.
-
----
-
-## If you run an organization or a collection point
-
-Publish what you need, publish what you have too much of, and **publish the time you last updated it**.
-
-The surplus half matters more than people expect. A center drowning in used clothing while three blocks away another one has no water is the most common failure in this whole system, and it's entirely an information problem.
-
-If you can expose your data in any machine-readable form — even a JSON file you regenerate by hand twice a day — aggregators can pull from you instead of transcribing you. That's the difference between being on one map and being on six.
+<figure>
+<img src="/images/blog/posts/what-comes-next-after-the-earthquake/school.webp" alt="Sepia illustration of workers and neighbors raising the walls of a small school on a green hillside while children have class under a tent next to it" width="1400" height="933" loading="lazy" />
+<figcaption>Of everything that has to go back up, 547 jobs are entire schools.</figcaption>
+</figure>
 
 ---
 
-## If you're a developer
+## What it costs depends on what you count
 
-**Read before you write.** Ask whether the thing exists, then whether you can read it. [Pereira Responde publishes a documented API](https://pereiraresponde.co/api/docs). [Corag's public API](https://corag.app/developers) is unauthenticated and idempotent, with a remote MCP server alongside it. If a tool you want to build on has no public docs, message the team — most will hand you an endpoint, because they're not competing with you.
+These are the estimates as they came out, in order:
 
-**Make writes idempotent from day one.** `source` + `externalId`. It costs nothing now and a migration later.
+| Source | What it estimates | Amount |
+|--------|-----------|-------|
+| [USGS, automated model](https://colombiaone.com/2026/08/13/colombia-earthquake-economic-impact/), first hours | Possible losses | 0 to 7% of GDP; worst case near US$40 billion |
+| [BTG Pactual](https://www.larepublica.co/especiales/catastrofe-nacional/la-reconstruccion-por-el-terremoto-costaria-us-6-350-millones-lo-que-equivale-a-1-del-pib-4457501), first week | Initial fiscal effort | COP 20 trillion (US$6.35 billion), 1% of GDP |
+| [Oxford Economics](https://colombiaone.com/2026/08/13/colombia-earthquake-economic-impact/), August 13 | Direct damage | US$990 million to US$1.98 billion |
+| [Government](https://colombiaone.com/2026/08/18/colombia-releases-first-estimate-of-earthquake-damage-costs/), August 18 | Direct physical losses | Nearly COP 30 trillion |
+| [UNDP and UNGRD](https://www.eltiempo.com/economia/sectores/el-terremoto-dejo-danos-equivalentes-al-2-3-del-pib-segun-evaluacion-del-pnud-3582238), August 28 | Direct physical damage | COP 42.1 trillion, 2.3% of GDP |
+| [National plan (PAE)](https://portal.gestiondelriesgo.gov.co/pae), October | Recovery programs, 2026 to 2030 | COP 58.29 trillion |
 
-**Timestamp everything.**
+(UNGRD is Colombia's national disaster agency.) You can't set these amounts against each other. Some measure damage, one measures what should be spent first, and the last is a five-year plan. Anyone quoting a single one without saying which it is has told you half of it.
 
-**Don't touch personal data you don't need**, and delete the data you do need as soon as the job is done — the way Encontrados.co deleted the photo after the match (its deployment was paused as of December 16, 2026).
+And a plan isn't money in hand. [El Colombiano obtained the full document](https://www.elcolombiano.com/colombia/terremoto-la-ruta-del-dinero-detras-de-la-brecha-financiera-para-apoyar-a-damnificados-PI42790825): **COP 43.25 trillion** still has no funding. That's if you count what departments and cities expect to put in. Without that part, the identified resources are COP 8.21 trillion and the gap goes up to COP 50.08 trillion. Between September and November, a tax relief created to help pay for this [brought in COP 3.17 trillion](https://www.portafolio.co/economia/dian-recaudo-3-17-billones-con-alivio-tributario-y-supero-en-17-2-la-meta-prevista-para-la-reconstruccion-507006), 17.2% above its target.
 
-**Submit your tool to the directory** if it isn't there. There's a form, a person reads it, and inclusion isn't automatic. And if you find something in the listing described wrongly — including anything I wrote in this series — say so.
+On the street it looks different. The government announced [a rent allowance of COP 1,050,000 a month for three months](https://minvivienda.gov.co/sala-de-prensa/desde-pereira-el-presidente-abelardo-de-la-espriella-anuncio-nuevas-medidas-para-familias-de-risaralda-damnificadas-por-el-terremoto), with payments starting August 31. In late October, El Colombiano spoke in Pereira with a woman who was still waiting for it, at her mother's house, with her husband and her son. In December, [the Housing Ministry reported](https://minvivienda.gov.co/sala-de-prensa/minvivienda-pone-la-primera-piedra-de-macroproyecto-de-vivienda-de-interes-social-para-la-reconstruccion-de-pereira) that 3,726 households in Risaralda had applied to the first call for buying a home. There were 499 on offer in the department.
 
-**Don't silence the other pieces.** Nobody in this ecosystem wins by being the only one standing.
+---
+
+## If you need help, or want to give it
+
+Start from what you need and not from the link someone forwarded you. [The directory](https://corag.org/ecosystem/) is organized that way: direct aid, damage, collection points, people, pets. Before you go anywhere, look at the date on the information. In August, a collection point's needs changed within hours.
+
+Two that are still useful now that the problem is where to live and not where to spend the night: [PereiraVive](https://pereiravive.com/), a free rental board where you can also report price gouging, and [SOS Pereira](https://sospereira.com/), the city's portal, which in December was explaining how to apply for the home improvement subsidy. The process is free and needs no middlemen. If someone charges you for it, be suspicious.
+
+If you run a collection point, publish what you're short on, what you have too much of, and the time you updated it. The surplus matters: a center drowning in used clothing while another one three blocks away has no water is an information problem. A file you update by hand twice a day is already enough for another app to read you without having to transcribe you.
 
 ---
 
 ## Before you donate
 
-The police, through the DIJÍN, have been warning since the first week about a set of specific scams, and they're worth knowing by name:
+Since the first week the police have been warning about [three scams](https://www.eluniversal.com.co/sucesos/2026/08/14/terremoto-en-colombia-evite-estafas-en-emergencias-y-desastres-policia-da-estas-recomendaciones/):
 
-- **Impersonation of relief organizations**, social leaders and public officials, running fake collection campaigns. El Colombiano documented [someone posing as the director of the Police health service](https://www.elcolombiano.com/colombia/terremoto-alerta-por-estafadores-policia-suplantacion-director-sanidad-damnificados-EG39953869).
-- **Stolen WhatsApp and social media accounts**, used to message the victim's close contacts and ask them for money.
-- **Fraudulent links** over WhatsApp, SMS and social media.
+- Fake campaigns in the name of relief agencies, social leaders or institutions, asking for deposits into personal accounts.
+- Stolen WhatsApp or social media accounts, used to ask the victim's contacts for money.
+- Fraudulent links by text message, WhatsApp, email or social media.
 
-The official recommendation is to validate through channels you can independently verify: the Red Cross, municipal governments, departmental governments, Civil Defense.
+The advice is to always confirm through the institution's official channel, one you looked up yourself. I'll add one of my own: prefer whoever shows you evidence of what they delivered over whoever tells you the most urgent story. Urgency is easy to fake.
 
-I'll add one of my own, since this series has been arguing it from the first chapter: **prefer whoever shows you evidence of delivery over whoever shows you the most urgent story.** Urgency is easy to fake. A delivery record is harder.
-
-I'm deliberately not publishing account numbers or payment links anywhere in this series. If someone reads this in six months, any channel I listed could have changed hands.
+I'm not publishing account numbers or payment links in this series. If someone reads this in a year, any channel I had listed could have changed hands.
 
 ---
 
-## What survives when the cameras leave
+## Ten out of twenty-one
 
-Here's the part I actually worry about.
+In September I was wondering how many of the tools would survive. Several were made by two or three people, at night, with no funding and no plan for afterwards. As of December 16, this was the state of the twenty-one in the directory:
 
-Twenty-plus tools got built in about two weeks. Several were built by two or three people, on evenings, on adrenaline, with no funding and no plan past the emergency. [Gravitas was adapted in 42 hours](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222) by a studio whose actual business is rural tourism. At some point that studio has to go back to rural tourism. As of December 16, 2026, its emergency map was still online.
+<figure>
+<img src="/images/blog/posts/what-comes-next-after-the-earthquake/twenty-one-tools-en.webp" alt="Chart of twenty-one dots for the tools in the directory as of December 16, 2026: eleven were still doing the same thing, three had moved or changed, one closed with a farewell and six weren't loading" width="1600" height="900" loading="lazy" />
+<figcaption>The twenty-one tools in Corag's directory, as of December 16, 2026.</figcaption>
+</figure>
 
-Reconstruction runs for years. Nothing on this list was built to run for years. That mismatch is not a criticism of anyone — building for the emergency was the correct thing to do — but it's a real problem arriving on a predictable schedule.
+Six weren't loading, for reasons that sound small: an expired certificate, a suspended domain, a paused deployment. Nine days later the pet classifieds were back, with a list of 32 animals reunited with their families. The other five were still down.
 
-I don't think the answer is that all twenty become sustainable products. Most won't, and shouldn't. Some are already redundant. Some solved a problem that only existed in week one.
+I don't mean it as a reproach. Building for the emergency was the right thing to do, and several of these tools have already done their job. [Pereira Unida](https://pereiraunida.com/) closed on purpose and did it very well: it left a farewell page that says thank you, says it no longer takes requests, and keeps the map as a memory. That way nobody asks for help in a place where nobody answers.
 
-What I think survives is **the data and the interfaces to it**. A map is a rendering; the underlying dataset of damaged buildings, collection points, shelters and housing is the asset. If the datasets are open, documented and readable, then when a maintainer burns out or a domain lapses, somebody else can pick it up in an afternoon. If they're locked inside a SPA with no API, they die with the project and we start over next time.
+---
 
-So the useful thing to do in month two, in my view, is unglamorous: get the data out from under the interfaces. Document the endpoints. Write down the schema. Hand the historical dataset to somebody institutional — a university, the municipality, whoever will still exist in 2029.
+## The next one came in sixty days
 
-That's the version of this where the next earthquake starts from something instead of nothing. And there will be a next one. Colombia has roughly [2,500 seismic events a month](https://www2.sgc.gov.co/Noticias/Paginas/Colombia-es-un-pais-de-sismos.aspx), most of them too small to feel, we can't predict them, and the only variable we control is what we've built and what we've written down.
+In the first version of this text I wrote that there would be another earthquake, that we couldn't predict it, and that the useful thing was to leave something to start from. Colombia averages [about 2,500 seismic events a month](https://www2.sgc.gov.co/Noticias/Paginas/Colombia-es-un-pais-de-sismos.aspx), many of them too small to feel.
+
+On October 9, [a magnitude 7.7 earthquake shook Panama](https://www.latintimes.com/panama-hit-77-quake-147-aftershocks-27-injured-cathedral-collapsed-600040). It left 27 people injured and none dead, according to the Panamanian authorities. And one of the tools in our directory, [Mapa del terremoto](https://www.mapadelterremoto.com/), which had been born for Colombia, opened a version for Panama with the same structure: districts, aftershocks, damage, every item with its source. [The Colombian one](https://www.mapadelterremoto.com/colombia) is still there, with the date of its last update.
+
+That's what I'd like to see survive. Not the twenty-one applications, but the chance of not starting from zero. A map can be drawn again. The data on damaged buildings, shelters and collection points can't: if it stays locked inside an application, it goes away with it on the day the domain expires.
+
+<figure>
+<img src="/images/blog/posts/what-comes-next-after-the-earthquake/handover.webp" alt="Sepia illustration of a young woman handing a box of index cards and maps to an archivist in a room with tall shelves, with the city and its cranes on the other side of the window" width="1400" height="933" loading="lazy" />
+<figcaption>What a three-person project learned in August needs a place that will still be open in 2030.</figcaption>
+</figure>
+
+So, if you're a developer and one of these tools is yours:
+
+- **Get the data out from under the interface.** A downloadable file, with the schema written down and no personal data.
+- **Delete the data about people** that you no longer need. The emergency being over is a good reason to do it.
+- **Hand the history to someone who will exist in 2030**: a university, the city government, an archive.
+- **If you're going to close, say so on the page.** A notice takes half an hour and keeps someone from waiting for an answer that isn't coming.
+
+And if you're about to build a new one, first see whether you can read one that already exists. Most teams would rather share an endpoint than have a competitor.
+
+---
+
+## Month seven
+
+In the first chapter I described three days without power, water or signal, and how people filled that gap with whatever they had. We're very good at the first two weeks. Month seven is harder for us, when the news has moved on and there are still families who haven't been able to go home.
+
+Month seven is March. It's close, and there's still time to get there in better shape.
+
+Let's keep building.
 
 ---
 
 ## Resources
 
-- [corag.app/ecosystem — the living directory](https://corag.app/ecosystem/)
-- [National Police — how to avoid scams during emergencies](https://www.eluniversal.com.co/sucesos/2026/08/14/terremoto-en-colombia-evite-estafas-en-emergencias-y-desastres-policia-da-estas-recomendaciones/)
-- [Portafolio — BTG Pactual's first estimate: COP 20 trillion](https://www.portafolio.co/economia/reconstruir-a-colombia-tras-el-terremoto-tendria-un-costo-inicial-de-20-billones-segun-estimaciones-preliminares-500175)
-- [UNGRD — the national recovery plan (PAE Sismo 2026), with the consolidated figures](https://portal.gestiondelriesgo.gov.co/pae)
-- [El Colombiano — the reconstruction plan and its COP 43.25 trillion financing gap](https://www.elcolombiano.com/colombia/terremoto-la-ruta-del-dinero-detras-de-la-brecha-financiera-para-apoyar-a-damnificados-PI42790825)
-- [LA FM — Risaralda seeks royalties funding for housing and schools](https://www.lafm.com.co/actualidad/risaralda-reconstruccion-viviendas-terremoto-colombia-2026-sesenta-y-siete-mil-millones-de-pesos-regalias-408019)
-- [Corag developer documentation](https://corag.app/developers)
-
----
-
-In the first article I described three days without utilities and without communication. What filled that silence was people showing up with whatever they had.
-
-The showing up was never the hard part. Colombians are extremely good at the first two weeks. What we're historically worse at is month seven, when the story has moved on and the family in the shelter is still in the shelter.
-
-Whatever we're going to leave behind from this — the data, the code, the habit of reading each other's work instead of rebuilding it — has to be built now, while everyone still cares.
-
-Let's keep building.
+- [UNGRD: national recovery plan (PAE Sismo 2026), with the consolidated figures](https://portal.gestiondelriesgo.gov.co/pae)
+- [Decree 1171 of 2026: national disaster situation for twelve months, extendable](https://cancilleria.gov.co/normograma/compilacion/docs/decreto_1171_2026.htm)
+- [El Colombiano: where the money comes from, and the financing gap](https://www.elcolombiano.com/colombia/terremoto-la-ruta-del-dinero-detras-de-la-brecha-financiera-para-apoyar-a-damnificados-PI42790825)
+- [Housing Ministry: calls for affected households in Risaralda](https://minvivienda.gov.co/sala-de-prensa/minvivienda-pone-la-primera-piedra-de-macroproyecto-de-vivienda-de-interes-social-para-la-reconstruccion-de-pereira)
+- [National Police: how to avoid scams during emergencies](https://www.eluniversal.com.co/sucesos/2026/08/14/terremoto-en-colombia-evite-estafas-en-emergencias-y-desastres-policia-da-estas-recomendaciones/)
+- [Corag's directory of aid tools](https://corag.org/ecosystem/)
