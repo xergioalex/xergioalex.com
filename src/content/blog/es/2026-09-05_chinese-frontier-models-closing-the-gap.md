@@ -1,5 +1,5 @@
 ---
-title: "Los modelos chinos: casi la frontera, y gratis"
+title: "Modelos de IA chinos: casi en la frontera, y gratis"
 description: "GLM, Kimi y DeepSeek empatan con los mejores modelos en unos exámenes y se caen en otros. Qué tan cerca están los modelos chinos y qué cambia en tu factura."
 pubDate: "2026-09-05"
 heroImage: "/images/blog/posts/chinese-frontier-models-closing-the-gap/hero-es.webp"
@@ -11,23 +11,23 @@ seriesOrder: 3
 draft: true
 ---
 
-El 12 de junio, una orden del gobierno de Estados Unidos terminó con [Fable 5 apagado en todo el mundo](/es/blog/claude-fable-5-mythos-unleashed/). El 13, un laboratorio de Beijing llamado Z.ai les entregó GLM-5.2 a sus suscriptores. Tres días después [subió los pesos a internet](https://simonwillison.net/2026/Jun/17/glm-52/), con licencia MIT, para el que quisiera bajárselos.
+El 12 de junio, una orden del gobierno de Estados Unidos terminó con [Fable 5 apagado en todo el mundo](/es/blog/claude-fable-5-mythos-unleashed/). Era el mejor modelo que Anthropic le vendía al público. El 13, un laboratorio de Beijing llamado Z.ai les entregó GLM-5.2 a sus suscriptores. Tres días después [subió los pesos a internet](https://simonwillison.net/2026/Jun/17/glm-52/), con licencia MIT (úsalo para lo que quieras, también para vender), para el que quisiera bajárselos.
 
-Los pesos son el archivo con todo lo que el modelo aprendió. Este ocupa 1,51 terabytes. Si lo tienes, lo corres en tus propias máquinas, lo modificas y nadie te lo puede apagar.
+Los pesos son el archivo con todo lo que el modelo aprendió. El de GLM-5.2 ocupa 1,51 terabytes. Cuando un laboratorio los publica se habla de un modelo de **pesos abiertos**: lo corres en tus propias máquinas, lo modificas y nadie te lo puede apagar.
 
-GLM-5.2 no era Fable 5. Ni siquiera recibía imágenes. Pero en el ranking de desarrollo web de Code Arena iba de segundo, justo detrás de Fable. Durante dieciocho días, el primer puesto estuvo apagado y el segundo fue una descarga gratis.
+GLM-5.2 no era Fable 5. Ni siquiera recibía imágenes. Pero en el ranking de desarrollo web de Code Arena iba de segundo, justo detrás de Fable. Durante dos semanas, el primer puesto estuvo apagado y el segundo fue una descarga gratis.
 
-Yo creía que "los modelos chinos están casi al nivel de Mythos" era la exageración de siempre, de esas que se derriten con la primera prueba independiente. Después leí las tablas. Una parte es cierta, otra no, y casi todo depende de qué examen mires.
+Yo creía que "los modelos chinos están casi al nivel de Mythos" (el modelo de Anthropic del que salió Fable) era la exageración de siempre, de esas que se derriten con la primera prueba independiente. Después leí las tablas. Según las mediciones de 2026, los mejores modelos chinos van entre dos y ocho meses por detrás de los mejores modelos cerrados, y ese rango tan ancho depende de quién mida y qué pregunte.
 
 ## Cuatro meses sin parar
 
-La ola empezó antes de junio. El 24 de abril salió DeepSeek V4, con licencia MIT, y Simon Willison (cocreador de Django, que lleva años probando cada modelo que sale) tituló su reseña [*"almost on the frontier, a fraction of the price"*](https://simonwillison.net/2026/Apr/24/deepseek-v4/) ("casi en la frontera, por una fracción del precio"). En junio llegó GLM-5.2. El 27 de julio, Moonshot [publicó los pesos de Kimi K3](https://simonwillison.net/2026/Jul/27/kimi-k3/), un monstruo de 2,8 billones de parámetros. El 14 de agosto, Z.ai anunció GLM-5.3 y dos semanas después lo dejó en [Hugging Face](https://huggingface.co/zai-org/GLM-5.3), el sitio donde se publican estos archivos.
+La ola empezó antes de junio. El 24 de abril salió DeepSeek V4, con licencia MIT, y Simon Willison (cocreador de Django, que lleva años probando cada modelo que sale) tituló su reseña [*"almost on the frontier, a fraction of the price"*](https://simonwillison.net/2026/Apr/24/deepseek-v4/) ("casi en la frontera, por una fracción del precio"). En junio llegó GLM-5.2. El 27 de julio, Moonshot, otro laboratorio de Beijing, [publicó los pesos de Kimi K3](https://simonwillison.net/2026/Jul/27/kimi-k3/), un monstruo de 2,8 billones de parámetros, los números que se ajustan cuando el modelo aprende. El 14 de agosto, Z.ai anunció GLM-5.3 y dos semanas después lo dejó en [Hugging Face](https://huggingface.co/zai-org/GLM-5.3), el sitio donde se publican estos archivos.
 
 La gente los estaba bajando. Según Hugging Face, citado por [CSIS](https://www.csis.org/analysis/what-know-about-chinese-ai-models) (un centro de estudios de Washington), los modelos chinos sumaron el 41% de las descargas de la plataforma en un año y ya superan a los estadounidenses.
 
-## La tabla que publicó Z.ai
+## GLM-5.3 contra Fable 5, según Z.ai
 
-Con GLM-5.3, Z.ai [se comparó en público](https://z.ai/blog/glm-5.3) con los modelos a los que persigue, y publicó también las filas donde pierde. Estas son cinco filas de [esa tabla](https://huggingface.co/zai-org/GLM-5.3):
+Con GLM-5.3, Z.ai [se comparó en público](https://z.ai/blog/glm-5.3) con los modelos a los que persigue, y publicó también las filas donde pierde. Estas son cinco filas de [esa tabla](https://huggingface.co/zai-org/GLM-5.3) (GPT-5.6 Sol es el modelo de OpenAI):
 
 | Examen | Qué mide | GLM-5.3 | Kimi K3 | Fable 5 | GPT-5.6 Sol |
 |---|---|---|---|---|---|
@@ -39,11 +39,11 @@ Con GLM-5.3, Z.ai [se comparó en público](https://z.ai/blog/glm-5.3) con los m
 
 *\* En el texto del anuncio, Z.ai atribuye estas dos cifras a Mythos 5, la versión de Fable con menos filtros. Son números del propio laboratorio.*
 
-La primera fila es la que se volvió titular: cuatro modelos separados por menos de un punto. La segunda es el mismo tipo de trabajo con preguntas nuevas, y ahí la distancia vuelve a aparecer. Kimi queda con la mitad de los puntos de Fable. Cuando todos sacan 88, el examen ya no sirve para saber quién va adelante.
+La primera fila es la que se volvió titular: cuatro modelos separados por menos de un punto. La segunda es el mismo tipo de trabajo con preguntas nuevas, y ahí la distancia vuelve a aparecer. Kimi queda con cerca de la mitad de los puntos de Fable. Cuando todos sacan 88, el examen ya no sirve para saber quién va adelante.
 
-En seguridad pasa algo parecido. GLM-5.3 encuentra fallas mejor que nadie en CyberGym, pero encontrar una grieta y construir un ataque que la aproveche son oficios distintos, y en el segundo va lejos. Z.ai lo escribió en su propio anuncio: *"Capability is growing fastest exactly where we are furthest behind"* ("La capacidad crece más rápido justo donde más atrás estamos").
+En seguridad pasa algo parecido. GLM-5.3 saca la mejor nota de los cuatro encontrando fallas, pero encontrar una grieta y construir un ataque que la aproveche son oficios distintos, y en el segundo se queda muy atrás. Z.ai lo escribió en su propio anuncio: *"Capability is growing fastest exactly where we are furthest behind"* ("La capacidad crece más rápido justo donde más atrás estamos").
 
-## Cuando cambian las preguntas
+## ¿Qué tan cerca están? Cambia las preguntas
 
 CAISI, el centro del gobierno estadounidense que evalúa modelos de IA, le hizo a DeepSeek V4 un examen con partes que nunca se habían publicado. Según los números de DeepSeek, su modelo estaba a la par de otros de dos meses antes. Según CAISI, estaba [unos ocho meses atrás](https://www.nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro). En septiembre repitió el ejercicio con GLM-5.3, solo en ciberseguridad, y calculó [cuatro meses](https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities).
 
@@ -58,11 +58,11 @@ Cuatro días después, Artificial Analysis [estrenó otra versión del índice](
 
 Eso no prueba que alguien haya hecho trampa. El índice también cambió de temas, y Kimi [seguía de primero](https://www.trendingtopics.eu/artificial-analysis-index-v5-open-weight-models/) en Terminal-Bench 4.0, por delante de todos los modelos cerrados. Sebastian Raschka lo midió de otra manera: buscó cuándo había llegado un modelo cerrado al mismo nivel que Kimi K3.1 Pro tenía el día en que salieron sus pesos. La respuesta fue [64 días antes](https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html).
 
-Así que "casi" quiere decir entre dos y ocho meses, según quién mida y qué pregunte. En esta carrera eso es una generación de modelos. También es menos de lo que tarda una empresa en renovar un contrato anual.
+De ahí salen los dos meses y los ocho del comienzo. En esta carrera, ocho meses son una generación de modelos. También son menos de lo que dura un contrato anual de software.
 
-## La correa que se queda en la puerta
+## Los filtros se quedan en la puerta
 
-Uno pensaría que los laboratorios chinos hacen lo contrario de Anthropic. Con GLM-5.3, Z.ai hizo algo muy parecido: primero se lo dio a socios de seguridad, después abrió la API y al final soltó los pesos. También montó su propia cacería de fallas, al estilo de Project Glasswing, y reportó [2.436 vulnerabilidades en 269 proyectos](https://z.ai/blog/glm-5.3), la más antigua de 1981. Es un conteo de la empresa.
+Uno pensaría que los laboratorios chinos hacen lo contrario de Anthropic. Con GLM-5.3, Z.ai hizo algo muy parecido: primero se lo dio a socios de seguridad, después abrió la API y al final soltó los pesos. También montó su propia cacería de fallas, al estilo de Project Glasswing (el programa con el que Anthropic les presta Mythos a los que defienden sistemas), y reportó [2.436 vulnerabilidades en 269 proyectos](https://z.ai/blog/glm-5.3), la más antigua de 1981. Es un conteo de la empresa.
 
 La diferencia viene después. Los filtros de Fable viven en los servidores de Anthropic, y para usar el modelo hay que pasar por ellos. Cuando los pesos salen, los filtros del servidor se quedan en el servidor. Nathan Lambert, que sigue estos modelos en Interconnects, escribió que ese tipo de seguridad [*"barely matters when true open-weights are coming"*](https://www.interconnects.ai/p/glm-53-how-chinese-labs-keep-stride) ("apenas importa cuando vienen pesos abiertos de verdad").
 
@@ -71,11 +71,11 @@ La diferencia viene después. Los filtros de Fable viven en los servidores de An
 <figcaption>El control funciona muy bien hasta la reja.</figcaption>
 </figure>
 
-En septiembre alguien hizo la cuenta. El equipo de seguridad ofensiva de Anthropic, que es competencia directa y conviene recordarlo, [le quitó los rechazos a una copia de GLM-5.3](https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities). Nunca lo habían intentado. Les costó unos 4.400 dólares de cómputo. En una de las pruebas, el modelo pasó de negarse a más del 90% de las peticiones dañinas a negarse a un 3%, casi sin perder capacidad. El mismo informe dice que GLM-5.3 construye ataques completos a un ritmo similar al de Mythos Preview, el modelo que en abril [nadie quiso publicar](/es/blog/claude-mythos-the-model-too-dangerous-to-release/).
+En septiembre alguien hizo la cuenta. El equipo que ataca modelos dentro de Anthropic (competencia directa de Z.ai, tenlo en cuenta) [le quitó los rechazos a una copia de GLM-5.3](https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities). Nunca lo habían intentado. Les costó unos 4.400 dólares de cómputo. En una de las pruebas, el modelo pasó de negarse a más del 90% de las peticiones dañinas a negarse a un 3%, casi sin perder capacidad. El mismo informe dice que GLM-5.3 construye ataques completos a un ritmo similar al de Mythos Preview, el modelo que en abril [Anthropic no quiso publicar](/es/blog/claude-mythos-the-model-too-dangerous-to-release/).
 
-## Lo que cambia en tu factura
+## Cuánto cuestan, y qué revisar antes de cambiarte
 
-DeepSeek V4 Flash salió en abril a 0,14 dólares por millón de tokens de entrada. Fable 5 costaba 10. Son unas setenta veces menos. No es el mismo nivel, claro: la frase de Willison sobre la frontera era por la versión Pro, que cuesta 1,74. Kimi K3 llegó a 3 dólares, y su sucesor bajó a 2.
+DeepSeek V4 Flash salió en abril a 0,14 dólares por millón de tokens de entrada (los tokens son los pedacitos de texto que lee el modelo). Fable 5 costaba 10. Son unas setenta veces menos. No es el mismo nivel, claro: la frase de Willison sobre la frontera era por la versión Pro, que cuesta 1,74. Kimi K3 llegó a 3 dólares, y su sucesor bajó a 2.
 
 Cambiar de modelo tampoco cuesta mucho. En Hacker News, una persona contó que Fable se negó a ayudarle con una investigación, así que conectó Claude Code a Kimi K3 y siguió trabajando: [*"it took like 30 seconds"*](https://news.ycombinator.com/item?id=48988094) ("me tomó como 30 segundos"). Las instrucciones, los skills y las pruebas que armaste alrededor de tu agente siguen sirviendo. El modelo es una línea en la configuración.
 

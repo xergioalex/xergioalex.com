@@ -1,11 +1,11 @@
 ---
-title: 'Cabuya: The Fibre That Ties'
+title: 'Cabuya: An Open Protocol So Aid Apps Can Read Each Other'
 description: 'Two aid apps, the same address, opposite answers. Cabuya is the open protocol we created so they can read each other, and this is where it stands.'
 pubDate: '2026-09-07'
 heroImage: '/images/blog/posts/cabuya-the-fibre-that-ties/hero.webp'
 heroLayout: 'side-by-side'
 tags: ['tech', 'portfolio', 'civic-tech', 'colombia']
-keywords: ['Cabuya protocol', 'cabuya.org', 'aid app interoperability', 'open protocol emergency response', 'data standards for disaster response', 'JSON schema humanitarian data', 'agent skill for protocol adoption', 'civic tech Colombia earthquake']
+keywords: ['what is Cabuya', 'Cabuya protocol', 'aid app interoperability', 'open protocol for emergency response', 'data standard for disaster response', 'Colombia earthquake apps', 'civic tech Colombia', 'cabuya meaning']
 series: 'colombia-earthquake-2026'
 seriesOrder: 4
 draft: true
@@ -15,9 +15,9 @@ Calle 43 # 13-74, Dosquebradas. Six days after the earthquake, one aid app said 
 
 The case was written down in [an analysis of twenty applications](https://github.com/Cabuya/cabuya.org/blob/main/docs/context/APPS_MATRIX.md) made that week, along with some twenty others like it: the same shelter or collection point repeated in two or three apps, under different names and sometimes with opposite statuses. Six of those apps listed shelters and collection points in Pereira. None of them was wrong on purpose. They just had no way to read each other.
 
-That's where Cabuya came from, an open protocol so that they can. First, what you should know about me: I'm one of the people who created it, and I also volunteer with Corag, one of the apps in its registry. Read what follows with that in mind.
+That's where Cabuya came from. Cabuya is an open protocol that lets aid apps publish their shelters and collection points in one shared format, so they can read each other. I'm not neutral here: I'm one of the people who created it, and I also help out with Corag, one of the apps in its registry.
 
-I wrote this chapter in early September 2026. Anything about the state of the project is current as of December 25.
+Anything about the state of the project is current as of December 25, 2026.
 
 ---
 
@@ -25,7 +25,7 @@ I wrote this chapter in early September 2026. Anything about the state of the pr
 
 The obvious way out was to build app number twenty-one, the one that brings them all together. I explained in [the chapter about the tools](/blog/building-software-in-an-emergency/) why that doesn't convince me: a map of cracks and a collection-point inventory aren't the same product, and it's fine for different teams to make them.
 
-The other way out was for the apps to integrate with each other. Twenty applications make 190 possible pairs. That's 190 conversations between exhausted teams to solve, almost every time, the same problem. That was the sum that convinced me. If all of them publish their data in the same shape, there's one agreement.
+The other way out was for the apps to integrate with each other. Twenty applications make 190 possible pairs. That's 190 conversations between exhausted teams to solve, almost every time, the same problem. That's the math that convinced me. If they all publish their data in the same shape, there's only one agreement to reach.
 
 <figure>
 <img src="/images/blog/posts/cabuya-the-fibre-that-ties/pairs-or-format-en.webp" alt="Diagram with two circles of twenty dots. On the left, every dot is joined to all the others by 190 lines. On the right, the twenty dots are joined to a single ring of rope, the common format" width="1600" height="900" loading="lazy" />
@@ -38,14 +38,14 @@ On August 15 there was a technical roundtable with several of the teams. It name
 
 ---
 
-## One file and one afternoon
+## How an app joins: one file and one afternoon
 
-A team is asked for [four steps](https://cabuya.org/):
+A team has [four things to do](https://cabuya.org/):
 
-1. **Publish a manifest**: a JSON file at `/.well-known/cabuya.json` that says who you are, what you publish and under which license.
+1. **Publish a manifest**: a JSON file at `/.well-known/cabuya.json` ([the folder where a site introduces itself to other programs](/blog/aeo-well-known-field-guide/)) that says who you are, what you publish and under which license.
 2. **Export your places** in the common format. A static file will do; no API needed.
 3. **Run the validator**, which fetches what you published and points at each error with its fix.
-4. **Open a pull request** to appear in the registry.
+4. **Open a pull request** (a proposed change on GitHub) to appear in the registry.
 
 For a small application it's an afternoon of work. There's no account, no key, nobody who has to approve you. Your app keeps its product, its users and its database. What you add is a public copy of your places, and each record, trimmed, looks like this:
 
@@ -72,7 +72,7 @@ What got argued about most in the design was what to leave out. The short answer
 
 Even contact is reduced to a yes or a no. The field is called `contact_available`: it says there is a way to reach that place, and to find out which one you have to go to the source.
 
-And then there's my favorite field, `last_confirmed_at`: when someone last confirmed that piece of data. It can be empty (`null`), which means nobody has confirmed it. What you can't do is leave it out, because the validator rejects the record. Two chapters ago I argued that a tool should always show the time on its data. Here it stopped being an opinion of mine and became a requirement.
+And then there's my favorite field, `last_confirmed_at`: when someone last confirmed that piece of data. It can be empty (`null`), which means nobody has confirmed it. What you can't do is leave it out, because the validator rejects the record. In [the chapter about the apps](/blog/building-software-in-an-emergency/#the-time-goes-first) I argued that a tool should always show the time on its data. Here it stopped being an opinion of mine and became a requirement.
 
 ---
 
@@ -125,13 +125,13 @@ Every record travels with the `publisher_id` of the app that published it, and w
   <figcaption>A splice: strands woven into each other, no knot in the middle. Image: cabuya.org.</figcaption>
 </figure>
 
-There's also [an agent skill](https://cabuya.org/developers/skill/), because many of these teams were already programming with one. It's a pack that you install in the repository, with the specification inside. There's a reason for the inside part: if the agent has to go and fetch it and the download fails, it will make one up with total confidence. The skill does nearly all the work by itself, except for one thing. Once it has the mapping between your database and the format, it checks every column for personal data, stops and asks. Someone on the team makes that decision.
+There's also [a skill for AI agents](https://cabuya.org/developers/skill/), because many of these teams were already programming with one. A skill is [a package of instructions](/blog/the-skill-layer/) that you install in the repository, and this one carries the whole specification. If the agent had to go and fetch it and the download failed, it would make one up with total confidence. The skill does nearly all the work by itself, except for one thing. Once it has the mapping between your database and the format, it checks every column for personal data, stops and asks. Someone on the team makes that decision.
 
 ---
 
-## Where it stands
+## Where Cabuya stands
 
-Rule zero of the founding record is to claim nothing without backing, and now I have to apply it to this.
+Rule zero of the founding record is to claim nothing without backing, and here it's my turn to apply it.
 
 As of December 25, 2026, the specification is at version 0.1 and only describes places. [The registry](https://cabuya.org/registry/) has five applications: Corag, Emergencia Colombia, Pereira Ayuda, Pereira Responde and Reporte.co. Four are marked *proposed*, because we entered them from public information and the team hasn't confirmed. The fifth, Emergencia Colombia, signed itself up. All five read *not yet measured*. It's the same picture as in September.
 

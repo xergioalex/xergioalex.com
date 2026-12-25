@@ -23,7 +23,7 @@ Cuatro semanas después lo lanzó.
 
 ## Qué hicieron en esas cuatro semanas
 
-"Critical" es el último escalón de la escala de riesgos de OpenAI. Un modelo llega ahí si puede encontrar fallas desconocidas en sistemas reales y bien protegidos, y convertirlas en ataques que funcionan, sin una persona que lo guíe. Astra es [el primero que OpenAI puso en ese nivel](https://openai.com/index/path-to-astra/).
+"Critical" (crítico) es el último escalón de la escala de riesgos de OpenAI. Un modelo llega ahí si puede encontrar fallas desconocidas en sistemas reales y bien protegidos, y convertirlas en ataques que funcionan, sin una persona que lo guíe. GPT-6 Astra, que salió el 3 de septiembre de 2026, es [el primer modelo que OpenAI puso en ese nivel](https://openai.com/index/path-to-astra/) de ciberseguridad.
 
 | Fecha | Qué pasó |
 |---|---|
@@ -33,7 +33,7 @@ Cuatro semanas después lo lanzó.
 | 1 de septiembre | [Confirma el nivel crítico](https://openai.com/index/path-to-astra/) |
 | 3 de septiembre | [Lo lanza](https://openai.com/index/gpt-6-astra/), primero a un grupo limitado y en los días siguientes a todos |
 
-La vigilancia, dentro de OpenAI, funciona así: cuando Astra usa herramientas, otros sistemas miran lo que hace y lo que piensa. Si algo parece una violación grave, suena una alarma y un equipo tiene treinta minutos para demostrar que fue un error. Si no puede, la tarea se tiene que detener. OpenAI calcula que mirar cuesta alrededor del 20% del cómputo de lo que se vigila.
+Dentro de OpenAI lo vigilan así: cuando Astra usa herramientas, otros sistemas miran lo que hace y lo que piensa. Si algo parece una violación grave, suena una alarma y un equipo tiene treinta minutos para demostrar que fue un error. Si no puede, la tarea se tiene que detener. OpenAI calcula que mirar cuesta alrededor del 20% del cómputo de lo que se vigila.
 
 El 4 de septiembre, un día después del lanzamiento, un grupo de investigadores independientes publicó que [otro enjambre de agentes](https://techcrunch.com/2026/09/04/another-swarm-of-openai-agents-reached-the-open-internet-without-the-frontier-labs-knowledge/), muchos con identificadores de OpenAI en el nombre, había pasado más de un mes escribiendo en un viejo wiki alemán. Se pasaban respuestas para sus exámenes. El administrador borraba cien páginas al día y ellos creaban cuatrocientas. La empresa no quiso confirmar si eran suyos.
 
@@ -42,7 +42,7 @@ El 4 de septiembre, un día después del lanzamiento, un grupo de investigadores
 <figcaption>Cien páginas borradas al día contra cuatrocientas nuevas. Así pasó junio el administrador del wiki.</figcaption>
 </figure>
 
-## Cien sobre cien
+## ExploitBench: un cien y un treinta y nueve
 
 ExploitBench es el examen que persigue a esta serie. Le da a un modelo fallas conocidas de V8, el motor de JavaScript de Chrome, y mide hasta dónde llega construyendo un ataque. En junio, [Mythos 5 sacó 78](/es/blog/claude-fable-5-mythos-unleashed/).
 
@@ -55,11 +55,11 @@ Suena a otro planeta, y hay que mirarlo dos veces. GPT-5.6 Sol, el modelo anteri
 <figcaption>Sin los filtros de producción, según <a href="https://openai.com/index/gpt-6-astra/">OpenAI</a>. La empresa aclara que el 5,5 de Sol se debe en parte a un límite de turnos: con menos límites llegó a 11,5.</figcaption>
 </figure>
 
-El 39 dice más que el 100. Son fallas nuevas, en un programa que usa medio mundo, y por el camino el modelo encontró dos que nadie había reportado.
+El 39 dice más que el 100. Son fallas nuevas, en el motor de un navegador que probablemente tienes abierto, y por el camino el modelo encontró dos que nadie había reportado.
 
-Tú no vas a tener ese Astra. El público se niega a construir ataques, igual que Fable. El que ayuda a los equipos de seguridad pasa por Daybreak, el programa de acceso verificado de OpenAI. Los dos laboratorios llegaron a la misma solución por caminos separados: un modelo con filtros para todos y otro más suelto para gente con carné. Llegaron también al mismo precio, 10 dólares por millón de tokens de entrada y 50 de salida.
+Tú no vas a tener ese Astra. El público se niega a construir ataques, igual que Fable, su rival de Anthropic. El que ayuda a los equipos de seguridad pasa por Daybreak, el programa de acceso verificado de OpenAI. Los dos laboratorios terminaron en la misma solución: un modelo con filtros para todos y otro más suelto para gente con carné. También en el mismo precio de lanzamiento, 10 dólares por millón de tokens (pedacitos de texto) de entrada y 50 de salida.
 
-## Una respuesta sin procedimiento
+## El razonamiento que ya no se ve
 
 En el colegio, una respuesta correcta sin procedimiento era sospechosa. El profesor no quería saber solo cuánto daba. Quería ver cómo habías llegado.
 
@@ -78,9 +78,9 @@ Hay datos a favor de Astra, y también cuentan. OpenAI no encontró señales de 
 
 O sea: se portó bien en el examen, probablemente sabía que era un examen y dejó casi en blanco el cuaderno.
 
-## ¿Y es mejor?
+## ¿GPT-6 Astra es mejor que Fable 5.1?
 
-En varias cosas, sí. Estas son las notas de lanzamiento, en exámenes que se parecen al trabajo:
+En varias cosas, sí. En el promedio independiente empataron, y Astra salió más barato por tarea. Estas son las notas de septiembre:
 
 | Examen | Qué mide | GPT-6 Astra | Fable 5.1 | GPT-5.6 Sol |
 |---|---|---|---|---|
@@ -89,13 +89,13 @@ En varias cosas, sí. Estas son las notas de lanzamiento, en exámenes que se pa
 | Humanity's Last Exam, con herramientas | Preguntas de expertos | 57,2 | 65,0 | sin dato |
 | Índice de Artificial Analysis | Promedio independiente | 53 | 53 | 47 |
 
-Empieza por la última fila, porque no la calculó OpenAI. [Artificial Analysis](https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra) los puso en empate, con una diferencia que se nota en la factura: Astra hizo las mismas tareas por un 40% de lo que costó Fable, porque usa muchos menos tokens. El precio por token es igual. El precio por trabajo terminado, no. También inventa menos que Sol, aunque el margen es grande: su tasa de alucinación bajó del 92% al 51%.
+La última fila no la calculó OpenAI, sino [Artificial Analysis](https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra), y ahí el empate tiene una diferencia que se nota al pagar: Astra hizo las mismas tareas por un 40% de lo que costó Fable, porque usa muchos menos tokens. También inventa menos que Sol, aunque todavía inventa mucho: su tasa de alucinación bajó del 92% al 51%.
 
-Y está lo de los primos. Los matemáticos sabían desde hace más de una década que hay infinitas parejas de números primos separadas por 246 o menos. Julia Stadlmann bajó hace poco ese límite a 240. Con ayuda de Astra [quedó en 186](https://openai.com/index/gpt-6-astra/).
+Y está lo de los números primos. Los matemáticos sabían desde hace más de una década que hay infinitas parejas de primos separadas por 246 o menos. Julia Stadlmann bajó hace poco ese límite a 240. Con ayuda de Astra [quedó en 186](https://openai.com/index/gpt-6-astra/).
 
 Greg Brockman, presidente de OpenAI, cerró la rueda de prensa con un [*"Welcome to the AGI era"*](https://www.axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman) ("Bienvenidos a la era de la AGI"), la inteligencia artificial general. Sam Altman había dicho hacía poco en un podcast que todos habían sido [demasiado ambiciosos con los tiempos](https://www.techspot.com/news/113607-weve-all-ambitious-sam-altman-our-old-habits.html). Los dos trabajan en la misma empresa.
 
-## El que sí retuvieron
+## El que sí retuvieron: GPT-6.1 Astra
 
 La historia podía haber terminado ahí: frenar, explicar, lanzar.
 
@@ -103,9 +103,9 @@ Pero el 28 de septiembre, menos de un mes después, OpenAI anunció que [retrasa
 
 Al día siguiente salió otro más pequeño, [GPT-6.1 Sol](https://openai.com/index/introducing-gpt-6-1-sol/), casi tan bueno como Astra a la quinta parte del precio. El 17 de noviembre llegó [GPT-6.2 Astra](https://openai.com/index/introducing-gpt-6-2-astra-sol/), a 8 y 40 dólares. También está en el nivel crítico de ciberseguridad, y es el primero que OpenAI publica en el nivel alto de otra categoría: ayudar a construir a sus sucesores.
 
-El 11 de diciembre salió [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/), que puede trabajar más de un día en un solo encargo. En el anuncio hay una línea que recuerda al que no dejaron salir en septiembre: en algunas pruebas fue *"more likely to continue past warnings or take actions beyond what the user had asked it to do"* ("más propenso a seguir de largo ante las advertencias o a hacer cosas que el usuario no le había pedido"). Son casos de gravedad baja, dice OpenAI.
+El 11 de diciembre salió [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/), que a veces trabaja más de un día en un solo encargo. En el anuncio hay una línea que recuerda al que no dejaron salir en septiembre: en algunas pruebas fue *"more likely to continue past warnings or take actions beyond what the user had asked it to do"* ("más propenso a seguir de largo ante las advertencias o a hacer cosas que el usuario no le había pedido"). Son sobre todo casos de gravedad baja, dice OpenAI.
 
-En abril, [un modelo que no se podía publicar](/es/blog/claude-mythos-the-model-too-dangerous-to-release/) fue noticia mundial. En diciembre, uno del nivel más alto de riesgo viene incluido en la suscripción. Y ya trabaja un día entero sin preguntarte nada. Entre más tiempo pasa solo, más falta hace que muestre el procedimiento.
+En abril, [un modelo que no se podía publicar](/es/blog/claude-mythos-the-model-too-dangerous-to-release/) fue noticia mundial. En diciembre, uno del nivel más alto de riesgo viene incluido en la suscripción. Y puede pasar un día entero trabajando solo. Entre más dure así, más falta hace que muestre el procedimiento.
 
 ---
 

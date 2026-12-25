@@ -33,7 +33,9 @@ El programa está escrito en un lenguaje que se llama Blood. Sangre. Sí, en ser
 
 ---
 
-## Saquemos lo del nombre de encima
+## Qué es Blood, y por qué se llama así
+
+Blood es un lenguaje de programación que toma de Rust la idea de que cada cosa tiene un dueño, y le agrega algo: cada función declara en su primera línea qué toca (el disco, la red, el reloj) y de qué maneras puede fallar.
 
 Por qué se llama así es un misterio: ni el anuncio ni la portada del repositorio lo explican. Prometo un solo chiste en todo el post, y va a ser malo.
 
@@ -47,7 +49,7 @@ Así que hice lo de siempre. En [el post de Rust](/es/blog/the-rust-fever/) te c
 
 ---
 
-## Donde nos quedamos
+## Lo que Blood le agrega a Rust
 
 El post de Rust terminaba con una pregunta. Rust sabe quién es el dueño de cada cosa y quién la tiene prestada. No sabe si una función va a salir a internet. No sabe que `n * n` no cabe. No sabe si el resultado tiene sentido.
 
@@ -132,7 +134,7 @@ Puedes escribir lo que una función exige y lo que promete, y el programa se det
 
 Mi favorito es [el ascensor](https://blood.xergioalex.com/demos/elevator-model/). Describes una puerta, un motor y unos botones, y dices que nunca se debe mover con la puerta abierta. Si se te olvidó una verificación, no recibes un "la prueba falló". Recibes el cuento, paso a paso: alguien llama desde el piso uno, el motor arranca, alguien llama desde el cero, la puerta se abre. Es el camino más corto al desastre, y nadie se habría sentado a escribir esa prueba.
 
-El otro post empezó con un ascensor dañado en Vancouver. Me gusta que este tenga uno que se puede revisar antes de construirlo.
+Rust [empezó por un ascensor dañado](/es/blog/the-rust-fever/) en Vancouver. Me gusta que este post tenga uno que se puede revisar antes de construirlo.
 
 Ojo con la letra pequeña. La máquina revisó **tu dibujo** del ascensor, no el ascensor. Y las promesas de las funciones se comprueban mientras el programa corre. El propio proyecto lo dice sin rodeos: [*"They are not proofs"*](https://github.com/anomalyco/blood/blob/v0.0.19/.github/SECURITY.md) ("no son demostraciones").
 
@@ -143,11 +145,13 @@ Ojo con la letra pequeña. La máquina revisó **tu dibujo** del ascensor, no el
 
 ---
 
-## Rust, pero te abre la maleta
+## Blood frente a Rust: el que te abre la maleta
 
 ¿Y la guitarra?
 
-La guitarra sigue igual. Un dueño, muchos que miran o uno que afina. El documento con las reglas de Blood lo reconoce sin vueltas: [*"The idea is Rust's"*](https://github.com/anomalyco/blood/blob/v0.0.19/docs/features/ownership-spec.md). Lo que cambia es cómo vigila.
+En el post de Rust expliqué los dueños con una. Tiene un solo dueño, y se puede prestar: muchos la miran a la vez, o uno solo la afina. Cambia "guitarra" por un dato en la memoria y ya tienes la regla que evita una familia entera de errores.
+
+La guitarra sigue igual. El documento con las reglas de Blood lo reconoce sin vueltas: [*"The idea is Rust's"*](https://github.com/anomalyco/blood/blob/v0.0.19/docs/features/ownership-spec.md). Lo que cambia es cómo vigila.
 
 Rust lee la firma de una función y le cree. Es un funcionario de frontera: mira el pasaporte, no abre la maleta. Blood abre la maleta.
 
@@ -171,7 +175,15 @@ Tu programa no cambió ni una letra y [dejó de compilar](https://blood.xergioal
 
 Ese es el trato completo, y casi nadie cuenta la segunda mitad. Si trabajas solo, que te revisen la maleta es comodísimo. Si mil personas usan tu librería, vas a extrañar al funcionario que solo miraba el pasaporte, porque te dejaba reorganizar la maleta sin avisarle a nadie.
 
-Ninguno de los dos tiene razón. Son dos maneras de repartir la incomodidad.
+Ninguno de los dos tiene razón. Son dos maneras de repartir la incomodidad. Puestas lado a lado, a diciembre de 2026:
+
+| | Rust | Blood |
+|---|---|---|
+| Qué toca una función | La firma no lo dice | Lo declara con `needs` |
+| Un número que no cabe, en la versión final | Da la vuelta y sigue, por defecto | Se frena |
+| Cuánto dura un préstamo | A veces lo escribes tú | Lo averigua el compilador |
+| Cambiar una función por dentro | Quien la usa casi nunca se entera | Puede dejar de compilar quien la usa |
+| ¿Listo para producción? | Sí | Todavía no |
 
 Lo demás se parece más de lo que esperaba. Bandadas de pájaros, arena que cae, un videojuego completo: los mismos programas en los dos lenguajes dan la misma imagen, número por número. Casi todos. En [las galaxias](https://blood.xergioalex.com/demos/galaxy/) los dos cielos arrancan idénticos y después de 120 cuadros hay 46 números distintos entre un millón seiscientos mil. La culpa es del último bit de una potencia, que cada lenguaje redondea a su manera. La gravedad se encargó del resto.
 
@@ -181,7 +193,7 @@ Lo demás se parece más de lo que esperaba. Bandadas de pájaros, arena que cae
 
 Para el final del laboratorio quería una página donde escribieras Blood y algo te contestara. Lo sensato era meter un pedazo: que leyera el código y señalara los errores de dedo.
 
-Pero el compilador de Blood está escrito en Blood, y Blood se puede convertir en WebAssembly. O sea que, en teoría, uno le puede pedir al compilador que se compile a sí mismo para vivir en una pestaña.
+Pero el compilador de Blood está escrito en Blood, y Blood se puede convertir en WebAssembly, el formato en el que un navegador corre programas que no son JavaScript. O sea que, en teoría, uno le puede pedir al compilador que se compile a sí mismo para vivir en una pestaña.
 
 El problema es obvio. Un compilador abre archivos. Una pestaña no tiene disco.
 
@@ -216,7 +228,7 @@ Es muy tentador contarlo así, y hay con qué. Lo publica una empresa que hace u
 
 También hay con qué dudarlo. Cuando lo anunciaron, [no mencionaron a los agentes](https://note.com/noptium/n/ne56c3a66f038). Empezaban hablando de velocidad, y el lema de la página era *"A programming language for humans"* ("un lenguaje de programación para humanos").
 
-Más revelador me parece algo que dijo quien lo creó. Que los agentes no te avisan cuando trabajar en un proyecto se volvió un martirio: [*"put on a happy face and they'll sort of lie to you"*](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/) ("ponen buena cara y como que te mienten"). Hablaba de lentitud, pero si has trabajado con uno conoces la versión de bolsillo: "¡Listo! Todas las pruebas pasan". Y las pruebas pasan, porque borró la que fallaba.
+Más revelador me parece algo que dijo quien lo creó. Que los agentes no te avisan cuando trabajar en un proyecto se volvió un martirio: [*"put on a happy face and they'll sort of lie to you"*](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/) ("ponen buena cara y como que te mienten"). Hablaba de lentitud, pero si has [dirigido a uno](/es/blog/the-art-of-directing-agents/) conoces la versión de bolsillo: "¡Listo! Todas las pruebas pasan". Y las pruebas pasan, porque borró la que fallaba.
 
 Ahora repasa lo que hemos visto con esa frase en la cabeza:
 
@@ -234,7 +246,7 @@ Y creo que eso es lo que cambió. El papeleo le da pereza a quien escribe. Si el
 
 ## Las malas noticias
 
-**No lo uses en producción.** Lo dicen ellos antes que yo. Va a [cambiar mucho y sin compatibilidad](https://github.com/anomalyco/blood) antes de la 1.0.
+**No está listo para producción.** Lo dicen ellos antes que yo. Va a [cambiar mucho y sin compatibilidad](https://github.com/anomalyco/blood) antes de la 1.0.
 
 **Tiene huecos conocidos.** Todo lo que te conté de la guitarra viene con esta nota al pie, que no debería ir al pie: el verificador [*"still accepts some unsafe programs"*](https://github.com/anomalyco/blood/blob/v0.0.19/.github/SECURITY.md) ("todavía acepta algunos programas inseguros"). Lo dice su propia política de seguridad. Rust le lleva años de ventaja tapando los suyos. La criptografía de Blood es nueva y nadie de afuera la ha auditado.
 

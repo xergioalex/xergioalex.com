@@ -15,13 +15,15 @@ En abril escribí que la mente de OpenClaw vive en [siete archivos de texto](/es
 
 A `TOOLS.md` lo retiraron en julio. A `HEARTBEAT.md`, en noviembre. Los dos murieron mientras este capítulo esperaba en borradores, y me tocó volver a abrir la langosta para ver qué más se había movido adentro.
 
+Por si llegas de nuevas: OpenClaw es un asistente de IA de código abierto que corre en tu propio computador y te contesta en las aplicaciones de chat que ya usas. El modelo que piensa lo eliges tú. El resto del cuerpo es lo que vamos a abrir.
+
 Lo de la langosta va en serio. Cada vez que intento explicar OpenClaw termino hablando de cuerpos: hay un caparazón, unos nervios, unos órganos, dos pinzas y un latido. Y cada tanto el animal se sale de su propia concha y sigue caminando. La metáfora no es perfecta, pero ordena mejor que un diagrama UML (mis disculpas a los ingenieros que lo hubieran preferido).
 
 Todo lo que sigue lo comparé con la documentación de finales de diciembre de 2026. Con este proyecto, la fecha es parte del dato.
 
 ---
 
-## El caparazón
+## El caparazón: qué es el Gateway
 
 OpenClaw corre como un solo proceso de larga duración en tu máquina: el **Gateway**. Es el dueño de las conexiones a WhatsApp, a Telegram y a lo demás, de las sesiones, de las reglas que deciden quién le habla a quién y de la página web desde donde lo administras. Lo instalas con `openclaw onboard --install-daemon`, se queda en segundo plano y escucha en `127.0.0.1:18789`, una dirección a la que solo llega tu propio computador. Si ese proceso se muere, se muere el cuerpo entero.
 
@@ -32,13 +34,13 @@ OpenClaw corre como un solo proceso de larga duración en tu máquina: el **Gate
 
 El caparazón también marca hasta dónde llega la confianza. La documentación lo pone en una línea: [*"One trust boundary per Gateway"*](https://docs.openclaw.ai/gateway/security) ("Un límite de confianza por Gateway"). Adentro cabe una persona, o un equipo cuyos integrantes confían entre sí. Si dos personas no confían la una en la otra, necesitan dos langostas.
 
-Lo que yo entendí mal la primera vez fue dónde vive el agente. Me lo imaginaba como otro programa, con el Gateway pasándole mensajes por un tubo. Pero el agente que viene de fábrica es [un bucle que corre dentro de OpenClaw](https://docs.openclaw.ai/concepts/agent-runtimes): recibe el mensaje, llama al modelo, ejecuta lo que el modelo pide y vuelve a empezar. En marzo la documentación todavía contaba que ese bucle venía de [pi-mono](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/concepts/agent.md), el proyecto de Mario Zechner, y por eso en mi primer borrador lo llamaba "el agente PI". A diciembre el nombre desapareció de esa página y el runtime se llama, a secas, `openclaw`. También se puede cambiar: si le pones Claude CLI, por ejemplo, ahí sí hay un proceso aparte.
+Lo que yo entendí mal la primera vez fue dónde vive el agente. Me lo imaginaba como otro programa, con el Gateway pasándole mensajes por un tubo. Pero el agente que viene de fábrica es [un bucle que corre dentro de OpenClaw](https://docs.openclaw.ai/concepts/agent-runtimes): recibe el mensaje, llama al modelo, ejecuta lo que el modelo pide y vuelve a empezar. En marzo la documentación todavía contaba que ese bucle venía de [pi-mono](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/concepts/agent.md), el proyecto de Mario Zechner; a diciembre ya se llama, a secas, `openclaw`. También se puede cambiar: si pones en su lugar Claude CLI, por ejemplo, ahí sí hay un proceso aparte.
 
 "Tu máquina, tus reglas" tiene letra pequeña. Por defecto, el Gateway [le manda a la fundación del proyecto](https://docs.openclaw.ai/gateway/telemetry) una consulta diaria de versión, un conteo de instalaciones y el resultado de las actualizaciones. No van mensajes ni prompts, pero sí queda registrada una ubicación aproximada. Se apaga con `update.checkOnStart: false`, que de paso apaga las actualizaciones automáticas.
 
 ---
 
-## Los nervios
+## Los nervios: qué pasa cuando le escribes
 
 Una langosta no tiene un cerebro como el nuestro. Tiene ganglios, racimos de nervios repartidos por el cuerpo, y algunos forman un [anillo alrededor del esófago](https://en.wikipedia.org/wiki/Circumesophageal_nerve_ring). Piensa, literalmente, alrededor de la garganta.
 
@@ -62,9 +64,9 @@ Una de esas 33 es distinta: el chat de la propia página de administración, la 
 
 ---
 
-## Siete órganos, menos dos
+## Los siete archivos, menos dos
 
-La mente está en una carpeta, `~/.openclaw/workspace`, y son archivos Markdown. Se abren con cualquier editor. Se pueden leer en voz alta.
+La mente está en una carpeta, `~/.openclaw/workspace`, y son archivos Markdown: texto común con un par de marcas para los títulos y las listas. Se abren con cualquier editor. Se pueden leer en voz alta.
 
 Los cinco que [siguen vivos](https://docs.openclaw.ai/concepts/agent-workspace):
 
@@ -91,13 +93,13 @@ Y los dos que ya no están.
 
 ---
 
-## Las pinzas
+## Las pinzas: herramientas, skills y MCP
 
 Hasta aquí el animal solo piensa. Para tocar el mundo tiene tres cosas.
 
 **Herramientas** que vienen de fábrica: ejecutar comandos, leer y editar archivos, navegar, mandar mensajes, generar imágenes. No instalas nada.
 
-**Skills**, que son instrucciones. Una skill es una carpeta con un `SKILL.md` adentro que explica cómo hacer algo, y el agente la lee cuando le hace falta. Las escribes tú o las bajas de [ClawHub](https://clawhub.ai/), el registro de la comunidad. Ojo con lo segundo. La [documentación](https://docs.openclaw.ai/tools/skills) pide tratarlas como código no confiable y leerlas antes de activarlas, y no es paranoia: en el capítulo anterior conté lo de ClawHavoc, las 341 skills maliciosas que aparecieron en ese mismo registro.
+**[Skills](/es/blog/the-skill-layer/)**, que son instrucciones. Una skill es una carpeta con un `SKILL.md` adentro que explica cómo hacer algo, y el agente la lee cuando le hace falta. Las escribes tú o las bajas de [ClawHub](https://clawhub.ai/), el registro de la comunidad. Ojo con lo segundo. La [documentación](https://docs.openclaw.ai/tools/skills) pide tratarlas como código no confiable y leerlas antes de activarlas, y no es paranoia: en el capítulo anterior conté lo de [ClawHavoc](/es/blog/openclaw-your-assistant-your-machine-your-rules/), las 341 skills maliciosas que aparecieron en ese mismo registro.
 
 **Servidores MCP**, que son las herramientas de otros. [MCP](https://docs.openclaw.ai/cli/mcp) es un protocolo para que un agente use servicios que no conocía, y conectar uno es un comando:
 
@@ -105,7 +107,7 @@ Hasta aquí el animal solo piensa. Para tocar el mundo tiene tres cosas.
 openclaw mcp add memory --command npx --arg -y --arg @modelcontextprotocol/server-memory
 ```
 
-También funciona al revés. Con `openclaw mcp serve`, Claude Code o cualquier otro cliente puede leer y responder las conversaciones de tu OpenClaw. Tu asistente pasa a ser la herramienta de otro asistente. No estoy seguro, pero creo que de las tres pinzas esta es la que más va a crecer; me recuerda a cuando aparecieron los webhooks.
+También funciona al revés. Con `openclaw mcp serve`, Claude Code o cualquier otro cliente puede leer y responder las conversaciones de tu OpenClaw. Tu asistente pasa a ser la herramienta de otro asistente. No estoy seguro, pero creo que de las tres pinzas esta es la que más va a crecer; me recuerda a cuando aparecieron los webhooks y de repente cualquier servicio podía avisarle algo a otro.
 
 <figure>
   <img src="/images/blog/posts/openclaw-anatomy-of-a-lobster/body-pinzas.webp" alt="Grabado de dos pinzas de langosta sobre una mesa de trabajo. La grande es una prensa con tornillo y la pequeña se abre como una navaja suiza con llaves, tijeras y una lupa. Un cangrejo le ofrece una herramienta prestada." width="1400" height="933" loading="lazy" />
@@ -116,7 +118,7 @@ También funciona al revés. Con `openclaw mcp serve`, Claude Code o cualquier o
 
 ---
 
-## El latido
+## El latido: el agente que se despierta solo
 
 Cuando Peter Steinberger contó en TED cómo nació OpenClaw, dijo que el agente le parecía increíble y un poco aterrador. Y siguió: [*"How can we make it more scary?"*](https://www.ted.com/talks/peter_steinberger_how_i_created_openclaw_the_breakthrough_ai_agent) ("¿Cómo lo hacemos más aterrador?"). Su respuesta fue el **heartbeat**: que el agente se despertara solo cada cierto tiempo, a mirar el correo, el calendario, lo pendiente.
 
@@ -135,7 +137,7 @@ Debajo del latido está la memoria de todos los días, un archivo por fecha (`me
 
 ---
 
-## La muda
+## La muda: actualizar y quedar blando un rato
 
 Las langostas no crecen poco a poco. La concha les queda chica, salen de ella y se quedan blandas mientras la nueva endurece, unas [dos a cuatro semanas según la NOAA](https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-luscious-lobsters), la agencia de Estados Unidos que estudia los océanos. Mientras tanto se comen la vieja, para recuperar el calcio.
 
@@ -146,7 +148,7 @@ OpenClaw tiene un comando para eso: `openclaw doctor --fix`. Si tienes un `TOOLS
   <figcaption>La concha vieja no se bota: se come.</figcaption>
 </figure>
 
-Lo que es fácil entender al revés es qué tan dura viene la nueva. Recién instalado, OpenClaw tiene [el sandbox y las aprobaciones de comandos apagados](https://docs.openclaw.ai/start/why-openclaw). El agente corre con tus permisos, en tu computador. El proyecto no lo esconde: por defecto se describe como un asistente de confianza para una sola persona, y dice que endurecerlo es una configuración que haces tú.
+Lo que es fácil entender al revés es qué tan dura viene la nueva. Recién instalado, OpenClaw tiene [el sandbox y las aprobaciones de comandos apagados](https://docs.openclaw.ai/start/why-openclaw). El agente corre con tus permisos, en tu computador. (El sandbox es un cuarto aparte donde corren los comandos, separado del resto de tu máquina.) El proyecto no lo esconde: por defecto se describe como un asistente de confianza para una sola persona, y dice que endurecerlo es una configuración que haces tú.
 
 Si alguien más le puede escribir a tu agente, yo empezaría por aquí:
 

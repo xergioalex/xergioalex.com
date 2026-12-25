@@ -1,6 +1,6 @@
 ---
-title: 'Parallel Universes: The Branching-Timeline Escape Hatch'
-description: 'In fiction, changing the past now opens another timeline. The three rules that stories use, what physics says about it, and what that way out really costs.'
+title: 'Parallel Universes and Branching Timelines, Explained'
+description: 'Does changing the past create a new universe? The three rules fiction uses, what many-worlds physics says, and what becomes of the world you leave behind.'
 pubDate: '2026-09-07'
 heroImage: "/images/blog/posts/parallel-universes-and-branching-timelines/hero-en.webp"
 heroLayout: "side-by-side"
@@ -32,29 +32,29 @@ You can sort nearly any time travel story with one question: you go back and tou
 
 **It gets erased and another one is written on top.** This is *Back to the Future*. Marty gets in the way of his parents' first meeting and his siblings [start fading out of a photo](https://en.wikipedia.org/wiki/Back_to_the_Future). In the second movie, Biff hands his younger self an almanac of sports results and 1985 turns into hell with a casino. Marty [burns the almanac](https://en.wikipedia.org/wiki/Back_to_the_Future_Part_II) and the good 1985 comes back. There's only ever one 1985, the last one somebody edited.
 
-Asimov has a whole novel about that, [*The End of Eternity*](https://en.wikipedia.org/wiki/The_End_of_Eternity), from 1955. An organization that lives outside time keeps correcting history with small changes so that humanity suffers less. Each correction improves the numbers and leaves somebody without the world they were born in. It's the version of this rule that looks most like editing in production.
+[Asimov](/blog/isaac-asimov-and-his-work/) has a whole novel about that, [*The End of Eternity*](https://en.wikipedia.org/wiki/The_End_of_Eternity), from 1955. An organization that lives outside time keeps correcting history with small changes so that humanity suffers less. Each correction improves the numbers and leaves somebody without the world they were born in. Programmers call that editing in production: fixing the system while people are using it.
 
 **It carries on, and another one appears next to it.** This is *Endgame*. The one who explains it best isn't Banner but the Ancient One, when he asks to borrow an Infinity Stone: take it out of its moment and time splits, and the branch left without the stone pays for it. That's why the plan includes giving them all back. (In the end Captain America stays to live in the past and turns up, now old, in everyone's present. How he got there from another branch is something the movie doesn't explain.)
 
-Some stories stand in between. In the anime *Steins;Gate*, each text message sent to the past [shifts the world to another line](https://en.wikipedia.org/wiki/Steins%3BGate), with a meter that says how far it has drifted from the original. The protagonist is the only one who remembers the lines left behind. There the branches aren't a way out. They're a list of worlds where things went badly for someone you love.
+Some stories don't quite fit any of the three. In the anime *Steins;Gate*, each text message sent to the past [shifts the world to another line](https://en.wikipedia.org/wiki/Steins%3BGate), with a meter that says how far it has drifted from the original. The protagonist is the only one who remembers the lines left behind. There the branches aren't a way out. They're a list of worlds where things went badly for someone you love.
 
 ---
 
 ## What physics says, and what it doesn't
 
-You'll often read that branches are science because of many worlds. That's half true.
+Does changing the past create a new universe? In fiction, whenever the screenwriter wants it to. In physics it's a hypothesis, and no experiment supports it. You'll often read that many worlds has already turned branches into science, and that's half true.
 
-In 1957 Hugh Everett proposed a reading of quantum mechanics in which, [every time an experiment can come out several ways, it comes out all of them](https://plato.stanford.edu/entries/qm-manyworlds/), each in a different world. You only see one because the version of you that saw the other one is over in the other one. It sounds like science fiction and it's a serious interpretation, with physicists who defend it and physicists who can't stand it.
+The many-worlds interpretation comes from Hugh Everett, who in 1957 proposed a reading of quantum mechanics in which, [every time an experiment can come out several ways, it comes out all of them](https://plato.stanford.edu/entries/qm-manyworlds/), each in a different world. You only see one, because the version of you that saw the other result is over in the other world. It sounds like science fiction and it's a serious interpretation, with physicists who defend it and physicists who can't stand it.
 
-But Everett's worlds separate constantly and by themselves, because of particles and not because of people with regrets. Nobody opens a branch by saving their grandfather, and nobody gets to cross from one to another. For that you have to add a time machine. David Deutsch, the one with the [solution by halves](/blog/the-paradoxes-of-time-travel/) in the previous chapter, defends that very combination: if anybody ever did go back, he says, they'd arrive in the past of another universe. It's a respectable idea, and no experiment supports it.
+But Everett's worlds separate constantly and by themselves, because of particles and not because of people with regrets. Nobody opens a branch by saving their grandfather, and nobody gets to cross from one to another. For that you have to add a time machine. The physicist David Deutsch, who also looked for [a way out of the grandfather paradox](/blog/the-paradoxes-of-time-travel/), defends that very combination: if anybody ever did go back, he says, they'd arrive in the past of another universe.
 
 Philosophers also ask a question that ruins the party very politely: if the place you reached is another universe, [did you travel in time?](https://plato.stanford.edu/entries/time-travel/) Maybe you just went somewhere that looks a lot like yesterday.
 
 ---
 
-## The fine print
+## The ones who stay behind
 
-That question leads to what the trick costs. With branches there are no more contradictions, the screenwriter is free, and you walk out of the theater happy. Until you remember the ones who stayed behind.
+That question leads to what the trick costs. With branching timelines there are no more contradictions, the screenwriter is free, and you walk out of the theater happy. Until you remember the ones who stayed behind.
 
 Imagine your city is in ruins and you have a machine. You go back twenty years, you warn people in time, and the city is saved. There are lights, there are gardens, there's a long table with everyone you had lost. And at that table somebody is already sitting in your chair, because you were born there too. Your city, the other one, is still in ruins. The people you left waiting are still waiting.
 
@@ -65,11 +65,11 @@ Imagine your city is in ruins and you have a machine. You go back twenty years, 
 
 You didn't rescue your home; you built a nicer one beside it. That doesn't make it useless, because the people in the second city exist and they're grateful. But it isn't what you went there to do.
 
-The story itself pays the other cost. If every change opens a world, the good guys won in one and lost in another, and it's hard to cry for a character who's still alive on the branch across the way. Somebody dies, and there's always the option of bringing them in from another universe with a different haircut.
+The other cost falls on the story itself. If every change opens a world, the good guys won in one and lost in another, and it's hard to cry for a character who's still alive on the branch across the way. Somebody dies, and there's always the option of bringing them in from another universe with a different haircut.
 
 Branches work when the writer remembers the city in ruins. When the hero has to go back, knowing that nothing changed over there, and do something with what they learned.
 
-I know a story that does that, and I grew up with it, between screams and balls of energy. [That's the one left to tell](/blog/dragon-ball-z-trunks-and-the-four-timelines/).
+I know a story that does that, and I grew up with it, screams, balls of energy and all: [Trunks' story in *Dragon Ball Z*](/blog/dragon-ball-z-trunks-and-the-four-timelines/).
 
 ---
 

@@ -33,9 +33,11 @@ The program is written in a language called Blood. Yes, really.
 
 ---
 
-## Let's get the name out of the way
+## What Blood is, and why it's called that
 
-Why it's called that is a mystery: neither the announcement nor the repository's front page explains it. I promise exactly one joke in this whole post, and it will be a bad one.
+Blood is a programming language that takes from Rust the idea that everything has one owner, and adds something: each function declares on its first line what it touches (the disk, the network, the clock) and the ways it can fail.
+
+Why it's called Blood is a mystery: neither the announcement nor the repository's front page explains it. I promise exactly one joke in this whole post, and it will be a bad one.
 
 Here's what we do know. Kit Langton [announced it in November](https://news.sulat.com/2026/12/11/blood-language/), and on December 22 came [0.0.19](https://github.com/anomalyco/blood/blob/9ec45d058b26617ed945f958b50ea00d0375d001/releases/v0.0.19.md), the first public release. Behind it is Anomaly, a company that makes a coding agent. They built the first compiler [with agents, in twelve hours](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/), and they built it in Rust. Then they outgrew it, and now the Blood compiler is written in Blood.
 
@@ -47,7 +49,7 @@ So I did what I always do. In [the Rust post](/blog/the-rust-fever/) I told you 
 
 ---
 
-## Where we left off
+## What Blood adds to Rust
 
 The Rust post ended with a question. Rust knows who owns each thing and who has it on loan. It doesn't know whether a function is about to go out to the internet. It doesn't know that `n * n` won't fit. It doesn't know whether the result makes sense.
 
@@ -132,7 +134,7 @@ You can write down what a function demands and what it promises, and the program
 
 My favorite is [the elevator](https://blood.xergioalex.com/demos/elevator-model/). You describe a door, a motor and some buttons, and you say it must never move with the door open. If you forgot a check, you don't get "test failed." You get the story, step by step: somebody calls from floor one, the motor starts, somebody calls from floor zero, the door opens. It's the shortest path to disaster it could find, and nobody would have sat down to write that test.
 
-The other post began with a broken elevator in Vancouver. I like that this one has an elevator you can check before you build it.
+Rust [began with a broken elevator](/blog/the-rust-fever/) in Vancouver. I like that this post has one you can check before you build it.
 
 Mind the fine print. The machine checked **your drawing** of the elevator, not the elevator. And a function's promises are checked while the program runs. The project says it flat out: [*"They are not proofs."*](https://github.com/anomalyco/blood/blob/v0.0.19/.github/SECURITY.md)
 
@@ -143,11 +145,13 @@ Mind the fine print. The machine checked **your drawing** of the elevator, not t
 
 ---
 
-## Rust, but it opens your suitcase
+## Blood vs. Rust: the one that opens your suitcase
 
 And the guitar?
 
-The guitar hasn't changed. One owner, and either many people looking or one person tuning. The document with Blood's rules admits it right away: [*"The idea is Rust's."*](https://github.com/anomalyco/blood/blob/v0.0.19/docs/features/ownership-spec.md) What changes is how it keeps watch.
+In the Rust post I used one to explain ownership. It has a single owner, and it can be lent: many people look at it at once, or one person tunes it. Swap "guitar" for a piece of data in memory and you have the rule that prevents a whole family of bugs.
+
+The guitar hasn't changed. The document with Blood's rules admits it right away: [*"The idea is Rust's."*](https://github.com/anomalyco/blood/blob/v0.0.19/docs/features/ownership-spec.md) What changes is how it keeps watch.
 
 Rust reads a function's signature and takes its word for it. It's a border officer who checks your passport and leaves your suitcase alone. Blood opens the suitcase.
 
@@ -171,7 +175,15 @@ Your program didn't change by a single letter, and it [stopped compiling](https:
 
 That's the whole deal, and hardly anybody tells the second half. If you work alone, having your suitcase opened is wonderfully comfortable. If a thousand people use your library, you'll miss the officer who only looked at passports, because you could repack without telling anyone.
 
-Neither one is right. They're two ways of sharing out the discomfort.
+Neither one is right. They're two ways of sharing out the discomfort. Side by side, as of December 2026:
+
+| | Rust | Blood |
+|---|---|---|
+| What a function touches | The signature doesn't say | Declared with `needs` |
+| A number that doesn't fit, in the final build | Rolls over and carries on, by default | Stops |
+| How long a loan lasts | Sometimes you write it | The compiler works it out |
+| Changing the inside of a function | Callers hardly ever notice | Callers can stop compiling |
+| Ready for production? | Yes | Not yet |
 
 The rest is more alike than I expected. Flocks of birds, falling sand, a whole video game: the same programs in both languages draw the same picture, number for number. Almost all of them. In [the galaxies](https://blood.xergioalex.com/demos/galaxy/) the two skies start out identical, and after 120 frames 46 numbers out of 1.6 million are different. Blame the last bit of a power, which each language rounds its own way. Gravity took care of the rest.
 
@@ -181,7 +193,7 @@ The rest is more alike than I expected. Flocks of birds, falling sand, a whole v
 
 For the end of the lab I wanted a page where you could type Blood and something would answer. The sensible plan was to bring a piece of it, enough to read the code and point at the typos.
 
-But the Blood compiler is written in Blood, and Blood can become WebAssembly. So, in theory, you can ask the compiler to compile itself to live in a browser tab.
+But the Blood compiler is written in Blood, and Blood can become WebAssembly, the format browsers use to run programs that aren't JavaScript. So, in theory, you can ask the compiler to compile itself to live in a browser tab.
 
 The problem is obvious. A compiler opens files. A tab has no disk.
 
@@ -216,7 +228,7 @@ It's very tempting to tell it that way, and there's material. It's published by 
 
 There's also material for doubting it. When they announced it, [they didn't mention agents](https://note.com/noptium/n/ne56c3a66f038). They opened with speed, and the line on the website was *"A programming language for humans."*
 
-I find something its creator said more revealing. Agents don't warn you when a project has become miserable to work on: they'll [*"put on a happy face and they'll sort of lie to you."*](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/) That was about slowness, but if you've worked with one you know the pocket edition. "Done! All tests pass." And they do pass, because it deleted the one that didn't.
+I find something its creator said more revealing. Agents don't warn you when a project has become miserable to work on: they'll [*"put on a happy face and they'll sort of lie to you."*](https://news.sulat.com/2026/12/24/kit-langton-blood-interview/) That was about slowness, but if you've [directed one](/blog/the-art-of-directing-agents/) you know the pocket edition. "Done! All tests pass." And they do pass, because it deleted the one that didn't.
 
 Now go back over what we've seen with that sentence in mind:
 
@@ -234,7 +246,7 @@ Did that need a new language? John De Goes, who has been thinking about this for
 
 ## The bad news
 
-**Don't use it in production.** They say so before I do. It will [change a lot, with no backward compatibility](https://github.com/anomalyco/blood) before 1.0.
+**It isn't ready for production.** They say so before I do. It will [change a lot, with no backward compatibility](https://github.com/anomalyco/blood) before 1.0.
 
 **It has known holes.** Everything I told you about the guitar comes with this footnote, which shouldn't be a footnote: the checker [*"still accepts some unsafe programs."*](https://github.com/anomalyco/blood/blob/v0.0.19/.github/SECURITY.md) That's from its own security policy. Rust has a head start of years closing its own. Blood's cryptography is new, and nobody outside has audited it.
 

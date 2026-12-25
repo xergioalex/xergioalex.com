@@ -1,11 +1,11 @@
 ---
-title: 'Cabuya: la fibra que ata'
+title: 'Cabuya: un protocolo para que las apps de ayuda se lean'
 description: 'Dos apps de ayuda, la misma dirección y estados contrarios. Cabuya es el protocolo abierto que creamos para que se lean entre ellas, y así va en diciembre.'
 pubDate: '2026-09-07'
 heroImage: '/images/blog/posts/cabuya-the-fibre-that-ties/hero.webp'
 heroLayout: 'side-by-side'
 tags: ['tech', 'portfolio', 'civic-tech', 'colombia']
-keywords: ['protocolo Cabuya', 'qué es Cabuya', 'interoperabilidad apps de ayuda', 'protocolo abierto emergencias', 'estándar de datos para desastres', 'esquema JSON ayuda humanitaria', 'tecnología cívica Colombia', 'coger la cabuya significado']
+keywords: ['qué es Cabuya', 'protocolo Cabuya', 'interoperabilidad de apps de ayuda', 'protocolo abierto para emergencias', 'estándar de datos para desastres', 'apps terremoto Colombia', 'tecnología cívica Colombia', 'qué significa cabuya', 'coger la cabuya significado']
 series: 'colombia-earthquake-2026'
 seriesOrder: 4
 draft: true
@@ -15,9 +15,9 @@ Calle 43 # 13-74, Dosquebradas. Seis días después del terremoto, una app de ay
 
 El caso quedó anotado en [un análisis de veinte aplicaciones](https://github.com/Cabuya/cabuya.org/blob/main/docs/context/APPS_MATRIX.md) hecho esa semana, junto con unos veinte parecidos: el mismo albergue o el mismo acopio repetido en dos o tres apps, con nombres distintos y a veces con estados contrarios. Seis de esas apps listaban albergues y acopios de Pereira. Ninguna estaba equivocada a propósito. Simplemente no tenían cómo leerse.
 
-De ahí salió Cabuya, un protocolo abierto para que lo hagan. Va primero lo que hay que saber de mí: soy una de las personas que lo creó, y también apoyo a Corag, una de las apps que aparecen en su registro. Lee lo que sigue con eso en mente.
+De ahí salió Cabuya. Cabuya es un protocolo abierto para que las apps de ayuda publiquen sus albergues y centros de acopio en un mismo formato, y así puedan leerse entre ellas. No soy neutral en esto: soy una de las personas que lo creó, y también apoyo a Corag, una de las apps que aparecen en su registro.
 
-Escribí este capítulo a comienzos de septiembre de 2026. Los datos sobre el estado del proyecto tienen corte al 25 de diciembre.
+Los datos sobre el estado del proyecto tienen corte al 25 de diciembre de 2026.
 
 ---
 
@@ -38,14 +38,14 @@ El 15 de agosto hubo una mesa técnica con varios de los equipos, que señaló l
 
 ---
 
-## Un archivo y una tarde
+## Cómo se integra una app: un archivo y una tarde
 
 A un equipo se le piden [cuatro pasos](https://cabuya.org/es/):
 
-1. **Publicar un manifiesto**: un archivo JSON en `/.well-known/cabuya.json` que dice quién eres, qué publicas y con qué licencia.
+1. **Publicar un manifiesto**: un archivo JSON en `/.well-known/cabuya.json` ([la carpeta donde un sitio se presenta ante otros programas](/es/blog/aeo-well-known-field-guide/)) que dice quién eres, qué publicas y con qué licencia.
 2. **Exportar los lugares** en el formato común. Sirve un archivo estático; no hace falta una API.
 3. **Correr el validador**, que descarga lo publicado y señala cada error con su corrección.
-4. **Abrir un pull request** para aparecer en el registro.
+4. **Abrir un pull request** (una propuesta de cambio en GitHub) para aparecer en el registro.
 
 Para una aplicación pequeña es una tarde de trabajo. No hay cuenta, ni llave, ni alguien que tenga que aprobarte. Tu app conserva su producto, sus usuarios y su base de datos. Lo que agregas es una copia pública de tus lugares, y cada registro recortado se ve así:
 
@@ -72,7 +72,7 @@ Lo que más se discutió en el diseño fue qué dejar por fuera. La respuesta co
 
 Hasta el contacto se reduce a un sí o un no. El campo se llama `contact_available`: dice que existe una manera de comunicarse con ese lugar, y para saber cuál hay que ir a la fuente.
 
-Y está mi campo favorito, `last_confirmed_at`: cuándo confirmó alguien ese dato por última vez. Puede ir vacío (`null`), que significa que nadie lo ha confirmado. Lo que no se puede es omitirlo, porque el validador rechaza el registro. Dos capítulos atrás defendí que una herramienta siempre debe mostrar la hora de sus datos. Aquí dejó de ser una opinión mía y pasó a ser un requisito.
+Y está mi campo favorito, `last_confirmed_at`: cuándo confirmó alguien ese dato por última vez. Puede ir vacío (`null`), que significa que nadie lo ha confirmado. Lo que no se puede es omitirlo, porque el validador rechaza el registro. En [el capítulo sobre las apps](/es/blog/building-software-in-an-emergency/#la-hora-va-primero) defendí que una herramienta siempre debe mostrar la hora de sus datos. Aquí dejó de ser una opinión mía y pasó a ser un requisito.
 
 ---
 
@@ -125,13 +125,13 @@ Cada registro viaja con el `publisher_id` de la app que lo publicó, y quien lo 
   <figcaption>Una costura: hebras tejidas entre sí, sin nudo en el medio. Imagen: cabuya.org.</figcaption>
 </figure>
 
-También hay [una skill para agentes](https://cabuya.org/developers/skill/), porque muchos de estos equipos ya programaban con uno. Es un paquete que se instala en el repositorio y trae la especificación adentro. Lo de adentro tiene su motivo: si el agente tiene que salir a buscarla y la descarga falla, se la inventa sin dudar. La skill hace casi todo el trabajo sola, salvo una cosa. Cuando tiene lista la correspondencia entre tu base de datos y el formato, revisa cada columna en busca de datos personales, se detiene y pregunta. Esa decisión la toma alguien del equipo.
+También hay [una skill para agentes de IA](https://cabuya.org/developers/skill/), porque muchos de estos equipos ya programaban con uno. Una skill es [un paquete de instrucciones](/es/blog/the-skill-layer/) que se instala en el repositorio, y esta trae la especificación completa. Si el agente tuviera que salir a buscarla y la descarga fallara, se la inventaría sin dudar. La skill hace casi todo el trabajo sola, salvo una cosa. Cuando tiene lista la correspondencia entre tu base de datos y el formato, revisa cada columna en busca de datos personales, se detiene y pregunta. Esa decisión la toma alguien del equipo.
 
 ---
 
-## En qué va
+## En qué va Cabuya
 
-La regla cero del acta es no afirmar nada sin respaldo, y me toca aplicársela a esto.
+La regla cero del acta es no afirmar nada sin respaldo, y aquí me toca aplicarla.
 
 Al 25 de diciembre de 2026, la especificación va en la versión 0.1 y solo describe lugares. En [el registro](https://cabuya.org/es/registry/) hay cinco aplicaciones: Corag, Emergencia Colombia, Pereira Ayuda, Pereira Responde y Reporte.co. Cuatro están marcadas como *propuestas*, porque las anotamos nosotros a partir de información pública y el equipo no ha confirmado. La quinta, Emergencia Colombia, se inscribió sola. Las cinco aparecen *sin medir*. Es la misma foto de septiembre.
 

@@ -1,12 +1,11 @@
 ---
 title: "WebAssembly: el invitado silencioso de tu navegador"
 description: "Qué es WebAssembly, por qué está en Figma, en Photoshop y en los colores del código de este blog, y cuándo JavaScript le gana. Con un programa de 41 bytes."
-pubDate: "2026-12-24"
+pubDate: "2026-12-25"
 heroImage: "/images/blog/posts/why-webassembly-matters/hero-es.webp"
 heroLayout: "side-by-side"
 tags: ["tech", "web-development", "javascript"]
 keywords: ["qué es WebAssembly", "para qué sirve WebAssembly", "WebAssembly vs JavaScript rendimiento", "cómo funciona WebAssembly explicado fácil", "cuándo usar WebAssembly", "WebAssembly fuera del navegador WASI", "ejemplos de WebAssembly en producción"]
-draft: true
 ---
 
 Abre la consola de tu navegador, aquí mismo, y pega esto:
@@ -26,7 +25,7 @@ Te debería responder `42`.
 
 Lo que acabas de ejecutar no es JavaScript. JavaScript solo hizo de portero. Es un programa entero, con su encabezado, sus tipos y su función, y pesa **41 bytes**. Este párrafo pesa más.
 
-Se llama WebAssembly, Wasm para los amigos. Lleva años metido en tu navegador, y lo más probable es que lo hayas usado esta semana sin que nadie te avisara.
+Se llama WebAssembly, Wasm para los amigos: un formato de programas muy compacto que corren todos los navegadores modernos, y al que se pueden compilar lenguajes como C, C++ o Rust. Lleva años metido en tu navegador, y lo más probable es que lo hayas usado esta semana sin que nadie te avisara.
 
 ---
 
@@ -134,7 +133,7 @@ La frase se volvió profecía, y las profecías envejecen raro. A diciembre de 2
 
 ## Cronometremos la ventanilla
 
-Hay una idea instalada: Wasm es rápido, JavaScript es lento, pasa todo a Wasm. Preferí medirla. Escribimos las mismas funciones en tres lenguajes: JavaScript, [Rust](/es/blog/the-rust-fever/) y Blood, un lenguaje recién nacido con el que estoy jugando estos días y que también compila a Wasm. Las hicimos correr por turnos en el mismo computador, exigiendo que los tres dieran la misma respuesta.
+Hay una idea instalada: Wasm es rápido, JavaScript es lento, pasa todo a Wasm. Preferí medirla. Escribimos las mismas funciones en tres lenguajes: JavaScript, [Rust](/es/blog/the-rust-fever/) y [Blood](https://blood-lang.org/), un lenguaje recién nacido con el que estoy jugando estos días y que también compila a Wasm. Las hicimos correr por turnos en el mismo computador, exigiendo que los tres dieran la misma respuesta.
 
 <figure>
   <img src="/images/blog/posts/why-webassembly-matters/border.webp" alt="Un número pasa por una ventanilla sin esfuerzo; un viajero tiene que volver a empacar cada maleta." width="1536" height="1024" loading="lazy" />
@@ -148,11 +147,11 @@ Hay una idea instalada: Wasm es rápido, JavaScript es lento, pasa todo a Wasm. 
 | Pasar a mayúsculas 61.600 letras, 200 veces | **2,1 ms** | 10,3 ms | 3,4 ms |
 | Un cálculo largo, un solo viaje | 25,7 ms | **17,0 ms** | 18,3 ms |
 
-(Mediana de 15 rondas en Node 26, en un Intel i7-7700. El [código está publicado](https://github.com/xergioalex/blood-lab/tree/main/experiments/wasm-border), y los números en tu máquina serán otros.)
+(Mediana de 15 rondas en Node 26, en un Intel i7-7700. El [código está publicado](https://github.com/xergioalex/wasm-lab/tree/main/experiments/wasm-border), y los números en tu máquina serán otros.)
 
-Mira la primera fila. Un millón de viajes por la ventanilla cuesta poco más de un milisegundo extra. El viaje es casi gratis; [los navegadores arreglaron eso en 2018](https://hacks.mozilla.org/2018/10/calls-between-javascript-and-webassembly-are-finally-fast-%F0%9F%8E%89/).
+Un millón de viajes por la ventanilla cuesta poco más de un milisegundo extra. El viaje es casi gratis; [los navegadores arreglaron eso en 2018](https://hacks.mozilla.org/2018/10/calls-between-javascript-and-webassembly-are-finally-fast-%F0%9F%8E%89/).
 
-Mira la segunda. JavaScript gana por más de seis veces. No porque sume letras mejor, sino porque a cada frase hay que convertirla en números, llevarla a la despensa, traer la respuesta y volverla texto otra vez. **El viaje es barato. Lo que cuesta es el equipaje.** Y de paso, el `toUpperCase` de JavaScript no es JavaScript: es código compilado que el navegador ya trae.
+Con la frase corta, JavaScript gana por más de seis veces. No porque sume letras mejor, sino porque a cada frase hay que convertirla en números, llevarla a la despensa, traer la respuesta y volverla texto otra vez. **El viaje es barato. Lo que cuesta es el equipaje.** Y de paso, el `toUpperCase` de JavaScript no es JavaScript: es código compilado que el navegador ya trae.
 
 Solo en la última fila, un cálculo largo que entra una vez y sale una vez, Wasm se cobra lo suyo: una vez y media más rápido, no diez. Y la primera vuelta la ganó JavaScript.
 
@@ -218,6 +217,6 @@ No sé si ese va a ser su gran momento. Sería muy de WebAssembly que lo fuera y
 - [WebAssembly.org](https://webassembly.org/): el sitio oficial, con las versiones y las propuestas
 - [WebAssembly en MDN](https://developer.mozilla.org/en-US/docs/WebAssembly): la mejor puerta de entrada si vienes de JavaScript
 - [Rust Lab](https://rust.xergioalex.com/): decenas de demos en Wasm para tocar
-- [El experimento de la ventanilla](https://github.com/xergioalex/blood-lab/tree/main/experiments/wasm-border): el código y cómo se midió
+- [El experimento de la ventanilla](https://github.com/xergioalex/wasm-lab/tree/main/experiments/wasm-border): el código y cómo se midió
 - [Making WebAssembly a first-class language on the web](https://hacks.mozilla.org/2026/02/making-webassembly-a-first-class-language-on-the-web/): Mozilla sobre lo que falta
 - [What happened to WebAssembly](https://emnudge.dev/blog/what-happened-to-webassembly/): por qué parece que desapareció

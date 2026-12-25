@@ -1,11 +1,11 @@
 ---
-title: 'Building Software in an Emergency'
+title: 'Building Software in an Emergency: The Earthquake Apps'
 description: 'Within a week of the earthquake there were more than twenty aid tools. Why so many appeared, what I learned building one, and what still bothers me.'
 pubDate: '2026-09-07'
 heroImage: "/images/blog/posts/building-software-in-an-emergency/hero-en.webp"
 heroLayout: "side-by-side"
 tags: ['tech', 'civic-tech', 'colombia', 'ai-agents', 'mcp', 'web-development']
-keywords: ['Colombia earthquake aid apps', 'civic tech emergency response', 'why so many emergency apps', 'building software in a disaster', 'public API without authentication', 'idempotency source externalId', 'MCP server for emergencies', 'missing persons data privacy', 'data freshness timestamps API', 'Cabuya interoperability protocol']
+keywords: ['Colombia earthquake apps', 'earthquake aid apps', 'why are there so many emergency apps', 'civic tech disaster response', 'building software in a disaster', 'what is idempotency in an API', 'public API without authentication', 'MCP server for emergencies', 'missing persons data privacy']
 series: 'colombia-earthquake-2026'
 seriesOrder: 2
 draft: true
@@ -13,7 +13,7 @@ draft: true
 
 On the first day there was nothing to build. Much of Pereira had no power and no signal, and people went out into the street to look for each other on foot.
 
-Two days later, a company run by a designer and anthropologist from Risaralda, which until that week had worked in rural tourism, had turned its mapping platform into an emergency tool. [It took them 42 hours](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222). Within a week there were more than twenty aid tools that on August 9 either didn't exist or did something else. I was working on one of them, [Corag](https://corag.org/).
+Two days later, a company run by a designer and anthropologist from Risaralda, which until that week had worked in rural tourism, had turned its mapping platform into an emergency tool. [It took them 42 hours](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222). Within a week there were more than twenty aid tools that on August 9 either didn't exist or did something else. I was working on one of them, [Corag](https://corag.org/), which connects people who want to help with people who need it.
 
 I wrote this chapter in early September 2026, with all of that still on top of us, and the version you're reading is current as of December 25. Anything that changed along the way carries its date.
 
@@ -21,7 +21,7 @@ I wrote this chapter in early September 2026, with all of that still on top of u
 
 ## For the first few days there was nowhere to open an app
 
-In the [previous chapter](/blog/pereira-colombia-earthquake-2026/) I wrote that [3,403 base stations went out of service](https://www.eltiempo.com/colombia/otras-ciudades/terremoto-que-sacudio-a-colombia-golpea-la-senal-movil-3-403-estaciones-quedan-fuera-de-servicio-en-siete-departamentos-3577513), 46.1% of the ones checked across seven departments. That number shapes everything below. In much of the city, information moved by radio, by paper taped to a wall, and because somebody walked over to where you were and told you.
+In the [previous chapter](/blog/pereira-colombia-earthquake-2026/) I wrote that [3,403 base stations (the antennas cell phones connect to) went out of service](https://www.eltiempo.com/colombia/otras-ciudades/terremoto-que-sacudio-a-colombia-golpea-la-senal-movil-3-403-estaciones-quedan-fuera-de-servicio-en-siete-departamentos-3577513), 46.1% of the ones checked across seven departments. That number shapes everything below. In much of the city, information moved by radio, by paper taped to a wall, and because somebody walked over to where you were and told you.
 
 <figure>
 <img src="/images/blog/posts/building-software-in-an-emergency/paper-wall.webp" alt="Sepia illustration of a group of neighbors in front of a wall covered with handwritten sheets, while a volunteer tapes up another one and a man listens to a battery radio" width="1400" height="933" loading="lazy" />
@@ -42,9 +42,7 @@ The skeptical reading is that it was ego: everyone wanted their own thing instea
 
 Look at what four of them did. SismoVision took photos of cracks and gave preliminary guidance. Alluda tracked what each collection point was short on and what it had too much of. Encontrados.co compared a photo taken by a rescue worker with missing-person reports. SOS Pereira was the city's own portal, with building reports, public lists and a census of affected business owners. The data is different, the users are different, and a mistake in each one costs something very different. Asking a single app to do all of it would have taken months, and people needed it that week.
 
-So having many tools looks to me like the right answer. The trouble was that they couldn't read each other.
-
-What follows is what I learned helping to build one, including the parts that still bother me.
+So there were more than twenty apps because they solved different problems, and because some teams didn't know about the others. The first part seems right to me. What failed is that they couldn't read each other.
 
 ---
 
@@ -74,21 +72,21 @@ The example I keep going back to is Encontrados.co. A rescue worker uploaded a p
 
 ---
 
-## The decision I'm least sure about
+## An open API, the decision I'm least sure about
 
-Corag documented a [public API with no authentication](https://corag.org/developers/). Anyone could read the needs database, and anyone could write to it. The reasoning was simple: if another team is trying to integrate at two in the morning, asking them for a key that nobody is there to issue is the same as having no API.
+An API is the door one program uses to ask another for data, or to send it some. Corag documented [a public one with no authentication](https://corag.org/developers/): anyone could read the needs database, and anyone could write to it without asking for a key. The reasoning was simple: if another team is trying to integrate at two in the morning, sending them off for a permission that nobody is there to grant is the same as having no API.
 
 I think it was right for the first few weeks. It's also the one I'd have the hardest time defending with a clear head. Nothing structural stops spam, or someone filling the map with fake needs so a neighborhood looks neglected. Those defenses get built later, usually once something has already gone wrong.
 
-Now I'd leave reads open and put writes behind something cheap and automatic: a token per source, which you issue to yourself and which gets revoked if that source misbehaves. I didn't push for it in the first week because it wasn't the week for it. I don't know whether that was good judgment or a rationalization.
+Now I'd leave reads open and put writes behind something cheap and automatic: a token (a password for programs) per source, which you issue to yourself and which gets revoked if that source misbehaves. I didn't push for it in the first week because it wasn't the week for it. I don't know whether that was good judgment or a rationalization.
 
 ---
 
-## The same need, five times
+## Idempotency: the same need, five times
 
 This one I am sure about, and it's the least glamorous thing on the list.
 
-If five clients can write the same need to the same database, you'll end up with five needs unless the API refuses. Corag's asks for a `source` (who is sending it) and an `externalId` (what that record is called in their system) on every write. That pair always identifies the same record. If the network drops halfway and the client retries, no duplicate appears. The word for it is idempotency: repeating the operation leaves everything as if you'd done it once.
+If five clients can write the same need to the same database, you'll end up with five needs unless the API refuses. Corag's asks for a `source` (who is sending it) and an `externalId` (what that record is called in their system) on every write. That pair always identifies the same record. If the network drops halfway and the client retries, no duplicate appears. That's called idempotency: repeating an operation leaves everything as if you'd done it once.
 
 <figure>
 <img src="/images/blog/posts/building-software-in-an-emergency/idempotency-en.webp" alt="Diagram with two rows. On top, three deliveries of the same need without an identifier end up as three records. Below, the same three deliveries carry source and externalId and end up as a single record" width="1600" height="900" loading="lazy" />
@@ -111,7 +109,7 @@ A note from December, because the rule about dates applies to my own work too: o
 
 ---
 
-## Five people and eleven hundred reports
+## Gravitas: five people and eleven hundred reports
 
 The platform built in 42 hours is called [Gravitas](https://mapa.gravitasworld.com/). By August 13 it had about 250 reports from citizens and another 850 taken from social media, official systems and other sources. The team was five people.
 
@@ -144,13 +142,11 @@ In September I closed this section with a doubt: I didn't know which of them wou
 
 ## What the AI did
 
-What people talked about most was the speed, and it's true: whole applications appeared in a matter of hours. AI shortened the distance between someone thinking of a tool and the tool existing.
+There was a lot of talk about the speed, and it's true: whole applications appeared in a matter of hours. AI shortened the distance between someone thinking of a tool and the tool existing.
 
-Next to that I'd put something else. Nobody can prove that any of this software saved a life. Not Corag, not the others. Between August 15 and 16 the national count of missing people dropped from 320 to 143, and I'd love to claim a share of that. But [the UNGRD, the national disaster agency, explained](https://www.infobae.com/colombia/2026/08/17/terremoto-en-colombia-ungrd-explica-la-reduccion-en-el-registro-de-fallecidos-y-desaparecidos/) that it was a cleanup: they cross-checked the reports against records from the prosecutor's office, the forensic institute and the rescue agencies, and duplicates came out. It did not mean that 177 people had been found alive. By that same evening the figure was a different one: 194.
+But nobody can prove that any of this software saved a life. Not Corag, not the others. Between August 15 and 16 the national count of missing people dropped from 320 to 143, and I'd love to claim a share of that. I can't. [The UNGRD, Colombia's national disaster agency, explained](https://www.infobae.com/colombia/2026/08/17/terremoto-en-colombia-ungrd-explica-la-reduccion-en-el-registro-de-fallecidos-y-desaparecidos/) that it was a cleanup: they cross-checked the reports against records from the prosecutor's office, the forensic institute and the rescue agencies, and duplicates came out. It did not mean that 177 people had been found alive. By that same evening the figure was a different one: 194.
 
 Deciding what to build, what was true and who would answer for it if it was wrong stayed with us. Writing the code was the easy part.
-
-Let's keep building. Carefully.
 
 ---
 

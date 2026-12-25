@@ -1,11 +1,11 @@
 ---
-title: "Jev: The Model That Makes Decisions Without Writing a Single Word"
+title: "Jev: The AI Model That Decides Without Writing a Word"
 description: 'A model that cannot write text got 15 support decisions right in 2.5 seconds for a hundredth of a cent. I measured it, got it wrong first, and built a lab.'
 pubDate: '2026-09-19'
 heroImage: '/images/blog/posts/jev-decisions-without-writing/hero.webp'
 heroLayout: 'side-by-side'
 tags: ['portfolio', 'tech', 'ai', 'ai-agents', 'javascript', 'python']
-keywords: ['jev typesafe system one model', 'jev model decisions not text', 'noul choice score api', 'cheap ai decision trees', 'llm cpu to gpu moment', 'jev api example', 'system one vs llm']
+keywords: ['jev typesafe system one model', 'jev model decisions not text', 'noul choice score api', 'cheap ai decision trees', 'ai model that does not generate text', 'jev api example', 'system one vs llm']
 author: 'sergio-florez'
 draft: true
 ---
@@ -16,9 +16,9 @@ if (message.includes("urgent"))
 
 Lines like that one have decided for years who gets helped first. It works until somebody writes "I haven't been able to get into my account for three days" and never uses the magic word. The judgment we needed (which team takes this, whether this account looks suspicious, whether a person should step in) never fit inside an `if`.
 
-Then LLMs arrived and we went to the other extreme. To find out whether a message is urgent we hire an essayist who has read half the internet, ask for a yes or a no, and pay by the word.
+Then LLMs arrived (the language models behind ChatGPT or Claude) and we went to the other extreme. To find out whether a message is urgent we hire an essayist who has read half the internet, ask for a yes or a no, and pay by the word.
 
-Jev, a model from a startup called TypeSafe, is built for that gap. It doesn't write. It reads a ticket, an email or a document, answers the questions you ask, and returns numbers: an option, a score, a probability. Given five support tickets and three questions per ticket, it got all fifteen answers right in 2.5 seconds. The whole bill was a hundredth of a cent.
+Jev is an AI model from a startup called TypeSafe, and it's built for that gap. It doesn't write. It reads a ticket, an email or a document, answers the questions you ask, and returns numbers: an option, a score, a probability. Given five support tickets and three questions per ticket, it got all fifteen answers right in 2.5 seconds. The whole bill was a hundredth of a cent.
 
 That was the second try. The first one went terribly, and it was my fault.
 
@@ -26,7 +26,7 @@ The launch, on September 15, reached almost 2,000 points [on Hacker News](https:
 
 ---
 
-## Questions instead of prompts
+## What Jev is: questions instead of prompts
 
 TypeSafe calls Jev a "System One" model, after the fast, intuitive thinking Daniel Kahneman describes in *Thinking, Fast and Slow*. You send it two things: a **state**, which is any text or JSON, and a list of typed **questions**. When I ran my tests there were three types:
 
@@ -73,7 +73,7 @@ There's no text to interpret and no JSON that breaks halfway through. And the th
 
 ---
 
-## A classifier, yes
+## How it differs from an LLM
 
 None of the pieces is new. LLMs already compute probabilities inside, and classifying text without training for each case is an old idea. More than one Hacker News comment dismissed it that way.
 
@@ -81,11 +81,11 @@ What TypeSafe changed was the goal. A chatbot is trained so that people like its
 
 The founder, Diogo Almeida, is a [co-author of the InstructGPT paper](https://arxiv.org/abs/2203.02155), the OpenAI work that taught models to follow instructions using human feedback. They helped build the machine that sounds convincing and then spent two years in stealth on one that doesn't talk. I pay attention to somebody with that résumé.
 
-The name says something too. It comes from William Stanley Jevons, the economist who noticed in 1865 that more efficient steam engines made people burn more coal, not less. TypeSafe is betting that cheap intelligence will go the same way. Investors bought the idea: on October 9 the company [announced a Series A](https://typesafe.ai/blog/series-ai) of $870 million.
+The name comes from William Stanley Jevons, the economist who noticed in 1865 that more efficient steam engines made people burn more coal, not less. TypeSafe is betting that cheap intelligence will go the same way. Investors bought the idea: on October 9 the company [announced a Series A](https://typesafe.ai/blog/series-ai) of $870 million.
 
 ---
 
-## What I measured
+## What I measured: speed, cost and accuracy
 
 TypeSafe says Jev is 40 to 200 times faster than frontier models on this kind of query. They ran those tests themselves, and their post lists the biases they might have. I preferred to run mine.
 
@@ -97,7 +97,7 @@ I sent the same ticket with one question, then two, then four, all the way up to
 
 <figure>
   <img src="/images/blog/posts/jev-decisions-without-writing/chart-e1-latency.svg" alt="Line chart showing Jev's latency staying flat around 500 ms as the number of questions grows from 1 to 64" loading="lazy" width="720" height="400" />
-  <figcaption>From 502 to 518 ms. The dashed line is the p95, and I blame that 755 ms spike on my network.</figcaption>
+  <figcaption>From 502 to 518 ms. The dashed line is the p95 (the time 95 out of 100 calls stay under), and I blame that 755 ms spike on my network.</figcaption>
 </figure>
 
 Sixty-three more questions cost sixteen milliseconds. Everything that follows depends on that number.
@@ -127,7 +127,7 @@ Jev answered "technical" all twenty times, with a confidence of **0.395**. It wa
 
 ---
 
-## A tree with judgment
+## A decision tree with judgment
 
 Almost every support system is a tree: urgent goes this way, refunds go that way, everything else joins the queue. The nodes were always the hard part, because each one needs judgment, and putting an LLM in each one gets expensive.
 
@@ -175,7 +175,7 @@ On my eight tickets that made the result **worse**. Only one had a confidence lo
 
 It worked for others, with more data. In November [Hightouch](https://hightouch.com/blog/llm-judges-identity-resolution) tested it on 1,000 customer identities: Jev passed the doubtful cases, 22% of them, to Claude Opus. The pair got 98.8% right, against 99.0% for Opus alone, at roughly a quarter of the cost. On a harder test the savings were smaller: they paid a little over half.
 
-The place where I most want to see this is inside agents. A coding agent makes small decisions all the time: which tool to use, whether a step is dangerous, whether a change deserves a deep review. Module 16 of the lab plays with that: a pull request description goes in, and out comes how much review it needs. Out of twenty synthetic PRs, it agreed with my risk label on 18, at about 500 tokens per PR.
+The place where I most want to see this is inside agents, in [the harness](/blog/the-harness-layer/), the system around the model. A coding agent makes small decisions all the time: which tool to use, whether a step is dangerous, whether a change deserves a deep review. Module 16 of the lab plays with that: a pull request description goes in, and out comes how much review it needs. Out of twenty synthetic PRs, it agreed with my risk label on 18, at about 500 tokens per PR.
 
 ---
 
@@ -188,7 +188,7 @@ The place where I most want to see this is inside agents. A coding agent makes s
   <figcaption>Above, one token after another. Below, every question at once and the code choosing.</figcaption>
 </figure>
 
-But the objection has numbers behind it. In October, [Red Hat's AI safety team](https://developers.redhat.com/articles/2026/10/02/benchmarking-ai-decision-models-against-traditional-guardrails) put Jev 1.13 up against eight other guardrails. It came first at detecting harmful content (86.2%) and fourth at detecting prompt injection (86.4%), behind, among others, a classifier of about 200 million parameters that runs on a laptop CPU. If a specialized classifier already exists for your problem, try that first.
+But the objection has numbers behind it. In October, [Red Hat's AI safety team](https://developers.redhat.com/articles/2026/10/02/benchmarking-ai-decision-models-against-traditional-guardrails) put Jev 1.13 up against eight other guardrails. It came first at detecting harmful content (86.2%) and fourth at detecting prompt injection, text that hides orders for the model (86.4%), behind, among others, a classifier of about 200 million parameters that runs on a laptop CPU. If a specialized classifier already exists for your problem, try that first.
 
 **"The part about not hallucinating is marketing."** Half true. Jev can be wrong, and wrong with high confidence. What it can't do is answer something that isn't on your list of options. TypeSafe published a chart with its 0% of invalid outputs next to everybody else's errors:
 
@@ -203,11 +203,11 @@ They didn't measure that zero, and they say so themselves: it follows from how t
 
 ---
 
-## Where I'd use it
+## When I'd use Jev, and when I wouldn't
 
 I'd use it where the work ends in a decision, there are lots of them, and getting one wrong isn't serious: routing, sorting, prioritizing, moderating, filtering.
 
-I wouldn't use it to write anything, because it can't. Or to count: the docs say it doesn't do that reliably, so the arithmetic stays in your code. My tests were text only and mostly in English; the few tickets in Spanish found their queue as well. Images exist, but you have to switch them on with a header that is literally called `TypeSafe-Danger-Zone-Images`.
+I wouldn't use it to write anything, because it can't. Or to count: the docs say it doesn't do that reliably, so the arithmetic stays in your code. My tests were text only and mostly in English; the few tickets in Spanish found their queue as well. Images exist, but you have to switch them on with a request header that is literally called `TypeSafe-Danger-Zone-Images`.
 
 If you want to try it, [jev-lab](https://github.com/xergioalex/jev-lab) has no dependencies and runs without an API key, on simulated answers. With a key and the `--live` option, the same modules talk to the model. You can repeat small versions of what I described here: latency in module 5, confidence in module 6, cost in module 12. I'd start with 13, and with trying to break the tree.
 

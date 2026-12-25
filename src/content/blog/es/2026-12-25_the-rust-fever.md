@@ -1,12 +1,11 @@
 ---
-title: "La fiebre de Rust"
-description: "Este sitio no tiene una sola línea de Rust y no se construye sin él. Por qué medio mundo reescribe todo en Rust, qué problema resuelve y cuándo no vale la pena."
-pubDate: "2026-12-24"
+title: "La fiebre de Rust: por qué todos reescriben todo en Rust"
+description: "Este sitio no tiene una sola línea de Rust y no se construye sin él. Qué problema resuelve este lenguaje, cuánto cuesta y cuándo no vale la pena reescribir."
+pubDate: "2026-12-25"
 heroImage: "/images/blog/posts/the-rust-fever/hero-es.webp"
 heroLayout: "side-by-side"
 tags: ["tech", "web-development"]
 keywords: ["por qué Rust es tan popular", "qué es ownership en Rust explicado fácil", "para qué sirve Rust", "cuándo no usar Rust", "reescribir en Rust vale la pena", "Rust y seguridad de memoria", "herramientas web escritas en Rust", "Rust y agentes de IA"]
-draft: true
 ---
 
 Este sitio tiene cero líneas de Rust. Las conté: le pregunté a git por los archivos `.rs` y respondió `0`.
@@ -26,6 +25,8 @@ Con PreTeXt aprendí que hay cosas que solo entiendo cuando las toco, así que e
 2006\. Graydon Hoare tiene 29 años, trabaja en Mozilla y vive en un piso 21. Llega a casa y el ascensor está dañado. Otra vez. No se partió un cable ni se quemó un motor: [se cayó el software](https://www.technologyreview.com/2023/02/14/1067869/rust-worlds-fastest-growing-programming-language/).
 
 Hoare sabía más o menos qué pasaba ahí adentro. Esos aparatos suelen llevar programas pequeños en C o C++, lenguajes en los que es muy fácil tocar un pedazo de memoria que no debías. Subió las escaleras pensando que era ridículo que no pudiéramos hacer un ascensor que funcionara sin caerse. Abrió el portátil y empezó un lenguaje.
+
+Eso es Rust: un lenguaje de programación que corre tan rápido como C y C++, con un compilador que rechaza la mayoría de los errores de memoria antes de que el programa exista.
 
 <figure>
   <img src="/images/blog/posts/the-rust-fever/elevator.webp" alt="Una figura diminuta sube las escaleras de un edificio alto junto a un ascensor detenido." width="1536" height="1024" loading="lazy" />
@@ -219,6 +220,8 @@ Hay quien se baja del bus con argumentos. Un estudio de videojuegos de dos perso
 ---
 
 ## Entonces, ¿reescribo mi proyecto en Rust?
+
+Completo, casi nunca. Una pieza, a veces.
 
 Hice [una calculadora](https://rust.xergioalex.com/demos/rewrite-calculator/) para eso. Contestas unas preguntas y te da su veredicto. Hay 810 combinaciones posibles, y en 576 la respuesta es no. Hay un sí rotundo en 14.
 

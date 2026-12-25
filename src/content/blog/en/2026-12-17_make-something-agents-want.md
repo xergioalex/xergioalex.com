@@ -1,17 +1,17 @@
 ---
-title: "Make Something Agents Want"
-description: "AI agents already crowd the internet's shop windows, but they barely buy. Why that happens, who is closing the door, and what I'd do with a normal website."
+title: "Make Something AI Agents Want"
+description: "AI agents crowd online stores, but they barely buy. Why that happens, who shuts the door on them, and how to get a normal website ready for their visits."
 pubDate: "2026-12-17"
 heroImage: "/images/blog/posts/make-something-agents-want/hero.webp"
 heroLayout: "banner"
 tags: ["tech", "personal", "ai-agents", "cloudflare"]
-keywords: ["make something agents want", "agents as customers", "software for agents YC", "agentic commerce 2026", "agent payments with x402", "AI agent traffic 2026", "AI shopping agents", "WebMCP online stores"]
+keywords: ["make something agents want", "AI shopping agents", "what is agentic commerce", "agentic commerce 2026", "how to make a website agent ready", "AI agent traffic 2026", "x402 agent payments", "what is WebMCP"]
 series: "working-with-agents"
 seriesOrder: 9
 draft: true
 ---
 
-In October, Maia Bittner urgently needed new windshield wipers. Bittner, chief product officer at a fintech, instead of going out to find them, asked Muse, Meta's personal agent, to buy them from AutoZone. About 17 hours later, Muse came back with news: AutoZone had canceled the order over an unspecified error. It also had some advice: *"Honestly, the most reliable path now is you ordering on Amazon yourself."*
+In October, Maia Bittner urgently needed new windshield wipers. Bittner runs product at a fintech, and instead of going out to find them, asked Muse, Meta's personal agent, to buy them from AutoZone. About 17 hours later, Muse came back with news: AutoZone had canceled the order over an unspecified error. It also had some advice: *"Honestly, the most reliable path now is you ordering on Amazon yourself."*
 
 A shopping agent telling its owner to do the shopping. And it pointed to Amazon, which had shut Muse out in September. [CNBC told the story](https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html) on Black Friday itself.
 
@@ -21,11 +21,11 @@ Six months earlier, that shopper was the future of the internet.
 
 On April 27, Y Combinator published one of its requests for startups, "Software for Agents", written by [Aaron Epstein](https://www.ycombinator.com/people/aaron-epstein). It opens like this: *"The next trillion users on the internet won't be people. They'll be AI agents."*
 
-I [went through YC](/blog/how-we-got-into-y-combinator/), so I read it as the house motto turned around. The original is *"Make something people want"*, and Paul Graham says [they came up with it](https://paulgraham.com/good.html) about a month after starting. In Epstein's video, one word is different.
+I [went through YC](/blog/how-we-got-into-y-combinator/), so I recognized the house motto in there. The original is *"Make something people want"*, and Paul Graham says [they came up with it](https://paulgraham.com/good.html) about a month after starting. In Epstein's video, one word is different.
 
 <figure>
   <img src="/images/blog/posts/make-something-agents-want/figure-yc-tweet.webp" alt="Screenshot of Y Combinator's post on X from April 27, 2026, titled 'Software for Agents' and crediting Aaron Epstein, with a video still captioned 'make something agents want.'" width="960" height="1058" loading="lazy" />
-  <figcaption>YC's motto, with one word changed in the subtitle. <a href="https://x.com/ycombinator/status/2048834309994565832">Original post</a>, April 27, 2026.</figcaption>
+  <figcaption>YC's request, with the motto in the video's subtitle. <a href="https://x.com/ycombinator/status/2048834309994565832">Original post</a>, April 27, 2026.</figcaption>
 </figure>
 
 Two days later, Cloudflare announced that agents could be its customers: open an account, pay for a subscription, register a domain and walk out with a token to deploy code. The human grants permission and accepts the terms of service. The agent does the rest, with [a default limit of $100 a month per provider](https://blog.cloudflare.com/agents-stripe-projects/), in case it gets excited.
@@ -35,15 +35,15 @@ Two days later, Cloudflare announced that agents could be its customers: open an
   <figcaption>Two days later, Cloudflare. <a href="https://x.com/Cloudflare/status/2049545195914498139">Original post</a>, April 29, 2026.</figcaption>
 </figure>
 
-That was eight months ago, and since then plenty of big companies have shipped a wallet, a protocol or an agent that shops. I could list them all, but I'm more interested in something else: what agents have wanted so far, and what they've had trouble getting.
+That was eight months ago, and since then plenty of big companies have shipped a wallet, a protocol or an agent that shops. I could list them all, but I'm more interested in something else: what agents have wanted so far, and what they've had trouble getting. The short version: they're already customers of developer tools, and in stores they look a lot and buy almost nothing.
 
 ## Where the agent is already a customer
 
-In the terminal, they've won. Wrangler is Cloudflare's command-line tool. In March 2026 agents already accounted for a quarter of its use; a year before, it was under 10%. By late September, [48%](https://blog.cloudflare.com/cloudflare-cf-cli-launch/).
+In the terminal, the text window where programmers work, they've won. Wrangler is Cloudflare's command-line tool. In March 2026 agents already accounted for a quarter of its use; a year before, it was under 10%. By late September, [48%](https://blog.cloudflare.com/cloudflare-cf-cli-launch/).
 
 Stripe sees something similar: in June, agents were already [nearly 40% of the traffic to its docs](https://stripe.com/blog/stripe-projects-adds-new-agents-providers-developer-controls). You write a guide picturing a developer with a coffee next to the keyboard, and four in ten visits don't drink coffee.
 
-The clearest example is also the smallest. Since November, an agent can use [Brave's search API](https://brave.com/blog/search-api-agentic-payments/) without an account. It makes the request, the server answers with a 402 code ("payment required") and a price, the agent pays half a cent and repeats the request with the receipt. There's no signup, no confirmation email, no Pro plan. In March [I wrote about that 402 code](/blog/the-agent-economy/), which had spent more than thirty years reserved for future use. It has a use now.
+The clearest example is also the smallest. Since November, an agent can use [Brave's search API](https://brave.com/blog/search-api-agentic-payments/) without an account. It makes the request, the server answers with a 402 code ("payment required") and a price, the agent pays half a cent and repeats the request with the receipt. The protocol is called x402, and it involves no signup, no confirmation email and no Pro plan. In March [I wrote about that 402 code](/blog/the-agent-economy/), which had spent more than thirty years reserved for future use. It has a use now.
 
 There is a simple explanation for why developer tools are ahead: they were already text. A command, a page of docs and an error that explains what went wrong work as well for a program as for a person. Nobody had to invent a new shop for agents. They walked into the one that was there.
 
@@ -51,7 +51,7 @@ Buying windshield wipers is another story.
 
 ## They look a lot and buy a little
 
-Salesforce measured Cyber Week, the week of Black Friday, and found that [nearly a third of visits](https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/) to brand websites weren't human. That covers bots of every kind, not only agents with a shopping list. Still, it's a lot of people on the street, or a lot of something.
+When an agent searches, chooses or pays for you, people call it *agentic commerce*. Salesforce measured Cyber Week, the week of Black Friday, and found that [nearly a third of visits](https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/) to brand websites weren't human. That covers bots of every kind, not only agents with a shopping list. Still, it's a lot of people on the street, or a lot of something.
 
 Bain, meanwhile, estimates that purchases made by agents are [0.4% of transactions](https://www.cnbc.com/2026/11/27/ai-shopping-agents-retailer-blocks.html) in global e-commerce, and 0.2% of the value.
 
@@ -75,7 +75,7 @@ And people aren't handing over the card. In [Visa's own survey](https://investor
 
 The third reason is that a lot of shops won't let them in.
 
-## Who's knocking?
+## Who shuts the door on agents, and who opens it
 
 Amazon blocked Muse in September and Grok Bot, xAI's agent, in October. Its fight with Perplexity goes back further: in March it won [a temporary court order](https://www.cnbc.com/2026/03/10/amazon-wins-court-order-to-block-perplexitys-ai-shopping-agent.html) to keep Comet, the browser with an agent inside, off its site, and in August [an appeals court threw it out](https://www.engadget.com/2230471/perplexity-has-successfully-overturned-amazons-injunction-on-its-ai-shopping-bot/). The case is still open, but the court's reasoning is worth a long think: the one entering Amazon isn't Perplexity, it's the person using Comet.
 
@@ -94,11 +94,11 @@ Others opened up without being told to. In October, Commerce.com turned on WebMC
 
 Those of us who sell software by subscription have our own version of this problem. The normal thing has been to charge by the seat: this many people, this much a month. In August, Cloudflare wrote that *"seat-based models do not work when the user is a program"*, in [a post](https://blog.cloudflare.com/the-agentic-internet) that also sells the alternative. Microsoft sees it differently: Agent 365, its product for managing agents, [is licensed per user](https://www.microsoft.com/licensing/faqs/122), and the agents don't need a license of their own.
 
-One of them is going to be wrong. I would charge for usage, because an agent can do in an hour what a person does in a month, or never come back. Microsoft does have a point: you can explain a seat to a finance manager. Try explaining eleven thousand calls.
+One of them is going to be wrong. I would charge for usage, because an agent can do in an hour what a person does in a month, or never come back. I'll give Microsoft this much: you can explain a seat to a finance manager. Try explaining eleven thousand calls.
 
-## What I did with my own stall
+## How to get a normal website ready for agents
 
-This blog doesn't sell anything, so my version is modest: an agent should be able to come in, read, and understand what's here. In April, [isitagentready.com](https://isitagentready.com/), the Cloudflare tool that checks for this, gave it [33 out of 100](/blog/aeo-reaching-100-isitagentready/). I worked until it said 100, and then they changed the exam. It went from 8 checks to 24. On December 16 I ran it again: 15 pass, 6 count as neutral and 3 fail. One of the failures checks for something that was three weeks old.
+This blog is my stall in the market. It doesn't sell anything, so my version is modest: an agent should be able to come in, read, and understand what's here. In April, [isitagentready.com](https://isitagentready.com/), the Cloudflare tool that checks for this, gave it [33 out of 100](/blog/aeo-reaching-100-isitagentready/). I worked until it said 100, and then they changed the exam. It went from 8 checks to 24. On December 16 I ran it again: 15 pass, 6 count as neutral and 3 fail. One of the failures checks for something that was three weeks old.
 
 The score will keep moving. The order of the work, not so much. If you have a normal website and a free afternoon, I'd go in this order:
 
@@ -114,7 +114,7 @@ The first three are good for people too. If agents go out of fashion tomorrow, y
 
 By YC's [Fall list](https://web.archive.org/web/20261004192128/https://www.ycombinator.com/rfs), "Software for Agents" was gone. In [the Winter 2027 one](https://www.ycombinator.com/rfs), agents get a single sentence, inside an idea about government benefits. Maybe the fashion passed, or maybe nobody needs to ask for it anymore.
 
-To me, the distance between how much they look and how much they buy is good news for those of us who build. If agents already bought at the rate they visit, every stall in the market would have an owner. They don't yet. There's time to learn what this customer wants, which is the oldest question in the business: see what they're trying to do, where they get stuck, and fix that.
+To me, the distance between how much they look and how much they buy is good news for those of us who build. If agents already bought at the rate they visit, every stall in the market would have an owner. They don't yet. There's time to learn what this customer wants, and the method is as old as shopkeeping: see what they're trying to do, where they get stuck, and fix that.
 
 Windshield wipers would be a start.
 

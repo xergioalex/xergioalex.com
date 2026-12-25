@@ -5,7 +5,7 @@ pubDate: "2026-09-07"
 heroImage: "/images/blog/posts/migrating-to-astro-7/hero.webp"
 heroLayout: "side-by-side"
 tags: ["tech", "web-development", "javascript", "astro"]
-keywords: ["Astro 7 migration guide", "Satteri markdown compiler Astro", "Astro 7 Rust markdown MDX", "port rehype plugins to Satteri hastPlugins", "Astro 7 Vite 8 Rolldown", "upgrade Astro 6 to 7", "Astro markdown processor satteri", "defineHastPlugin example"]
+keywords: ["migrate to Astro 7", "upgrade Astro 6 to 7", "what is Sätteri", "Sätteri Astro Markdown", "rehype plugins in Astro 7", "how to write a Sätteri plugin", "Astro 7 Vite 8 Rolldown", "Astro 7 breaking changes"]
 series: "building-xergioalex"
 seriesOrder: 10
 draft: true
@@ -19,9 +19,11 @@ On Saturday, June 27, 2026, at 12:06 p.m., I deleted three lines from this site'
 -  },
 ```
 
-I had added them in March, rather proudly. That flag [turned on an experimental compiler written in Rust](/blog/migrating-to-astro-6/) that took my dev server's startup from eleven seconds to under three. It also left hundreds of lines of CSS printed as text on my homepage, for everyone to see. "Experimental" was right there on the label.
+I had added them in March, rather proudly. That flag [turned on an experimental compiler written in Rust](/blog/migrating-to-astro-6/), the program that turns my pages into HTML, and it took my dev server's startup from eleven seconds to under three. It also left hundreds of lines of CSS printed as text on my homepage, for everyone to see. "Experimental" was right there on the label.
 
 In [Astro 7](https://astro.build/blog/astro-7/), released five days earlier, that compiler is the only one there is for `.astro` files. There's nothing left to turn on. And the Astro team had done the same to the next piece in line: Markdown. This blog is, basically, a pile of Markdown.
+
+On this site, going from Astro 6 to Astro 7 meant bumping versions and porting two Markdown plugins. If you have no remark or rehype plugins, you get to skip the second half.
 
 ## What changed in package.json
 
@@ -38,17 +40,19 @@ I followed last time's recipe: minor versions and patches first, the big jump af
 
 `@astrojs/compiler-rs` is the package I had to install by hand in March to use the Rust compiler. It now comes with Astro, as a dependency of its own, so I got to delete it. The other removal, `rehype-external-links`, did cost me some work. Blame Sätteri.
 
-## Sätteri, or Markdown goes through the forge too
+## What Sätteri is
 
-[Sätteri](https://satteri.bruits.org/) is Astro's new Markdown and MDX processor. It's written in Rust and was created by Erika, from the Astro core team. You could already try it from 6.4 on, but I was coming from 6.3.1, so I met it as the default.
+[Sätteri](https://satteri.bruits.org/) is the Markdown and MDX processor that Astro 7 ships by default: it reads `.md` files and turns them into HTML. It's written in Rust and was created by Erika, from the Astro core team. You could already try it from 6.4 on, but I was coming from 6.3.1, so I met it as the default.
 
 Until then, every post went through `unified`, a JavaScript toolchain: one part reads the Markdown and turns it into a tree, another turns that into an HTML tree, and each plugin walks the whole thing looking for what it cares about. With ten files you never notice. With thousands, Astro says, it was often the slowest phase of the build. The announcement talks about [more than a minute less](https://astro.build/blog/astro-7/) on the Astro docs and Cloudflare docs builds from changing just that.
 
-The `.astro` compiler, the one I turned on with such ceremony, accounts for roughly 6% on that same docs build. What moves the needle is the Markdown, together with Vite 8 and its new bundler, Rolldown, also in Rust. All added up, the builds Astro measured came out 15–61% faster.
+The `.astro` compiler, the one I turned on with such ceremony, accounts for roughly 6% on that same docs build. The big difference comes from the Markdown and from Vite 8, which now bundles code with Rolldown, also in Rust. All added up, the builds Astro measured came out 15–61% faster.
 
-Lovely. The trouble is that Sätteri doesn't run remark or rehype plugins, and I had two.
+Lovely. The trouble is that Sätteri doesn't run the plugins from that old chain: the remark ones, which work on the Markdown, and the rehype ones, which work on the HTML.
 
-## The two plugins that had to move
+## Porting two rehype plugins to Sätteri
+
+These were mine:
 
 ```js
 markdown: {
@@ -82,7 +86,7 @@ export function rehypeTableResponsive() {
 And this is what it became:
 
 ```js
-// After: a Sätteri HAST plugin
+// After: a Sätteri plugin on the HTML tree (HAST)
 export function satteriTableResponsive() {
   return {
     name: 'table-responsive',
@@ -131,15 +135,15 @@ The MDX integration inherits that processor, so declaring it once covers both `.
 <figcaption>My plugins are still JavaScript. Everything around them is what moved to Rust.</figcaption>
 </figure>
 
-## Everything else
+## What broke and what didn't
 
 There were two scratches. My Vitest config passed `hot: false` to the Svelte plugin, an option that no longer exists, and `astro check` flagged it as an error. Deleted. And Biome's schema pointed to an older version than the one installed. Bumped.
 
-What I expected to hurt didn't. The Svelte islands crossed a major version without a single edit. The content collections had been using `glob()` since the Astro 6 migration. And changing bundlers, which sounds like a lost weekend, didn't make me touch the chunk splitting or the warning filter I'd written for the previous one.
+What I expected to hurt didn't. The Svelte islands, the interactive bits of the site, crossed a major version without a single edit. The content collections had been using `glob()` since the Astro 6 migration. And changing bundlers, which sounds like a lost weekend, didn't make me touch the chunk splitting or the warning filter I'd written for the previous one.
 
 By 12:31 the [pull request](https://github.com/xergioalex/xergioalex.com/pull/162) was in `main`: twenty-five minutes after the commit.
 
-## How do I know it's running?
+## How do I know Sätteri is running?
 
 All 220 tests passed and the build produced 416 pages. That only shows that nothing blew up. The plugin tests use a fake context, so they don't prove that Sätteri calls them either.
 
@@ -149,11 +153,13 @@ What I didn't do this time was measure. In the Astro 6 post I compared both comp
 
 ## Six months later
 
-7.0 wasn't the last trip through the forge. In September, [7.3.3](https://github.com/withastro/astro/releases/tag/astro%407.3.3) cut `astro dev` startup by roughly a third on projects with content collections. In October, [7.3.8](https://github.com/withastro/astro/releases/tag/astro%407.3.8) stopped depending on esbuild directly and switched to Oxc and Rolldown. And MDX 8 [handed its files over](https://github.com/withastro/astro/releases/tag/%40astrojs%2Fmdx%408.0.0) to the Markdown processor.
+7.0 wasn't the last round. In September, [7.3.3](https://github.com/withastro/astro/releases/tag/astro%407.3.3) cut `astro dev` startup by roughly a third on projects with content collections. In October, [7.3.8](https://github.com/withastro/astro/releases/tag/astro%407.3.8) stopped depending on esbuild directly and switched to Oxc and Rolldown. And MDX 8 [handed its files over](https://github.com/withastro/astro/releases/tag/%40astrojs%2Fmdx%408.0.0) to the Markdown processor.
 
 In late December 2026, this site runs Astro 7.5.2 in production. The plugin file is still the one from that Saturday.
 
-If you're on Astro 6 and hesitating, search your config for `remarkPlugins` and `rehypePlugins`. If they aren't there, the [official guide](https://docs.astro.build/en/guides/upgrade-to/v7/) says you have nothing to do on the Markdown side. If they are, count them and decide whether to port them or stay with `unified()` a while longer. The one thing I'd check slowly is your templates: the new compiler no longer fixes badly closed HTML, and I learned how strict it is in March, in production.
+## If you're still on Astro 6
+
+Search your config for `remarkPlugins` and `rehypePlugins`. If they aren't there, the [official guide](https://docs.astro.build/en/guides/upgrade-to/v7/) says you have nothing to do on the Markdown side. If they are, count them and decide whether to port them or stay with `unified()` a while longer. The one thing I'd check slowly is your templates: the new compiler no longer fixes badly closed HTML, and I learned how strict it is in March, in production.
 
 Let's keep building.
 

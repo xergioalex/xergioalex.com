@@ -15,13 +15,15 @@ In April I wrote that OpenClaw's mind lives in [seven text files](/blog/openclaw
 
 `TOOLS.md` was retired in July. `HEARTBEAT.md` went in November. Both died while this chapter sat in drafts, so I had to open the lobster again and see what else had moved in there.
 
+If you're new here: OpenClaw is an open-source AI assistant that runs on your own computer and answers you in the chat apps you already use. You choose the model that does the thinking. The rest of the body is what we're about to open.
+
 I mean the lobster part. Whenever I try to explain OpenClaw I end up talking about bodies: there's a shell, some nerves, some organs, two claws and a heartbeat. And every so often the animal climbs out of its own shell and keeps walking. The metaphor isn't perfect, but it keeps things in order better than a UML diagram would (my apologies to the engineers who wanted one).
 
 I checked everything below against the documentation as it stood in late December 2026. With this project, the date is part of the fact.
 
 ---
 
-## The shell
+## The shell: what the Gateway is
 
 OpenClaw runs as one long-lived process on your machine: the **Gateway**. It owns the connections to WhatsApp, Telegram and the rest, the sessions, the rules about who talks to whom, and the web page you manage it from. You install it with `openclaw onboard --install-daemon`, it stays in the background, and it listens on `127.0.0.1:18789`, an address only your own computer can reach. If that process dies, the whole body dies.
 
@@ -32,13 +34,13 @@ OpenClaw runs as one long-lived process on your machine: the **Gateway**. It own
 
 The shell is also where trust ends. The docs put it in one line: [*"One trust boundary per Gateway."*](https://docs.openclaw.ai/gateway/security) Inside there's room for one person, or for a team whose members trust each other. If two people don't trust each other, they need two lobsters.
 
-What I got wrong the first time was where the agent lives. I pictured it as another program, with the Gateway passing it messages through a pipe. But the agent that ships with it is [a loop running inside OpenClaw](https://docs.openclaw.ai/concepts/agent-runtimes): it takes the message, calls the model, runs whatever the model asks for, and goes around again. Back in March the docs still said that loop was derived from [pi-mono](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/concepts/agent.md), Mario Zechner's project, which is why my first draft called it "the PI agent". By December the name was gone from that page and the runtime is simply called `openclaw`. You can also swap it: plug in Claude CLI, for instance, and then there is a separate process.
+What I got wrong the first time was where the agent lives. I pictured it as another program, with the Gateway passing it messages through a pipe. But the agent that ships with it is [a loop running inside OpenClaw](https://docs.openclaw.ai/concepts/agent-runtimes): it takes the message, calls the model, runs whatever the model asks for, and goes around again. Back in March the docs still said that loop was derived from [pi-mono](https://github.com/openclaw/openclaw/blob/v2026.3.1/docs/concepts/agent.md), Mario Zechner's project; by December it was simply called `openclaw`. You can also swap it: plug in Claude CLI instead, for example, and then there is a separate process.
 
 "Your machine, your rules" has some fine print. By default the Gateway [sends the project's foundation](https://docs.openclaw.ai/gateway/telemetry) a daily version check, an installation count and the outcome of updates. No messages or prompts go out, though an approximate location does get recorded. `update.checkOnStart: false` turns it off, and automatic updates along with it.
 
 ---
 
-## The nerves
+## The nerves: what happens when you write to it
 
 A lobster doesn't have a brain like ours. It has ganglia, clusters of nerves spread through the body, and some of them form a [ring around the esophagus](https://en.wikipedia.org/wiki/Circumesophageal_nerve_ring). It thinks, quite literally, around its throat.
 
@@ -62,9 +64,9 @@ One of those 33 is different: the chat in the admin page itself, the **Control U
 
 ---
 
-## Seven organs, minus two
+## The seven files, minus two
 
-The mind is a folder, `~/.openclaw/workspace`, full of Markdown files. Any editor opens them. You could read them out loud.
+The mind is a folder, `~/.openclaw/workspace`, full of Markdown files: plain text with a few marks for headings and lists. Any editor opens them. You could read them out loud.
 
 The five that are [still alive](https://docs.openclaw.ai/concepts/agent-workspace):
 
@@ -91,13 +93,13 @@ And the two that are gone.
 
 ---
 
-## The claws
+## The claws: tools, skills and MCP
 
 So far the animal only thinks. To touch the world it has three things.
 
 **Tools** that come in the box: running commands, reading and editing files, browsing, sending messages, making images. There's nothing to install.
 
-**Skills**, which are instructions. A skill is a folder with a `SKILL.md` that explains how to do something, and the agent reads it when it needs to. You write them yourself or download them from [ClawHub](https://clawhub.ai/), the community registry. Careful with the second option. The [docs](https://docs.openclaw.ai/tools/skills) ask you to treat them as untrusted code and read them before enabling them, and that isn't paranoia: the previous chapter covers ClawHavoc, the 341 malicious skills that turned up in that same registry.
+**[Skills](/blog/the-skill-layer/)**, which are instructions. A skill is a folder with a `SKILL.md` that explains how to do something, and the agent reads it when it needs to. You write them yourself or download them from [ClawHub](https://clawhub.ai/), the community registry. Careful with the second option. The [docs](https://docs.openclaw.ai/tools/skills) ask you to treat them as untrusted code and read them before enabling them, and that isn't paranoia: the previous chapter covers [ClawHavoc](/blog/openclaw-your-assistant-your-machine-your-rules/), the 341 malicious skills that turned up in that same registry.
 
 **MCP servers**, which are other people's tools. [MCP](https://docs.openclaw.ai/cli/mcp) is a protocol that lets an agent use services it has never met, and connecting one takes a command:
 
@@ -105,7 +107,7 @@ So far the animal only thinks. To touch the world it has three things.
 openclaw mcp add memory --command npx --arg -y --arg @modelcontextprotocol/server-memory
 ```
 
-It works in the other direction too. With `openclaw mcp serve`, Claude Code or any other client can read and answer your OpenClaw conversations. Your assistant becomes another assistant's tool. I'm not sure, but I think this is the claw that will grow the most; it reminds me of when webhooks showed up.
+It works in the other direction too. With `openclaw mcp serve`, Claude Code or any other client can read and answer your OpenClaw conversations. Your assistant becomes another assistant's tool. I'm not sure, but I think this is the claw that will grow the most; it reminds me of when webhooks showed up and suddenly any service could tell another one something.
 
 <figure>
   <img src="/images/blog/posts/openclaw-anatomy-of-a-lobster/body-pinzas.webp" alt="Engraving of two lobster claws on a workbench. The big one is a screw press and the small one opens like a pocket knife with wrenches, scissors and a magnifying glass. A crab offers it a tool on loan." width="1400" height="933" loading="lazy" />
@@ -116,7 +118,7 @@ It works in the other direction too. With `openclaw mcp serve`, Claude Code or a
 
 ---
 
-## The heartbeat
+## The heartbeat: an agent that wakes itself up
 
 When Peter Steinberger told the story of OpenClaw at TED, he said the agent struck him as incredible and a little bit scary. Then he went on: [*"How can we make it more scary?"*](https://www.ted.com/talks/peter_steinberger_how_i_created_openclaw_the_breakthrough_ai_agent) His answer was the **heartbeat**: the agent would wake up on its own every so often to look at the email, the calendar, whatever was pending.
 
@@ -135,7 +137,7 @@ Under the heartbeat sits everyday memory, one file per date (`memory/2026-12-25.
 
 ---
 
-## The molt
+## The molt: updating, and staying soft for a while
 
 Lobsters don't grow little by little. The shell gets too small, they climb out, and they stay soft while the new one hardens, some [two to four weeks according to NOAA](https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-luscious-lobsters), the US agency that studies the oceans. Meanwhile they eat the old one, to get the calcium back.
 
@@ -146,7 +148,7 @@ OpenClaw has a command for that: `openclaw doctor --fix`. If you have a `TOOLS.m
   <figcaption>The old shell doesn't get thrown away. It's dinner.</figcaption>
 </figure>
 
-The part that's easy to get backwards is how hard the new one comes. Out of the box, OpenClaw has [the sandbox and command approvals turned off](https://docs.openclaw.ai/start/why-openclaw). The agent runs with your permissions, on your computer. The project doesn't hide it: it describes the default as a trusted assistant for a single operator, and says hardening is configuration you do on purpose.
+The part that's easy to get backwards is how hard the new one comes. Out of the box, OpenClaw has [the sandbox and command approvals turned off](https://docs.openclaw.ai/start/why-openclaw). The agent runs with your permissions, on your computer. (The sandbox is a separate room for running commands, away from the rest of your machine.) The project doesn't hide it: it describes the default as a trusted assistant for a single operator, and says hardening is configuration you do on purpose.
 
 If anybody else can write to your agent, this is where I'd start:
 

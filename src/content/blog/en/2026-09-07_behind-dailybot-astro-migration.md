@@ -1,30 +1,31 @@
 ---
-title: "Behind dailybot.com's Astro migration: the engineer's view"
-description: "I led dailybot.com's move from Webflow to Astro. This is the engineering underneath: schemas, checks and two hours of training so others can publish."
+title: "Webflow to Astro: the engineering behind dailybot.com"
+description: "How we moved dailybot.com from Webflow to Astro in six weeks: schemas, automatic checks, and two hours of training so people who don't code can publish."
 pubDate: "2026-09-07"
 heroImage: "/images/blog/posts/behind-dailybot-astro-migration/hero-en.webp"
 heroLayout: "side-by-side"
 tags: ["portfolio", "tech", "web-development", "dailybot", "astro"]
 keywords:
-  - "dailybot astro migration engineer"
-  - "astro content collections multilingual case study"
-  - "markdown twin AEO pipeline astro"
-  - "CI floor non-engineers ship astro"
-  - "cursor as visual CMS"
-  - "rebuild vs port CMS migration"
-  - "astro 700 pages 3 languages"
+  - "migrate from Webflow to Astro"
+  - "Webflow vs Astro"
+  - "Astro content collections with Zod"
+  - "multilingual website with Astro"
+  - "Cursor as a visual editor"
+  - "non-developers publishing with git"
+  - "Lighthouse CI minimum score"
+  - "Markdown version of a website for AI agents"
 draft: true
 ---
 
-On any given Tuesday, our product manager opens a pull request with a new changelog entry. The designer adjusts the spacing of a tier on the pricing page. The growth lead rewrites some copy on a landing page. All three changes pass the checks, somebody reviews them and they go live, sometimes that same afternoon. Usually without a single message to me.
+On any given Tuesday, our product manager opens a pull request (a proposed change to the code) with a new changelog entry. The designer adjusts the spacing of a tier on the pricing page. The growth lead rewrites some copy on a landing page. All three changes pass the checks, somebody reviews them and they go live, sometimes that same afternoon. Usually without a single message to me.
 
-None of the three is an engineer. And until a few months ago, [dailybot.com](https://www.dailybot.com) lived in Webflow.
+None of the three is an engineer. And until April, [dailybot.com](https://www.dailybot.com) lived in Webflow, a site builder where everything happens in a visual editor.
 
-The migration to [Astro](https://astro.build) took six weeks, and I led it. I told the team's story on the [DailyBot blog](https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/) on April 20, 2026: why we left, what changed in the company. This is what ended up underneath, which bores people in a company post and might save another engineer a couple of weeks.
+The migration to [Astro](https://astro.build), a tool that generates pages from text files and code, took six weeks, and I led it. I told the team's story on the [DailyBot blog](https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/) on April 20, 2026: why we left, what changed in the company. This is what ended up underneath, which bores people in a company post and might save another engineer a couple of weeks.
 
 (I already argued [the "why Astro" part](/blog/astro-and-svelte-the-future-of-web-development/) at length on this blog. I won't repeat it.)
 
-## What was on the table
+## Why we rebuilt instead of porting
 
 In early 2026 the problem looked like this:
 
@@ -41,9 +42,9 @@ So I sat down with Cursor and Claude Code to try the other option. In two days I
 
 We decided to rebuild instead of porting: we kept the URLs and the content, and everything else was made again.
 
-## The floor
+## First, the floor
 
-My instinct as an engineer is to build the ceiling, the part you show people. This job asked for the opposite: a floor where four other people could stand without falling through. The content model, the schemas, the checks, getting each computer ready. Nobody screenshots a Zod schema.
+My instinct as an engineer is to build the ceiling, the part you show people. This job asked for the opposite: a floor where four other people could stand without falling through. The content model, the schemas, the checks, getting each computer ready. Nobody screenshots a Zod schema (Zod is the library that checks that data has the shape it promised).
 
 Somewhere in the second week I made my peace with that.
 
@@ -54,7 +55,7 @@ Somewhere in the second week I made my peace with that.
 
 There were also things I didn't build: a custom visual editor, a homemade language for writing pages, anything that would need maintaining forever. Astro, TypeScript and Zod were enough.
 
-## Twelve schemas that say no
+## Twelve content schemas that say no
 
 The piece that did most to pay for the migration is one file, `src/content.config.ts`, with twelve content collections: `blog`, `series`, `changelog`, `tags`, `templates`, `academy`, `integrations`, `skills`, `careers`, `helpCenter`, `pages` and `authors`. Every post, help article and integration is a file, and its header is validated when the site builds. The blog schema looks something like this:
 
@@ -82,11 +83,11 @@ There's nothing clever in it, which is why it works. Is the description so short
 
 A schema looks at one file at a time, though. To know whether all three languages are complete you need another check that compares them, and that one runs during the build too. Between the two, the question "is everything in sync?" left the spreadsheet. It's the same pattern I use on [this blog](/blog/building-multilingual-website/) with two languages. With three languages and sixteen page types, I can't picture another way.
 
-It took me longer than I had budgeted. A loose schema catches nothing, and an overly strict one gets in the way of the very people you're supposed to be helping. I rewrote the blog one three times.
+Writing the schemas took me longer than I had budgeted. A loose schema catches nothing, and an overly strict one gets in the way of the very people you're supposed to be helping. I rewrote the blog one three times.
 
-## Every page, twice
+## Every page, in Markdown too
 
-Every page on dailybot.com also exists as Markdown, the format that sits best with an AI agent. You can ask for it in two ways:
+Every page on dailybot.com has a twin in Markdown, plain text with a few simple marks, which is the format AI agents handle best. You can ask for it in two ways:
 
 ```bash
 curl -H 'Accept: text/markdown' https://www.dailybot.com/blog/how-we-migrated-dailybot-to-astro/
@@ -97,27 +98,27 @@ The reasons are in [AEO: Markdown for agents](/blog/aeo-markdown-for-agents/). W
 
 The script is glue, with nothing brilliant about it. This blog uses one with the same name and the same job, and [that one is public](https://github.com/xergioalex/xergioalex.com/blob/main/scripts/check-md-parity.mjs), in case you want a starting point. When we launched in April, dailybot.com scored 100 on [isitagentready.com](https://isitagentready.com/), and this was one of the reasons.
 
-## Handing over the keys
+## Five checks before handing over the keys
 
 Every pull request, whether it comes from product, from design or from me, goes through the same thing before it can merge:
 
 1. TypeScript type check.
 2. Biome, for style and formatting ([here's why](/blog/why-i-ditched-eslint-prettier-for-biome/) I left ESLint and Prettier).
 3. The Vitest suite.
-4. Lighthouse CI, with a minimum score for performance, accessibility, best practices and SEO.
+4. Lighthouse CI, the automated version of the tool Google uses to grade pages, with a minimum score for performance, accessibility, best practices and SEO.
 5. A clean production build.
 
 With Lighthouse, the minimum is what we care about. A 100 this week and a 98 the next is still a fast site. What can't happen is a heavy script slipping into a layout without anyone noticing.
 
 With that in place, giving the PM permissions stopped sounding reckless: the worst a bad pull request can do is stay red. It has stopped me at least as often as anybody else. One of those times I was about to ship a slow interaction on the pricing page, on mobile, that I'd never have caught by eye.
 
-A full build takes about 100 seconds on CI. That's why the process feels fast and not like paperwork.
+Building the whole site takes about 100 seconds on CI, the server that runs these checks. At that speed it doesn't feel like paperwork.
 
-## Two hours of class
+## Two hours of class to publish with git
 
 The strangest part was still missing: getting people who don't live in git to publish through git.
 
-The answer was Cursor, used as a visual editor. You open the site's preview next to it, point at the element you want to change with the inspector, and tell the agent what to do. Underneath there's code and every change is a diff, but you don't have to look at it to work.
+The answer was Cursor, used as a visual editor. You open the site's preview next to it, point at the element you want to change with the inspector, and tell the agent what to do. Underneath there's code, and every change is recorded line by line, but you don't have to look at it to work.
 
 The training lasted two hours: git basics, how Cursor works, how to give an agent a clear instruction. Then we got everybody's computer ready. The next day, product, design and growth were opening pull requests.
 
@@ -127,7 +128,7 @@ Three things in the repository hold that up:
 - **An index of skills and agents** that generates itself, so a coding agent knows what it has at hand without me explaining it.
 - **A catalog of skills**, such as `add-blog-post`, `translate-sync` or `optimize-image`. Every recurring task is written down once, and nobody has to memorize the procedure.
 
-Two years ago this wouldn't have worked. Without agents able to turn a sentence like "give this card more air" into a diff, the others would have queued at my door and the six weeks would have become six months. I'd been writing about [that shift](/blog/from-programmer-to-orchestrator/) from the theory side, and this was the first time I saw it happen across a whole team.
+Two years ago this wouldn't have worked. Without agents able to turn a sentence like "give this card more air" into a code change, the others would have queued at my door and the six weeks would have become six months. I'd been writing about [that shift](/blog/from-programmer-to-orchestrator/) from the theory side, and this was the first time I saw it happen across a whole team.
 
 ## What I'd do sooner
 
@@ -141,7 +142,7 @@ The mistake was the same both times: I built the pages first and the thing that 
 
 As of December 2026, dailybot.com's sitemaps still list about 700 pages per language, and the site already runs on Astro 7. The URLs are the same as before and the Lighthouse score went up a few points. Most weeks the site changes without me touching it.
 
-I thought that might feel like a loss. I put six weeks of work into something that, when it goes well, shows in how little they need me. It doesn't. I stopped being the person who moves the site and became the one who builds what moves it, and my work has never gone this far.
+I thought that would feel like a loss: six weeks of work on something that, when it goes well, shows in how little they need me. It doesn't. I'm no longer the one who moves the site, and my work has never gone this far.
 
 <figure>
 <img src="/images/blog/posts/behind-dailybot-astro-migration/quiet-tuesday.webp" alt="Blueprint-style illustration: under a lit yellow floor, an engineer tightens a bolt with a cup of coffee nearby; above, three people paint, move furniture and hang a picture without looking down." width="1400" height="933" loading="lazy" />

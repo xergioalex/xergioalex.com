@@ -1,5 +1,5 @@
 ---
-title: 'Jev: el modelo que toma decisiones sin escribir una sola palabra'
+title: 'Jev: el modelo de IA que decide sin escribir una palabra'
 description: 'Un modelo que no genera texto resolvió 15 decisiones de soporte en 2.5 segundos por una centésima de centavo. Lo medí, me equivoqué y monté un laboratorio.'
 pubDate: '2026-09-19'
 heroImage: '/images/blog/posts/jev-decisions-without-writing/hero.webp'
@@ -16,9 +16,9 @@ if (message.includes("urgent"))
 
 Con líneas como esa hemos decidido durante años a quién se atiende primero. Funciona hasta que alguien escribe "llevo tres días sin poder entrar a mi cuenta" y no usa la palabra mágica. El juicio que hacía falta (qué equipo atiende esto, si esta cuenta es sospechosa, si aquí tiene que entrar una persona) nunca cupo en un `if`.
 
-Después llegaron los LLMs y nos fuimos al otro extremo. Para saber si un mensaje es urgente contratamos a un ensayista que leyó medio internet, le pedimos que conteste sí o no, y le pagamos por palabra.
+Después llegaron los LLMs (los modelos de lenguaje que hay detrás de ChatGPT o Claude) y nos fuimos al otro extremo. Para saber si un mensaje es urgente contratamos a un ensayista que leyó medio internet, le pedimos que conteste sí o no, y le pagamos por palabra.
 
-Jev, el modelo de una startup llamada TypeSafe, está hecho para ese hueco. No escribe. Lee un ticket, un correo o un documento, contesta las preguntas que le hagas y devuelve números: una opción, un puntaje, una probabilidad. Con cinco tickets de soporte y tres preguntas por ticket, acertó las quince respuestas en 2.5 segundos. La cuenta completa fue de una centésima de centavo de dólar.
+Jev es un modelo de IA de una startup llamada TypeSafe, y está hecho para ese hueco. No escribe. Lee un ticket, un correo o un documento, contesta las preguntas que le hagas y devuelve números: una opción, un puntaje, una probabilidad. Con cinco tickets de soporte y tres preguntas por ticket, acertó las quince respuestas en 2.5 segundos. La cuenta completa fue de una centésima de centavo de dólar.
 
 Eso fue en el segundo intento. En el primero le fue pésimo, y la culpa era mía.
 
@@ -26,7 +26,7 @@ El lanzamiento, el 15 de septiembre, llegó a casi 2.000 puntos [en Hacker News]
 
 ---
 
-## Preguntas en vez de prompts
+## Qué es Jev: preguntas en vez de prompts
 
 TypeSafe llama a Jev un modelo "System One", por el pensamiento rápido e intuitivo que Daniel Kahneman describe en *Thinking, Fast and Slow*. Le mandas dos cosas: un **estado**, que es cualquier texto o JSON, y una lista de **preguntas** con tipo. Cuando corrí las pruebas había tres tipos:
 
@@ -73,7 +73,7 @@ No hay texto que interpretar ni JSON que se rompa a la mitad. Y las tres pregunt
 
 ---
 
-## Un clasificador, sí
+## En qué se diferencia de un LLM
 
 Ninguna de las piezas es nueva. Los LLMs ya calculan probabilidades por dentro, y clasificar texto sin entrenar para cada caso es una idea vieja. Más de un comentario en Hacker News lo despachó así.
 
@@ -81,11 +81,11 @@ Lo que TypeSafe cambió fue el objetivo. Un chatbot se entrena para que a la gen
 
 El fundador, Diogo Almeida, es [coautor del paper de InstructGPT](https://arxiv.org/abs/2203.02155), el trabajo de OpenAI que enseñó a los modelos a seguir instrucciones con retroalimentación humana. Ayudó a construir la máquina de sonar convincente y después pasó dos años, sin hacer ruido, en una que no habla. Le presto atención a alguien con esa hoja de vida.
 
-El nombre también cuenta algo. Viene de William Stanley Jevons, el economista que en 1865 notó que las máquinas de vapor más eficientes hacían que se quemara más carbón, no menos. TypeSafe apuesta a que con la inteligencia barata va a pasar lo mismo. Los inversionistas compraron la idea: el 9 de octubre [anunciaron una Serie A](https://typesafe.ai/blog/series-ai) de 870 millones de dólares.
+El nombre viene de William Stanley Jevons, el economista que en 1865 notó que las máquinas de vapor más eficientes hacían que se quemara más carbón, no menos. TypeSafe apuesta a que con la inteligencia barata va a pasar lo mismo. Los inversionistas compraron la idea: el 9 de octubre [anunciaron una Serie A](https://typesafe.ai/blog/series-ai) de 870 millones de dólares.
 
 ---
 
-## Lo que medí
+## Lo que medí: velocidad, costo y aciertos
 
 TypeSafe dice que Jev es entre 40 y 200 veces más rápido que los modelos de frontera en este tipo de consultas. Esas pruebas las hicieron ellos, y su post enumera los sesgos que pueden tener. Preferí hacer las mías.
 
@@ -97,7 +97,7 @@ Le mandé el mismo ticket con una pregunta, con dos, con cuatro, hasta llegar a 
 
 <figure>
   <img src="/images/blog/posts/jev-decisions-without-writing/chart-e1-latency.svg" alt="Gráfico de línea que muestra la latencia de Jev plana alrededor de 500 ms mientras el número de preguntas crece de 1 a 64" loading="lazy" width="720" height="400" />
-  <figcaption>De 502 a 518 ms. La línea punteada es el p95, y ese pico de 755 ms se lo atribuyo a mi red.</figcaption>
+  <figcaption>De 502 a 518 ms. La línea punteada es el p95 (el tiempo que cumplen 95 de cada 100 llamadas), y ese pico de 755 ms se lo atribuyo a mi red.</figcaption>
 </figure>
 
 Sesenta y tres preguntas más costaron dieciséis milisegundos. De ese número depende todo lo que viene después.
@@ -127,7 +127,7 @@ Jev respondió "técnico" las veinte veces, con una confianza de **0.395**. No d
 
 ---
 
-## El árbol con criterio
+## Un árbol de decisiones con criterio
 
 Casi todo sistema de soporte es un árbol: si es urgente, por aquí; si pide reembolso, por allá; el resto, a la cola. Lo difícil siempre fueron los nodos, porque cada uno necesita criterio, y ponerle un LLM a cada uno sale caro.
 
@@ -175,7 +175,7 @@ En mis ocho tickets eso **empeoró** el resultado. Solo uno tenía la confianza 
 
 A otros les funcionó, y con más datos. [Hightouch](https://hightouch.com/blog/llm-judges-identity-resolution) probó en noviembre con 1.000 identidades de clientes: Jev le pasaba a Claude Opus los casos dudosos, un 22%. El combo acertó el 98.8%, contra el 99.0% de Opus solo, y costó unas cuatro veces menos. En una prueba más difícil el ahorro fue menor: pagaron poco más de la mitad.
 
-El sitio donde más me interesa ver esto es dentro de los agentes. Un agente de código decide todo el tiempo cosas pequeñas: qué herramienta usar, si un paso es peligroso, si un cambio merece revisión a fondo. El módulo 16 del laboratorio juega con eso: entra la descripción de un pull request y sale cuánta revisión necesita. De veinte PRs sintéticos, coincidió con mi etiqueta de riesgo en 18, con unos 500 tokens por PR.
+Donde más me interesa ver esto es dentro de los agentes, en [el harness](/es/blog/the-harness-layer/), el sistema que rodea al modelo. Un agente de código decide todo el tiempo cosas pequeñas: qué herramienta usar, si un paso es peligroso, si un cambio merece revisión a fondo. El módulo 16 del laboratorio juega con eso: entra la descripción de un pull request y sale cuánta revisión necesita. De veinte PRs sintéticos, coincidió con mi etiqueta de riesgo en 18, con unos 500 tokens por PR.
 
 ---
 
@@ -188,7 +188,7 @@ El sitio donde más me interesa ver esto es dentro de los agentes. Un agente de 
   <figcaption>Arriba, un token detrás de otro. Abajo, todas las preguntas a la vez y el código eligiendo.</figcaption>
 </figure>
 
-Pero la objeción tiene números. En octubre, el [equipo de seguridad de IA de Red Hat](https://developers.redhat.com/articles/2026/10/02/benchmarking-ai-decision-models-against-traditional-guardrails) puso a Jev 1.13 a competir con otros ocho filtros. Quedó primero detectando contenido dañino (86.2%) y cuarto detectando inyección de prompts (86.4%), por detrás, entre otros, de un clasificador de unos 200 millones de parámetros que corre en la CPU de un portátil. Si tu problema ya tiene un clasificador especializado, pruébalo primero.
+Pero la objeción tiene números. En octubre, el [equipo de seguridad de IA de Red Hat](https://developers.redhat.com/articles/2026/10/02/benchmarking-ai-decision-models-against-traditional-guardrails) puso a Jev 1.13 a competir con otros ocho filtros. Quedó primero detectando contenido dañino (86.2%) y cuarto detectando inyección de prompts, los textos que esconden órdenes para el modelo (86.4%), por detrás, entre otros, de un clasificador de unos 200 millones de parámetros que corre en la CPU de un portátil. Si tu problema ya tiene un clasificador especializado, pruébalo primero.
 
 **"Lo de que no alucina es marketing."** A medias. Jev se puede equivocar, y con confianza alta. Lo que no puede hacer es responder algo que no esté en tu lista de opciones. TypeSafe publicó una gráfica con su 0% de salidas inválidas al lado de los errores de los demás:
 
@@ -203,11 +203,11 @@ Ese cero no lo midieron, y ellos mismos lo aclaran: sale de cómo está hecho el
 
 ---
 
-## Dónde lo usaría
+## Cuándo usaría Jev y cuándo no
 
 Lo usaría donde el trabajo termina en una decisión, hay muchas y equivocarse en una no es grave: enrutar, clasificar, priorizar, moderar, filtrar.
 
-No lo usaría para escribir nada, porque no puede. Tampoco para contar: la documentación dice que no lo hace de forma confiable, así que la aritmética se queda en tu código. Mis pruebas fueron solo con texto, casi todo en inglés; los pocos tickets en español también encontraron su cola. Las imágenes existen, pero hay que activarlas con un header que se llama, literalmente, `TypeSafe-Danger-Zone-Images`.
+No lo usaría para escribir nada, porque no puede. Tampoco para contar: la documentación dice que no lo hace de forma confiable, así que la aritmética se queda en tu código. Mis pruebas fueron solo con texto, casi todo en inglés; los pocos tickets en español también encontraron su cola. Las imágenes existen, pero hay que activarlas con un encabezado en la petición que se llama, literalmente, `TypeSafe-Danger-Zone-Images`.
 
 Si quieres probarlo, [jev-lab](https://github.com/xergioalex/jev-lab) no tiene dependencias y corre sin API key, con respuestas simuladas. Con una key y la opción `--live`, los mismos módulos le hablan al modelo. Ahí puedes repetir versiones pequeñas de lo que conté aquí: la latencia en el módulo 5, la confianza en el 6, el costo en el 12. Yo empezaría por el 13, y por tratar de romper el árbol.
 

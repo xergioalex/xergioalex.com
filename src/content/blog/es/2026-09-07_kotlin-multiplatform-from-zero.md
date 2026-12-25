@@ -1,11 +1,11 @@
 ---
-title: 'Kotlin Multiplatform desde cero: compartir código sin renunciar a lo nativo'
+title: 'Kotlin Multiplatform desde cero: qué es y qué se comparte'
 description: 'Lo que entendí de Kotlin Multiplatform antes de construir algo con él: qué se comparte entre Android e iOS, qué se queda nativo y qué cuesta en 2026.'
 pubDate: '2026-09-07'
 heroImage: "/images/blog/posts/kotlin-multiplatform-from-zero/hero-es.webp"
 heroLayout: "side-by-side"
 tags: ["tech", "mobile", "kotlin", "flutter"]
-keywords: ['Kotlin Multiplatform', 'KMP', 'desarrollo mobile', 'Android iOS', 'Compose Multiplatform', 'apps multiplataforma']
+keywords: ['qué es Kotlin Multiplatform', 'Kotlin Multiplatform vs Flutter', 'compartir código entre Android e iOS', 'expect y actual en Kotlin', 'Compose Multiplatform en iOS', 'Kotlin Multiplatform en producción 2026', 'aprender KMP desde cero']
 series: 'learning-mobile-development'
 seriesOrder: 2
 draft: true
@@ -13,7 +13,9 @@ draft: true
 
 Una de las primeras apps que hice para un celular era, en el fondo, una página web disfrazada. Se llamaba [KDoSensei](https://kdosensei.xergioalex.com/), servía para repasar karate y la hicimos en la universidad con PhoneGap. Después probé Ionic, Meteor y algo de React Native, y cada intento me enseñó el techo del anterior.
 
-En [el capítulo pasado](/es/blog/mobile-development-landscape-2026/) recorrí las opciones de 2026 y terminé con dos caminos sobre la mesa: Flutter y Kotlin Multiplatform. Flutter me atrae por su comunidad y su velocidad de desarrollo. Pero el que me enganchó fue Kotlin Multiplatform (KMP, para no gastar el teclado), porque arranca con una pregunta más modesta: de toda tu app, ¿qué pedazo vale la pena escribir una sola vez?
+En [el capítulo pasado](/es/blog/mobile-development-landscape-2026/) recorrí las opciones de 2026 y terminé con dos caminos sobre la mesa: Flutter y Kotlin Multiplatform. Flutter me atrae por su comunidad y su velocidad de desarrollo. Pero el que me enganchó, y así lo conté en [una charla en Pereira](/es/blog/mobile-dev-meetup-pereira/) en abril, fue Kotlin Multiplatform (KMP, para no gastar el teclado), porque arranca con una pregunta más modesta: de toda tu app, ¿qué pedazo vale la pena escribir una sola vez?
+
+Kotlin es el lenguaje que Google prefiere para programar apps de Android. Kotlin Multiplatform es la tecnología de JetBrains, sus creadores, para escribir en ese lenguaje la parte común de una app y usarla también en iOS, en escritorio, en la web y en un servidor. Las pantallas pueden seguir siendo nativas, hechas aparte para cada sistema.
 
 Una advertencia antes de seguir. No soy experto en móvil: mi mundo ha sido el backend, la web y la infraestructura. Esto es lo que entendí leyendo, antes de construir algo con KMP. Si ya publicaste apps con él y ves un error, me sirve saberlo.
 
@@ -30,11 +32,11 @@ Dibujar un botón dos veces cansa, pero se ve. Las reglas de negocio duplicadas 
 
 La respuesta clásica a ese problema es escribir una sola app para las dos plataformas, interfaz incluida. Funciona, y a cambio aceptas la forma de dibujar y el lenguaje de la herramienta que elegiste. KMP parte el problema por otro lado.
 
-## Lo que se comparte y lo que se queda
+## Qué se comparte y qué se queda nativo
 
 Piensa en dos faros de arquitectura distinta sobre la misma montaña. Por fuera no se parecen, y está bien que no se parezcan. Por dentro de la roca comparten la escalera y el generador.
 
-La montaña es un módulo escrito en Kotlin: modelos, validaciones, reglas de negocio, llamadas a la red, almacenamiento. Los faros son las dos apps. La de Android sigue usando Jetpack Compose y la de iOS sigue usando SwiftUI, y las dos llaman al mismo código de abajo.
+La montaña es un módulo escrito en Kotlin: modelos, validaciones, reglas de negocio, llamadas a la red, almacenamiento. Los faros son las dos apps. La de Android sigue dibujando sus pantallas con Jetpack Compose y la de iOS con SwiftUI, las herramientas de cada casa, y las dos llaman al mismo código de abajo.
 
 <figure>
 <img src="/images/blog/posts/kotlin-multiplatform-from-zero/shared-and-native-es.webp" alt="Diagrama con dos bloques arriba, la app de Android con Jetpack Compose y la de iOS con SwiftUI, apoyados en una base común de Kotlin con modelos, validaciones, reglas de negocio, red y almacenamiento. Entre ambos, una franja punteada marca la interfaz compartida como opcional." width="1600" height="900" loading="lazy" />
@@ -77,9 +79,9 @@ actual fun getPlatform(): Platform = IOSPlatform()
 
 Si se te olvida una de las dos versiones, [el compilador reclama](https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html). Visto desde el backend, se parece mucho a una interfaz con dos implementaciones.
 
-## Ocho años para llegar a la pantalla
+## De 2017 a 2025: ocho años para llegar a la pantalla
 
-KMP no salió de la nada este año. JetBrains mostró los proyectos multiplataforma en 2017, como función experimental de [Kotlin 1.2](https://blog.jetbrains.com/kotlin/2017/09/kotlin-1-2-beta-is-out/), y en ese momento la idea era compartir código entre la JVM y JavaScript. Ese mismo año Google [adoptó Kotlin como lenguaje oficial de Android](https://android-developers.googleblog.com/2017/05/android-announces-support-for-kotlin.html).
+KMP no salió de la nada este año. JetBrains mostró los proyectos multiplataforma en 2017, como función experimental de [Kotlin 1.2](https://blog.jetbrains.com/kotlin/2017/09/kotlin-1-2-beta-is-out/), y en ese momento la idea era compartir código entre la JVM (la máquina virtual de Java) y JavaScript. Ese mismo año Google [adoptó Kotlin como lenguaje oficial de Android](https://android-developers.googleblog.com/2017/05/android-announces-support-for-kotlin.html).
 
 Los teléfonos llegaron en 2020, con la [alfa de Kotlin Multiplatform Mobile](https://blog.jetbrains.com/kotlin/2020/08/kotlin-multiplatform-mobile-goes-alpha/): la misma lógica de negocio en Android y en iOS. La [beta](https://blog.jetbrains.com/kotlin/2022/10/kmm-beta/) salió en octubre de 2022, con Netflix, Philips y Baidu entre las primeras empresas en probarlo. En noviembre de 2023 JetBrains lo declaró [estable y listo para producción](https://blog.jetbrains.com/kotlin/2023/11/kotlin-multiplatform-stable/), ya sin el "Mobile" en el nombre, porque también apunta a escritorio, web y servidor.
 
@@ -89,21 +91,21 @@ Con eso, la [página oficial](https://kotlinlang.org/multiplatform/) te ofrece t
 
 ## ¿Y por qué no Flutter?
 
-Porque responden preguntas distintas. Flutter y React Native te dan una sola experiencia de desarrollo para construir la app completa. Si empiezas de cero y quieres la misma interfaz en todas partes, Flutter es una respuesta muy buena.
+Porque responden preguntas distintas. Con Flutter compartes la app completa, interfaz incluida, y con React Native la idea es parecida. Con KMP compartes la lógica y decides aparte qué hacer con la interfaz. Si empiezas de cero y quieres la misma interfaz en todas partes, Flutter es una respuesta muy buena.
 
-KMP brilla en otro escenario. Un equipo de Android tiene dos años de reglas de negocio escritas en Kotlin y ahora necesita iOS. Puede empezar por pasar una parte al módulo compartido y usarla desde Swift, sin rehacer una sola pantalla. Flutter y React Native también se pueden meter por partes en una app que ya existe ([Flutter](https://docs.flutter.dev/add-to-app) lo llama *add-to-app*, y [React Native](https://reactnative.dev/docs/integration-with-existing-apps) tiene su propia guía), pero lo que entra es código en Dart o en JavaScript. Lo que el equipo ya tenía en Kotlin no viaja solo.
+KMP gana en otro caso. Un equipo de Android tiene dos años de reglas de negocio escritas en Kotlin y ahora necesita iOS. Puede empezar por pasar una parte al módulo compartido y usarla desde Swift, sin rehacer una sola pantalla. Flutter y React Native también se pueden meter por partes en una app que ya existe ([Flutter](https://docs.flutter.dev/add-to-app) lo llama *add-to-app*, y [React Native](https://reactnative.dev/docs/integration-with-existing-apps) tiene su propia guía), pero lo que entra es código en Dart o en JavaScript. Lo que el equipo ya tenía en Kotlin no viaja solo.
 
 Yo no tengo ese equipo ni esos dos años de código. Lo que me atrae es poder empezar pequeño. Y el Kotlin que aprenda por el camino es el mismo del Android nativo.
 
-## Lo que todavía cuesta
+## ¿Está listo para producción? Lo que todavía cuesta
 
 A diciembre de 2026, JetBrains presenta KMP como listo para producción en Android, iOS, escritorio, web y servidor. Compose Multiplatform es estable en Android, iOS y escritorio, y [en la web sigue en beta](https://kotlinlang.org/multiplatform/), aunque la pieza del compilador que lo lleva al navegador, Kotlin/Wasm, ya se declaró estable con [Kotlin 2.5.0](https://kotlinlang.org/docs/whatsnew25.html), el 2 de diciembre. Google, por su lado, [lo soporta oficialmente](https://developer.android.com/kotlin/multiplatform) para compartir lógica entre Android e iOS.
 
 Estable no quiere decir sencillo. Quedan dos cuestas, y las dos se están moviendo.
 
-La primera es la configuración. En el capítulo pasado conté que el impulso de aprender móvil se me iba entre certificados, emuladores y errores de Gradle. En octubre, JetBrains empezó a [recomendar su Kotlin Toolchain](https://blog.jetbrains.com/kotlin/2026/10/start-your-next-kmp-app-with-kotlin-toolchain-0-13/) para la mayoría de los proyectos nuevos de KMP: un solo comando que prepara el entorno, crea la app, la compila y la prueba. Va por la [versión 0.15](https://blog.jetbrains.com/kotlin/2026/12/kotlin-toolchain-0-15-kotlin-2-5-and-kar-format-support/), y ese cero de adelante conviene leerlo.
+La primera es la configuración. En el capítulo pasado conté que el impulso de aprender móvil se me iba entre certificados, emuladores y errores de Gradle, el programa que compila los proyectos de Android. En octubre, JetBrains empezó a [recomendar su Kotlin Toolchain](https://blog.jetbrains.com/kotlin/2026/10/start-your-next-kmp-app-with-kotlin-toolchain-0-13/) para la mayoría de los proyectos nuevos de KMP: un solo comando que prepara el entorno, crea la app, la compila y la prueba. Va por la [versión 0.15](https://blog.jetbrains.com/kotlin/2026/12/kotlin-toolchain-0-15-kotlin-2-5-and-kar-format-support/), y ese cero de adelante conviene leerlo.
 
-La segunda es la frontera con Swift. Hasta hace poco, el código compartido llegaba a la app de iOS pasando por Objective-C, con nombres raros y conversiones a mano. Kotlin 2.5.0 puso en beta el [Swift export](https://blog.jetbrains.com/kotlin/2026/12/swift-export-goes-beta/), que lo expone directamente como una API de Swift. Pide Xcode 16 o superior y iOS 18 como mínimo, y todavía tropieza con los genéricos.
+La segunda es la frontera con Swift, el lenguaje de Apple. Hasta hace poco, el código compartido llegaba a la app de iOS pasando por Objective-C, el lenguaje anterior, con nombres raros y conversiones a mano. Kotlin 2.5.0 puso en beta el [Swift export](https://blog.jetbrains.com/kotlin/2026/12/swift-export-goes-beta/), que lo expone directamente como una API de Swift. Pide Xcode 16 o superior y iOS 18 como mínimo, y todavía tropieza con los genéricos.
 
 Hay una cuesta más que no arregla ninguna versión: decidir qué compartir. Una abstracción común mal puesta puede ser más difícil de mantener que dos implementaciones separadas. Pasa en cualquier código que se comparte, y el teléfono no tiene por qué ser la excepción.
 

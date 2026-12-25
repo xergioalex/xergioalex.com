@@ -1,12 +1,11 @@
 ---
-title: "Rust Fever"
-description: "This site doesn't have a single line of Rust, and it can't be built without it. Why everyone is rewriting everything in Rust, and when you shouldn't."
-pubDate: "2026-12-24"
+title: "Rust Fever: Why Everyone Is Rewriting Everything in Rust"
+description: "This site doesn't have a single line of Rust, and it can't be built without it. What problem the language solves, what it costs, and when not to rewrite."
+pubDate: "2026-12-25"
 heroImage: "/images/blog/posts/the-rust-fever/hero.webp"
 heroLayout: "side-by-side"
 tags: ["tech", "web-development"]
 keywords: ["why is Rust so popular", "Rust ownership explained simply", "what is Rust used for", "when not to use Rust", "rewrite it in Rust worth it", "Rust memory safety", "web tools written in Rust", "Rust and AI coding agents"]
-draft: true
 ---
 
 This site has zero lines of Rust. I counted: I asked git for `.rs` files and it said `0`.
@@ -26,6 +25,8 @@ PreTeXt taught me that some things only click once I can poke at them, so I did 
 2006\. Graydon Hoare is 29, works at Mozilla, and lives on the 21st floor. The elevator is out. Again. No snapped cable, no burnt motor: [the software crashed](https://www.technologyreview.com/2023/02/14/1067869/rust-worlds-fastest-growing-programming-language/).
 
 Hoare had a fair idea of what was going on in there. Machines like that usually run small programs in C or C++, languages where it is very easy to touch a piece of memory you shouldn't. The walk up was long enough for one thought: it's ridiculous that we can't make an elevator that works without crashing. Then came a laptop, and a new language.
+
+That's Rust: a programming language that runs as fast as C and C++, with a compiler that rejects most memory errors before the program exists.
 
 <figure>
   <img src="/images/blog/posts/the-rust-fever/elevator.webp" alt="A tiny figure climbs the stairs of a tall building next to a stopped elevator." width="1536" height="1024" loading="lazy" />
@@ -219,6 +220,8 @@ Some people get off the bus with good arguments. A two-person game studio [left 
 ---
 
 ## So, should I rewrite my project in Rust?
+
+The whole thing, almost never. One piece of it, sometimes.
 
 I made [a calculator](https://rust.xergioalex.com/demos/rewrite-calculator/) for that. You answer a few questions and it gives you a verdict. There are 810 possible combinations, and in 576 of them the answer is no. There's a flat yes in 14.
 

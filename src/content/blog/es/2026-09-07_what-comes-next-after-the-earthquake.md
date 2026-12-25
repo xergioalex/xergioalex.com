@@ -1,11 +1,11 @@
 ---
-title: 'Lo que sigue'
+title: 'Lo que sigue: Colombia, cuatro meses después del terremoto'
 description: 'Cuatro meses después del terremoto de Colombia: las cifras, la plata que falta, cómo ayudar sin caer en estafas y qué quedó de las apps de emergencia.'
 pubDate: '2026-09-07'
 heroImage: "/images/blog/posts/what-comes-next-after-the-earthquake/hero-es.webp"
 heroLayout: "side-by-side"
 tags: ['tech', 'personal', 'civic-tech', 'colombia']
-keywords: ['cómo ayudar a los damnificados del terremoto', 'evitar estafas con donaciones Colombia', 'cuánto cuesta la reconstrucción tras el terremoto', 'cómo aportar a proyectos de tecnología cívica', 'recuperación a largo plazo desastres', 'datos abiertos después de una emergencia', 'plan de reconstrucción Pereira']
+keywords: ['terremoto Colombia 2026 cifras', 'cuántos muertos dejó el terremoto de Colombia', 'cuánto cuesta la reconstrucción del terremoto', 'cómo ayudar a los damnificados del terremoto', 'estafas con donaciones terremoto', 'auxilio de arriendo damnificados Pereira', 'reconstrucción de Pereira', 'implosión edificio Invico']
 series: 'colombia-earthquake-2026'
 seriesOrder: 3
 draft: true
@@ -19,7 +19,7 @@ Empecé este capítulo en septiembre, cuando todavía se hablaba del terremoto a
 
 ## Cuatro meses después, en cifras
 
-Mi primer capítulo cerró con el balance del 21 de agosto: 329 personas fallecidas y 247 desaparecidas. El [consolidado de octubre del plan nacional de recuperación](https://portal.gestiondelriesgo.gov.co/pae) registra **358 fallecidas, 98 desaparecidas y 4.238 heridas**. No encontré un corte oficial más reciente. En octubre todavía había noventa y ocho personas sin aparecer.
+En el primer capítulo usé el balance del 21 de agosto: 329 personas fallecidas y 247 desaparecidas. El [consolidado de octubre del plan nacional de recuperación](https://portal.gestiondelriesgo.gov.co/pae) registra **358 fallecidas, 98 desaparecidas y 4.238 heridas**. No encontré un corte oficial más reciente. En octubre todavía había noventa y ocho personas sin aparecer.
 
 El mismo documento cuenta 778.281 personas afectadas en 409 municipios, 203.301 viviendas averiadas y 51.778 destruidas. A mediados de agosto [las destruidas iban en 14.493](https://www.eltiempo.com/colombia/otras-ciudades/balance-oficial-de-la-ungrd-este-15-de-agosto-tras-terremoto-de-7-4-en-colombia-294-fallecidos-3-935-heridos-320-desaparecidos-y-353-rescatados-3578602). También hay 5.309 sedes educativas afectadas, y 547 tienen que reconstruirse por completo.
 
@@ -30,9 +30,9 @@ El mismo documento cuenta 778.281 personas afectadas en 409 municipios, 203.301 
 
 ---
 
-## Cuánto cuesta depende de qué cuentes
+## Cuánto cuesta la reconstrucción depende de qué cuentes
 
-Estas son las estimaciones que fueron saliendo, en orden:
+El plan nacional de recuperación, de octubre de 2026, suma $58,29 billones hasta 2030. Antes de llegar ahí hubo otras cinco cifras:
 
 | Fuente | Qué estima | Monto |
 |--------|-----------|-------|
@@ -43,7 +43,7 @@ Estas son las estimaciones que fueron saliendo, en orden:
 | [PNUD y UNGRD](https://www.eltiempo.com/economia/sectores/el-terremoto-dejo-danos-equivalentes-al-2-3-del-pib-segun-evaluacion-del-pnud-3582238), 28 de agosto | Daño físico directo | $42,1 billones, 2,3 % del PIB |
 | [Plan nacional (PAE)](https://portal.gestiondelriesgo.gov.co/pae), octubre | Programas de recuperación, 2026 a 2030 | $58,29 billones |
 
-(Son billones colombianos, millones de millones.) Los montos no se pueden comparar uno contra otro. Unos miden daño, otro mide lo que habría que gastar primero, y el último, un plan de cinco años. Quien cite uno solo sin decir cuál es está contando la mitad.
+(Son billones colombianos, millones de millones. La UNGRD es la unidad nacional que coordina la respuesta a emergencias.) Los montos no se pueden comparar uno contra otro. Unos miden daño, otro mide lo que habría que gastar primero, y el último, un plan de cinco años. Quien cite uno solo sin decir cuál es está contando la mitad.
 
 Y un plan no es plata en la mano. [El Colombiano consiguió el documento completo](https://www.elcolombiano.com/colombia/terremoto-la-ruta-del-dinero-detras-de-la-brecha-financiera-para-apoyar-a-damnificados-PI42790825): faltan por financiar **$43,25 billones**. Eso, si se cuenta lo que las gobernaciones y alcaldías esperan aportar. Sin esa parte, los recursos identificados son $8,21 billones y la brecha sube a $50,08 billones. Entre septiembre y noviembre, un alivio tributario creado para ayudar a pagar esto [recaudó $3,17 billones](https://www.portafolio.co/economia/dian-recaudo-3-17-billones-con-alivio-tributario-y-supero-en-17-2-la-meta-prevista-para-la-reconstruccion-507006), 17,2 % por encima de la meta.
 
@@ -51,7 +51,7 @@ En la calle se ve de otra forma. El Gobierno anunció [un auxilio de arriendo de
 
 ---
 
-## Si necesitas ayuda, o quieres darla
+## Si necesitas ayuda por el terremoto, o quieres darla
 
 Empieza por lo que necesitas y no por el enlace que te reenviaron. [El directorio](https://corag.org/ecosystem/) está organizado así: ayuda directa, daños, acopio, personas, mascotas. Antes de moverte, mira la fecha del dato. En agosto las necesidades de un centro de acopio cambiaban en horas.
 
@@ -61,7 +61,7 @@ Si manejas un punto de acopio, publica qué te falta, qué te sobra y a qué hor
 
 ---
 
-## Antes de donar
+## Antes de donar: las tres estafas
 
 Desde la primera semana la Policía viene alertando sobre [tres estafas](https://www.eluniversal.com.co/sucesos/2026/08/14/terremoto-en-colombia-evite-estafas-en-emergencias-y-desastres-policia-da-estas-recomendaciones/):
 
@@ -75,22 +75,22 @@ En esta serie no publico números de cuenta ni enlaces de pago. Si alguien lee e
 
 ---
 
-## Diez de veintiuna
+## Qué pasó con las veintiuna herramientas
 
-En septiembre me preguntaba cuántas de las herramientas iban a sobrevivir. Varias las hicieron dos o tres personas, de noche, sin financiación y sin un plan para después. Al 16 de diciembre, de las veintiuna del directorio, este era el estado:
+En septiembre me preguntaba cuántas de las herramientas iban a sobrevivir. Varias las hicieron dos o tres personas, de noche, sin financiación y sin un plan para después. Al 16 de diciembre de 2026, de las veintiuna del directorio, once seguían haciendo lo mismo, tres se habían mudado o cambiado, una había cerrado y seis no cargaban.
 
 <figure>
 <img src="/images/blog/posts/what-comes-next-after-the-earthquake/twenty-one-tools-es.webp" alt="Gráfico de veintiún puntos que representan las herramientas del directorio al 16 de diciembre de 2026: once seguían haciendo lo mismo, tres se habían mudado o transformado, una cerró con una despedida y seis no cargaban" width="1600" height="900" loading="lazy" />
 <figcaption>Las veintiuna herramientas del directorio de Corag, con corte al 16 de diciembre de 2026.</figcaption>
 </figure>
 
-Seis no cargaban, y por razones que suenan pequeñas: un certificado vencido, un dominio suspendido, un despliegue en pausa. Nueve días después, el clasificado de mascotas había vuelto, con una lista de 32 animales reunidos con su familia. Las otras cinco seguían caídas.
+Las seis que no cargaban fallaban por razones que suenan pequeñas: un certificado vencido, un dominio suspendido, un despliegue en pausa. Nueve días después, el clasificado de mascotas había vuelto, con una lista de 32 animales reunidos con su familia. Las otras cinco seguían caídas.
 
 No lo digo como reproche. Construir para la emergencia era lo correcto, y varias de estas herramientas ya cumplieron. [Pereira Unida](https://pereiraunida.com/) cerró a propósito y lo hizo muy bien: dejó una página de despedida que da las gracias, dice que ya no recibe solicitudes y conserva el mapa como recuerdo. Así nadie pide ayuda en un lugar donde nadie contesta.
 
 ---
 
-## El siguiente llegó en sesenta días
+## El siguiente terremoto llegó en sesenta días
 
 En la primera versión de este texto escribí que iba a haber un próximo terremoto, que no lo podíamos predecir y que lo útil era dejar algo desde donde empezar. Colombia tiene en promedio [unos 2.500 sismos al mes](https://www2.sgc.gov.co/Noticias/Paginas/Colombia-es-un-pais-de-sismos.aspx), y muchos ni se sienten.
 
@@ -119,8 +119,6 @@ Y si vas a construir una nueva, primero mira si puedes leer una que ya exista. C
 En el primer capítulo conté tres días sin luz, sin agua y sin señal, y cómo la gente llenó ese vacío con lo que tenía. Para las primeras dos semanas somos muy buenos. Nos cuesta más el mes siete, cuando la noticia ya es otra y todavía hay familias que no han podido volver a su casa.
 
 El mes siete es marzo. Falta poco, y todavía estamos a tiempo de llegar distinto.
-
-A seguir construyendo.
 
 ---
 

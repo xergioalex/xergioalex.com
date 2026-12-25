@@ -1,11 +1,11 @@
 ---
-title: 'Construir software en una emergencia'
+title: 'Construir software en una emergencia: las apps del terremoto'
 description: 'En una semana hubo más de veinte herramientas de ayuda tras el terremoto. Por qué fueron tantas, qué aprendí en una de ellas y lo que aún me inquieta.'
 pubDate: '2026-09-07'
 heroImage: "/images/blog/posts/building-software-in-an-emergency/hero-es.webp"
 heroLayout: "side-by-side"
 tags: ['tech', 'civic-tech', 'colombia', 'ai-agents', 'mcp', 'web-development']
-keywords: ['apps de ayuda terremoto Colombia', 'tecnología cívica emergencias', 'por qué hay tantas apps de emergencia', 'construir software en un desastre', 'API pública sin autenticación', 'idempotencia source externalId', 'servidor MCP para emergencias', 'privacidad datos personas desaparecidas', 'frescura del dato timestamps API', 'protocolo Cabuya interoperabilidad']
+keywords: ['apps de ayuda terremoto Colombia', 'apps terremoto Pereira', 'por qué hay tantas apps de emergencia', 'tecnología cívica en emergencias', 'construir software en un desastre', 'qué es idempotencia en una API', 'API pública sin autenticación', 'servidor MCP para emergencias', 'privacidad de datos de personas desaparecidas']
 series: 'colombia-earthquake-2026'
 seriesOrder: 2
 draft: true
@@ -13,7 +13,7 @@ draft: true
 
 El primer día no hubo nada que construir. Gran parte de Pereira estaba sin luz y sin señal, y la gente salió a la calle a buscarse a pie.
 
-Dos días después, la empresa de un diseñador y antropólogo risaraldense, dedicada hasta esa semana al turismo rural, ya tenía su plataforma de mapas convertida en una herramienta de emergencia. [Les tomó 42 horas](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222). A la semana había más de veinte herramientas de ayuda que el 9 de agosto no existían o servían para otra cosa. En una de ellas, [Corag](https://corag.org/), estaba yo.
+Dos días después, la empresa de un diseñador y antropólogo risaraldense, dedicada hasta esa semana al turismo rural, ya tenía su plataforma de mapas convertida en una herramienta de emergencia. [Les tomó 42 horas](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222). A la semana había más de veinte herramientas de ayuda que el 9 de agosto no existían o servían para otra cosa. Yo estaba en una de ellas, [Corag](https://corag.org/), que conecta a quien quiere ayudar con quien necesita ayuda.
 
 Escribí este capítulo a comienzos de septiembre de 2026, con todo eso todavía encima, y la versión que estás leyendo tiene corte al 25 de diciembre. Lo que cambió en el camino lleva su fecha.
 
@@ -21,7 +21,7 @@ Escribí este capítulo a comienzos de septiembre de 2026, con todo eso todavía
 
 ## Los primeros días no había dónde abrir una app
 
-En el [capítulo anterior](/es/blog/pereira-colombia-earthquake-2026/) conté que [3.403 estaciones base quedaron fuera de servicio](https://www.eltiempo.com/colombia/otras-ciudades/terremoto-que-sacudio-a-colombia-golpea-la-senal-movil-3-403-estaciones-quedan-fuera-de-servicio-en-siete-departamentos-3577513), el 46,1 % de las revisadas en siete departamentos. Esa cifra condiciona todo lo que sigue. En buena parte de la ciudad la información se movió por radio, por papeles pegados en una pared y porque alguien caminó hasta donde estabas a contarte.
+En el [capítulo anterior](/es/blog/pereira-colombia-earthquake-2026/) conté que [3.403 estaciones base (las antenas de los celulares) quedaron fuera de servicio](https://www.eltiempo.com/colombia/otras-ciudades/terremoto-que-sacudio-a-colombia-golpea-la-senal-movil-3-403-estaciones-quedan-fuera-de-servicio-en-siete-departamentos-3577513), el 46,1 % de las revisadas en siete departamentos. Esa cifra condiciona todo lo que sigue. En buena parte de la ciudad la información se movió por radio, por papeles pegados en una pared y porque alguien caminó hasta donde estabas a contarte.
 
 <figure>
 <img src="/images/blog/posts/building-software-in-an-emergency/paper-wall.webp" alt="Ilustración en tonos sepia de un grupo de vecinos frente a una pared cubierta de hojas escritas a mano, mientras una voluntaria pega otra hoja y un hombre escucha un radio de pilas" width="1400" height="933" loading="lazy" />
@@ -42,9 +42,7 @@ La lectura escéptica es que fue ego: cada quien quiso lo suyo en vez de aportar
 
 Mira lo que hacían cuatro de ellas. SismoVision recibía fotos de grietas y daba una orientación preliminar. Alluda llevaba el control de qué le faltaba y qué le sobraba a cada centro de acopio. Encontrados.co comparaba la foto que tomaba un rescatista con los reportes de personas desaparecidas. SOS Pereira era el portal de la alcaldía, con reportes de edificaciones, listados públicos y un censo de empresarios afectados. Los datos son distintos, los usuarios también, y equivocarse en cada una cuesta cosas muy diferentes. Pedirle a una sola app que hiciera todo eso habría tomado meses, y la necesidad era de esa semana.
 
-Así que tener muchas herramientas me parece la respuesta correcta. El problema era que no se podían leer entre ellas.
-
-Lo que sigue es lo que aprendí ayudando a construir una, incluido lo que todavía no me deja tranquilo.
+Hubo más de veinte apps, entonces, porque resolvían problemas distintos y porque algunos equipos no sabían de los otros. Lo primero me parece correcto. Lo que falló es que no se podían leer entre ellas.
 
 ---
 
@@ -74,21 +72,21 @@ El ejemplo al que vuelvo es Encontrados.co. El rescatista subía la foto de algu
 
 ---
 
-## La decisión de la que menos seguro estoy
+## Una API abierta, la decisión de la que menos seguro estoy
 
-Corag documentó una [API pública sin autenticación](https://corag.org/developers/). Cualquiera podía leer la base de necesidades, y cualquiera podía escribir en ella. El razonamiento era directo: si otro equipo está intentando integrarse a las dos de la mañana, pedirle una llave que nadie va a tramitar equivale a no tener API.
+Una API es la puerta por la que un programa le pide o le manda datos a otro. Corag documentó [una pública y sin autenticación](https://corag.org/developers/): cualquiera podía leer la base de necesidades, y cualquiera podía escribir en ella sin pedir una llave. El razonamiento era directo: si otro equipo está intentando integrarse a las dos de la mañana, mandarlo a pedir un permiso que nadie va a tramitar equivale a no tener API.
 
 Creo que fue lo correcto para las primeras semanas. También es lo que peor defendería con calma. Nada impide de raíz el spam, ni que alguien llene el mapa de necesidades falsas para que un barrio parezca desatendido. Esas defensas se construyen después, casi siempre cuando algo ya salió mal.
 
-Hoy dejaría la lectura abierta y pondría la escritura detrás de algo barato y automático: un token por fuente que cada quien se emite solo y que se revoca si esa fuente se porta mal. No lo propuse la primera semana porque no era la semana para eso. No sé si fue buen criterio o una racionalización.
+Hoy dejaría la lectura abierta y pondría la escritura detrás de algo barato y automático: un token (una clave) por fuente, que cada quien se emite solo y que se revoca si esa fuente se porta mal. No lo propuse la primera semana porque no era la semana para eso. No sé si fue buen criterio o una racionalización.
 
 ---
 
-## La misma necesidad, cinco veces
+## Idempotencia: la misma necesidad, cinco veces
 
 De esto sí estoy seguro, y es lo menos vistoso de la lista.
 
-Si cinco clientes pueden escribir la misma necesidad en la misma base, vas a terminar con cinco necesidades, a menos que la API se niegue. La de Corag pide en cada escritura un `source` (quién la manda) y un `externalId` (cómo se llama ese registro en su sistema). Ese par identifica siempre el mismo registro. Si la red se cae a mitad de camino y el cliente reintenta, no aparece un duplicado. Eso se llama idempotencia: repetir la operación deja todo igual que hacerla una vez.
+Si cinco clientes pueden escribir la misma necesidad en la misma base, vas a terminar con cinco necesidades, a menos que la API se niegue. La de Corag pide en cada escritura un `source` (quién la manda) y un `externalId` (cómo se llama ese registro en su sistema). Ese par identifica siempre el mismo registro. Si la red se cae a mitad de camino y el cliente reintenta, no aparece un duplicado. Eso se llama idempotencia: repetir una operación deja todo igual que hacerla una sola vez.
 
 <figure>
 <img src="/images/blog/posts/building-software-in-an-emergency/idempotency-es.webp" alt="Diagrama con dos filas. Arriba, tres envíos de la misma necesidad sin identificador terminan en tres registros. Abajo, los mismos tres envíos llevan source y externalId y terminan en un solo registro" width="1600" height="900" loading="lazy" />
@@ -111,7 +109,7 @@ Una nota de diciembre, porque la regla de la fecha también aplica para lo mío:
 
 ---
 
-## Cinco personas y mil cien reportes
+## Gravitas: cinco personas y mil cien reportes
 
 La plataforma de las 42 horas se llama [Gravitas](https://mapa.gravitasworld.com/). El 13 de agosto llevaba unos 250 reportes ciudadanos y otros 850 tomados de redes, sistemas oficiales y otras fuentes. El equipo eran cinco personas.
 
@@ -144,13 +142,11 @@ En septiembre cerré esta sección con una duda: no sabía cuáles iban a seguir
 
 ## Lo que hizo la IA
 
-De lo que más se habló fue de la velocidad, y es cierto: hubo aplicaciones completas en cuestión de horas. La IA acortó la distancia entre que a alguien se le ocurriera una herramienta y que la herramienta existiera.
+Se habló mucho de la velocidad, y es cierto: hubo aplicaciones completas en cuestión de horas. La IA acortó la distancia entre que a alguien se le ocurriera una herramienta y que la herramienta existiera.
 
-Al lado de eso pongo otra cosa. Nadie puede demostrar que algo de este software salvó una vida. Ni Corag ni las demás. Entre el 15 y el 16 de agosto el conteo nacional de desaparecidos bajó de 320 a 143, y me encantaría atribuirnos una parte. Pero [la UNGRD explicó](https://www.infobae.com/colombia/2026/08/17/terremoto-en-colombia-ungrd-explica-la-reduccion-en-el-registro-de-fallecidos-y-desaparecidos/) que fue una depuración: cruzaron los reportes con los registros de la Fiscalía, Medicina Legal y los organismos de socorro, y salieron duplicados. No significaba que 177 personas hubieran aparecido con vida. Esa misma tarde la cifra ya era otra: 194.
+Pero nadie puede demostrar que algo de este software salvó una vida. Ni Corag ni las demás. Entre el 15 y el 16 de agosto el conteo nacional de desaparecidos bajó de 320 a 143, y me encantaría atribuirnos una parte. No se puede. [La UNGRD, la unidad nacional que coordina la respuesta a emergencias, explicó](https://www.infobae.com/colombia/2026/08/17/terremoto-en-colombia-ungrd-explica-la-reduccion-en-el-registro-de-fallecidos-y-desaparecidos/) que fue una depuración: cruzaron los reportes con los registros de la Fiscalía, Medicina Legal y los organismos de socorro, y salieron duplicados. No significaba que 177 personas hubieran aparecido con vida. Esa misma tarde la cifra ya era otra: 194.
 
 Decidir qué construir, qué era cierto y quién respondía si estaba mal siguió siendo asunto nuestro. Escribir el código fue lo fácil.
-
-A seguir construyendo. Con cuidado.
 
 ---
 

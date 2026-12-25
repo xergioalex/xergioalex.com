@@ -11,7 +11,7 @@ seriesOrder: 5
 draft: true
 ---
 
-A Bulma le llega una foto. Alguien encontró en el campo una máquina rara, abandonada, y quiere saber si es de su empresa. Bulma la reconoce de inmediato: es la máquina del tiempo en la que llegó Trunks.
+A Bulma, la inventora de *Dragon Ball Z*, le llega una foto. Alguien encontró en el campo una máquina rara, abandonada, y quiere saber si es de su empresa. Bulma la reconoce de inmediato: es la máquina del tiempo en la que llegó Trunks, un muchacho del futuro.
 
 El problema es que Trunks está ahí, a su lado, y la suya la tiene guardada.
 
@@ -30,21 +30,21 @@ El problema es que Trunks está ahí, a su lado, y la suya la tiene guardada.
 
 ## Un viaje que no arregla nada en casa
 
-Trunks viene de unos veinte años en el futuro, y su futuro es un desastre. [Goku murió de una enfermedad del corazón](https://en.wikipedia.org/wiki/Dragon_Ball_Z:_The_History_of_Trunks). Seis meses después aparecieron dos androides, el 17 y el 18, y mataron a casi todos los demás. Con Piccolo muerto se acabaron las Esferas del Dragón, así que nadie puede revivir. El último maestro que le quedaba, Gohan, también cayó.
+Trunks viene de unos veinte años en el futuro, y su futuro es un desastre. [Goku, el héroe de la serie, murió de una enfermedad del corazón](https://en.wikipedia.org/wiki/Dragon_Ball_Z:_The_History_of_Trunks). Seis meses después aparecieron dos androides, el 17 y el 18, y mataron a casi todos los demás. Con Piccolo muerto se acabaron las Esferas del Dragón, que conceden deseos, así que nadie puede revivir. El último maestro que le quedaba, Gohan, también cayó.
 
 Su mamá, Bulma, construye una máquina del tiempo. El plan es llevarle a Goku la medicina, avisar de los androides y buscar allá alguna debilidad que sirva acá.
 
 En esta historia nadie se engaña. Trunks sabe que, aunque destruyan a los androides en el pasado, [los de su época van a seguir ahí](https://www.kanzenshuu.com/episode/kai/eps-067/). Bulma también. Hizo la máquina de todas formas, porque le parecía bueno que existiera un futuro en paz en alguna parte, aunque no fuera el de ellos.
 
-Es la regla de [las ramas](/es/blog/parallel-universes-and-branching-timelines/), dicha por dos personas a las que les toca vivir en la rama mala.
+Es la regla de [las líneas que se bifurcan](/es/blog/parallel-universes-and-branching-timelines/), dicha por dos personas a las que les toca vivir en la rama mala.
 
-Un detalle que enreda a mucha gente: no todos los viajes abren una línea. Trunks va, entrega la medicina y se devuelve. Tres años después vuelve a ir, y llega al mismo pasado que ya había cambiado, donde todos lo están esperando. Lo que parte la historia es llegar a cambiarla, no el tiquete.
+Un detalle que enreda a mucha gente: no todos los viajes abren una línea. Trunks va, entrega la medicina y se devuelve. Tres años después vuelve a ir, y llega al mismo pasado que ya había cambiado, donde todos lo están esperando. La historia se parte cuando alguien llega al pasado y lo cambia por primera vez.
 
 ---
 
 ## Las cuatro líneas temporales
 
-Las numero en el orden en que se entienden más fácil. La guía usa otro.
+En la saga de Cell hay cuatro líneas temporales: la del Trunks al que Cell mata para robarle la máquina, la del Trunks que conocemos, la de la serie principal y una que nunca se muestra. Las numero en el orden en que se entienden más fácil. La guía usa otro.
 
 **1. La original.** El futuro en ruinas. Su Trunks viaja al pasado, vuelve a casa y logra acabar con los androides. Cuando por fin hay paz aparece Cell, un monstruo hecho en laboratorio con células de los mejores guerreros, que necesita absorber a esos dos androides para completarse. Llegó tarde: ya no existen. Entonces [mata a Trunks, se encoge hasta volverse huevo para caber en la máquina](https://en.wikipedia.org/wiki/Cell_%28Dragon_Ball%29) y se va a buscarlos al pasado.
 
@@ -59,7 +59,7 @@ Las numero en el orden en que se entienden más fácil. La guía usa otro.
 <figcaption>El mismo héroe, dos viajes distintos. La serie principal solo recibe uno.</figcaption>
 </figure>
 
-Con eso se resuelve la foto. La máquina abandonada es la de Trunks, el de la línea 1. El cascarón es de Cell. Y el Trunks que la está mirando tiene delante, sin saberlo todavía, la prueba de su propio asesinato.
+Y así se explica la foto. La máquina abandonada es la de Trunks, el de la línea 1. El cascarón es de Cell. Y el Trunks que la está mirando tiene delante, sin saberlo todavía, la prueba de su propio asesinato.
 
 ---
 
@@ -73,19 +73,19 @@ Podría quedarse. Ahí está vivo su papá, Vegeta, al que los androides mataron
 
 Ningún muerto volvió. Nada de lo que hizo en el pasado movió un solo día del suyo. Lo que se trajo fue lo que aprendió, y con eso le alcanzó.
 
-En el capítulo anterior decía que las ramas funcionan cuando el escritor se acuerda de la ciudad en ruinas. Akira Toriyama se acordó. Hasta el huevo del malo cuadra.
+Las historias de líneas paralelas funcionan cuando el escritor se acuerda del mundo que quedó en ruinas. Akira Toriyama se acordó. Hasta el huevo del malo cuadra.
 
-(Años después, *Dragon Ball Super* volvió por Trunks y fue bastante menos amable. Un villano nuevo arrasa su mundo, y el dios que lo detiene [borra de paso toda esa línea](https://en.wikipedia.org/wiki/Trunks_%28Dragon_Ball%29). Trunks termina viviendo en otra donde ya hay un Trunks. La silla ocupada, literalmente.)
+(Años después, *Dragon Ball Super* volvió por Trunks y fue bastante menos amable. Un villano nuevo arrasa su mundo, y el dios que lo detiene [borra de paso toda esa línea](https://en.wikipedia.org/wiki/Trunks_%28Dragon_Ball%29). Trunks termina viviendo en otra donde ya hay un Trunks.)
 
 ---
 
-## Entonces, ¿se puede?
+## La física y Trunks están de acuerdo
 
-Empecé esta serie con [cuatro relojes en un avión](/es/blog/is-time-travel-possible/), y la respuesta de entonces sigue en pie. Hacia adelante, sí, está medido. Hacia atrás, las ecuaciones no dicen que no, pero cobran en soles y galaxias, y quizás el universo rompa la máquina antes de que la uses.
+Empecé esta serie con [cuatro relojes en un avión](/es/blog/is-time-travel-possible/), y la respuesta de entonces sigue en pie. Hacia adelante se puede, y está medido. Hacia atrás, [las ecuaciones no dicen que no](/es/blog/the-physics-of-time-travel/), pero piden una energía que nadie tiene, y quizás el universo rompa la máquina antes de que la uses.
 
-Lo que me llevo es lo que tienen en común la física y el anime de mi infancia. En ninguno de los dos se puede volver y salir gratis. A la bola de billar le toca rozarse. Al nieto se le traba el arma. A Trunks le toca volver a su casa como la dejó. Te metes con el tiempo, y el tiempo te golpea de vuelta.
+La física y el anime de mi infancia coinciden en que volver nunca sale gratis. En [las paradojas](/es/blog/the-paradoxes-of-time-travel/), al nieto que va a matar a su abuelo se le traba el arma. A Trunks le toca volver a su casa tal como la dejó.
 
-Me gustaba ese nudo cuando era niño. Después de cinco artículos intentando desatarlo, me gusta más.
+Me gustaba el nudo de los viajes en el tiempo cuando era niño. Después de cinco artículos intentando desatarlo, me gusta más.
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 'Dragon Ball Z: Trunks and the Four Timelines'
+title: 'Dragon Ball Z: Trunks and the Four Timelines, Explained'
 description: 'An abandoned time machine, an eggshell and a hero who was already dead: the four timelines of Dragon Ball Z, explained starting from a single photograph.'
 pubDate: '2026-09-07'
 heroImage: "/images/blog/posts/dragon-ball-z-trunks-and-the-four-timelines/hero-en.webp"
@@ -11,9 +11,9 @@ seriesOrder: 5
 draft: true
 ---
 
-Bulma gets a photo. Somebody has found a strange machine abandoned in the countryside and wants to know if it belongs to her company. She recognizes it right away: it's the time machine Trunks arrived in.
+Bulma, the inventor in *Dragon Ball Z*, gets a photo. Somebody has found a strange machine abandoned in the countryside and wants to know if it belongs to her company. She recognizes it right away: it's the time machine that brought Trunks, a kid from the future.
 
-The trouble is that Trunks is standing next to her, and he has his put away.
+The trouble is that Trunks is standing right next to her, and his is safely packed away.
 
 [They go and look](https://www.kanzenshuu.com/episode/kai/eps-067/). It's the same one, only old. Inside there's an eggshell nobody can identify. And the controls say it arrived a year before he did.
 
@@ -30,21 +30,21 @@ The trouble is that Trunks is standing next to her, and he has his put away.
 
 ## A trip that fixes nothing at home
 
-Trunks comes from about twenty years in the future, and his future is a disaster. [Goku died of a heart disease](https://en.wikipedia.org/wiki/Dragon_Ball_Z:_The_History_of_Trunks). Six months later two androids, 17 and 18, showed up and killed nearly everybody else. With Piccolo dead the Dragon Balls were gone, so nobody can be brought back. The last teacher he had left, Gohan, fell too.
+Trunks comes from about twenty years in the future, and his future is a disaster. [Goku, the hero of the show, died of a heart disease](https://en.wikipedia.org/wiki/Dragon_Ball_Z:_The_History_of_Trunks). Six months later two androids, 17 and 18, showed up and killed nearly everybody else. With Piccolo dead the Dragon Balls, which grant wishes, were gone, so nobody can be brought back. The last teacher he had left, Gohan, fell too.
 
 His mother, Bulma, builds a time machine. The plan is to take Goku the medicine, warn everyone about the androids, and look over there for some weakness that might help over here.
 
 Nobody in this story is fooling themselves. Trunks knows that even if they destroy the androids in the past, [the ones in his own time will still be there](https://www.kanzenshuu.com/episode/kai/eps-067/). So does Bulma. She built the machine anyway, because she thought it would be good for a peaceful future to exist somewhere, even if it wasn't theirs.
 
-It's the rule of [the branches](/blog/parallel-universes-and-branching-timelines/), stated by two people who have to live on the bad one.
+It's the rule of [branching timelines](/blog/parallel-universes-and-branching-timelines/), stated by two people who have to live on the bad branch.
 
-One detail trips up a lot of people: not every trip opens a timeline. Trunks goes, delivers the medicine and returns. Three years later he goes again, and lands in the same past he had already changed, where everyone is expecting him. What splits history is arriving and changing it, not buying the ticket.
+One detail trips up a lot of people: not every trip opens a timeline. Trunks goes, delivers the medicine and returns. Three years later he goes again, and lands in the same past he had already changed, where everyone is expecting him. History splits when somebody reaches the past and changes it for the first time.
 
 ---
 
 ## The four timelines
 
-I'm numbering them in the order that's easiest to follow. The guidebook uses a different one.
+There are four timelines in the Cell saga: the one where Cell kills Trunks to steal his machine, the one the Trunks we know comes from, the one the main series follows, and one that's never shown. I'm numbering them in the order that's easiest to follow. The guidebook uses a different one.
 
 **1. The original.** The future in ruins. Its Trunks travels to the past, comes home and manages to finish off the androids. Just when there's peace at last, along comes Cell, a monster made in a laboratory from the cells of the best fighters, who needs to absorb those two androids to be complete. He's too late: they no longer exist. So he [kills Trunks, shrinks back into an egg to fit in the machine](https://en.wikipedia.org/wiki/Cell_%28Dragon_Ball%29) and goes looking for them in the past.
 
@@ -59,7 +59,7 @@ I'm numbering them in the order that's easiest to follow. The guidebook uses a d
 <figcaption>Same hero, two different trips. The main series only receives one of them.</figcaption>
 </figure>
 
-That solves the photo. The abandoned machine belongs to Trunks, the one from timeline 1. The shell is Cell's. And the Trunks who's looking at it has in front of him, without knowing it yet, the evidence of his own murder.
+And that explains the photo. The abandoned machine belongs to Trunks, the one from timeline 1. The shell is Cell's. And the Trunks who's looking at it has in front of him, without knowing it yet, the evidence of his own murder.
 
 ---
 
@@ -73,19 +73,19 @@ He could stay. His father, Vegeta, whom the androids killed when he was a baby, 
 
 None of the dead came back. Nothing he did in the past moved a single day of his own. What he brought back was what he'd learned, and that was enough.
 
-In the previous chapter I said branches work when the writer remembers the city in ruins. Akira Toriyama remembered. Even the villain's egg adds up.
+Stories about parallel timelines work when the writer remembers the world that was left in ruins. Akira Toriyama remembered. Even the villain's egg adds up.
 
-(Years later *Dragon Ball Super* came back for Trunks and was a good deal less kind. A new villain lays waste to his world, and the god who stops it [erases that whole timeline along the way](https://en.wikipedia.org/wiki/Trunks_%28Dragon_Ball%29). Trunks ends up living in another one that already has a Trunks. The taken chair, literally.)
+(Years later *Dragon Ball Super* came back for Trunks and was a good deal less kind. A new villain lays waste to his world, and the god who stops it [erases that whole timeline along the way](https://en.wikipedia.org/wiki/Trunks_%28Dragon_Ball%29). Trunks ends up living in another one that already has a Trunks.)
 
 ---
 
-## So, can it be done?
+## Physics and Trunks agree
 
-I started this series with [four clocks on a plane](/blog/is-time-travel-possible/), and the answer from back then still stands. Forward, yes, it's been measured. Backward, the equations don't say no, but they charge in suns and galaxies, and the universe may break the machine before you get to use it.
+I started this series with [four clocks on a plane](/blog/is-time-travel-possible/), and the answer hasn't changed. Forward works, and it's been measured. Backward, [the equations don't say no](/blog/the-physics-of-time-travel/), but they ask for energy nobody has, and the universe may break the machine before you get to use it.
 
-What I'm taking with me is what the physics and the anime of my childhood have in common. In neither one can you go back and get out for free. The billiard ball has to graze itself. The grandson's gun jams. Trunks has to return to his house the way he left it. Mess with time, and time hits back.
+Physics and the anime of my childhood agree that going back is never free. In [the paradoxes](/blog/the-paradoxes-of-time-travel/), the gun jams on the grandson who came to kill his grandfather. Trunks has to go home to a house that's just as he left it.
 
-I liked that knot when I was a kid. After five posts trying to untie it, I like it more.
+I liked the knot of time travel when I was a kid. After five posts trying to untie it, I like it more.
 
 ---
 
