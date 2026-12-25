@@ -1,6 +1,6 @@
 ---
 title: 'Isaac Asimov y su obra: el hombre que vio el futuro antes que nadie'
-description: 'Un recorrido por la vida y obra de Isaac Asimov, desde la saga de la Fundación hasta las Tres Leyes de la Robótica, y por qué sus predicciones se están haciendo realidad en la era de la inteligencia artificial.'
+description: "La vida y obra de Isaac Asimov, desde la saga de la Fundación hasta las Tres Leyes de la Robótica, y por qué sus predicciones se cumplen en la era de la IA."
 pubDate: '2026-04-10'
 heroImage: '/images/blog/posts/isaac-asimov-and-his-work/hero-es.webp'
 heroLayout: 'side-by-side'

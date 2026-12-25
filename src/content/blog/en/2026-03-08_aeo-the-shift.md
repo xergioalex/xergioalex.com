@@ -1,6 +1,6 @@
 ---
 title: "The Shift: Why Rankings No Longer Mean Visibility"
-description: "The search landscape changed — and most sites aren't ready. Here's what the shift looks like, why AI answer engines work differently, and the two foundations every site should have in place."
+description: "The search landscape changed, and most sites aren't ready. Why AI answer engines work differently, and the two foundations every site should have."
 pubDate: "2026-03-08T14:00:00"
 heroImage: "/images/blog/posts/aeo-the-shift/hero.webp"
 heroLayout: "side-by-side"

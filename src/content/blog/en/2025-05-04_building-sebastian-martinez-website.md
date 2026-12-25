@@ -44,7 +44,7 @@ If you visit [sebastianmartinezvanegas.com](https://www.sebastianmartinezvanegas
 
 ## The Stack
 
-Same modern stack I've used for [xergioalex.com](/blog/new-website-xergioalex/) and [sergioykathe.com](/blog/building-wedding-website-sergioykathe/): **Astro + Svelte + TailwindCSS + TypeScript**, with Biome for linting and formatting.
+Same modern stack I've used for [xergioalex.com](/blog/building-xergioalex-website/) and [sergioykathe.com](/blog/building-wedding-website-sergioykathe/): **Astro + Svelte + TailwindCSS + TypeScript**, with Biome for linting and formatting.
 
 From the templates I showed Sebastián, the one he picked was the [Aria theme](https://github.com/one-aalam/astro-ink) — a clean Astro template that gave me a reasonable foundation for a content-focused site. From there I customized everything: the layout, the color system, the typography, the component structure.
 

@@ -1,6 +1,6 @@
 ---
 title: "The Scorecard: How to Measure What AI Can't Tell You"
-description: "AEO measurement is years behind AEO optimization. Here's what the industry has, what's still missing, and one audit framework that gives you something concrete to work with."
+description: "AEO measurement is years behind AEO optimization. What the industry has, what's still missing, and one audit framework that gives you something concrete."
 pubDate: "2026-03-10T14:00:00"
 heroImage: "/images/blog/posts/aeo-the-scorecard/hero.webp"
 heroLayout: "side-by-side"

@@ -1,6 +1,6 @@
 ---
 title: 'La Biblioteca del Mañana: donde la ciencia ficción se encuentra con la realidad'
-description: 'Nace un club de lectura de ciencia ficción dentro de la comunidad de Pereira Tech Talks. En esta serie comparto reseñas y reflexiones sobre los relatos, películas e historias que leemos y vemos cada semana.'
+description: "Nace un club de lectura de ciencia ficción en Pereira Tech Talks. En esta serie comparto reseñas de los relatos y películas que leemos y vemos cada semana."
 pubDate: '2026-04-09'
 heroImage: '/images/blog/posts/library-of-tomorrow-introduction/hero.webp'
 heroLayout: 'side-by-side'

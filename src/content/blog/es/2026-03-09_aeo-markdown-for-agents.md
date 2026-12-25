@@ -1,6 +1,6 @@
 ---
 title: "Markdown for Agents: Cómo Hacer que tu Contenido Hable el Idioma de la IA"
-description: "La negociación de contenido existe desde HTTP/1.1. Ahora tiene un trabajo nuevo. Qué significa 'Markdown for Agents' como patrón web — y una implementación funcional con Astro y Cloudflare Pages."
+description: "La negociación de contenido existe desde HTTP/1.1 y ahora tiene un trabajo nuevo. Qué es 'Markdown for Agents', con un ejemplo en Astro y Cloudflare Pages."
 pubDate: "2026-03-09T14:00:00"
 heroImage: "/images/blog/posts/aeo-markdown-for-agents/hero.webp"
 heroLayout: "side-by-side"
