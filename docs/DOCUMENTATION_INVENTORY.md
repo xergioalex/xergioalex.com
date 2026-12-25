@@ -80,7 +80,7 @@ Tracking documentation coverage for XergioAleX.com.
 | [src/components/home/README.md](../src/components/home/README.md) | ✅ Current | Home page sections |
 | [src/components/layout/README.md](../src/components/layout/README.md) | ✅ Current | Layout components |
 | [src/lib/README.md](../src/lib/README.md) | ✅ Current | Utility functions |
-| [src/pages/README.md](../src/pages/README.md) | ✅ Current | Routing and pages |
+| [src/pages/_README.md](../src/pages/_README.md) | ✅ Current | Routing and pages |
 | [src/layouts/README.md](../src/layouts/README.md) | ✅ Current | Page layouts |
 | [src/content/README.md](../src/content/README.md) | ✅ Current | Content Collections |
 | [src/styles/README.md](../src/styles/README.md) | ✅ Current | Styling guide |

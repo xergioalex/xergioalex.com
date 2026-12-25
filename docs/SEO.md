@@ -14,9 +14,11 @@ The site uses a layered SEO architecture:
 | Blog schemas | `src/components/pages/blog/BlogPostPage.astro` | BlogPosting + BreadcrumbList |
 | Blog listing | `src/components/pages/blog/BlogListingPage.astro` | CollectionPage schema |
 | Crawl control | `public/robots.txt` | Crawler directives + AI bot allows |
-| AI guidance | `public/llms.txt`, `public/llms-full.txt` | LLM/AI engine discovery files |
-| Sitemap | Auto-generated via `@astrojs/sitemap` | All pages in both languages |
-| RSS feeds | `src/pages/rss.xml.js`, `src/pages/es/rss.xml.js` | Per-language RSS |
+| AI guidance | `src/content-templates/llms*.txt`, `src/lib/llms.ts` | `/llms.txt` and `/llms-full.txt`: prose from the templates, series and post lists from the collections |
+| Structured data helpers | `src/lib/structured-data.ts` | Stable `@id`s, author/publisher references, breadcrumb and collection builders |
+| URL form | `src/lib/urls.ts` | Trailing slashes and Markdown twin paths |
+| Sitemap | `src/integrations/sitemap-options.ts`, `src/lib/sitemap-lastmod.ts` | Indexable pages in both languages, with real dates |
+| RSS feeds | `src/lib/rss.ts` (routes: `src/pages/rss.xml.js`, `src/pages/es/rss.xml.js`) | Per-language RSS |
 | Manifest | `public/site.webmanifest` | PWA metadata and icons |
 | i18n config | `src/lib/i18n.ts` | Language config, hreflang helpers, URL utilities |
 | Constants | `src/lib/constances.ts` | SITE_TITLE, SITE_DESCRIPTION |
@@ -29,7 +31,9 @@ Every page automatically gets these tags through `MainLayout` → `BaseHead`:
 
 - `<title>` — from page component's `title` prop
 - `<meta name="description">` — from page component's `description` prop
-- `<link rel="canonical">` — computed from `Astro.url.pathname`
+- `<link rel="canonical">` — computed from `Astro.url.pathname`; a page that repeats another passes `canonicalPath` (page 1 of the blog pagination points at `/blog/`)
+- `<link rel="alternate" type="text/markdown">` — the Markdown twin, on every page that has one
+- `<meta name="robots" content="noindex">` — only with the `noindex` prop (404 page), which also drops the canonical and hreflang
 - `<meta name="viewport">` — fixed: `width=device-width,initial-scale=1`
 - `<meta charset="utf-8">`
 - `<meta name="author">` — fixed: Sergio Alexander Florez Galeano
@@ -56,6 +60,8 @@ Every page automatically gets these tags through `MainLayout` → `BaseHead`:
 | Pages | `src/lib/translations/{lang}.ts` | `{pageName}.description` |
 | Site default | `src/lib/constances.ts` | `SITE_DESCRIPTION` |
 | Blog posts | `src/content/blog/{lang}/*.md` | `description` frontmatter |
+
+**Short on-page texts:** tag, series and listing descriptions are visible copy and are often shorter or longer than the window. `fitMetaDescription()` (`src/lib/meta-description.ts`) builds the meta description from them: it appends the first sentence of `metaDescriptionTails` that lands in 130-160 characters, or shortens a long text. A unit test checks every tag and series in both languages. Blog post descriptions are never altered.
 
 **Rules for writing meta descriptions:**
 1. **Length:** 130-160 characters (count BEFORE committing)
@@ -104,14 +110,17 @@ For custom OG images, pass `image` prop:
 
 | Schema | Location | Scope |
 |--------|----------|-------|
-| WebSite | `BaseHead.astro` | Global (all pages) |
-| Person | `BaseHead.astro` | Global (all pages) |
-| Organization | `BaseHead.astro` | Global (DailyBot) |
-| Person (enhanced) | `AboutPage.astro` | About page only |
+| WebSite | `BaseHead.astro` | Global (all pages), `@id` `/#website` |
+| Person | `BaseHead.astro` | Global (all pages), `@id` `/#person` |
+| Organization | `BaseHead.astro` | Global: the site publisher (`/#organization`) and DailyBot |
+| ProfilePage | `AboutPage.astro` | About page only; its main entity is `/#person` |
 | BlogPosting | `BlogPostPage.astro` | Individual blog posts |
 | BreadcrumbList | Most page components | Per-page navigation hierarchy |
-| CollectionPage | `BlogListingPage.astro` | Blog listing pages |
+| CollectionPage | Blog listing, pagination, tag, series and slides pages | Listing pages |
+| PresentationDigitalDocument / CreativeWork | `SlideDeckPage.astro` | Native / external slide decks |
 | ContactPage | `ContactPage.astro` | Contact page |
+
+Never define the author or the publisher again: spread `AUTHOR_REF` / `PUBLISHER_REF`, or point at `SCHEMA_IDS`, from `src/lib/structured-data.ts`.
 
 ### Adding a New Schema
 
@@ -142,16 +151,12 @@ const mySchema = {
 Every non-blog page should have a BreadcrumbList. Standard pattern:
 
 ```astro
-const siteUrl = Astro.site?.href?.replace(/\/$/, '') ?? '';
+import { buildBreadcrumbSchema } from '@/lib/structured-data';
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}${prefix}/` },
-    { '@type': 'ListItem', position: 2, name: t.pageName.title, item: `${siteUrl}${prefix}/page-slug` },
-  ],
-};
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: t.nav.home, path: `${prefix}/` },
+  { name: t.pageName.title, path: `${prefix}/page-slug/` },
+]);
 ```
 
 ### Validation
@@ -185,6 +190,10 @@ The RSS `<link>` tag in BaseHead is language-aware: English pages discover `/rss
 
 Built from `Astro.url.pathname` + `Astro.site`. Each language version has its own canonical URL (no cross-language canonicals).
 
+### Trailing Slashes (MANDATORY)
+
+Cloudflare Pages serves pages at `/about/` and answers `/about` with a 308. Canonicals, hreflang, JSON-LD, the sitemap, RSS and every internal link use the trailing slash. Links written in posts and page twins without it are fixed at build time (`satteriInternalLinks`, `normalizeMarkdownLinks`); links in components must be written with it (`${prefix}/contact/`, `${prefix}/trading/#timeline`).
+
 ### Content Parity
 
 All content MUST exist in both languages:
@@ -196,13 +205,12 @@ All content MUST exist in both languages:
 
 ### Open Graph Tags (Auto-Generated)
 
-- `og:type` — `website`
+- `og:type` — `article` for blog posts, `website` for everything else
 - `og:url` — current page URL
 - `og:title` — page title
 - `og:description` — page description
-- `og:image` — defaults to `/images/profile.png`, customizable via `image` prop
-- `og:image:width` — `1200`
-- `og:image:height` — `630`
+- `og:image` — defaults to `/images/og-default.png`, customizable via `image` prop
+- `og:image:width`, `og:image:height` — read from the real file at build time (`src/lib/public-image.ts`)
 - `og:site_name` — from SITE_TITLE
 - `og:locale` — language-specific (en_US / es_ES)
 - `og:locale:alternate` — the other language
@@ -216,7 +224,7 @@ All content MUST exist in both languages:
 ### OG Image Guidelines
 
 - Recommended: 1200x630px
-- Default fallback: `/images/profile.png`
+- Default fallback: `/images/og-default.png`
 - For blog posts: can set `heroImage` in frontmatter
 
 ## AI Engine Optimization (AEO)
@@ -245,16 +253,18 @@ Every page and blog post serves native Markdown for AI consumption:
 
 | File | Purpose | Update When |
 |------|---------|-------------|
-| `public/llms.txt` | Short-form site description for AI crawlers | Adding/removing pages or sections |
-| `public/llms-full.txt` | Comprehensive site description | Major content or structure changes |
+| `src/content-templates/llms.txt` | Short-form site description for AI crawlers | Adding/removing pages or sections |
+| `src/content-templates/llms-full.txt` | Comprehensive site description | Major content or structure changes |
 | `public/robots.txt` | AI crawler allow directives | New AI crawlers emerge |
 
 ### Maintenance
 
 When adding a new page section:
-1. Add the page to `llms.txt` Core Sections list
-2. Add a description to `llms-full.txt` Pages section
+1. Add the page to the Core Sections list of `src/content-templates/llms.txt`
+2. Add a description to the Pages section of `src/content-templates/llms-full.txt`
 3. No robots.txt change needed (global `Allow: /` covers new pages)
+
+Series and posts need no edit: the `{{series-list}}`, `{{series-details}}` and `{{post-list}}` markers are filled from the collections, with the same visibility rules as the blog.
 
 ### Current AI Crawlers Allowed
 
@@ -270,7 +280,7 @@ GPTBot, ChatGPT-User, ClaudeBot, anthropic-ai, Google-Extended, Bytespider, CCBo
 
 ### Dimensions
 
-Always include `width` and `height` attributes to prevent CLS (Cumulative Layout Shift).
+Always include `width` and `height` attributes to prevent CLS (Cumulative Layout Shift). Images in posts that lack them get the real size of the file at build time (`satteriImageDimensions`).
 
 ### Lazy Loading
 
@@ -330,7 +340,9 @@ Contains: name, short_name, description, start_url, display mode, theme colors, 
 
 ### Sitemap
 
-Auto-generated by `@astrojs/sitemap` during build. Config in `astro.config.mjs`. Produces `sitemap-index.xml` with all pages in both languages.
+Auto-generated by `@astrojs/sitemap` during build, with the options of `src/integrations/sitemap-options.ts`. Produces `sitemap-index.xml` with every indexable page in both languages.
+
+`lastmod` is the date the content changed, never the build date: `updatedDate` or `pubDate` for posts and decks, the newest visible post for listings (home, blog, tags, series, timeline pages), and `lastUpdated` of the Markdown twin for static pages. A page without a known date gets no `lastmod`.
 
 ### Robots.txt
 

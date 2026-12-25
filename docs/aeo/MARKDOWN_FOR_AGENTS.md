@@ -69,7 +69,7 @@ Source: `src/content/slides/{en,es}/` content collection. Metadata keys stay in 
 Published: 2026-03-09
 Updated: 2026-03-10
 Language: en
-Canonical: https://xergioalex.com/blog/post-slug
+Canonical: https://xergioalex.com/blog/post-slug/
 Markdown: send header `Accept: text/markdown` on any URL to receive Markdown instead of HTML.
 Tags: tag1, tag2
 
@@ -81,10 +81,15 @@ Tags: tag1, tag2
 - H1 title — universally expected by agents
 - Blockquote description — visually distinct
 - Simple key-value metadata — easy to parse
-- Canonical URL — always points to the HTML version
+- Canonical URL — always points to the HTML version, with the trailing slash the site serves. A twin whose HTML page lives at another path declares it with `canonicalPath` in its frontmatter
+- Internal links — normalized to the trailing slash at build time
 - Markdown access line — tells agents to send `Accept: text/markdown` on any URL for Markdown instead of HTML. Emitted by `buildMarkdownAccessLine(lang)`, always immediately after `Canonical:`, localized per language (the header name and media type stay literal so agents can parse them). See [Content Negotiation](#content-negotiation-via-accept-textmarkdown).
 - Separator before body — clear content boundary
 - Site navigation footer — global nav links appended to every output (see below)
+
+## Discovery from the HTML
+
+Every page with a twin links it from its head: `<link rel="alternate" type="text/markdown" href="…">`. The path comes from `getMarkdownTwinPath()` in `src/lib/urls.ts`; tag archives, paginated listings and the 404 page have no twin.
 
 ## Technical Implementation
 
@@ -94,6 +99,8 @@ Tags: tag1, tag2
 |------|---------|
 | `functions/_middleware.ts` | Content negotiation (Accept: text/markdown) |
 | `src/lib/markdown-for-agents.ts` | Serialization helpers |
+| `src/lib/page-markdown.ts` | Page twins, including the post timeline of DailyBot, Entrepreneur, Portfolio, Tech Talks and Trading |
+| `src/lib/urls.ts` | Trailing slashes, twin paths |
 | `src/pages/blog/[slug].md.ts` | EN blog post endpoint |
 | `src/pages/es/blog/[slug].md.ts` | ES blog post endpoint |
 | `src/pages/blog/index.md.ts` | EN blog index |
@@ -184,7 +191,7 @@ curl https://xergioalex.com/about.md
 **Response headers for content-negotiated Markdown:**
 - `Content-Type: text/markdown; charset=utf-8`
 - `Cache-Control: public, max-age=3600`
-- `Vary: Accept` — tells caches that response varies by Accept header
+- `Vary: Accept` — tells caches that response varies by Accept header (HTML pages send it too)
 - `X-Content-Negotiation: markdown` — signals the response was content-negotiated
 
 ## Analytics
@@ -206,6 +213,9 @@ Each event captures: bot name (or `"unknown"`), requested path, source, and User
 - **Page Markdown MUST stay in sync with HTML content** — when translation strings (`en.ts`/`es.ts`) or page components (`*Page.astro`) change, update the corresponding files in `src/content/pages/{en,es}/`
 - **Both languages required** — every change to an EN `.md` must be reflected in the ES `.md` (and vice versa)
 - **Include internal links** — page Markdown should contain links to other site pages so agents can discover the full site structure
+- **Post timelines are automatic** — do not list posts in a page twin; `renderPageMarkdown()` appends the current timeline
+- **Update `lastUpdated`** when a page changes — it is also the page's `lastmod` in the sitemap
+- **No facts that the page does not show** — a figure that is only in the twin is seen by agents and by nobody else
 - **Full content, not summaries** — page Markdown should match the semantic content of the HTML page (strip presentation chrome, keep all text, links, and structure)
 - **Discovery files** — `llms.txt` and `llms-full.txt` reference the endpoints
 - **Tests** — `pnpm run test` covers serialization correctness
