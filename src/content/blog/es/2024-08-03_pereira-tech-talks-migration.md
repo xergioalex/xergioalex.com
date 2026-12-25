@@ -19,7 +19,7 @@ Hace dos días di la charla [Astro en Acción](/es/blog/astro-in-action/) en Per
 Ghost era una buena opción. Open source, construido en Node.js, editor limpio, pensado específicamente para blogging. Era el antídoto a WordPress — sin plugins infinitos, sin base de código inflada. Solo escribir, publicar, compartir.
 
 <figure>
-<img src="/images/blog/posts/pereira-tech-talks-migration/ghost-cms.webp" alt="Ghost CMS — independent technology for modern publishing" width="1200" height="675" loading="lazy" />
+<img src="/images/blog/posts/pereira-tech-talks-migration/ghost-cms.webp" alt="Ghost CMS — independent technology for modern publishing" width="1200" height="882" loading="lazy" />
 <figcaption>La página de Ghost en 2014 — el "antídoto a WordPress" que impulsó pereiratechtalks.org durante una década antes de la migración.</figcaption>
 </figure>
 
@@ -111,7 +111,7 @@ Los posts del blog se escriben en Markdown y se publican vía pull request — e
 Una de las cosas que me sorprendió fue que Ghost no tenía malos números. Una instalación bien configurada de Ghost con Nginx y caché tiene rendimiento decente:
 
 <figure>
-<img src="/images/blog/posts/pereira-tech-talks-migration/lighthouse-ghost.webp" alt="Puntuaciones Lighthouse para la versión Ghost — Rendimiento 90, Accesibilidad 91, Mejores Prácticas 100, SEO 100" width="1200" height="400" loading="lazy" />
+<img src="/images/blog/posts/pereira-tech-talks-migration/lighthouse-ghost.webp" alt="Puntuaciones Lighthouse para la versión Ghost — Rendimiento 90, Accesibilidad 91, Mejores Prácticas 100, SEO 100" width="1200" height="950" loading="lazy" />
 <figcaption>Puntajes Lighthouse de Ghost antes de la migración — un rendimiento de 90 es sólido para un CMS con base de datos, pero requería una configuración de servidor bien afinada.</figcaption>
 </figure>
 
@@ -120,7 +120,7 @@ Rendimiento 90, Accesibilidad 91, Mejores Prácticas 100, SEO 100. Nada de qué 
 Pero Astro llegó a otros números casi sin esfuerzo:
 
 <figure>
-<img src="/images/blog/posts/pereira-tech-talks-migration/lighthouse-astro.webp" alt="Puntuaciones Lighthouse para la versión Astro — Rendimiento 99, Accesibilidad 96, Mejores Prácticas 100, SEO 100" width="1200" height="400" loading="lazy" />
+<img src="/images/blog/posts/pereira-tech-talks-migration/lighthouse-astro.webp" alt="Puntuaciones Lighthouse para la versión Astro — Rendimiento 99, Accesibilidad 96, Mejores Prácticas 100, SEO 100" width="1200" height="959" loading="lazy" />
 <figcaption>Puntajes Lighthouse de Astro después de la migración — rendimiento de 99 con HTML estático en un CDN, sin optimización manual.</figcaption>
 </figure>
 

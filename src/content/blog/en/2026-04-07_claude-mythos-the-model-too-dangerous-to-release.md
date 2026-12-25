@@ -112,7 +112,7 @@ To put that in perspective: 93.9% on SWE-bench Verified means that out of every 
 But the second story is what really changes things: **efficiency**.
 
 <figure>
-<img src="/images/blog/posts/claude-mythos-the-model-too-dangerous-to-release/browsecomp-benchmark.webp" alt="BrowseComp test-time compute scaling chart showing Claude Mythos Preview achieving 86.9% accuracy with only 300K tokens while Claude Opus 4.6 needs over 1M tokens to reach 83.7%" width="1138" height="826" loading="lazy" />
+<img src="/images/blog/posts/claude-mythos-the-model-too-dangerous-to-release/browsecomp-benchmark.webp" alt="BrowseComp test-time compute scaling chart showing Claude Mythos Preview achieving 86.9% accuracy with only 300K tokens while Claude Opus 4.6 needs over 1M tokens to reach 83.7%" width="1138" height="725" loading="lazy" />
 <figcaption>BrowseComp accuracy vs. tokens used — Mythos scores higher than Opus 4.6 while using a fraction of the tokens.</figcaption>
 </figure>
 

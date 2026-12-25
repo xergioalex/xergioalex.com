@@ -36,7 +36,7 @@ That was GoCarga.
 
 <figure>
 <div class="my-6 flex w-full justify-center rounded-lg px-6 py-4" style="background-color: #002f78">
-  <img src="/images/blog/posts/gocarga-apps-co-adventure/logo-gocarga.webp" alt="GoCarga logo" width="200" height="80" loading="lazy" />
+  <img src="/images/blog/posts/gocarga-apps-co-adventure/logo-gocarga.webp" alt="GoCarga logo" width="200" height="76" loading="lazy" />
 </div>
 <figcaption>The GoCarga logo on its brand navy background — a name designed to be immediately understood by Colombian freight drivers.</figcaption>
 </figure>
