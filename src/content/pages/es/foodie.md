@@ -1,38 +1,43 @@
 ---
 title: "Entusiasta Foodie — XergioAleX"
-description: "Explorando sabores, compartiendo experiencias. Más allá de la tecnología, un apasionado explorador gastronómico y creador de contenido."
-lastUpdated: 2026-03-09
+description: "La pasión de Sergio por la comida — descubrimientos gastronómicos, fotografía de comida, experimentos culinarios y experiencias desde Colombia."
+lastUpdated: 2026-12-25
 ---
 
-## Mi Pasión por la Comida
+Explorando sabores, compartiendo experiencias
 
-La comida es un lenguaje universal que conecta a las personas. Más allá del código y las startups, me apasiona cocinar y explorar culturas gastronómicas. Cada comida es una aventura de explorar nuevos sabores.
+Más allá de la tecnología, un apasionado explorador gastronómico y creador de contenido. Descubriendo los mejores sabores y compartiéndolos con el mundo.
 
----
+## Mi pasión por la comida
 
-## Creación de Contenido
+La comida es uno de esos lenguajes universales que conecta personas a través de culturas y orígenes. Siempre he sido apasionado por descubrir nuevos restaurantes, probar nuevas cocinas y compartir esas experiencias con otros. Ya sea una joya escondida en la ciudad, un puesto de comida callejera o una experiencia de alta gastronomía — cada comida cuenta una historia. Me encanta la aventura de explorar nuevos sabores y la alegría de recomendar grandes lugares a amigos y seguidores.
 
-Anteriormente muy activo compartiendo contenido gastronómico en Instagram ([@xergioalex](https://www.instagram.com/xergioalex)). Recomendaciones de restaurantes, experimentos de cocina e historias culinarias de Colombia y más allá.
+## Creación de contenido
 
----
+Solía ser muy activo compartiendo contenido gastronómico en Instagram (@xergioalex), documentando mis exploraciones culinarias a través de fotos e historias. Desde recomendaciones de restaurantes hasta experimentos de cocina, mi feed era una celebración de la buena comida. Aunque he estado menos activo recientemente, estoy planeando revivir mi camino de contenido gastronómico. Hay demasiados restaurantes increíbles y experiencias culinarias esperando ser descubiertas y compartidas. ¡Estate atento!
 
-## Aventuras en la Cocina
+## Aventuras en la cocina
 
-No soy chef profesional, pero disfruto experimentar en la cocina. Como programar: seguir la receta, iterar, probar y crear resultados deliciosos. Cocinar es una expresión creativa que trae alegría. Ya sean platos tradicionales colombianos o cocina moderna, disfruto experimentando con sabores y técnicas.
+No soy un chef profesional — ni de cerca. Pero disfruto meterme en la cocina y experimentar con recetas. Cocinar para mí es como programar: sigues una receta (o la rompes), iteras, pruebas y a veces creas algo inesperadamente delicioso. Desde comidas simples en casa hasta experimentos más ambiciosos, cocinar es otra forma de expresar creatividad y aprender algo nuevo.
 
----
+### Explorador de restaurantes
 
-## Destacados
+Descubriendo joyas ocultas, favoritos locales y experiencias culinarias únicas donde sea que vaya.
 
-- **Explorador de Restaurantes** — Descubriendo joyas escondidas y favoritos locales
-- **Fotografía de Comida** — Capturando historias de platos a través de fotos y redes sociales
-- **Cocina Casera** — Experimentando con recetas y técnicas en la cocina
-- **Compartir y Comunidad** — Inspirando a otros a través de experiencias culinarias
+### Fotografía de comida
 
----
+Capturando la belleza y la historia detrás de cada plato a través de fotos y redes sociales.
 
-## Sígueme
+### Cocina en casa
 
-- [Instagram: @xergioalex](https://www.instagram.com/xergioalex)
-- [Mis hobbies](/es/hobbies)
-- [Sobre mí](/es/about)
+Experimentando con recetas, aprendiendo nuevas técnicas y la alegría de cocinar para otros.
+
+### Compartir y comunidad
+
+Inspirando a otros a explorar buena comida y conectando personas a través de experiencias culinarias.
+
+## Más en Instagram
+
+Recetas, descubrimientos gastronómicos y momentos culinarios — sígueme para inspiración.
+
+- [Seguir en Instagram](https://instagram.com/xergioalex)

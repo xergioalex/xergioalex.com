@@ -1,52 +1,65 @@
 ---
 title: "Tech Talks — XergioAleX"
-description: "Construyendo comunidad a través del conocimiento compartido. Cofundador de Pereira Tech Talks, más de 30 charlas sobre Docker, IA, DevOps y emprendimiento."
-lastUpdated: 2026-03-09
+description: "CTO en DailyBot (YC S21) y cofundador de Pereira Tech Talks. Más de 30 charlas desde 2016 sobre IA, serverless, Docker, blockchain y equipos distribuidos."
+lastUpdated: 2026-12-25
 ---
 
-## Archivo de Charlas
+Construyendo comunidad a través del conocimiento compartido
 
-El archivo de charlas al final de esta página se carga progresivamente a medida que el usuario hace scroll — los primeros posts aparecen de inmediato al cargar la página y el contenido adicional se obtiene bajo demanda para una experiencia de navegación rápida y fluida.
-
----
+Cofundé Pereira Tech Talks para crear un espacio donde desarrolladores, diseñadores y emprendedores pudieran aprender juntos. Desde 2016, he dado más de 30 charlas sobre todo, desde Docker hasta IA — porque la mejor forma de aprender es enseñando.
 
 ## Pereira Tech Talks
 
-Cofundada en septiembre de 2017 con una idea simple: crear un espacio donde desarrolladores, diseñadores y emprendedores pudieran aprender unos de otros. Lo que empezó como pequeñas reuniones en espacios prestados ha crecido hasta convertirse en una comunidad tecnológica activa en Colombia, llenando auditorios en la Universidad Tecnológica de Pereira con ponentes de toda Latinoamérica.
+En septiembre de 2017, nos sentamos con una idea simple: ¿qué tal si creamos un espacio donde los profesionales tech en Pereira puedan compartir lo que están aprendiendo, construyendo y enfrentando? Todos habíamos sido parte de PereiraJS y Python Pereira, pero queríamos algo más grande — una comunidad que uniera a todos sin importar su stack tecnológico. Esa conversación se convirtió en Pereira Tech Talks. Lo que empezó como pequeños meetups en espacios prestados se ha convertido en una de las comunidades tech más activas de Colombia. Hemos llenado auditorios en la UTP, traído speakers de toda Latinoamérica, y visto a un montón de desarrolladores dar su primera charla pública. ¿Lo mejor? Ver gente que llegó como asistente regresar meses después como speaker, cerrando el ciclo del conocimiento compartido.
 
-- [Visitar Pereira Tech Talks](https://pereiratech.org)
+- [Visitar Pereira Tech Talks →](https://pereiratechtalks.org/)
 
----
+## Temas que cubro
 
-## Temas que Cubro
+### Docker y contenedores
 
-- **Docker y Contenedores** — Lecciones reales de producción desde [DailyBot](https://dailybot.com)
-- **Arquitectura Serverless** — Escalando DailyBot, compromisos y lecciones aprendidas
-- **TypeScript y Node.js** — APIs type-safe, migraciones en producción
-- **IA y Machine Learning** — Integración real en productos y desafíos de producción
-- **DevOps y CI/CD** — Desplegar rápido sin romper cosas, infraestructura como código
-- **Construcción de Equipos Remotos** — Comunicación asíncrona y cultura de equipo desde la experiencia remote-first de DailyBot
-- **Emprendimiento Tecnológico** — [Y Combinator](/es/dailybot), construcción de SaaS, lecciones de startup
-- **Desarrollo de Código Abierto** — Por qué el código abierto importa y su impacto en las carreras
+Desde nuestros primeros días contenedorizando DailyBot hasta orquestar arquitecturas multi-servicio. Comparto lecciones reales de producción, no solo teoría.
 
----
+### Arquitectura serverless
 
-## Por Qué Hablo
+Cómo escalamos DailyBot a miles de equipos usando patrones serverless. Los trade-offs, los aciertos y lo que haría diferente hoy.
 
-Mi primera charla en 2016 sobre Meteor.js fue aterradora. Pero la sesión de preguntas me hizo darme cuenta de mis propios vacíos de conocimiento. Enseñar profundiza el aprendizaje. Cada charla obliga a organizar pensamientos y cuestionar suposiciones. Cada pregunta del público abre una nueva perspectiva.
+### TypeScript y Node.js
 
----
+Construyendo APIs type-safe que escalan. Lecciones de migrar un codebase en producción y los patrones que realmente funcionan.
 
-## ¿Quieres que Hable en tu Evento?
+### IA y machine learning
 
-Siempre estoy abierto a oportunidades de charlas. Los temas van desde inmersiones técnicas profundas hasta emprendimiento y construcción de comunidad.
+Llevando IA a productos reales, no demos. Desde integrar LLMs en DailyBot hasta los retos prácticos de IA en producción.
 
-- [Ponte en contacto](/es/contact)
+### DevOps y CI/CD
 
----
+Cómo un equipo pequeño hace deploys rápido sin romper nada. Nuestra evolución de CI/CD desde deploys manuales hasta infraestructura como código.
 
-## Más
+### Equipos remotos
 
-- [Sobre mí](/es/about)
-- [Mi viaje emprendedor](/es/entrepreneur)
-- [Portafolio](/es/portfolio)
+Lecciones de construir DailyBot 100% remoto desde el día uno. Comunicación asíncrona, cultura de equipo y lo que realmente funciona.
+
+### Emprendimiento tech
+
+La historia real de pasar por Y Combinator, construir un producto SaaS y las lecciones de startups que no enseñan en las aceleradoras.
+
+### Desarrollo open source
+
+Por qué creo en el open source y cómo contribuir a la comunidad ha formado mi carrera y perspectiva como desarrollador.
+
+## Por qué hablo
+
+En 2016, di mi primera charla pública sobre Meteor.js en un meetup pequeño en Pereira. Estaba aterrado. Pero durante las preguntas, alguien me hizo una que me hizo darme cuenta de algo que yo mismo no había entendido completamente sobre el framework. Ese momento lo cambió todo — no solo estaba compartiendo conocimiento, lo estaba profundizando. Cada charla que preparo me obliga a organizar mis ideas, cuestionar mis supuestos y encontrar claridad en lo complejo. Cada pregunta de la audiencia abre una perspectiva nueva que no había considerado. Hablo porque enseñar es como aprendo. Y organizo eventos de comunidad porque cuando la gente comparte abiertamente — ya sea dando su primera charla o la número cincuenta — todos en la sala mejoramos. Ese es el ciclo que quiero mantener vivo.
+
+## Presentaciones y Diapositivas
+
+Explora mis presentaciones — desde diapositivas creadas con Reveal.js hasta charlas externas alojadas en otras plataformas.
+
+- [Ver todas las diapositivas →](/es/slides/)
+
+### ¿Quieres que hable en tu evento?
+
+Siempre me entusiasma hablar en eventos — ya sea un meetup local o una conferencia internacional. Hablemos de cómo puedo contribuir.
+
+- [Contacto](/es/contact/)

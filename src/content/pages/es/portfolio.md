@@ -1,54 +1,42 @@
 ---
 title: "Portafolio — XergioAleX"
-description: "Proyectos y Trabajo. Un constructor incansable y entusiasta de la tecnología. Del código al hardware, creando y experimentando constantemente."
-lastUpdated: 2026-03-09
+description: "Explora los proyectos y trabajo técnico de Sergio — desde productos SaaS y herramientas open source hasta robótica y aplicaciones con IA."
+lastUpdated: 2026-12-25
 ---
 
-## Construyendo Cosas que Importan
+Proyectos y trabajo
 
-Creo en aprender construyendo. Con más de 113 repositorios en GitHub, mi trabajo abarca desde plataformas SaaS hasta robótica. Cada proyecto es una oportunidad para aprender algo nuevo.
+Un constructor y entusiasta de la tecnología de por vida. Del código al hardware, constantemente creando y experimentando con nuevas tecnologías.
 
-A lo largo de más de 14 años, he construido productos digitales diversos en diferentes industrias y escalas — desde startups en etapa temprana hasta sistemas en producción sirviendo a miles de usuarios. Mi trayectoria refleja un compromiso con aprender nuevas tecnologías, resolver problemas complejos y crear soluciones centradas en el usuario.
+## Construyendo cosas que importan
 
----
+Siempre he creído que la mejor forma de aprender es construyendo. A lo largo de los años, he trabajado en proyectos que van desde productos SaaS a gran escala hasta experimentos de fin de semana con microcontroladores. Cada proyecto me enseñó algo nuevo — ya sea una nueva tecnología, un mejor patrón de arquitectura, o simplemente cómo entregar más rápido. Este portafolio es una colección viva del trabajo del que estoy más orgulloso. Desde herramientas open-source e infraestructura DevOps hasta prototipos de robótica y experimentos con IA — cada entrada representa un problema que encontré lo suficientemente interesante como para resolver.
 
-## La Mentalidad del Creador
+## La mentalidad maker
 
-Me impulsa convertir ideas en productos tangibles. Ya sea software, hardware o una combinación de ambos, disfruto ensuciándome las manos y aprendiendo a través de la experimentación. Me enfoco en código limpio, experiencia de usuario y soluciones sostenibles.
+Siempre me ha impulsado la necesidad de construir cosas. Ya sea una aplicación web, una herramienta open-source, un prototipo impreso en 3D o un dispositivo IoT — el proceso de tomar una idea y convertirla en algo tangible es lo que más me emociona. La tecnología evoluciona a un ritmo increíble, y creo que la mejor forma de entenderla es ensuciándose las manos. Cada nuevo proyecto es una oportunidad para aprender, experimentar y empujar límites.
 
----
-
-## Lo Que Encontrarás Aquí
+## Lo que encontrarás aquí
 
 ### Software y SaaS
-Aplicaciones full-stack, APIs y herramientas. Más de 113 repositorios en GitHub cubriendo aplicaciones web, CLIs y bibliotecas de código abierto.
+
+Aplicaciones full-stack, APIs y productos construidos con tecnologías modernas — desde MVPs de startups hasta sistemas en producción sirviendo a miles de usuarios. Con 113+ repositorios en GitHub, contribuir al open source es parte fundamental de cómo construyo.
 
 ### DevOps e Infraestructura
-Pipelines de CI/CD, contenedorización con Docker, arquitecturas cloud en AWS. Infraestructura como código con Terraform y Serverless Framework.
 
-### Robótica y Hardware
-Robots autónomos, dispositivos IoT, proyectos de impresión 3D y experimentos de IA física. Combinando software con el mundo físico.
+Pipelines CI/CD, despliegues containerizados, arquitecturas en la nube y herramientas open-source para productividad de desarrolladores.
 
-### IA y Experimentos
-Modelos de Machine Learning, integraciones con LLMs, experimentos de IA generativa y exploraciones de IA encarnada.
+### Robótica y hardware
 
----
+Robots autónomos, dispositivos IoT, proyectos de impresión 3D y experimentos en la intersección del software y el mundo físico. Desde sensores conectados hasta prototipos diseñados en CAD.
 
-## Lo Que Estoy Construyendo Ahora
+### IA y experimentos
 
-Mi enfoque principal es construir el futuro de la colaboración en equipos con [DailyBot](https://dailybot.com) — una plataforma donde equipos humanos y agentes de IA trabajan juntos.
+Prototipos de machine learning, integraciones con LLMs, exploraciones de IA generativa y proyectos paralelos empujando los límites de lo posible — incluyendo IA embodied y sistemas físicos.
 
-Otras exploraciones actuales:
-- Experimentación con impresión 3D y diseños personalizados
-- Dispositivos IoT y automatización del hogar
-- IA en sistemas físicos (IA encarnada)
-- Aprendiendo GoLang para programación de sistemas
+## Lo que estoy construyendo ahora
 
----
+Ahora mismo, mi enfoque está en la emocionante intersección entre software y hardware. Recientemente obtuve una impresora 3D y estoy aprendiendo a diseñar e imprimir objetos funcionales. También estoy experimentando con dispositivos IoT y explorando cómo la IA puede integrarse en sistemas físicos. Cada día es una oportunidad para aprender algo nuevo. Ya sea un nuevo lenguaje de programación (actualmente explorando GoLang), una nueva técnica de fabricación o un nuevo modelo de IA — el objetivo siempre es el mismo: construir, aprender, compartir, repetir.
 
-## Enlaces
-
-- [GitHub: @xergioalex](https://github.com/xergioalex)
-- [Conoce la historia de DailyBot](/es/dailybot)
-- [Mi viaje emprendedor](/es/entrepreneur)
-- [Ponte en contacto](/es/contact)
+- [Ver mi GitHub](https://github.com/xergioalex)
+- [Contacto](/es/contact/)
