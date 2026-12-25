@@ -124,7 +124,7 @@ In the [borrow playground](https://rust.xergioalex.com/demos/borrow-playground/)
 
 ### Same rule, two threads
 
-This is the part I find most elegant. Take C, and have four threads count visits, a million each. You should get four million. In our runs we got [between 1.16 and 1.67 million](https://rust.xergioalex.com/demos/data-race/). If you want to watch it go wrong, [twenty thousand workers](https://rust.xergioalex.com/scenes/hands/) try to build one word together.
+This is the part I find most elegant. Take C, and have four threads count visits, a million each. You should get four million. In our runs we got [between 1.16 and 1.67 million](https://rust.xergioalex.com/demos/data-race/). If you want to watch it go wrong, [thousands of workers](https://rust.xergioalex.com/scenes/hands/) try to build one word together.
 
 Where did the rest go? Two threads read "10" off the board at the same moment, each adds one, and both write "11". Two visits, one count. It's a cruel bug, because with light traffic the number is often right, and then it fails in production, on a Friday.
 

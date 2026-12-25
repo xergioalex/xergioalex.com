@@ -65,7 +65,7 @@ In Blood it has to confess on the first line:
 fn save(day: Day) needs { std.sys.Fs }
 ```
 
-`needs` is what it touches. Here, the disk. And confession is contagious: whoever calls `save` needs the disk too, and has to say so. [This demo](https://blood.xergioalex.com/demos/needs-provide/) has a little shop with eight functions. Make `round`, the dullest of them all, look at the clock, and six of them have to change their first line. With four thousand functions, the confession [climbs a whole tree](https://blood.xergioalex.com/scenes/confession/).
+`needs` is what it touches. Here, the disk. And confession is contagious: whoever calls `save` needs the disk too, and has to say so. [This demo](https://blood.xergioalex.com/demos/needs-provide/) has a little shop with eight functions. Make `round`, the dullest of them all, look at the clock, and six of them have to change their first line. With thousands of functions, the confession [climbs a whole tree](https://blood.xergioalex.com/scenes/confession/).
 
 <figure>
   <img src="/images/blog/posts/blood-programming-language-lab/diagram-confession-en.webp" alt="Calls of a small shop. When round needs the clock, six functions must say it: round, read_prices, count_money, open_shop, close_shop and main. greet and save do not change." width="1600" height="900" loading="lazy" />

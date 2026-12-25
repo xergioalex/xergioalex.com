@@ -124,7 +124,7 @@ En el [laboratorio de préstamos](https://rust.xergioalex.com/demos/borrow-playg
 
 ### La misma regla, dos hilos
 
-Aquí está la parte que me parece más elegante. Pon a cuatro hilos a contar visitas en C, un millón cada uno. Deberían salir cuatro millones. En nuestras corridas salieron [entre 1,16 y 1,67 millones](https://rust.xergioalex.com/demos/data-race/). Si quieres ver cómo se daña en vivo, [veinte mil obreros](https://rust.xergioalex.com/scenes/hands/) tratan de armar una palabra entre todos.
+Aquí está la parte que me parece más elegante. Pon a cuatro hilos a contar visitas en C, un millón cada uno. Deberían salir cuatro millones. En nuestras corridas salieron [entre 1,16 y 1,67 millones](https://rust.xergioalex.com/demos/data-race/). Si quieres ver cómo se daña en vivo, [miles de obreros](https://rust.xergioalex.com/scenes/hands/) tratan de armar una palabra entre todos.
 
 ¿A dónde se fueron las demás? Dos hilos leen "10" en el tablero al mismo tiempo, cada uno suma uno y los dos escriben "11". Dos visitas, una cuenta. Es un error cruel porque con poco tráfico el resultado suele estar bien, y falla en producción, un viernes.
 

@@ -65,7 +65,7 @@ En Blood lo tiene que confesar en la primera línea:
 fn save(day: Day) needs { std.sys.Fs }
 ```
 
-`needs` es lo que toca. Aquí, el disco. Y la confesión es contagiosa: quien llame a `save` también necesita el disco, y también lo tiene que decir. En [este demo](https://blood.xergioalex.com/demos/needs-provide/) hay una tiendita de ocho funciones. Haz que `round`, la más boba de todas, mire el reloj, y seis tienen que cambiar su primera línea. Con cuatro mil funciones, la confesión [sube por un árbol entero](https://blood.xergioalex.com/scenes/confession/).
+`needs` es lo que toca. Aquí, el disco. Y la confesión es contagiosa: quien llame a `save` también necesita el disco, y también lo tiene que decir. En [este demo](https://blood.xergioalex.com/demos/needs-provide/) hay una tiendita de ocho funciones. Haz que `round`, la más boba de todas, mire el reloj, y seis tienen que cambiar su primera línea. Con miles de funciones, la confesión [sube por un árbol entero](https://blood.xergioalex.com/scenes/confession/).
 
 <figure>
   <img src="/images/blog/posts/blood-programming-language-lab/diagram-confession-es.webp" alt="Llamadas de una tiendita. Cuando round necesita el reloj, seis funciones lo tienen que decir: round, read_prices, count_money, open_shop, close_shop y main. greet y save no cambian." width="1600" height="900" loading="lazy" />
