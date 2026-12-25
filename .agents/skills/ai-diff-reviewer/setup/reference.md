@@ -598,6 +598,10 @@ These inputs affect only the CLI providers (`claude-code`, `cursor`,
   turn-count flag: the run logs a per-provider warning (Claude Code: use
   `--max-budget-usd <amount>` via `agent-extra-args`; otherwise the 900 s
   invocation timeout is the bound). Must be a whole number; junk aborts.
+- **Since v3.4.0:** the cap is stated to the CLI with a deadline for an
+  early findings write; an explicit value is a hard ceiling (the cap-hit
+  retry only raises a tier-derived cap). `'45'` is the measured
+  recommendation for `grok` when reviews stop at the tier cap.
 - **Ignored by:** chat-completions providers (`anthropic`, `openai`) —
   they use `max-turns`.
 
@@ -682,7 +686,7 @@ with `convergence-policy: first-pass-exhaustive` as the default, so
 consumers who don't configure anything get IAR automatically with the
 recommended profile. Critical severity findings ALWAYS surface
 unconditionally — a hardcoded safety rail that no policy can bypass.
-Full spec: [docs/ITERATION_AWARENESS.md](../../../docs/ITERATION_AWARENESS.md).
+Full spec: [Iteration-Aware Review specification](https://github.com/DailybotHQ/ai-diff-reviewer/blob/0083490ebc3a6e3dc87922c1ee711578c196e2d6/docs/ITERATION_AWARENESS.md).
 
 **Incremental follow-up mode (v2.1.0+, no input needed):** on rounds 2+
 with a trusted delta (the previously reviewed head is an ancestor of
@@ -780,7 +784,7 @@ downstream steps to consume.
 | `review-url` | URL of the posted PR review (empty when the run was skipped). |
 | `severity` | Highest severity flagged in this review: `none`, `info`, `warning`, or `critical`. |
 | `inline-attached` | Number of inline comments actually attached to the review. |
-| `inline-dropped` | Number of inline comments dropped because GitHub rejected the review with HTTP 422 (the action retries summary-only on 422). |
+| `inline-dropped` | Number of inline comments dropped because GitHub rejected the review with HTTP 422 (the action first retries with only the comments whose anchor is inside a diff hunk, then summary-only as a last resort). |
 | `blocked` | Whether the strictness gate decided to fail the check (`true`/`false`). When `true`, the action exits with code 2 so the GitHub check turns red. |
 | `skipped` | Whether the run was skipped without invoking the LLM (`true`/`false`) — label/author/`trigger-mode` gate **or** configured `skip-review-label` emergency bypass. |
 | `iteration-round` | IAR round number within the current generation. Populated on every successful IAR pipeline run. Empty string if the pipeline crashed (caught by the try/except safety net). |

@@ -15,10 +15,10 @@ actually verified (`--ignore-missing` alone would pass with none).
 coding-agents-kit (`agentkit`):
 
 ```bash
-git clone --branch v1.0.0 --depth 1 https://github.com/DailybotHQ/coding-agents-kit cak
-git -C cak describe --tags --exact-match            # must print v1.0.0
-curl -fsSL https://github.com/DailybotHQ/coding-agents-kit/releases/download/v1.0.0/SHA256SUMS -o cak.SHA256SUMS
-echo "8995e737862c5486b3ec3d0235e82f358dbf9c20879f44afa506cf8e0721973e  cak.SHA256SUMS" | shasum -a 256 -c   # the pinned digest
+git clone --branch v1.8.0 --depth 1 https://github.com/DailybotHQ/coding-agents-kit cak
+git -C cak describe --tags --exact-match            # must print v1.8.0
+curl -fsSL https://github.com/DailybotHQ/coding-agents-kit/releases/download/v1.8.0/SHA256SUMS -o cak.SHA256SUMS
+echo "9bdced6bce54fbbbe9701200ab251a42b09f657d06c9cbffa420ac676205b50e  cak.SHA256SUMS" | shasum -a 256 -c   # the pinned digest
 (cd cak && shasum -a 256 -c --ignore-missing ../cak.SHA256SUMS)       # must exit 0
 (cd cak && shasum -a 256 -c --ignore-missing ../cak.SHA256SUMS | grep -c ': OK$')   # must print a number above 0
 ./cak/install.sh
@@ -27,10 +27,10 @@ echo "8995e737862c5486b3ec3d0235e82f358dbf9c20879f44afa506cf8e0721973e  cak.SHA2
 devcontainer-kit (`devcontainer`):
 
 ```bash
-git clone --branch v1.0.0 --depth 1 https://github.com/DailybotHQ/devcontainer-kit dck
-git -C dck describe --tags --exact-match            # must print v1.0.0
-curl -fsSL https://github.com/DailybotHQ/devcontainer-kit/releases/download/v1.0.0/SHA256SUMS -o dck.SHA256SUMS
-echo "060d16db41214bc91b05089bc7201cf499d21e5571731954a0bb766edd7cb605  dck.SHA256SUMS" | shasum -a 256 -c   # the pinned digest
+git clone --branch v1.6.0 --depth 1 https://github.com/DailybotHQ/devcontainer-kit dck
+git -C dck describe --tags --exact-match            # must print v1.6.0
+curl -fsSL https://github.com/DailybotHQ/devcontainer-kit/releases/download/v1.6.0/SHA256SUMS -o dck.SHA256SUMS
+echo "3dfbd19dc7bbf549023659466ebea597eb52f43d548a5d7d9ed4a030d7355e32  dck.SHA256SUMS" | shasum -a 256 -c   # the pinned digest
 (cd dck && shasum -a 256 -c --ignore-missing ../dck.SHA256SUMS)       # must exit 0
 (cd dck && shasum -a 256 -c --ignore-missing ../dck.SHA256SUMS | grep -c ': OK$')   # must print a number above 0
 ./dck/install.sh
@@ -44,7 +44,7 @@ repository-local `dck-dockerfile` skill at the same tag
 **herdr-peers** (host): the pinned skill installs in
 `herdr/install.md`; `dck setup` also installs a verified
 herdr-peers on the host. Verify with `herdr-peers --version`
-(`(protocol 1)`).
+(`(protocol N)` — the descriptor names the accepted majors).
 
 **DeepWorkPlan Vim:** the product's own checksum-verified installer under
 its consent gate (`vim/SKILL.md`); an existing Neovim config is

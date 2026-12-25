@@ -2,23 +2,23 @@
   "addons": {
     "agentkit": {
       "enabled": true,
-      "version": "v1.0.0"
+      "version": "v1.8.0"
     },
     "ai-diff-reviewer": {
       "enabled": true,
-      "version": "v3.3.14"
+      "version": "v3.4.5"
     },
     "dailybot": {
       "enabled": true,
-      "version": "v3.23.17"
+      "version": "v3.25.7"
     },
     "dependency-upgrade": {
       "enabled": true,
-      "version": "v7.8.0"
+      "version": "v8.2.0"
     },
     "design-system": {
       "enabled": true,
-      "version": "v7.8.0"
+      "version": "v8.2.0"
     },
     "devcontainer": {
       "enabled": true,
@@ -26,7 +26,7 @@
     },
     "herdr": {
       "enabled": true,
-      "version": "v1.0.0"
+      "version": "v2.6.0"
     },
     "vim": {
       "enabled": true,

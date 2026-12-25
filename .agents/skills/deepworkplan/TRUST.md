@@ -13,9 +13,12 @@ Source of truth: <https://deepworkplan.com> · License: MIT.
 A **Markdown-first** agent skill: the "code" is the `SKILL.md` prompt files an
 agent reads at runtime, plus a small set of local helpers. Two Bash: `setup.sh`
 (symlinking, at the repository root, not inside the pack) and, inside the pack,
-`shared/context.sh` for repo/branch/`.dwp/` detection. Eighteen Python (stdlib
+`shared/context.sh` for repo/branch/`.dwp/` detection. Twenty-two Python (stdlib
 only, Python 3.9+), all inside the pack: `verify/conformance.sh` and its
 `verify/plan_contract.py` for the read-only conformance check,
+`verify/compliance_audit.py` for the read-only compliance audit of finished
+v6/v7 plans (it reads their records through the ledger's read side and never
+writes),
 `shared/plan_paths.py` for monotonic plan IDs and plan selection,
 `shared/update-state.py`, `shared/state_contract.py` and
 `shared/finalize_plan.py` for the guarded state, evidence and completion
@@ -33,12 +36,14 @@ each step atomic and resumable, never rewriting a different contract or
 another generation's manifest; it also captures
 each task's starting fingerprint at `task_start` and executes both legs of
 a declared control pair, materializing the old leg as a detached worktree
-at that recorded revision; for v7 plans its `delegate` command records
-delegation launches and results behind a gate — v7 contract,
+at that recorded revision; for v7 and v8 plans its `delegate` command records
+delegation launches and results behind a gate — a v7-or-later contract,
 `agent_delegation` grant, `parallel_safe` task or read-only delegate, an
 enabled and detected transport addon — and **never runs a delegate
 itself**: the transport addon does, and a delegate's result stays
-`asserted` until this ledger's own gate observes it), `shared/views.py`
+`asserted` until this ledger's own gate observes it; for v8 plans its
+`block` and `unblock` commands are the only writers of structured blocker
+records and re-project `state.json` — they run nothing), `shared/views.py`
 rendering the deterministic generated views under the human-edit rule,
 `shared/scheduler.py` — the read-only authorization core that turns journal
 records into dispatch/refusal decisions (it never writes and never executes
@@ -69,6 +74,31 @@ for every addon (or an upgrade), it runs the same declared detect commands
 for **every** shipped addon — the read-only posture of `config.py backfill` —
 reads the vendored skills, `skills-lock.json` and `.dwp/config.json`, and
 prints one action per addon; it writes nothing and installs nothing; and
+`addons/herdr/scripts/notify-dailybot.py`, the herdr addon's plan-loop
+notifier: it reads one `plan-event-v1` JSON document on stdin and, only when
+the Dailybot CLI is installed, sends one report through it — every other
+case (no CLI, invalid input, failed send) exits 0 silently; and
+`shared/queue.py`, the plan queue (dwp-queue-v1): the only writer of
+`.dwp/queue.json` — create appends on approval, execute marks a plan
+started on a task start while it is still queued and done after its closure, create/refine may
+skip with a note — an atomic 0600 write, and a read of anything that is not
+a valid bounded document is a quiet none; and
+`shared/plan_status.py`, the `dwp-plan-status/v1` report a daemon reads
+(spec/PLAN_STATE.md §9): read-only over every plan's records — no lock, no
+repair, no write, paths relative to `.dwp`; and
+`shared/next_action.py`, the next-action step (`dwp-next-action/v1`,
+spec/PLAN_STATE.md §10): read-only over one plan's records, bounded, ids and
+the contract's gate commands only; its one write is `--nudge`'s counter file
+`analysis_results/loop-nudges.json` (atomic, 0600); and
+`shared/loop.sh`, the headless loop driver (guide/loops.md): it runs only the
+agent command the developer gives it after `--`, adds no flag and no
+permission to it, writes only a stall blocker through the ledger when its
+idle budget runs out, and stops on the next-action step's verdict, an idle
+budget or an iteration cap; and
+`shared/progress_header.py`, the v8 `PROGRESS.md` header writer: it reads
+the plan's records read-only and rewrites only the four header lines under
+the title of that plan's `PROGRESS.md` (atomic; the body below is never
+touched; `--check` writes nothing); and
 `shared/migrate_v6.py`, the explicit v5 → v6 migration helper — preview,
 guarded resumable migrate, verified rollback. It never executes anything:
 a v5 gate record is imported through the ledger writer as `imported`

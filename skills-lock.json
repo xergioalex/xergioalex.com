@@ -1,26 +1,29 @@
 {
-  "version": 1,
   "skills": {
     "ai-diff-reviewer": {
-      "source": "DailybotHQ/ai-diff-reviewer",
-      "ref": "v3.3.14",
-      "sourceType": "github",
+      "commit": "60935be3bc39cc8707454940edeb5c636db0a814",
+      "computedHash": "5109f5bb0f8d1db31f9ed513de2c701f6f1e87e359d21320aefe183dcdc8301d",
+      "ref": "v3.4.5",
       "skillPath": "skills/ai-diff-reviewer/SKILL.md",
-      "computedHash": "1d8035f531376e3c6d6d6d1363eb68a589c8df3325e4233fe48dead149c291a5"
+      "source": "DailybotHQ/ai-diff-reviewer",
+      "sourceType": "github"
     },
     "dailybot": {
-      "source": "DailybotHQ/agent-skill",
-      "ref": "v3.23.17",
-      "sourceType": "github",
+      "commit": "663867aef9f3ea0a7a013ab6ddd1835e6283215d",
+      "computedHash": "a2ba62c8b4d419d334e701e418d0da4b677e9d66d13139ff13695cef434dba54",
+      "ref": "v3.25.7",
       "skillPath": "skills/dailybot/SKILL.md",
-      "computedHash": "7be02d9eeafc49d9da5e6a8279d69a672b05c27c4673f651d7a6f51c48f138b9"
+      "source": "DailybotHQ/agent-skill",
+      "sourceType": "github"
     },
     "deepworkplan": {
-      "source": "DailybotHQ/deepworkplan-skill",
-      "ref": "v7.8.0",
-      "sourceType": "github",
+      "commit": "a2971a51f057d0910edc68fbe69f46968ca28d0e",
+      "computedHash": "d15d6f627335c327f59d789662845ec98c2dc07cd01786a81a754f4057b263f0",
+      "ref": "v8.2.0",
       "skillPath": "skills/deepworkplan/SKILL.md",
-      "computedHash": "891661d1106403e9b5c39dcaee97f1b3cd663347079fef8f1bf4c7b3587a4c49"
+      "source": "DailybotHQ/deepworkplan-skill",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

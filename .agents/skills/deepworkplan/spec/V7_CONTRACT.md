@@ -19,7 +19,9 @@
   journal event carries `…/journal-event/v7.json`. A journal that mixes
   generations, or a v7 event under a v6 contract, MUST be refused.
 - New plans created by the 7.x pack are v7 by default; an explicit `v6`
-  request materializes a v6 contract. A plan never changes generation: v6
+  request materializes a v6 contract. The 8.x pack defaults to v8
+  ([`LOOP_ENGINEERING.md`](LOOP_ENGINEERING.md): v7 plus the optional
+  `autonomy` block); an explicit `v7` request still materializes v7. A plan never changes generation: v6
   plans keep v6 forever and run unchanged.
 - v7 plans project into the unchanged `plan-snapshot/v6` shape (its
   `positions` are keyed by event type, so the `delegation` type needs no new
@@ -44,6 +46,13 @@
 - Marking a task changes no authority: delegation additionally needs the
   `agent_delegation` grant (§4). A contract without the grant may still
   carry markers; they authorize nothing.
+- File non-overlap is not semantic safety. `contract_v6.py
+  validate-contract` **warns** (never refuses) when two `parallel_safe`
+  tasks that no prerequisite chain orders share a touched surface (a
+  directory covers the files inside it) or both touch shared interfaces —
+  schemas, migrations, generated artifacts, lockfiles, package manifests.
+  Resolve the warning by ordering the tasks, splitting the surface, or
+  declaring one owner (ADR 0006).
 
 ## 3. The journal: the `delegation` event
 
@@ -88,7 +97,7 @@ transition of one delegate:
 `launch` MUST be refused — and the refusal recorded as a `refusal` event,
 exit 5 — unless **all** hold:
 
-1. the contract is v7;
+1. the contract is v7 or later (v8, `LOOP_ENGINEERING.md` §5);
 2. the contract grants `agent_delegation`;
 3. the task exists, has started, and is not complete;
 4. the task is marked `parallel_safe`, **or** the delegate is read-only
@@ -126,3 +135,43 @@ the conditions above, in orchestrator and individual plans alike.
 - A plan that never delegates is indistinguishable from a v6 plan except
   for its URLs; the methodology runs with no addon at all
   (`tests/standalone-methodology.bats`).
+
+## 7. v8 orchestration fields: `tasks[].routing`, `scheduling.worker_exhaustion`, `scheduling.pool`
+
+The v8 contract (`plan-contract/v8`) carries three **optional** fields a lead
+reads when it spreads a plan's work over agents and accounts
+(`../guide/swarm.md` §17.4). They are hints and recorded consent, never
+grants: a task still runs in a delegate only under §4 (the
+`agent_delegation` grant and a `parallel_safe` task or a read-only delegate),
+and every gate still runs in this plan.
+
+| Field | Values | Absent means |
+|---|---|---|
+| `tasks[].routing.kind_preference` | 1–8 distinct agent kinds (`claude`, `codex`, …) in priority order | the lead's choice |
+| `tasks[].routing.vendor` | `same` · `different` · `any` (relative to the lead's vendor) | `any` |
+| `tasks[].routing.size` | `short` · `long` (long prefers an account with known capacity) | `short` |
+| `tasks[].routing.class` | `reasoning` · `execution` — a task class, never a model name | the developer's default model |
+| `scheduling.worker_exhaustion` | `repick_same_kind` · `repick_any` · `park` | `repick_same_kind`, then park (C7) when the pool is exhausted |
+| `scheduling.pool` | 1–64 distinct `kind@profile` entries | every `ok` profile the developer's coding-agents-kit lists |
+
+- `routing` is a closed, non-empty object; `kind_preference[0]` maps to the
+  launch kind and the rest to its fallback (agentkit: `ak run <kind> --pick
+  --fallback …`). `worker_exhaustion` maps to the failover the transport
+  allows (`repick_same_kind`: another account of the same kind;
+  `repick_any`: also the next kind in `kind_preference`; `park`: no
+  failover — the lead records a C7 blocker with the soonest reset).
+  `class` maps to `--class` (coding-agents-kit `v1.6.0`): the developer's
+  `models.toml` names the model per class, and a policy that refuses it
+  (deny, floor, or a CLI whose model flag the kit does not know) refuses
+  the launch (exit 2) rather than substituting one.
+- `pool` names **profiles only**. The pattern admits no dot, so an e-mail
+  address cannot be recorded; an account id, key or token never belongs in
+  a contract. Recording the pool is a human consent point, like the
+  `agent_delegation` grant: `create` asks for both once per plan and never
+  infers them from a relayed request.
+- The fields belong to v8 only (generations never mix): a v7 or v6 contract
+  carrying them is refused. A pack older than the one that ships them refuses
+  a contract that uses them; one that omits them validates everywhere v8 does.
+- Conformance: the shipped validator and the published schema agree on the
+  fixture `tests/fixtures/v8-orchestration-contract.json` and its mutants
+  (`contract_v6.py self-test`, `scripts/check-schema-contract.py`).

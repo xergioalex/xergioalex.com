@@ -1,7 +1,7 @@
 ---
 name: deepworkplan-create
 description: Create a Deep Work Plan for short or long work. Detect planning intent, materialize a compact Lite proposal first, then retain Lite or expand to Full task files when needed. Supports guided and trust handoff without executing product work.
-version: "7.8.0"
+version: "8.2.0"
 documentation_url: https://deepworkplan.com
 user-invocable: true
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
@@ -55,8 +55,9 @@ Trust records the same rationale, chooses Lite or Full, marks it ready and
 pre-approved, and returns the execute command. An explicit Full preference wins;
 an explicit Lite preference is retained only if compact records can express every
 requirement and gate. Unknown scope triggers discovery, not an automatic Full
-classification. Small planning work is a valid Lite plan; never route it to an
-inline non-DWP alternative merely because it is small.
+classification. Small but real planning work is a valid Lite plan; never route it to an
+inline non-DWP alternative merely because it is small. Micro work is the §11
+exception (Step 3.1).
 
 ## Philosophy
 
@@ -73,8 +74,7 @@ Lite-first shape, the analysis steps, the test/security/documentation
 discipline, the resumable write order and the quality checks — are stated
 inline in the steps below. A Lite creation, the normal path, reads **no**
 guide file at all; the Full expansion loads the authoring and structure
-companions at Step 4.4, when it starts. (This ordering is deliberate:
-reading companions "to be safe" is the failure mode this tiering removed.)
+companions at Step 4.4, when it starts.
 
 - **Essential now (before composing anything):**
   [`../shared/context.sh`](../shared/context.sh) — **run** it
@@ -120,6 +120,8 @@ reading companions "to be safe" is the failure mode this tiering removed.)
   - [`../guide/structure.md`](../guide/structure.md) §1–§2 and §10 — read
     only when the Format Decision is Full, or the plan references promotion
     or tree anatomy; the Lite-first path writes its shape inline (Step 4.0).
+  - [`decisions.md`](decisions.md) — read only when the decision-debates
+    trigger in `v6.md` fires.
   - [`orchestrator.md`](orchestrator.md) (this directory) plus
     [`../guide/orchestrator.md`](../guide/orchestrator.md) §13 — read only
     when Step 2.6 detects an orchestrator plan.
@@ -183,11 +185,9 @@ materializes a **Lite plan folder** — no draft file is written.
 > **Name format:** users type names in any format; you auto-convert to
 > `snake_case` internally.
 
-> **Removed in 2.4.0:** `refined-draft`, `from-refined-draft` and its `from`
-> alias. There is no draft artifact and no `.dwp/drafts/` directory — the Lite
-> plan replaces them. If a repo still has a `.dwp/drafts/` folder from an earlier
-> version, DWP neither reads nor writes it; the developer may delete it. To build
-> a plan from an old draft's content, paste that content as the create context.
+> **Removed in 2.4.0:** `refined-draft`, `from-refined-draft` and `from`. A
+> leftover `.dwp/drafts/` is inert (spec §2); paste an old draft's content as
+> the create context.
 
 ## Modes
 
@@ -260,10 +260,10 @@ all following text is literal context. Never inspect ordinary context words.
 
 **0.3 Select the plan generation:** if this pack's line is 6+ or the developer
 explicitly asked for a v6 plan, read [`v6.md`](v6.md) and follow that flow
-exclusively (it also covers v7). Stop here: Steps 1 onward describe the
-retained v5 lifecycle and MUST NOT be applied to a v6 or v7 plan. With this
-7.x pack, v7 is the default for new plans; an explicit `v6` request
-materializes a v6 contract. Existing plans always keep their recorded generation.
+exclusively (also v7 and v8). Stop here: Steps 1 onward describe the
+retained v5 lifecycle and MUST NOT be applied to a v6–v8 plan. With this
+8.x pack, v8 is the default for new plans; an explicit `v7` or `v6` request
+materializes it. Existing plans always keep their recorded generation.
 
 ### Step 1 — Quick Introduction
 
@@ -329,14 +329,16 @@ This step runs in **every** mode
 and is the substance of the plan; the mode only decides whether it is first
 reviewed before execution (guided) or handed off directly (trust).
 
-- **3.1 Proportional rigor (`../spec/DWP_SPECIFICATION.md` §11).** Confirm the
-  work warrants a plan. A trivial single-concern change is **micro** tier and is
-  a first-class Lite plan: record a concise goal, gate and Final Review rather
-  than routing the developer out of DWP. Otherwise choose `standard` or
-  `deep` and record why in the plan README. A borderline call is recorded, never asked.
+- **3.1 Proportional rigor (§11, normative).** A trivial single-concern change
+  is **micro**: guided, say a plan is disproportionate and offer the inline
+  form (a folder only if the developer, told, still asks); trust, record the
+  micro judgment and inline alternative in the README and materialize.
+  Otherwise choose `standard` or `deep` and record why; borderline calls are
+  recorded, never asked.
 - **3.2 Requirement inventory.** List every user requirement and constraint
   (from Steps 2–2.5 or the full-context input). Each one will need an **owning
-  task** and an **observable acceptance criterion**.
+  task** and an **observable acceptance criterion**. Keep the request
+  verbatim in `analysis_results/HUMAN_NOTE.md`; the approved plan binds.
 - **3.3 Task decomposition (`../spec/DWP_SPECIFICATION.md` §6.4).** One task,
   one objective: a task may perform several steps that serve its single
   granular objective, and must never bundle several objectives — prefer N
@@ -773,6 +775,8 @@ documentation decisions, earned gate records, candidate validation against the
 real artifacts, and the receipt. Never let that final check depend on a
 fabricated success record of its own invocation.
 
+
+**How-smuggling:** drop unrequested implementation moves no gate needs.
 
 **For a Lite plan**, verify and fix before continuing:
 - **Requirements → tasks → gates** (Step 3.7) hold for the task records.
