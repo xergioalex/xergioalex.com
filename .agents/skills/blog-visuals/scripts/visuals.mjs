@@ -134,7 +134,7 @@ if (command === 'place') {
       if (hero || !image.alt || !world.folder.startsWith('public/')) continue;
       for (const lang of ['en', 'es'])
         console.log(
-          `[${lang}]\n<figure>\n<img src="/${world.folder.replace('public/', '')}/${image.id}.webp" alt="${image.alt[lang]}" width="${w}" height="${h}" loading="lazy" />\n<figcaption>${image.caption[lang]}</figcaption>\n</figure>`,
+          `[${lang}]\n<figure>\n<img src="/${world.folder.replace('public/', '')}/${image.file ?? image.id}.webp" alt="${image.alt[lang]}" width="${w}" height="${h}" loading="lazy" />\n<figcaption>${image.caption[lang]}</figcaption>\n</figure>`,
         );
     }
   }
