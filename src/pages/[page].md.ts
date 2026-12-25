@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute, GetStaticPaths } from 'astro';
 
-import { serializePageToAgentMarkdown } from '@/lib/markdown-for-agents';
+import { renderPageMarkdown } from '@/lib/page-markdown';
 
 function getPageSlug(pageId: string): string {
   // Strip language prefix: "en/about" → "about"
@@ -23,10 +23,10 @@ export const getStaticPaths: GetStaticPaths = async () => {
     }));
 };
 
-export const GET: APIRoute = ({ props }) => {
+export const GET: APIRoute = async ({ props }) => {
   const { page } = props;
   const slug = getPageSlug(page.id);
-  const markdown = serializePageToAgentMarkdown(page, { slug, lang: 'en' });
+  const markdown = await renderPageMarkdown(page, slug, 'en');
 
   return new Response(markdown, {
     headers: {

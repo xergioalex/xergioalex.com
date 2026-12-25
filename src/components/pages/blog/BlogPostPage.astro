@@ -26,6 +26,11 @@ import { NEWSLETTER } from '@/lib/constances';
 import type { Language } from '@/lib/i18n';
 import { getUrlPrefix } from '@/lib/i18n';
 import { getDeckForPost, getDeckSlug } from '@/lib/slides';
+import {
+  AUTHOR_REF,
+  buildBreadcrumbSchema,
+  PUBLISHER_REF,
+} from '@/lib/structured-data';
 import { getTranslations } from '@/lib/translations';
 
 interface Props {
@@ -67,7 +72,7 @@ const relatedDeck = await getDeckForPost(
   post.data.relatedSlide
 );
 const relatedDeckHref = relatedDeck
-  ? `${prefix}/slides/${getDeckSlug(relatedDeck.id)}`
+  ? `${prefix}/slides/${getDeckSlug(relatedDeck.id)}/`
   : null;
 const relatedPosts = await getRelatedPosts({
   currentPostId: post.id,
@@ -96,17 +101,12 @@ const blogPostingData = {
   datePublished: pubDate.toISOString(),
   dateModified: updatedDate ? updatedDate.toISOString() : pubDate.toISOString(),
   author: {
-    '@type': 'Person',
-    name: authorData?.name ?? 'Sergio Alexander Florez Galeano',
-    url: new URL('/about/', Astro.site).href,
+    ...AUTHOR_REF,
+    name: authorData?.name ?? AUTHOR_REF.name,
     image: new URL(authorData?.avatar ?? '/images/profile.png', Astro.site)
       .href,
   },
-  publisher: {
-    '@type': 'Person',
-    name: 'Sergio Alexander Florez Galeano',
-    url: new URL('/about/', Astro.site).href,
-  },
+  publisher: PUBLISHER_REF,
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': canonicalURL.href,
@@ -119,33 +119,14 @@ const blogPostingData = {
   url: canonicalURL.href,
 };
 
-const homeUrl = prefix || '/';
+const homeUrl = `${prefix}/`;
 const blogUrl = `${prefix}/blog/`;
 
-const breadcrumbData = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: t.nav.home,
-      item: new URL(homeUrl, Astro.site).href,
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: t.nav.blog,
-      item: new URL(blogUrl, Astro.site).href,
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: title,
-      item: canonicalURL.href,
-    },
-  ],
-};
+const breadcrumbData = buildBreadcrumbSchema([
+  { name: t.nav.home, path: homeUrl },
+  { name: t.nav.blog, path: blogUrl },
+  { name: title, path: Astro.url.pathname },
+]);
 ---
 
 <MainLayout lang={lang} title={title} description={description} image={heroImage} keywords={keywords} ogType="article">
@@ -159,7 +140,7 @@ const breadcrumbData = {
     {tags?.map((tag) => <meta property="article:tag" content={tag} />)}
   </Fragment>
   <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
-  <main class="main-container py-10 sm:py-12 lg:py-16">
+  <div class="main-container py-10 sm:py-12 lg:py-16">
     <article class="min-w-0 max-w-full">
       <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-x-2 text-sm">
         <a href={homeUrl} class="font-semibold text-gray-600 transition-colors hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400">{t.nav.home}</a>
@@ -252,7 +233,7 @@ const breadcrumbData = {
       </div>
     )}
     <BlogImageLightbox client:idle />
-  </main>
+  </div>
 </MainLayout>
 
 <script>

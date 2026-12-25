@@ -18,14 +18,14 @@ const prefix = getUrlPrefix(lang);
  * `functions/_middleware.ts` and `src/lib/agent-errors.ts`.
  */
 const recoveryLinks = [
-  { href: `${prefix}/blog/series`, label: t.notFoundRecovery.series },
-  { href: `${prefix}/developers`, label: t.notFoundRecovery.developers },
+  { href: `${prefix}/blog/series/`, label: t.notFoundRecovery.series },
+  { href: `${prefix}/developers/`, label: t.notFoundRecovery.developers },
   { href: '/sitemap-index.xml', label: t.notFoundRecovery.sitemap },
   { href: '/llms.txt', label: t.notFoundRecovery.llmsTxt },
 ];
 ---
 
-<MainLayout lang={lang} title={t.notFoundPage.title} description={t.notFoundPage.description}>
+<MainLayout lang={lang} title={t.notFoundPage.title} description={t.notFoundPage.description} noindex>
   <section class="flex items-center justify-center min-h-[60vh] py-16">
     <div class="text-center max-w-lg mx-auto px-4">
       <p class="text-8xl font-bold text-secondary mb-4">404</p>
@@ -43,7 +43,7 @@ const recoveryLinks = [
           {t.notFoundPage.backHome}
         </a>
         <a
-          href={`${prefix}/blog`}
+          href={`${prefix}/blog/`}
           class="inline-block px-6 py-3 border-2 border-secondary text-secondary font-semibold rounded-lg hover:bg-secondary hover:text-white transition"
         >
           {t.notFoundPage.searchBlog}

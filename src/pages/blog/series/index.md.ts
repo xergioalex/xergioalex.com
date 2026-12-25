@@ -3,8 +3,10 @@ import type { APIRoute } from 'astro';
 
 import { getSeriesTimelineIndex } from '@/lib/blog';
 import { serializeSeriesListingToMarkdown } from '@/lib/markdown-for-agents';
+import { getTranslations } from '@/lib/translations';
 
 export const GET: APIRoute = async () => {
+  const t = getTranslations('en');
   const allSeries = await getCollection('series');
 
   const entries = (
@@ -14,8 +16,9 @@ export const GET: APIRoute = async () => {
         if (posts.length === 0) return null;
         return {
           slug: series.id,
-          title: series.data.title,
-          description: series.data.description || '',
+          title: t.seriesNames[series.id] || series.data.title,
+          description:
+            t.seriesDescriptions[series.id] || series.data.description || '',
           postCount: posts.length,
           order: series.data.order ?? 0,
         };

@@ -23,7 +23,7 @@ const { lang } = Astro.props;
 const t = getTranslations(lang);
 const prefix = getUrlPrefix(lang);
 const siteUrl = Astro.site?.href?.replace(/\/$/, '') ?? '';
-const contactCtaHref = `${prefix}/contact?${new URLSearchParams({
+const contactCtaHref = `${prefix}/contact/?${new URLSearchParams({
   topic: 'collaboration',
   subject: t.contactPage.prefillSubjects.startupCollaboration,
 }).toString()}`;
@@ -52,14 +52,14 @@ const breadcrumbSchema = {
     {
       '@type': 'ListItem',
       position: 1,
-      name: 'Home',
+      name: t.nav.home,
       item: `${siteUrl}${prefix}/`,
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: t.entrepreneurPage.title,
-      item: `${siteUrl}${prefix}/entrepreneur`,
+      item: `${siteUrl}${prefix}/entrepreneur/`,
     },
   ],
 };

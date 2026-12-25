@@ -37,7 +37,6 @@ const EXCLUDED_PATTERNS = [
   /^404/,
   /^api\//,
   /^rss\.xml/,
-  /^README$/,
   /^\.well-known(\/|$)/,
   /^_astro(\/|$)/,
   /^images(\/|$)/,

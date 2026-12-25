@@ -2,11 +2,16 @@ import { getCollection } from 'astro:content';
 
 import type { APIRoute, GetStaticPaths } from 'astro';
 
-import { getPostSlug, isPostVisibleInProduction } from '@/lib/blog';
+import {
+  getPostSlug,
+  getSeriesWithPosts,
+  isPostVisibleInProduction,
+} from '@/lib/blog';
 import { serializeSeriesIndexToMarkdown } from '@/lib/markdown-for-agents';
+import { getTranslations } from '@/lib/translations';
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const allSeries = await getCollection('series');
+  const allSeries = await getSeriesWithPosts('es');
   return allSeries.map((s) => ({
     params: { slug: s.id },
     props: { series: s },
@@ -14,6 +19,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const GET: APIRoute = async ({ props }) => {
+  const t = getTranslations('es');
   const { series } = props;
   const allPosts = await getCollection('blog');
 
@@ -33,8 +39,9 @@ export const GET: APIRoute = async ({ props }) => {
 
   const markdown = serializeSeriesIndexToMarkdown(posts, {
     slug: series.id,
-    seriesTitle: series.data.title,
-    seriesDescription: series.data.description || '',
+    seriesTitle: t.seriesNames[series.id] || series.data.title,
+    seriesDescription:
+      t.seriesDescriptions[series.id] || series.data.description || '',
     lang: 'es',
   });
 

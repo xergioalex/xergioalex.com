@@ -6,6 +6,7 @@ import PageSection from '@/components/pages/PageSection.astro';
 import MainLayout from '@/layouts/MainLayout.astro';
 import { CONTACT_FORM } from '@/lib/constances';
 import { getUrlPrefix, type Language } from '@/lib/i18n';
+import { AUTHOR_REF } from '@/lib/structured-data';
 import { getTranslations } from '@/lib/translations';
 
 interface Props {
@@ -22,10 +23,9 @@ const contactPageSchema = {
   '@type': 'ContactPage',
   name: t.contactPage.title,
   description: t.contactPage.description,
-  url: `${siteUrl}${prefix}/contact`,
+  url: `${siteUrl}${prefix}/contact/`,
   mainEntity: {
-    '@type': 'Person',
-    name: 'Sergio Alexander Florez Galeano',
+    ...AUTHOR_REF,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'general',
@@ -41,14 +41,14 @@ const breadcrumbSchema = {
     {
       '@type': 'ListItem',
       position: 1,
-      name: 'Home',
+      name: t.nav.home,
       item: `${siteUrl}${prefix}/`,
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: t.contactPage.title,
-      item: `${siteUrl}${prefix}/contact`,
+      item: `${siteUrl}${prefix}/contact/`,
     },
   ],
 };

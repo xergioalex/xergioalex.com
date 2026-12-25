@@ -32,14 +32,14 @@ const breadcrumbSchema = {
     {
       '@type': 'ListItem',
       position: 1,
-      name: 'Home',
+      name: t.nav.home,
       item: `${siteUrl}${prefix}/`,
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: p.title,
-      item: `${siteUrl}${prefix}/privacy`,
+      item: `${siteUrl}${prefix}/privacy/`,
     },
   ],
 };
@@ -84,7 +84,7 @@ const cardClass =
 
   <PageSection id="rights" title={p.rights.title} description={p.rights.description}>
     <a
-      href={`${prefix}/contact`}
+      href={`${prefix}/contact/`}
       class="inline-block px-6 py-3 bg-secondary text-white font-semibold rounded-lg hover:opacity-90 transition"
     >
       {p.rights.cta}

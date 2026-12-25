@@ -1,10 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 
 import BlogSeriesPage from '@/components/pages/blog/BlogSeriesPage.astro';
+import { getSeriesWithPosts } from '@/lib/blog';
 
 export async function getStaticPaths() {
-  const allSeries = await getCollection('series');
+  const allSeries = await getSeriesWithPosts('es');
   return allSeries.map((s) => ({ params: { slug: s.id } }));
 }
 

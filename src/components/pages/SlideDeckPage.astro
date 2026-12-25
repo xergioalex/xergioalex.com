@@ -8,6 +8,8 @@ import { getPostBySlug } from '@/lib/blog';
 import type { Language } from '@/lib/i18n';
 import { getUrlPrefix } from '@/lib/i18n';
 import { getDeckSlug, isDraftDeck } from '@/lib/slides';
+import { AUTHOR_REF, buildBreadcrumbSchema } from '@/lib/structured-data';
+import { getTranslations } from '@/lib/translations';
 
 interface Props {
   lang: Language;
@@ -19,8 +21,11 @@ const slug = getDeckSlug(deck.id);
 const { type } = deck.data;
 const isDraft = isDraftDeck(deck);
 const prefix = getUrlPrefix(lang);
-const siteUrl = Astro.site?.href?.replace(/\/$/, '') ?? '';
-const canonicalUrl = `${siteUrl}${prefix}/slides/${slug}`;
+const t = getTranslations(lang);
+const deckPath = `${prefix}/slides/${slug}/`;
+const canonicalUrl = new URL(deckPath, Astro.site).href;
+// A deck often shares its title with the companion post.
+const pageTitle = `${deck.data.title} | ${t.slidesPage.title}`;
 
 // Companion blog post (if any). Only resolve when the post exists in the same
 // language — otherwise we'd render a CTA that 404s. Drives the floating
@@ -30,7 +35,7 @@ let relatedPostTitle: string | undefined;
 if (deck.data.relatedPost) {
   const post = await getPostBySlug(deck.data.relatedPost, lang);
   if (post) {
-    relatedPostHref = `${prefix}/blog/${deck.data.relatedPost}`;
+    relatedPostHref = `${prefix}/blog/${deck.data.relatedPost}/`;
     relatedPostTitle = post.data.title;
   }
 }
@@ -58,12 +63,15 @@ const jsonLdBase = {
   ...(deck.data.heroImage && {
     image: new URL(deck.data.heroImage, Astro.site ?? Astro.url).href,
   }),
-  author: {
-    '@type': 'Person' as const,
-    name: 'Sergio Alexander Florez Galeano',
-    url: siteUrl,
-  },
+  author: AUTHOR_REF,
+  mainEntityOfPage: { '@type': 'WebPage' as const, '@id': canonicalUrl },
 };
+
+const breadcrumbData = buildBreadcrumbSchema([
+  { name: t.nav.home, path: `${prefix}/` },
+  { name: t.slidesPage.title, path: `${prefix}/slides/` },
+  { name: deck.data.title, path: deckPath },
+]);
 
 const eventMeta = deck.data.eventName
   ? {
@@ -98,6 +106,7 @@ const jsonLd =
   <SlideLayout
     lang={lang}
     title={deck.data.title}
+    pageTitle={pageTitle}
     description={deck.data.description}
     image={deck.data.heroImage}
     deckSlug={slug}
@@ -108,6 +117,7 @@ const jsonLd =
   >
     <Fragment slot="head">
       <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbData} />
     </Fragment>
     <RevealDeck
       client:only="svelte"
@@ -124,7 +134,8 @@ const jsonLd =
   <ExternalView
     deck={deck}
     lang={lang}
-    jsonLd={jsonLd}
+    pageTitle={pageTitle}
+    jsonLd={[jsonLd, breadcrumbData]}
     relatedPostHref={relatedPostHref}
     relatedPostTitle={relatedPostTitle}
   />

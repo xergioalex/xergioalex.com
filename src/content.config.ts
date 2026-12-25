@@ -123,6 +123,8 @@ const pages = defineCollection({
     title: z.string(),
     description: z.string(),
     lastUpdated: z.coerce.date().optional(),
+    // Language-neutral path of the HTML page, when it differs from the slug
+    canonicalPath: z.string().optional(),
   }),
 });
 

@@ -6,6 +6,7 @@ import PageSection from '@/components/pages/PageSection.astro';
 import MainLayout from '@/layouts/MainLayout.astro';
 import type { Language } from '@/lib/i18n';
 import { getUrlPrefix } from '@/lib/i18n';
+import { SCHEMA_IDS } from '@/lib/structured-data';
 import { getTranslations } from '@/lib/translations';
 
 interface Props {
@@ -15,65 +16,17 @@ interface Props {
 const { lang } = Astro.props;
 const t = getTranslations(lang);
 const prefix = getUrlPrefix(lang);
-const contactCtaHref = `${prefix}/contact?${new URLSearchParams({
+const contactCtaHref = `${prefix}/contact/?${new URLSearchParams({
   topic: 'collaboration',
   subject: t.contactPage.prefillSubjects.collaboration,
 }).toString()}`;
 
 const siteUrl = Astro.site?.href?.replace(/\/$/, '') ?? '';
 
-const personData = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Sergio Alexander Florez Galeano',
-  alternateName: 'XergioAleX',
-  url: Astro.site?.href,
-  image: new URL('/images/profile.png', Astro.site).href,
-  description:
-    'CTO & Cofounder of DailyBot (Y Combinator S21). Computer Science Engineer, MSc in Data Science, with 14+ years building digital products.',
-  jobTitle: 'CTO & Cofounder at DailyBot',
-  worksFor: {
-    '@type': 'Organization',
-    name: 'DailyBot',
-    url: 'https://dailybot.com',
-  },
-  alumniOf: [
-    {
-      '@type': 'Organization',
-      name: 'Y Combinator',
-      url: 'https://www.ycombinator.com',
-    },
-    {
-      '@type': 'CollegeOrUniversity',
-      name: 'Universidad Tecnológica de Pereira',
-    },
-  ],
-  knowsAbout: [
-    'Software Engineering',
-    'Artificial Intelligence',
-    'Web Development',
-    'Astro Framework',
-    'Svelte',
-    'TypeScript',
-    'DevOps',
-    'Blockchain',
-    'Algorithmic Trading',
-    'Startup Building',
-  ],
-  sameAs: [
-    'https://github.com/xergioalex',
-    'https://www.linkedin.com/in/xergioalex/',
-    'https://x.com/XergioAleX',
-    'https://www.instagram.com/xergioalex',
-  ],
-};
-
 const profilePageData = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  mainEntity: { '@id': Astro.site?.href },
-  dateCreated: '2024-01-01',
-  dateModified: new Date().toISOString().split('T')[0],
+  mainEntity: { '@id': SCHEMA_IDS.person },
 };
 
 const breadcrumbSchema = {
@@ -83,14 +36,14 @@ const breadcrumbSchema = {
     {
       '@type': 'ListItem',
       position: 1,
-      name: 'Home',
+      name: t.nav.home,
       item: `${siteUrl}${prefix}/`,
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: t.aboutPage.title,
-      item: `${siteUrl}${prefix}/about`,
+      item: `${siteUrl}${prefix}/about/`,
     },
   ],
 };
@@ -105,7 +58,6 @@ const breadcrumbSchema = {
     : ['sobre XergioAleX', 'biografía Sergio Florez', 'CTO cofundador DailyBot', 'ingeniero de software Colombia', 'fundador Y Combinator S21', 'experiencia desarrollador full stack']}
 >
   <Fragment slot="head">
-    <JsonLd data={personData} />
     <JsonLd data={profilePageData} />
     <JsonLd data={breadcrumbSchema} />
   </Fragment>
@@ -150,7 +102,7 @@ const breadcrumbSchema = {
   >
     <div class="flex flex-wrap gap-4 mt-4">
       <a
-        href={`${prefix}/cv`}
+        href={`${prefix}/cv/`}
         class="inline-flex items-center px-6 py-3 rounded-lg bg-secondary text-white font-semibold hover:bg-secondary/90 transition-colors duration-200"
       >
         {t.aboutPage.ctaCv}
