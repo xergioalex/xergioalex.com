@@ -23,7 +23,7 @@ PreTeXt taught me that some things only click once I can poke at them, so I did 
 
 ## An elevator in Vancouver
 
-2006. Graydon Hoare is 29, works at Mozilla, and lives on the 21st floor. The elevator is out. Again. No snapped cable, no burnt motor: [the software crashed](https://www.technologyreview.com/2023/02/14/1067869/rust-worlds-fastest-growing-programming-language/).
+2006\. Graydon Hoare is 29, works at Mozilla, and lives on the 21st floor. The elevator is out. Again. No snapped cable, no burnt motor: [the software crashed](https://www.technologyreview.com/2023/02/14/1067869/rust-worlds-fastest-growing-programming-language/).
 
 Hoare had a fair idea of what was going on in there. Machines like that usually run small programs in C or C++, languages where it is very easy to touch a piece of memory you shouldn't. The walk up was long enough for one thought: it's ridiculous that we can't make an elevator that works without crashing. Then came a laptop, and a new language.
 

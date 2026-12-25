@@ -23,7 +23,7 @@ Con PreTeXt aprendí que hay cosas que solo entiendo cuando las toco, así que e
 
 ## Un ascensor en Vancouver
 
-2006. Graydon Hoare tiene 29 años, trabaja en Mozilla y vive en un piso 21. Llega a casa y el ascensor está dañado. Otra vez. No se partió un cable ni se quemó un motor: [se cayó el software](https://www.technologyreview.com/2023/02/14/1067869/rust-worlds-fastest-growing-programming-language/).
+2006\. Graydon Hoare tiene 29 años, trabaja en Mozilla y vive en un piso 21. Llega a casa y el ascensor está dañado. Otra vez. No se partió un cable ni se quemó un motor: [se cayó el software](https://www.technologyreview.com/2023/02/14/1067869/rust-worlds-fastest-growing-programming-language/).
 
 Hoare sabía más o menos qué pasaba ahí adentro. Esos aparatos suelen llevar programas pequeños en C o C++, lenguajes en los que es muy fácil tocar un pedazo de memoria que no debías. Subió las escaleras pensando que era ridículo que no pudiéramos hacer un ascensor que funcionara sin caerse. Abrió el portátil y empezó un lenguaje.
 
