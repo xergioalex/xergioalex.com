@@ -2,7 +2,8 @@
 title: "La fiebre de Rust"
 description: "Este sitio no tiene una sola línea de Rust y no se construye sin él. Por qué medio mundo reescribe todo en Rust, qué problema resuelve y cuándo no vale la pena."
 pubDate: "2026-12-24"
-heroLayout: "none"
+heroImage: "/images/blog/posts/the-rust-fever/hero.webp"
+heroLayout: "side-by-side"
 tags: ["tech", "web-development"]
 keywords: ["por qué Rust es tan popular", "qué es ownership en Rust explicado fácil", "para qué sirve Rust", "cuándo no usar Rust", "reescribir en Rust vale la pena", "Rust y seguridad de memoria", "herramientas web escritas en Rust", "Rust y agentes de IA"]
 draft: true
@@ -26,7 +27,17 @@ Con PreTeXt aprendí que hay cosas que solo entiendo cuando las toco, así que e
 
 Hoare sabía más o menos qué pasaba ahí adentro. Esos aparatos suelen llevar programas pequeños en C o C++, lenguajes en los que es muy fácil tocar un pedazo de memoria que no debías. Subió las escaleras pensando que era ridículo que no pudiéramos hacer un ascensor que funcionara sin caerse. Abrió el portátil y empezó un lenguaje.
 
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/elevator.webp" alt="Una figura diminuta sube las escaleras de un edificio alto junto a un ascensor detenido." width="1536" height="1024" loading="lazy" />
+  <figcaption>El ascensor que empezó un lenguaje.</figcaption>
+</figure>
+
 Le puso el nombre de unos hongos, las royas, que según Hoare están *"over-engineered for survival"* ("sobrediseñados para sobrevivir"). Le iba a hacer falta: en 2020 Mozilla [despidió a 250 personas](https://en.wikipedia.org/wiki/Rust_%28programming_language%29) y desarmó el equipo de Servo, el motor de navegador que había crecido junto con el lenguaje. Rust se quedó sin casa. Al año siguiente nació la Rust Foundation, y hoy ese proyecto de escalera está en el [kernel de Linux](https://lwn.net/Articles/1049831/), en Android y en el comando con el que construyo este blog.
+
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/diagram-timeline-es.webp" alt="Ocho momentos de la historia de Rust, desde un ascensor dañado en 2006 hasta 2026. La línea baja y se vuelve punteada en 2020, cuando Mozilla despidió a 250 personas." width="1600" height="900" loading="lazy" />
+  <figcaption>Veinte años, con una caída que casi termina la historia.</figcaption>
+</figure>
 
 No sé si el ascensor ya funciona.
 
@@ -64,6 +75,11 @@ Rust propuso una tercera salida. Y se explica con una guitarra.
 
 Hay una guitarra y una persona que responde por ella. Si Ana se la da a Luis, Ana ya no la tiene.
 
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/guitar.webp" alt="Muchos amigos pueden mirar una guitarra a la vez, o una sola persona puede afinarla, y un portero cuida la regla." width="1536" height="1024" loading="lazy" />
+  <figcaption>Todos pueden mirar, o una sola persona puede afinar. El portero no negocia.</figcaption>
+</figure>
+
 Con una guitarra es obvio. En casi todos los lenguajes, no: dos variables te jurarían que es suya. En Rust se escribe así:
 
 ```rust
@@ -99,6 +115,11 @@ La regla completa cabe en tres frases:
 2. **Se puede prestar.** Muchas personas pueden mirar la guitarra a la vez, o una sola la puede afinar.
 3. **Nunca las dos.** Nadie afina una guitarra que otros están tocando.
 
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/diagram-ownership-es.webp" alt="Cuatro paneles con una guitarra: es de Ana; muchos la miran a la vez; una sola persona la afina; mirar y afinar a la vez no compila." width="1600" height="900" loading="lazy" />
+  <figcaption>La regla completa, con una guitarra.</figcaption>
+</figure>
+
 En el [laboratorio de préstamos](https://rust.xergioalex.com/demos/borrow-playground/) puedes intentar hacer trampa. Lo que cambia frente a otros lenguajes no es que haya un guardia en la puerta mientras la fiesta avanza. Es que alguien leyó la lista de invitados la noche anterior, y si algo no cuadraba, no hubo fiesta.
 
 ### La misma regla, dos hilos
@@ -123,6 +144,11 @@ En 2019, el 76% de las vulnerabilidades de Android eran de memoria. [En 2024, el
 
 Lo bonito es cómo lo hicieron. No reescribieron Android. Dejaron quieto el código viejo y decidieron que el *nuevo* se escribiera en lenguajes seguros. Resulta que los errores de memoria viven sobre todo en el código recién llegado; el viejo lleva años de golpes encima.
 
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/diagram-android-es.webp" alt="Parte de las vulnerabilidades de Android que son errores de memoria: 76% en 2019 y 24% en 2024." width="1600" height="900" loading="lazy" />
+  <figcaption>Los errores de memoria como parte de las vulnerabilidades de Android, según Google.</figcaption>
+</figure>
+
 También cuentan algo que va contra la intuición: los cambios medianos y grandes en Rust [se devuelven unas cuatro veces menos](https://blog.google/security/rust-in-android-move-fast-fix-things/) que los de C++ y pasan alrededor de un 25% menos de tiempo en revisión. Son números de Google sobre Google, tómalos con esa sal. Pero le dan la vuelta al reclamo de siempre, el de "Rust es seguro pero lento de escribir".
 
 El otro caso famoso es Pingora, el proxy con el que Cloudflare [atiende más de un billón de peticiones al día](https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/) (un millón de millones) con un 70% menos de CPU que su servicio anterior. Este va con asterisco, y lo pone la propia Cloudflare: una parte de la mejora viene de haber rediseñado cómo se comparten las conexiones. El lenguaje ayudó. Volver a pensar el problema, también.
@@ -136,6 +162,11 @@ Guarda ese asterisco. Lo vamos a necesitar.
 Hay un chiste viejo en internet: alguien publica cualquier programa, y en los comentarios aparece un desconocido a preguntar si ha pensado en reescribirlo en Rust. La comunidad se burla de sí misma con [la "Rust Evangelism Strike Force"](https://users.rust-lang.org/t/twir-quote-of-the-week/328/389), una supuesta fuerza de choque de evangelizadores. Cuando la terminal fish se pasó de C++ a Rust, un trabajo de unos dos años, el pull request se llamaba [*"Rewrite it in Rust"*](https://fishshell.com/blog/rustport/).
 
 El chiste dejó de ser chiste en algún momento. Si haces web, tu [Vite trae Rolldown](https://vite.dev/blog/announcing-vite8). Si usas Next.js, tu código pasa por [SWC](https://swc.rs/). Si haces Python, seguramente ya instalas con [uv](https://github.com/astral-sh/uv). Si buscas texto en un proyecto grande, quizá usas [ripgrep](https://burntsushi.net/ripgrep/) sin saberlo. Todo eso es Rust. Y la mayoría de la gente que lo usa todos los días no ha escrito una línea.
+
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/diagram-tools-es.webp" alt="Cuatro grupos de herramientas escritas en Rust alrededor de un portátil: web, Python, terminal y lo que corre por debajo." width="1600" height="900" loading="lazy" />
+  <figcaption>Parte del Rust que ya usas sin haberlo elegido.</figcaption>
+</figure>
 
 Pero lo de 2026 ya fue delirio. Dos historias.
 
@@ -212,6 +243,11 @@ Vuelve a mirar la historia de Bun, pero ahora fíjate en la razón que dieron. N
 Una persona se aburre del compilador a la décima corrección. Un agente no. Corrige, vuelve, corrige, vuelve, a las tres de la mañana. [Armin Ronacher](https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/), el creador de Flask, ve lo mismo: gente que se está pasando a Rust porque le permite al agente verificar más cosas por su cuenta. También ve el costo, porque ahora hay mucha más gente esperando esas compilaciones lentas.
 
 No todo es ganancia. [Un estudio de este año](https://arxiv.org/abs/2607.13921) encontró las dos caras: la estrictez da mejores garantías y hace más difícil que el modelo escriba código que compile.
+
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/ending.webp" alt="Un inspector pequeño revisa, hoja por hoja, lo que varias máquinas escriben solas." width="1536" height="1024" loading="lazy" />
+  <figcaption>El que nunca se cansa de decir que no.</figcaption>
+</figure>
 
 Aun así, creo que ahí se volteó la cosa. Cuando casi todo el código lo escribía una persona, un compilador tan exigente era un lujo para algunos proyectos. Ahora que una parte cada vez más grande la escribe algo que no se cansa y que tampoco responde por ella, yo quiero en la puerta al revisor más quisquilloso que exista.
 

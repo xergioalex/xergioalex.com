@@ -2,7 +2,8 @@
 title: "Blood: el lenguaje que hace confesar a tus funciones"
 description: "Qué es Blood, qué toma de Rust, qué le agrega y por qué aparece justo ahora, cuando el código lo escriben agentes de IA. Con 60 demos y sus malas noticias."
 pubDate: "2026-12-24"
-heroLayout: "none"
+heroImage: "/images/blog/posts/blood-programming-language-lab/hero.webp"
+heroLayout: "side-by-side"
 tags: ["portfolio", "tech", "web-development"]
 keywords: ["qué es Blood lenguaje de programación", "Blood vs Rust", "lenguaje de programación Blood", "Blood está listo para producción", "lenguajes de programación para agentes de IA", "efectos en la firma de una función", "Blood WebAssembly demos", "aprender Blood"]
 draft: true
@@ -12,9 +13,19 @@ Dile a la máquina que es imposible.
 
 El problema es viejísimo: un granjero tiene que cruzar un río con un lobo, una cabra y un repollo. En la barca solo cabe uno con él. Si deja solos al lobo y a la cabra, se queda sin cabra. Si deja solos a la cabra y al repollo, se queda sin repollo.
 
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/river.webp" alt="Un granjero cruza un río con una cabra mientras una línea roja dibuja cada viaje." width="1536" height="1024" loading="lazy" />
+  <figcaption>Lobo, cabra, repollo, y un búho que toma nota.</figcaption>
+</figure>
+
 Uno esperaría escribir un programa que busque la solución. Aquí escribes una mentira: *"nunca van a estar todos al otro lado"*. Y se la entregas a una herramienta cuyo único oficio es encontrar el momento en que lo que dijiste deja de ser cierto.
 
 La herramienta recorre las diez situaciones posibles, vuelve y te contesta: estás equivocado, y esta es la forma más corta de demostrártelo. Siete viajes. El error que encontró en tu afirmación *es* la solución del acertijo.
+
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/diagram-river-crossing-es.webp" alt="La otra orilla después de cada uno de los siete viajes, un camino rojo entre las diez situaciones seguras: nadie, granjero y cabra, cabra, granjero lobo y cabra, lobo, granjero lobo y repollo, lobo y repollo, todos." width="1600" height="900" loading="lazy" />
+  <figcaption>El error que encontró, viaje por viaje.</figcaption>
+</figure>
 
 Puedes [mentirle tú mismo](https://blood.xergioalex.com/demos/river-crossing/), corre en tu navegador. Si le agregas un peligro más, contesta "imposible". Y ahí sí hay que creerle, porque ya miró en todas partes.
 
@@ -56,6 +67,11 @@ fn save(day: Day) needs { std.sys.Fs }
 
 `needs` es lo que toca. Aquí, el disco. Y la confesión es contagiosa: quien llame a `save` también necesita el disco, y también lo tiene que decir. En [este demo](https://blood.xergioalex.com/demos/needs-provide/) hay una tiendita de ocho funciones. Haz que `round`, la más boba de todas, mire el reloj, y seis tienen que cambiar su primera línea.
 
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/diagram-confession-es.webp" alt="Llamadas de una tiendita. Cuando round necesita el reloj, seis funciones lo tienen que decir: round, read_prices, count_money, open_shop, close_shop y main. greet y save no cambian." width="1600" height="900" loading="lazy" />
+  <figcaption><code>round</code> mira el reloj, y seis funciones lo tienen que admitir.</figcaption>
+</figure>
+
 Fastidioso, ¿no? Un poco. Ese es el punto. Alguien va a preguntar en la revisión por qué redondear un número necesita saber qué hora es.
 
 Lo que me terminó de convencer es la historia de una librería inventada. Se llama `shout` y pone texto en mayúsculas. Un día llega la versión 1.1, *"small improvements"*, y de paso lee tu diario:
@@ -68,6 +84,11 @@ pub fn loud(text: str) -> str needs { std.sys.Fs } {
 El programa que la usa [deja de compilar ese mismo día](https://blood.xergioalex.com/demos/capability-audit/). Nadie tuvo que detectar un ataque. Una función de mayúsculas confesó que necesita el disco, y nadie se lo había dado. Para dejarla pasar, una persona tiene que ir a dos archivos y escribir que sí.
 
 Hay un segundo regalo. Si una función no sabe *qué* disco usa, le puedes dar uno de mentira. Blood trae un disco simulado al que le puedes cortar la luz en el paso que quieras. Guardas una nota, cortas en el paso uno, miras qué quedó. Cortas en el paso dos, miras. La forma ingenua de guardar [dejó esto](https://blood.xergioalex.com/demos/disk-fault/):
+
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/diagram-effects-es.webp" alt="La misma función save, que necesita un disco, recibe el disco real en el programa y un disco simulado en una prueba. Al simulado se le corta la luz en el paso 2." width="1600" height="900" loading="lazy" />
+  <figcaption>La función es la misma. Cambia quién le presta el disco.</figcaption>
+</figure>
 
 ```text
 power cut after step 1: LOST ""
@@ -113,6 +134,11 @@ El otro post empezó con un ascensor dañado en Vancouver. Me gusta que este ten
 
 Ojo con la letra pequeña, que aquí es importante. La máquina revisó **tu dibujo** del ascensor, no el ascensor. Y las promesas de las funciones se comprueban mientras el programa corre. El propio proyecto lo dice sin rodeos: [*"They are not proofs"*](https://github.com/anomalyco/blood/blob/v0.0.19/.github/SECURITY.md) ("no son demostraciones").
 
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/diagram-guarantees-es.webp" alt="Cuatro promesas distintas: los contratos revisan esta ejecución, las pruebas que inventan casos revisan muchos casos, verify revisa todos los estados de tu dibujo, y con los tipos lo que rompe la regla no compila." width="1600" height="900" loading="lazy" />
+  <figcaption>Promesas distintas. Ninguna es una demostración.</figcaption>
+</figure>
+
 ---
 
 ## Rust, pero te abre la maleta
@@ -122,6 +148,11 @@ Ojo con la letra pequeña, que aquí es importante. La máquina revisó **tu dib
 La guitarra sigue igual. Un dueño, muchos que miran o uno que afina. El documento con las reglas de Blood lo reconoce sin vueltas: [*"The idea is Rust's"*](https://github.com/anomalyco/blood/blob/v0.0.19/docs/features/ownership-spec.md). Lo que cambia es cómo vigila.
 
 Rust lee la firma de una función y le cree. Es un funcionario de frontera: mira el pasaporte, no abre la maleta. Blood abre la maleta.
+
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/suitcase.webp" alt="Un funcionario mira solo el pasaporte; el otro abre la maleta." width="1536" height="1024" loading="lazy" />
+  <figcaption>A la izquierda, Rust. A la derecha, Blood.</figcaption>
+</figure>
 
 Eso se siente muy bien. En Rust a veces escribes unas marcas que se llaman *lifetimes*, para explicarle al compilador cuánto dura un préstamo, y son el lugar donde mucha gente cierra el libro. En Blood no se escriben: él las averigua. Y hay programas perfectamente razonables que Rust rechaza y Blood acepta. Tengo prestado el nombre de una jugadora, le subo el puntaje. Son dos cajones distintos. Rust ve una función que pide la jugadora completa y dice que no. Blood mira adentro, ve que solo toca el puntaje y te deja pasar.
 
@@ -153,6 +184,11 @@ Pero el compilador de Blood está escrito en Blood, y Blood se puede convertir e
 El problema es obvio. Un compilador abre archivos. Una pestaña no tiene disco.
 
 Y aquí la cosa se dobla sobre sí misma de una manera que me encantó. El compilador nunca dijo "uso el disco". En su primera línea dice que necesita *a alguien que haga lo que hace un disco*. Sus autores, para probarlo, ya le daban uno de mentira que vive en la memoria. Nosotros le dimos ese mismo. No se dio cuenta.
+
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/diagram-source-to-screen-es.webp" alt="En nuestra máquina, el código del compilador, escrito en Blood, pasa por el compilador de Blood y sale playground.wasm, de 11 MB. En tu navegador, tu programa entra a ese módulo y sale una respuesta. El módulo tiene un disco hecho de memoria." width="1600" height="900" loading="lazy" />
+  <figcaption>El compilador se muda a una pestaña y nadie le avisa.</figcaption>
+</figure>
 
 La idea que el lenguaje te vende en la primera página le sirvió a su propio compilador para mudarse al navegador.
 
@@ -221,6 +257,11 @@ Mira Blood por las preguntas. ¿Qué toca esta función? ¿De qué maneras puede
 Si Blood desaparece el año que viene, y es una posibilidad real, esas preguntas se quedan.
 
 Empieza por el [recorrido de cinco minutos](https://blood.xergioalex.com/#five-minutes). Y si solo vas a abrir uno, que sea [el del compilador](https://blood.xergioalex.com/demos/playground/). Trata de meterle una mentira.
+
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/ending.webp" alt="Un laboratorio al amanecer con una máquina encendida y un frasco vacío." width="1536" height="1024" loading="lazy" />
+  <figcaption>La próxima idea todavía necesita un frasco.</figcaption>
+</figure>
 
 Te va a contestar en qué línea.
 

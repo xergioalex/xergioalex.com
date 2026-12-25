@@ -2,7 +2,8 @@
 title: "Blood: The Language That Makes Your Functions Confess"
 description: "What Blood is, what it takes from Rust, what it adds, and why it shows up now that agents write so much code. With 60 live demos and all the bad news."
 pubDate: "2026-12-24"
-heroLayout: "none"
+heroImage: "/images/blog/posts/blood-programming-language-lab/hero.webp"
+heroLayout: "side-by-side"
 tags: ["portfolio", "tech", "web-development"]
 keywords: ["what is Blood programming language", "Blood vs Rust", "Blood programming language", "is Blood production ready", "programming languages for AI agents", "effects in function signatures", "Blood WebAssembly demos", "learn Blood"]
 draft: true
@@ -12,9 +13,19 @@ Tell the machine it's impossible.
 
 The problem is ancient. A farmer has to cross a river with a wolf, a goat and a cabbage. The boat holds the farmer and one of them. Leave the wolf alone with the goat and there's no goat. Leave the goat alone with the cabbage and there's no cabbage.
 
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/river.webp" alt="A farmer crosses a river with a goat while a red line traces every trip." width="1536" height="1024" loading="lazy" />
+  <figcaption>Wolf, goat, cabbage, and one owl that takes notes.</figcaption>
+</figure>
+
 You'd expect to write a program that looks for the solution. Here you write a lie instead: *"they will never all be on the far side."* Then you hand it to a tool whose only job is to find the moment when what you said stops being true.
 
 The tool walks through all ten possible situations, comes back, and tells you: you're wrong, and here's the shortest way to prove it. Seven trips. The mistake it found in your claim *is* the solution to the puzzle.
+
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/diagram-river-crossing-en.webp" alt="The far bank after each of the seven trips, one red path among the ten safe situations: nobody, farmer and goat, goat, farmer wolf and goat, wolf, farmer wolf and cabbage, wolf and cabbage, everybody." width="1600" height="900" loading="lazy" />
+  <figcaption>The mistake it found, trip by trip.</figcaption>
+</figure>
 
 You can [lie to it yourself](https://blood.xergioalex.com/demos/river-crossing/), it runs in your browser. Add one more danger and it answers "impossible." That time you should believe it, because it has already looked everywhere.
 
@@ -56,6 +67,11 @@ fn save(day: Day) needs { std.sys.Fs }
 
 `needs` is what it touches. Here, the disk. And confession is contagious: whoever calls `save` needs the disk too, and has to say so. [This demo](https://blood.xergioalex.com/demos/needs-provide/) has a little shop with eight functions. Make `round`, the dullest of them all, look at the clock, and six of them have to change their first line.
 
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/diagram-confession-en.webp" alt="Calls of a small shop. When round needs the clock, six functions must say it: round, read_prices, count_money, open_shop, close_shop and main. greet and save do not change." width="1600" height="900" loading="lazy" />
+  <figcaption><code>round</code> looks at the clock, and six functions have to own up to it.</figcaption>
+</figure>
+
 Annoying? A little. That's the point. Somebody in the review is going to ask why rounding a number needs to know what time it is.
 
 What won me over is the story of a made-up library. It's called `shout`, and it turns text into uppercase. One day version 1.1 arrives, *"small improvements,"* and while it's there it reads your diary:
@@ -68,6 +84,11 @@ pub fn loud(text: str) -> str needs { std.sys.Fs } {
 The program that uses it [stops compiling that same day](https://blood.xergioalex.com/demos/capability-audit/). Nobody had to detect an attack. An uppercase function confessed that it needs the disk, and nobody had given it one. To let it through, a person has to go into two files and write down that it's fine.
 
 There's a second gift. If a function doesn't know *which* disk it's using, you can hand it a fake one. Blood ships a simulated disk, and you can cut its power at any step you like. Save a note, cut at step one, look at what's left. Cut at step two, look again. The naive way of saving [left this](https://blood.xergioalex.com/demos/disk-fault/):
+
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/diagram-effects-en.webp" alt="The same function save, which needs a disk, receives the real disk in the program and a simulated disk in a test. The power of the simulated one is cut at step 2." width="1600" height="900" loading="lazy" />
+  <figcaption>The function is the same. What changes is who lends it the disk.</figcaption>
+</figure>
 
 ```text
 power cut after step 1: LOST ""
@@ -113,6 +134,11 @@ The other post began with a broken elevator in Vancouver. I like that this one h
 
 The fine print matters here. The machine checked **your drawing** of the elevator, not the elevator. And a function's promises are checked while the program runs. The project says it flat out: [*"They are not proofs."*](https://github.com/anomalyco/blood/blob/v0.0.19/.github/SECURITY.md)
 
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/diagram-guarantees-en.webp" alt="Four different promises: contracts check this run, tests that invent cases check many cases, verify checks every state of your drawing, and with types what breaks the rule does not compile." width="1600" height="900" loading="lazy" />
+  <figcaption>Different promises. None of them is a proof.</figcaption>
+</figure>
+
 ---
 
 ## Rust, but it opens your suitcase
@@ -122,6 +148,11 @@ And the guitar?
 The guitar hasn't changed. One owner, and either many people looking or one person tuning. The document with Blood's rules admits it right away: [*"The idea is Rust's."*](https://github.com/anomalyco/blood/blob/v0.0.19/docs/features/ownership-spec.md) What changes is how it keeps watch.
 
 Rust reads a function's signature and takes its word for it. It's a border officer who checks your passport and leaves your suitcase alone. Blood opens the suitcase.
+
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/suitcase.webp" alt="One officer checks only the passport; the other opens the suitcase." width="1536" height="1024" loading="lazy" />
+  <figcaption>On the left, Rust. On the right, Blood.</figcaption>
+</figure>
 
 That feels great. In Rust you sometimes write little marks called *lifetimes*, to explain to the compiler how long a loan lasts, and they're where a lot of people close the book. In Blood you don't write them. It works them out. And there are perfectly reasonable programs that Rust turns away and Blood accepts. I'm holding a player's name, and I raise their score. Two different drawers. Rust sees a function that asks for the whole player and says no. Blood looks inside, sees that it only touches the score, and waves you through.
 
@@ -153,6 +184,11 @@ But the Blood compiler is written in Blood, and Blood can become WebAssembly. So
 The problem is obvious. A compiler opens files. A tab has no disk.
 
 And here the thing folds in on itself in a way I loved. The compiler never said "I use the disk." Its first line says it needs *someone who does what a disk does*. To test it, its authors were already giving it a fake one that lives in memory. We gave it the same one. It didn't notice.
+
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/diagram-source-to-screen-en.webp" alt="On our machine, the source of the compiler, written in Blood, goes through the Blood compiler and becomes playground.wasm, 11 MB. In your browser, your program goes to that module and an answer comes out. The module holds a disk made of memory." width="1600" height="900" loading="lazy" />
+  <figcaption>The compiler moves into a tab and nobody tells it.</figcaption>
+</figure>
 
 The idea the language sells you on page one is what let its own compiler move into the browser.
 
@@ -221,6 +257,11 @@ Look at Blood for the questions. What does this function touch? In what ways can
 If Blood is gone next year, which is a real possibility, those questions stay.
 
 Start with the [five-minute visit](https://blood.xergioalex.com/#five-minutes). And if you're only going to open one demo, make it [the compiler](https://blood.xergioalex.com/demos/playground/). Try to slip a lie past it.
+
+<figure>
+  <img src="/images/blog/posts/blood-programming-language-lab/ending.webp" alt="A lab at dawn with one machine running and an empty vessel." width="1536" height="1024" loading="lazy" />
+  <figcaption>The next idea still needs a vessel.</figcaption>
+</figure>
 
 It'll tell you which line.
 

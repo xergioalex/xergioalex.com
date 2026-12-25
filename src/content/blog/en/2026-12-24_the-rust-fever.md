@@ -2,7 +2,8 @@
 title: "Rust Fever"
 description: "This site doesn't have a single line of Rust, and it can't be built without it. Why everyone is rewriting everything in Rust, and when you shouldn't."
 pubDate: "2026-12-24"
-heroLayout: "none"
+heroImage: "/images/blog/posts/the-rust-fever/hero.webp"
+heroLayout: "side-by-side"
 tags: ["tech", "web-development"]
 keywords: ["why is Rust so popular", "Rust ownership explained simply", "what is Rust used for", "when not to use Rust", "rewrite it in Rust worth it", "Rust memory safety", "web tools written in Rust", "Rust and AI coding agents"]
 draft: true
@@ -26,7 +27,17 @@ PreTeXt taught me that some things only click once I can poke at them, so I did 
 
 Hoare had a fair idea of what was going on in there. Machines like that usually run small programs in C or C++, languages where it is very easy to touch a piece of memory you shouldn't. The walk up was long enough for one thought: it's ridiculous that we can't make an elevator that works without crashing. Then came a laptop, and a new language.
 
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/elevator.webp" alt="A tiny figure climbs the stairs of a tall building next to a stopped elevator." width="1536" height="1024" loading="lazy" />
+  <figcaption>The elevator that started a language.</figcaption>
+</figure>
+
 It was named after a family of fungi that, in Hoare's words, are *"over-engineered for survival."* It would need to be. In 2020 Mozilla [laid off 250 people](https://en.wikipedia.org/wiki/Rust_%28programming_language%29) and took apart the team behind Servo, the browser engine that had grown up alongside the language. Rust lost its home. The Rust Foundation was born the next year, and today that staircase project is in the [Linux kernel](https://lwn.net/Articles/1049831/), in Android, and in the command that builds this blog.
+
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/diagram-timeline-en.webp" alt="Eight moments in the history of Rust, from a broken elevator in 2006 to 2026. The line falls and is dashed in 2020, when Mozilla laid off 250 people." width="1600" height="900" loading="lazy" />
+  <figcaption>Twenty years, with a dip that almost ended the story.</figcaption>
+</figure>
 
 I don't know if the elevator works yet.
 
@@ -64,6 +75,11 @@ Rust offered a third way out. And the easiest way to explain it is with a guitar
 
 There is one guitar, and one person who answers for it. If Ana gives it to Luis, Ana doesn't have it anymore.
 
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/guitar.webp" alt="Many friends can look at a guitar at once, or one person can tune it alone, and a doorman keeps the rule." width="1536" height="1024" loading="lazy" />
+  <figcaption>Everybody can look, or one person can tune. The doorman doesn't negotiate.</figcaption>
+</figure>
+
 With a guitar, that's obvious. In most languages it isn't: two variables would both swear it's theirs. In Rust it looks like this:
 
 ```rust
@@ -99,6 +115,11 @@ The whole rule fits in three sentences:
 2. **It can be borrowed.** Many people can look at the guitar at once, or one person can tune it.
 3. **Never both.** Nobody tunes a guitar that other people are playing.
 
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/diagram-ownership-en.webp" alt="Four panels with one guitar: Ana owns it; many look at once; one tunes it alone; looking and tuning at once does not compile." width="1600" height="900" loading="lazy" />
+  <figcaption>The whole rule, with one guitar.</figcaption>
+</figure>
+
 In the [borrow playground](https://rust.xergioalex.com/demos/borrow-playground/) you can try to cheat. The difference with other languages isn't a bouncer watching the door while the party goes on. It's that somebody read the guest list the night before, and if it didn't add up, there was no party.
 
 ### Same rule, two threads
@@ -123,6 +144,11 @@ In 2019, 76% of Android's vulnerabilities were memory bugs. [In 2024, 24%](https
 
 The nice part is how. They didn't rewrite Android. They left the old code alone and decided that the *new* code would be written in safe languages. It turns out memory bugs live mostly in code that just arrived; the old stuff has years of bruises on it.
 
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/diagram-android-en.webp" alt="Share of Android vulnerabilities that are memory bugs: 76% in 2019 and 24% in 2024." width="1600" height="900" loading="lazy" />
+  <figcaption>Memory bugs as a share of Android's vulnerabilities, according to Google.</figcaption>
+</figure>
+
 They also report something that goes against intuition: medium and large changes in Rust [get rolled back about four times less](https://blog.google/security/rust-in-android-move-fast-fix-things/) than the C++ ones, and spend around 25% less time in review. That's Google measuring Google, so add salt. But it turns the usual complaint on its head, the one that goes "Rust is safe, but slow to write."
 
 The other famous case is Pingora, the proxy Cloudflare uses to [serve more than a trillion requests a day](https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/) with 70% less CPU than its previous service. This one comes with an asterisk, and Cloudflare is the one who puts it there: part of the gain comes from redesigning how connections are shared. The language helped. So did thinking the problem through again.
@@ -136,6 +162,11 @@ Hold on to that asterisk. We'll need it.
 There's an old internet joke: somebody publishes a program, any program, and a stranger shows up in the comments to ask if they've considered rewriting it in Rust. The community makes fun of itself with the ["Rust Evangelism Strike Force"](https://users.rust-lang.org/t/twir-quote-of-the-week/328/389). When the fish shell moved from C++ to Rust, a job of about two years, the pull request was titled [*"Rewrite it in Rust"*](https://fishshell.com/blog/rustport/).
 
 At some point it stopped being a joke. If you do web, your [Vite ships with Rolldown](https://vite.dev/blog/announcing-vite8). If you use Next.js, your code goes through [SWC](https://swc.rs/). If you write Python, you probably install things with [uv](https://github.com/astral-sh/uv) by now. If you search text in a big project, you may be using [ripgrep](https://burntsushi.net/ripgrep/) without knowing it. All Rust. And most of the people who use it every day have never written a line.
+
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/diagram-tools-en.webp" alt="Four groups of tools written in Rust around one laptop: web, Python, terminal, and what runs underneath." width="1600" height="900" loading="lazy" />
+  <figcaption>Some of the Rust you already use without having chosen it.</figcaption>
+</figure>
 
 Then 2026 got delirious. Two stories.
 
@@ -212,6 +243,11 @@ Look at the Bun story again, but this time look at the reason they gave. It wasn
 A person gets fed up with the compiler around the tenth correction. An agent doesn't. It fixes, comes back, fixes, comes back, at three in the morning. [Armin Ronacher](https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/), the creator of Flask, sees the same thing: people moving to Rust because it lets the agent verify more along the way. Ronacher also sees the cost, because now many more people are waiting on those slow builds.
 
 It isn't all upside. [A study from this year](https://arxiv.org/abs/2607.13921) found both sides: strictness gives stronger guarantees, and it makes it harder for a model to write code that compiles.
+
+<figure>
+  <img src="/images/blog/posts/the-rust-fever/ending.webp" alt="A small inspector checks, sheet by sheet, what several machines write by themselves." width="1536" height="1024" loading="lazy" />
+  <figcaption>The one who never gets tired of saying no.</figcaption>
+</figure>
 
 Even so, I think that's where things flipped. When a person typed almost all the code, a compiler this demanding was a luxury for certain projects. Now that a growing share is typed by something that doesn't get tired, and doesn't answer for it either, I want the pickiest reviewer in existence at the door.
 

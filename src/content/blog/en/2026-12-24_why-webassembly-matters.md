@@ -2,7 +2,8 @@
 title: "WebAssembly: The Quiet Guest in Your Browser"
 description: "What WebAssembly is, why it's inside Figma, Photoshop and the code colors on this blog, and when JavaScript beats it. Starting with a 41-byte program."
 pubDate: "2026-12-24"
-heroLayout: "none"
+heroImage: "/images/blog/posts/why-webassembly-matters/hero.webp"
+heroLayout: "side-by-side"
 tags: ["tech", "web-development", "javascript"]
 keywords: ["what is WebAssembly", "what is WebAssembly used for", "WebAssembly vs JavaScript performance", "how WebAssembly works explained simply", "when to use WebAssembly", "WebAssembly outside the browser WASI", "WebAssembly examples in production"]
 draft: true
@@ -63,6 +64,11 @@ That's a WebAssembly module. It [runs isolated](https://webassembly.org/docs/sec
 
 One detail is missing, and it explains almost everything that comes next: **only numbers fit through the window.**
 
+<figure>
+  <img src="/images/blog/posts/why-webassembly-matters/diagram-kitchen-en.webp" alt="JavaScript and a WebAssembly module are two closed rooms. Numbers cross one window, and text and images are left in the shared pantry. The module has no direct access to the page." width="1600" height="900" loading="lazy" />
+  <figcaption>Numbers through the window, everything else in the pantry.</figcaption>
+</figure>
+
 Want to pass it some text? Doesn't fit. You turn it into numbers, leave it in the pantry (the module's memory), and say through the window which shelf it's on and how long it is. To pick up the answer, the same trip backwards. Hold on to that pantry, because further down we're going to put a stopwatch on it.
 
 ---
@@ -74,6 +80,11 @@ The strange thing about WebAssembly isn't the technology. It's that it exists.
 In 2013, some people at Mozilla pulled a stunt called [asm.js](https://en.wikipedia.org/wiki/Asm.js): a slice of JavaScript so boring and so predictable that the browser could run it almost like compiled code. It let you smuggle C programs into a page, in costume. It worked, but it was a costume.
 
 In June 2015 Luke Wagner, from Mozilla, wrote that they were already working [with engineers from Chromium, Edge and WebKit](https://blog.mozilla.org/luke/2015/06/17/webassembly/) on something without the costume. Read that again: the teams behind Firefox, Chrome, Edge and Safari, who compete for the same window on your computer, sitting at the same table. By [February 2017](https://lists.w3.org/Archives/Public/public-webassembly/2017Feb/0002.html) all four had a first version ready to switch on. In 2019 the W3C, the organization that looks after web standards, declared it [the fourth language for the web](https://www.w3.org/2019/12/pressrelease-wasm-rec.html.en), after HTML, CSS and JavaScript.
+
+<figure>
+  <img src="/images/blog/posts/why-webassembly-matters/diagram-timeline-en.webp" alt="The history of WebAssembly from asm.js in 2013 to WASI 0.3 in 2026." width="1600" height="900" loading="lazy" />
+  <figcaption>From a prank to a standard, in six years.</figcaption>
+</figure>
 
 And it didn't sit still. [Version 3.0](https://webassembly.org/news/2025-09-17-wasm-3.0/) came out in September 2025 with garbage collection built in. It sounds like a plumbing detail, but it opens the door to languages that need it, like Kotlin or Dart, which used to pack their own vacuum cleaner in the suitcase.
 
@@ -110,6 +121,11 @@ Take Shopify. Thousands of stores want their own discount rules, and those rules
 
 The same trick shows up all over. The [Zed](https://zed.dev/docs/extensions/developing-extensions) editor runs the code of its extensions this way. [Cloudflare](https://blog.cloudflare.com/webassembly-on-cloudflare-workers/) and [Fastly](https://www.fastly.com/products/edge-compute) use it to run their customers' programs close to whoever visits the page. And my favorite, Firefox: they took [a C++ library they didn't fully trust](https://hacks.mozilla.org/2020/02/securing-firefox-with-webassembly/), one that draws letters, and locked it in the kitchen *inside the browser itself*. If somebody hacks it with a malicious font, they've hacked the kitchen.
 
+<figure>
+  <img src="/images/blog/posts/why-webassembly-matters/diagram-where-en.webp" alt="WebAssembly in the browser, at the edge of the network, inside other programs, and in the construction of this page." width="1600" height="900" loading="lazy" />
+  <figcaption>Some of the kitchens you've already eaten from.</figcaption>
+</figure>
+
 That's where the most famous line on the subject comes from. In 2019 Solomon Hykes, one of the creators of Docker, [wrote](https://en.wikipedia.org/wiki/WebAssembly) that if WebAssembly and WASI had existed in 2008, they wouldn't have needed to create Docker. (WASI is the agreement on which extra windows the kitchen can have when it isn't in a browser: one for files, one for the clock, one for the network.)
 
 The line turned into a prophecy, and prophecies age in odd ways. Today Docker Desktop has its Wasm support [marked for removal](https://docs.docker.com/desktop/features/wasm/). WASI keeps moving ([0.3](https://bytecodealliance.org/articles/WASI-0.3) came out in June 2026), but look at the number: it starts with a zero. I think the future of Wasm on servers will look more like Shopify than like Docker. Less "replace your containers," more "let other people plug in code without being scared of it." I could be wrong.
@@ -119,6 +135,11 @@ The line turned into a prophecy, and prophecies age in odd ways. Today Docker De
 ## Let's time the window
 
 There's an idea going around: Wasm is fast, JavaScript is slow, move everything to Wasm. I'd rather measure it. We wrote the same functions in three languages: JavaScript, [Rust](/blog/the-rust-fever/), and Blood, a newborn language I'm playing with these days that also compiles to Wasm. They took turns on the same computer, and all three had to give the same answer.
+
+<figure>
+  <img src="/images/blog/posts/why-webassembly-matters/border.webp" alt="A number goes through a small window with ease; a traveler has to repack every suitcase." width="1536" height="1024" loading="lazy" />
+  <figcaption>The number walks through. The luggage doesn't.</figcaption>
+</figure>
 
 | Test | JavaScript | Rust | Blood |
 |---|---|---|---|
@@ -135,9 +156,16 @@ Look at the second. JavaScript wins by more than six times. Not because it handl
 
 Only in the last row, a long calculation that goes in once and comes out once, does Wasm earn its keep. And it isn't ten times faster. It's one and a half. JavaScript even won the first lap.
 
+<figure>
+  <img src="/images/blog/posts/why-webassembly-matters/diagram-border-en.webp" alt="Milliseconds for three jobs. A million additions: JavaScript 5.7, Rust 7.1. A short line, 20,000 times: 1.2 and 8.0. One long calculation: 25.7 and 17.0." width="1600" height="900" loading="lazy" />
+  <figcaption>The same three tests, drawn to scale.</figcaption>
+</figure>
+
 The OpenUI team learned it on a real product. They had a parser in Rust compiled to Wasm, [rewrote it in TypeScript](https://www.openui.com/blog/rust-wasm-parser), and each call got between 2.2 and 4.6 times faster. The parser was never the problem. The suitcases were.
 
 If you want to feel both sides, the Rust lab has a [Mandelbrot](https://rust.xergioalex.com/demos/mandelbrot/), which is pure arithmetic and where Wasm is happy, and a [duel](https://rust.xergioalex.com/demos/duel/) where you can place a bet before each round. Losing the bet teaches more than reading this table.
+
+If you'd rather see it with your own eyes, I built [a lab with seven scenes](https://wasm.xergioalex.com/). In one of them, [a million particles](https://wasm.xergioalex.com/million/) run away from your mouse, and a button changes who does the math. On my machine, each step takes 9.9 milliseconds with Rust in WebAssembly and 33 with JavaScript. There's a trick behind that gap: Rust is allowed to use instructions that process four numbers at once, and JavaScript has nothing like it. And a second one you already know: the work is long, and the luggage stays in the pantry.
 
 ---
 
@@ -188,6 +216,7 @@ Let's keep building.
 
 ## Resources
 
+- [Wasm Lab](https://wasm.xergioalex.com/): seven scenes that run on your processor, with their code
 - [WebAssembly.org](https://webassembly.org/): the official site, with the versions and proposals
 - [WebAssembly on MDN](https://developer.mozilla.org/en-US/docs/WebAssembly): the best way in if you come from JavaScript
 - [Rust Lab](https://rust.xergioalex.com/): dozens of Wasm demos to poke at
