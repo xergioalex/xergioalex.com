@@ -79,3 +79,6 @@ docker/local/**/.env.*
 !docker/local/**/.env.example
 *.dck-bak-*
 # <<< dck:gitignore <<<
+
+# Python bytecode (diagram scripts)
+__pycache__/

@@ -73,7 +73,7 @@ if (command === 'make') {
       aspect: image.aspect ?? '16:9',
       ...(refs.length ? { ref: refs } : {}),
     }));
-    const file = resolve(root, 'tmp/visuals/batch.json');
+    const file = resolve(root, `tmp/visuals/batch-${process.pid}.json`);
     writeFileSync(file, JSON.stringify({ jobs }, null, 2));
     console.log(`Making ${jobs.length}: ${now.map(({ world, image }) => `${world.name}/${image.id}`).join(', ')}`);
     const run = spawnSync('ak', ['media', 'batch', file, '--max-parallel', '4', '--skip-existing', '--json'], {
