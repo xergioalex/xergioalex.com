@@ -6,6 +6,7 @@ heroImage: "/images/blog/posts/the-rust-fever/hero.webp"
 heroLayout: "side-by-side"
 tags: ["tech", "web-development"]
 keywords: ["why is Rust so popular", "Rust ownership explained simply", "what is Rust used for", "when not to use Rust", "rewrite it in Rust worth it", "Rust memory safety", "web tools written in Rust", "Rust and AI coding agents"]
+draft: true
 ---
 
 This site has zero lines of Rust. I counted: I asked git for `.rs` files and it said `0`.

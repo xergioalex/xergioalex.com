@@ -6,6 +6,7 @@ heroImage: "/images/blog/posts/the-rust-fever/hero-es.webp"
 heroLayout: "side-by-side"
 tags: ["tech", "web-development"]
 keywords: ["por qué Rust es tan popular", "qué es ownership en Rust explicado fácil", "para qué sirve Rust", "cuándo no usar Rust", "reescribir en Rust vale la pena", "Rust y seguridad de memoria", "herramientas web escritas en Rust", "Rust y agentes de IA"]
+draft: true
 ---
 
 Este sitio tiene cero líneas de Rust. Las conté: le pregunté a git por los archivos `.rs` y respondió `0`.

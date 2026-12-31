@@ -6,6 +6,7 @@ heroImage: "/images/blog/posts/why-webassembly-matters/hero-es.webp"
 heroLayout: "side-by-side"
 tags: ["tech", "web-development", "javascript"]
 keywords: ["qué es WebAssembly", "para qué sirve WebAssembly", "WebAssembly vs JavaScript rendimiento", "cómo funciona WebAssembly explicado fácil", "cuándo usar WebAssembly", "WebAssembly fuera del navegador WASI", "ejemplos de WebAssembly en producción"]
+draft: true
 ---
 
 Abre la consola de tu navegador, aquí mismo, y pega esto:

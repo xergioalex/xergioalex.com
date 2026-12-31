@@ -6,6 +6,7 @@ heroImage: "/images/blog/posts/why-webassembly-matters/hero.webp"
 heroLayout: "side-by-side"
 tags: ["tech", "web-development", "javascript"]
 keywords: ["what is WebAssembly", "what is WebAssembly used for", "WebAssembly vs JavaScript performance", "how WebAssembly works explained simply", "when to use WebAssembly", "WebAssembly outside the browser WASI", "WebAssembly examples in production"]
+draft: true
 ---
 
 Open your browser console, right here, and paste this:
