@@ -27,7 +27,7 @@
       "type": "skill-md",
       "description": "Publish OAuth 2.0 or OIDC discovery metadata so agents can discover authentication endpoints.",
       "url": "https://isitagentready.com/.well-known/agent-skills/oauth-discovery/SKILL.md",
-      "digest": "sha256:cce358084278844e960ffbfac320dc1880280fc20f8977622d1f0f45e0e557c0"
+      "digest": "sha256:d972674f2cc4e58830d44703ace8e73825525cb1288c35c8bc4647bce2e1b1c0"
     },
     {
       "name": "oauth-protected-resource",
