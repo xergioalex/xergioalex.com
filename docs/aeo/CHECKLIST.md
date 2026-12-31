@@ -4,9 +4,7 @@
 
 ## 1. Content Freshness
 
-- [ ] Check if `public/llms.txt` includes all recent blog posts and series chapters
-- [ ] Check if `public/llms-full.txt` has accurate descriptions and URLs
-- [ ] Verify blog post count in llms files matches actual content (`ls src/content/blog/en/ | grep -v _demo | wc -l`)
+- [ ] Check that the prose in `src/content-templates/llms.txt` and `llms-full.txt` is still true (series and posts are filled in at build time)
 - [ ] If new blog posts were added, verify they have complete frontmatter (`title`, `description`, `pubDate`, `tags`, `heroImage`)
 
 ## 2. Indexation Health
@@ -21,7 +19,7 @@
 - [ ] Verify sitemap is accessible: `curl -s https://xergioalex.com/sitemap-index.xml | head -5`
 - [ ] Verify robots.txt is accessible: `curl -s https://xergioalex.com/robots.txt | head -10`
 - [ ] Confirm no accidental blocks in robots.txt for content pages
-- [ ] Verify sitemap includes `<lastmod>` entries (automatically set at build time)
+- [ ] Verify sitemap includes `<lastmod>` entries that match content dates, not the build date
 
 ## 4. Schema Validation
 
@@ -67,7 +65,7 @@ Record results:
 - [ ] Verify content-type is set in endpoint source: `grep "text/markdown" src/pages/blog/\[slug\].md.ts`
 - [ ] Check page endpoints exist: `ls dist/about.md dist/cv.md dist/es/about.md`
 - [ ] Verify blog index: `cat dist/blog/index.md | head -20`
-- [ ] Ensure `llms.txt` references Markdown endpoints: `grep "\.md" public/llms.txt`
+- [ ] Ensure `llms.txt` references Markdown endpoints: `grep "\.md" src/content-templates/llms.txt`
 - [ ] Verify content negotiation middleware: `grep "text/markdown" functions/_middleware.ts`
 - [ ] **Sync check:** Compare page `.md` files against HTML content — no major sections missing
 - [ ] **Bilingual sync:** EN and ES `.md` files cover the same sections (`ls src/content/pages/en/ src/content/pages/es/`)

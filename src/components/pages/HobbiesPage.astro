@@ -1,9 +1,11 @@
 ---
+import JsonLd from '@/components/JsonLd.astro';
 import HighlightCard from '@/components/pages/HighlightCard.astro';
 import PageHero from '@/components/pages/PageHero.astro';
 import PageSection from '@/components/pages/PageSection.astro';
 import MainLayout from '@/layouts/MainLayout.astro';
-import type { Language } from '@/lib/i18n';
+import { getUrlPrefix, type Language } from '@/lib/i18n';
+import { buildBreadcrumbSchema } from '@/lib/structured-data';
 import { getTranslations } from '@/lib/translations';
 
 interface Props {
@@ -12,6 +14,11 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang);
+const prefix = getUrlPrefix(lang);
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: t.nav.home, path: `${prefix}/` },
+  { name: t.hobbiesPage.title, path: `${prefix}/hobbies/` },
+]);
 ---
 
 <MainLayout
@@ -22,6 +29,9 @@ const t = getTranslations(lang);
     ? ['XergioAleX hobbies', 'software engineer life beyond code', 'cycling developer', 'tech professional interests', 'work life balance engineer', 'developer personal interests']
     : ['hobbies XergioAleX', 'vida ingeniero de software más allá del código', 'ciclismo desarrollador', 'intereses profesional tecnología', 'equilibrio vida trabajo ingeniero', 'intereses personales desarrollador']}
 >
+  <Fragment slot="head">
+    <JsonLd data={breadcrumbSchema} />
+  </Fragment>
   <PageHero
     title={t.hobbiesPage.title}
     subtitle={t.hobbiesPage.subtitle}

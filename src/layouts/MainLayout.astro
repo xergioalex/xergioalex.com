@@ -15,8 +15,8 @@ interface Props {
   prevPage?: string;
   nextPage?: string;
   ogType?: string;
-  ogImageWidth?: number;
-  ogImageHeight?: number;
+  canonicalPath?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -28,8 +28,8 @@ const {
   prevPage,
   nextPage,
   ogType,
-  ogImageWidth,
-  ogImageHeight,
+  canonicalPath,
+  noindex,
 } = Astro.props;
 ---
 
@@ -44,8 +44,8 @@ const {
       prevPage={prevPage}
       nextPage={nextPage}
       ogType={ogType}
-      ogImageWidth={ogImageWidth}
-      ogImageHeight={ogImageHeight}
+      canonicalPath={canonicalPath}
+      noindex={noindex}
     />
     <slot name="head" />
     <script is:inline>

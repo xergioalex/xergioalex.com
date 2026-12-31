@@ -1,6 +1,6 @@
 ---
 title: "AEO: What Changes When AI Starts Answering Instead of Linking"
-description: "AI agents are now some of the most important visitors to your site — and they don't click links. A practical guide to Answer Engine Optimization: what it is, how it differs from SEO, and why the first-mover window is still open."
+description: "AI agents already visit your site, and they don't click links. A practical guide to Answer Engine Optimization: what it is and how it differs from SEO."
 pubDate: "2026-03-07T14:00:00"
 heroImage: "/images/blog/posts/aeo-answer-engine-optimization/hero.webp"
 heroLayout: "side-by-side"

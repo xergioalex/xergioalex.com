@@ -1,6 +1,6 @@
 ---
 title: 'Introducción a TensorFlow'
-description: 'Mi charla en el primer meetup de Pereira Tech Talks — explorando TensorFlow de Google, fundamentos de machine learning, y por qué la IA estaba a punto de cambiarlo todo.'
+description: "Mi charla en el primer meetup de Pereira Tech Talks: TensorFlow de Google, fundamentos de machine learning y por qué la IA estaba a punto de cambiarlo todo."
 pubDate: '2017-10-18'
 heroImage: '/images/blog/posts/tensorflow/pereira-tech-talks-first-meetup.webp'
 heroLayout: 'banner'

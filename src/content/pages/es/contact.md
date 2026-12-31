@@ -1,51 +1,30 @@
 ---
 title: "Contacto — XergioAleX"
-description: "Conectemos y construyamos algo juntos. Siempre abierto a nuevas oportunidades, colaboraciones y conversaciones."
-lastUpdated: 2026-03-09
+description: "Ponte en contacto con Sergio Alexander Florez Galeano — abierto a colaboraciones, charlas, oportunidades y conversaciones sobre tecnología."
+lastUpdated: 2026-12-25
 ---
 
-## Ponte en Contacto
+Conectemos y construyamos algo juntos
 
-Siempre abierto a nuevas oportunidades, colaboraciones y conversaciones. Ya sea para hablar de tecnología, una idea de proyecto, una oportunidad de charla o simplemente saludar.
+Siempre estoy abierto a nuevas oportunidades, colaboraciones y conversaciones. Ya sea que tengas una idea de proyecto, una invitación para hablar o simplemente quieras saludar — me encantaría saber de ti.
 
----
+## Enviar un mensaje
 
-## Temas que Me Encanta Discutir
+El formulario está en la [página de contacto](/es/contact/).
 
-- Tecnología e ingeniería de software
-- Charlas en eventos tecnológicos y conferencias
-- Oportunidades de colaboración y consultoría
-- Ideas de proyectos y construcción de startups
-- [DailyBot](https://dailybot.com) y productividad de equipos
-- Trading y mercados financieros
+## Conéctate conmigo
 
----
-
-## Redes Sociales
-
-- [GitHub: @xergioalex](https://github.com/xergioalex)
-- [LinkedIn: @xergioalex](https://www.linkedin.com/in/xergioalex/)
-- [X/Twitter: @XergioAleX](https://x.com/XergioAleX)
-- [Instagram: @xergioalex](https://www.instagram.com/xergioalex)
-
----
+- [GitHub @xergioalex](https://github.com/xergioalex)
+- [LinkedIn @xergioalex](https://linkedin.com/in/xergioalex)
+- [X (Twitter) @xergioalex](https://x.com/xergioalex)
+- [Instagram @xergioalex](https://instagram.com/xergioalex)
 
 ## Apoya mi trabajo
 
-Si mis artículos, proyectos open source o charlas te han servido, puedes patrocinar mi trabajo en GitHub. Ayuda directamente a que siga escribiendo y creando open source de forma gratuita.
+Si mis artículos, proyectos open source o charlas te han servido, puedes patrocinar mi trabajo en GitHub. Ayuda directamente a que siga escribiendo y creando open source de forma gratuita. ¡Gracias!
 
-- [Patrocinar en GitHub](https://github.com/sponsors/xergioalex)
-
----
+- [Patrocina mi trabajo](https://github.com/sponsors/xergioalex)
 
 ## Ubicación
 
 Ubicado en Colombia. Abierto a colaboración remota en todo el mundo.
-
----
-
-## Más Sobre Mí
-
-- [Sobre mí](/es/about)
-- [Ver mi CV](/es/cv)
-- [Portafolio](/es/portfolio)

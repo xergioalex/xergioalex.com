@@ -185,6 +185,8 @@ function getHeroImageClass(slug: string): string {
                     <img
                       src={post.data.heroImage}
                       alt={post.data.title}
+                      width="800"
+                      height="352"
                       class={getHeroImageClass(slug)}
                       loading="lazy"
                     />
@@ -193,6 +195,8 @@ function getHeroImageClass(slug: string): string {
                   <img
                     src={post.data.heroImage}
                     alt={post.data.title}
+                    width="800"
+                    height="352"
                     class={getHeroImageClass(slug)}
                     loading="lazy"
                   />

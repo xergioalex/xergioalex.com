@@ -12,8 +12,11 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
 import excludeInternal from './src/integrations/exclude-internal';
+import { createSitemapOptions } from './src/integrations/sitemap-options';
 import {
   satteriExternalLinks,
+  satteriImageDimensions,
+  satteriInternalLinks,
   satteriTableResponsive,
 } from './src/lib/satteri-plugins';
 
@@ -37,16 +40,17 @@ export default defineConfig({
   // this processor automatically, so `.md` and `.mdx` share the same pipeline.
   markdown: {
     processor: satteri({
-      hastPlugins: [satteriExternalLinks(), satteriTableResponsive()],
+      hastPlugins: [
+        satteriExternalLinks(),
+        satteriInternalLinks(),
+        satteriTableResponsive(),
+        satteriImageDimensions(),
+      ],
     }),
   },
   integrations: [
     mdx(),
-    sitemap({
-      lastmod: new Date(),
-      filter: (page) =>
-        !page.includes('/internal/') && !page.endsWith('/internal'),
-    }),
+    sitemap(createSitemapOptions()),
     svelte(),
     excludeInternal(),
   ],

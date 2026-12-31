@@ -1,85 +1,91 @@
 ---
 title: "XergioAleX — CTO y Cofundador en DailyBot (YC S21)"
-description: "Sitio web personal de Sergio Florez (XergioAleX). CTO y Cofundador en DailyBot (YC S21), Desarrollador Full Stack, speaker y emprendedor tecnológico con más de 14 años construyendo productos digitales."
-lastUpdated: 2026-03-09
+description: "CTO y cofundador de DailyBot (YC S21). Desarrollador full stack, conferencista y emprendedor con más de 14 años creando productos digitales en Colombia."
+lastUpdated: 2026-12-25
 ---
 
-## CTO en DailyBot (YC S21) · Constructor de Productos Digitales
+CTO en DailyBot (YC S21) · Creador de productos digitales
 
-Construyo tecnología que empodera equipos. CTO y Cofundador en [DailyBot (YC S21)](https://dailybot.com), una plataforma de colaboración donde equipos humanos y agentes de IA trabajan juntos. Más de 14 años creando productos digitales, desde plataformas impulsadas por IA hasta herramientas de código abierto.
+Construyo tecnología que empodera equipos. CTO y Cofundador en [DailyBot (YC S21)](https://dailybot.com), una plataforma de colaboración donde equipos humanos y agentes de IA trabajan juntos. Más de 10 años creando productos digitales, desde plataformas potenciadas por IA hasta herramientas open source.
 
----
+- [GitHub](https://github.com/xergioalex)
+- [LinkedIn](https://www.linkedin.com/in/xergioalex/)
+- [X](https://x.com/XergioAleX)
+- [Instagram](https://www.instagram.com/xergioalex)
 
-## Sobre Mí
+## Hola, soy Sergio
 
-Hoy lidero ingeniería en [DailyBot (YC S21)](https://dailybot.com), una plataforma moderna de colaboración que permite a equipos humanos y agentes de IA trabajar juntos de manera fluida. Me enfoco en estrategia de producto, arquitectura de sistemas y en construir soluciones confiables y escalables.
+Hoy lidero ingeniería en DailyBot (YC S21), una plataforma de colaboración moderna que permite que equipos humanos y agentes de IA trabajen juntos sin fricciones. Me enfoco en estrategia de producto, flujos potenciados por IA y sistemas confiables que ayudan a los equipos híbridos a avanzar más rápido. Mis fortalezas están en convertir ideas complejas en productos simples, escalar equipos de ingeniería y ejecutar end-to-end: arquitectura, implementación e iteración basada en feedback real de usuarios. Actualmente estoy enfocado en aplicaciones de IA, productividad para developers y productos de alto impacto que combinan velocidad, calidad y resultados de negocio medibles.
 
-Antes de DailyBot, pasé años construyendo productos digitales en diferentes industrias — desde startups en etapa temprana hasta sistemas en producción sirviendo a miles de usuarios. Ingeniero en Ciencias de la Computación, Maestría en Ciencia de Datos, y una profunda pasión por resolver problemas complejos a través de soluciones técnicas elegantes.
+- [Conoce más sobre mí](/es/about/)
+- [Ver mi CV](/es/cv/)
 
-- [Más sobre mí](/es/about)
-- [Ver mi CV](/es/cv)
+## DailyBot (YC S21)
 
----
+### CTO & Cofundador
 
-## DailyBot — Construyendo el Futuro de la Colaboración en Equipos
+He liderado el desarrollo de una plataforma de colaboración moderna que permite que equipos humanos y agentes de IA trabajen juntos sin fricciones. Ofrece transparencia y visibilidad unificadas sobre el trabajo en equipos híbridos y flujos inteligentes — desde standups asíncronos y reconocimiento entre pares hasta agentes de IA reportando progreso — todo dentro de Slack, Microsoft Teams y Google Chat. En 2021 fuimos seleccionados por Y Combinator, lo que aceleró nuestro crecimiento y reforzó nuestro enfoque en la satisfacción del cliente. 🚀
 
-[DailyBot](https://dailybot.com) es una plataforma SaaS que une equipos humanos y agentes de IA para una colaboración fluida. Fuimos parte del [batch S21 de Y Combinator](https://www.ycombinator.com/companies/dailybot), una experiencia transformadora que nos brindó mentoría, red de contactos y recursos para acelerar nuestro crecimiento.
+- [Conoce más sobre DailyBot](/es/dailybot/#timeline)
 
-Como CTO, lidero el equipo de ingeniería en la construcción de una plataforma escalable impulsada por IA. Mi enfoque está en ingeniería de producto, arquitectura de sistemas y en asegurar que entregamos soluciones innovadoras que empoderan equipos.
+## Últimos artículos de DailyBot
 
-- [Conoce la historia de DailyBot](/es/dailybot)
+- [Ver todos los artículos de DailyBot →](/es/dailybot/#timeline)
 
----
+## Lo que he construido
 
-## Portafolio — Lo Que He Construido
+### Emprendedor, maker y entusiasta de la tecnología
 
-A lo largo de más de 14 años, he construido productos digitales diversos en diferentes industrias y escalas. Mi trayectoria refleja un compromiso con aprender nuevas tecnologías, resolver problemas complejos y crear soluciones centradas en el usuario. Más de 113 repositorios en GitHub, desde herramientas de código abierto hasta sistemas en producción.
+Más allá de DailyBot, soy emprendedor y maker apasionado por la tecnología. Construyo proyectos paralelos, exploro IA y contribuyo al open source — desde Moltbot (IA en Raspberry Pi) hasta Syntro (soporte con IA) y SysPrompt (gestión de prompts para LLMs). Con 113+ repositorios en GitHub, creo que la mejor forma de aprender es construir algo real.
 
-- [Explora mi portafolio](/es/portfolio)
-- [GitHub: @xergioalex](https://github.com/xergioalex)
+- [Ver portafolio](/es/portfolio/)
 
----
+## Portafolio y proyectos
 
-## Charlas Tech y Comunidad
+- [Ver todos los posts del portafolio →](/es/portfolio/#timeline)
 
-Fundé [Pereira Tech Talks](https://pereiratech.org) para crear un espacio donde ingenieros y entusiastas de la tecnología en mi ciudad natal pudieran aprender, conectarse y crecer juntos. Más de 700 miembros, más de 50 eventos, cubriendo temas desde IA y desarrollo web hasta construcción de startups y crecimiento profesional. Más de 30 charlas en conferencias y eventos.
+## Comunidad & charlas
 
-- [Ver mis charlas](/es/tech-talks)
+### Compartiendo conocimiento, construyendo ecosistemas
 
----
+Cofundé Pereira Tech Talks, una comunidad tech dedicada a conectar profesionales y compartir conocimiento en Colombia. Como speaker, he hablado sobre Docker, arquitecturas serverless, IA conversacional, blockchain y más en conferencias y meetups de la región. La comunidad se ha convertido en una plataforma donde desarrolladores, diseñadores y emprendedores se conectan, aprenden unos de otros y empujan los límites de lo posible. Creo que la tecnología crece más rápido cuando compartimos lo que aprendemos — por eso escribo este blog y doy charlas.
 
-## Trading y Mercados
+- [Explorar comunidad y charlas](/es/tech-talks/#timeline)
 
-Mi exploración del trading algorítmico, análisis de mercado y mercados financieros desde la perspectiva de un ingeniero de software. Abordo el trading con una mentalidad sistemática y basada en datos — combinando análisis algorítmico, análisis técnico y principios de gestión de riesgo.
+## Charlas recientes
 
-- [Lee mi diario de trading](/es/trading)
+- [Ver todas las charlas →](/es/tech-talks/#timeline)
 
----
+## Trading
 
-## Más Allá del Código
+### Trader entusiasta & Aprendiz de trading algorítmico
 
-La vida es más que solo código. Me apasiona el ciclismo, el gaming, las novelas de ciencia ficción, cocinar y las aventuras al aire libre. Una vida equilibrada es fundamental para el crecimiento personal, la creatividad y la productividad sostenible.
+Como trader entusiasta, he dedicado los últimos dos años a formarme en el mercado de divisas (forex) y a profundizar en el trading algorítmico, con el objetivo de optimizar y automatizar mis estrategias de inversión. Me motiva el aprendizaje continuo y la investigación de los mercados financieros, siempre en busca de nuevas herramientas y enfoques que me permitan mejorar mi desempeño y tomar decisiones más informadas.
 
-- [Hobbies e intereses](/es/hobbies)
-- [Aventuras foodie](/es/foodie)
+- [Conoce más sobre trading](/es/trading/#timeline)
 
----
+## Diario de Trading
 
-## Blog
+- [Ver todas las entradas de trading →](/es/trading/#timeline)
 
-Artículos técnicos sobre ingeniería de software, DevOps, IA, trading, emprendimiento y el viaje de construir productos digitales. Escritos desde la experiencia real — con código, fracasos y lecciones aprendidas.
+## Más allá del código
 
-- [Leer el blog](/es/blog)
-- [Explorar series del blog](/es/blog/series/) — colecciones curadas de artículos organizados en series temáticas
+### Lo que impulsa al constructor
 
----
+Cuando no estoy construyendo productos, exploro otras pasiones. Me encanta leer, especialmente ciencia ficción — Isaac Asimov es uno de mis autores favoritos — y películas sobre viajes en el tiempo, futuros distópicos y exploración espacial. Estudio los mercados financieros y el trading algorítmico para entender el mundo de los negocios desde otro ángulo. Me mantengo activo con ciclismo, running y baloncesto — el deporte me mantiene con energía y disciplina. Y me encanta descubrir buena comida y compartir hallazgos culinarios. La vida es mejor cuando eres curioso por todo.
 
-## Ponte en Contacto
+- [Más sobre mis intereses](/es/hobbies/)
 
-¿Tienes una idea de proyecto, quieres colaborar o simplemente quieres charlar? Siempre me interesa conectar con constructores, fundadores y entusiastas de la tecnología.
+## Últimos artículos
 
-- [Contáctame](/es/contact)
-- [GitHub: @xergioalex](https://github.com/xergioalex)
-- [LinkedIn: @xergioalex](https://www.linkedin.com/in/xergioalex/)
-- [X/Twitter: @XergioAleX](https://x.com/XergioAleX)
-- [Instagram: @xergioalex](https://www.instagram.com/xergioalex)
+- [Ver todos los artículos →](/es/blog/)
+
+## Conectemos
+
+Siempre estoy abierto a conversaciones interesantes, oportunidades de colaboración e ideas nuevas. Ya sea para hablar de tech, emprendimiento o simplemente saludar.
+
+- [GitHub](https://github.com/xergioalex)
+- [LinkedIn](https://www.linkedin.com/in/xergioalex/)
+- [X](https://x.com/XergioAleX)
+- [Instagram](https://www.instagram.com/xergioalex)
+- [Ponte en contacto](/es/contact/)

@@ -1,6 +1,6 @@
 ---
 title: "Cómo entramos a Y Combinator"
-description: "Tres aplicaciones, tres rechazos, una aceptación — qué cambió entre cada intento a YC, cómo fue realmente la entrevista y qué nos enseñó YC sobre escalar DailyBot."
+description: "Tres aplicaciones, tres rechazos, una aceptación: qué cambió entre cada intento a YC, cómo fue la entrevista y qué nos enseñó YC sobre escalar DailyBot."
 pubDate: "2022-03-28"
 heroImage: "/images/blog/posts/how-we-got-into-y-combinator/hero.webp"
 heroLayout: "banner"

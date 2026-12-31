@@ -19,7 +19,7 @@ Two days ago I gave the talk [Astro in Action](/blog/astro-in-action/) in Pereir
 Ghost was a good option. Open source, built on Node.js, clean editor, designed specifically for blogging. It was the antidote to WordPress — no endless plugins, no bloated codebase. Just write, publish, share.
 
 <figure>
-<img src="/images/blog/posts/pereira-tech-talks-migration/ghost-cms.webp" alt="Ghost CMS — independent technology for modern publishing" width="1200" height="675" loading="lazy" />
+<img src="/images/blog/posts/pereira-tech-talks-migration/ghost-cms.webp" alt="Ghost CMS — independent technology for modern publishing" width="1200" height="882" loading="lazy" />
 <figcaption>Ghost's homepage in 2014 — the "antidote to WordPress" that powered pereiratechtalks.org for a decade before the migration.</figcaption>
 </figure>
 
@@ -111,7 +111,7 @@ Blog posts are written in Markdown and published via pull request — the natura
 One thing that surprised me was that Ghost didn't have bad numbers. A well-configured Ghost installation with Nginx and caching has decent performance:
 
 <figure>
-<img src="/images/blog/posts/pereira-tech-talks-migration/lighthouse-ghost.webp" alt="Lighthouse scores for the Ghost version — Performance 90, Accessibility 91, Best Practices 100, SEO 100" width="1200" height="400" loading="lazy" />
+<img src="/images/blog/posts/pereira-tech-talks-migration/lighthouse-ghost.webp" alt="Lighthouse scores for the Ghost version — Performance 90, Accessibility 91, Best Practices 100, SEO 100" width="1200" height="950" loading="lazy" />
 <figcaption>Ghost's Lighthouse scores before migration — 90 performance is solid for a database-backed CMS, but it required a well-tuned server setup.</figcaption>
 </figure>
 
@@ -120,7 +120,7 @@ Performance 90, Accessibility 91, Best Practices 100, SEO 100. Nothing to be ash
 But Astro reached different numbers with almost no effort:
 
 <figure>
-<img src="/images/blog/posts/pereira-tech-talks-migration/lighthouse-astro.webp" alt="Lighthouse scores for the Astro version — Performance 99, Accessibility 96, Best Practices 100, SEO 100" width="1200" height="400" loading="lazy" />
+<img src="/images/blog/posts/pereira-tech-talks-migration/lighthouse-astro.webp" alt="Lighthouse scores for the Astro version — Performance 99, Accessibility 96, Best Practices 100, SEO 100" width="1200" height="959" loading="lazy" />
 <figcaption>Astro's Lighthouse scores after migration — 99 performance from static HTML on a CDN, with no manual tuning required.</figcaption>
 </figure>
 

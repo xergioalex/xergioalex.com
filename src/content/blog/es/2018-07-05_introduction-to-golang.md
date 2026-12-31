@@ -1,6 +1,6 @@
 ---
 title: 'Introducción a GoLang'
-description: 'Por qué Go me convenció — mi sesión en Pereira Tech Talks sobre la simplicidad de Go, su concurrencia nativa y cómo resuelve problemas reales con menos ceremonias.'
+description: "Por qué Go me convenció: mi sesión en Pereira Tech Talks sobre su simplicidad, su concurrencia nativa y cómo resuelve problemas reales sin ceremonias."
 pubDate: '2018-07-05'
 heroImage: '/images/blog/posts/introduction-to-golang/hero.webp'
 heroLayout: 'banner'

@@ -36,7 +36,7 @@ Eso era GoCarga.
 
 <figure>
 <div class="my-6 flex w-full justify-center rounded-lg px-6 py-4" style="background-color: #002f78">
-  <img src="/images/blog/posts/gocarga-apps-co-adventure/logo-gocarga.webp" alt="Logo de GoCarga" width="200" height="80" loading="lazy" />
+  <img src="/images/blog/posts/gocarga-apps-co-adventure/logo-gocarga.webp" alt="Logo de GoCarga" width="200" height="76" loading="lazy" />
 </div>
 <figcaption>El logo de GoCarga sobre su fondo azul marino de marca — un nombre diseñado para ser entendido de inmediato por los transportadores de carga colombianos.</figcaption>
 </figure>

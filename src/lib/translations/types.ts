@@ -60,6 +60,11 @@ export interface SiteTranslations {
   siteTitle: string;
   siteTitleFull: string;
   siteDescription: string;
+  /**
+   * Closing sentences, short to long, for page descriptions that fall under
+   * 130 characters. See `fitMetaDescription`.
+   */
+  metaDescriptionTails: string[];
 
   // Navigation
   nav: {

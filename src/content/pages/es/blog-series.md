@@ -2,6 +2,7 @@
 title: "Series del Blog — XergioAleX"
 description: "Explora colecciones curadas de artículos organizados en series temáticas sobre ingeniería de software, trading y crecimiento personal."
 lastUpdated: 2026-03-09
+canonicalPath: /blog/series/
 ---
 
 ## Series del Blog

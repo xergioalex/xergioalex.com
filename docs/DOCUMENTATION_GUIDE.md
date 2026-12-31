@@ -159,7 +159,7 @@ Post content here...
 
 - When adding new pages, create corresponding `.md` files in `src/content/pages/{en,es}/`
 - When updating page content or translations, update corresponding `.md` files
-- When content structure changes, update `public/llms.txt` and `public/llms-full.txt`
+- When content structure changes, update `src/content-templates/llms.txt` and `llms-full.txt` (series and posts are filled in at build time)
 
 ### Don't Over-Document
 

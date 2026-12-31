@@ -2,6 +2,7 @@
 title: "Blog Series — XergioAleX"
 description: "Explore curated collections of articles organized into thematic series covering software engineering, trading, and personal growth."
 lastUpdated: 2026-03-09
+canonicalPath: /blog/series/
 ---
 
 ## Blog Series

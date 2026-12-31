@@ -12,6 +12,9 @@ import {
   getUrlPrefix,
   type Language,
 } from '@/lib/i18n';
+import { getPublicImageSize } from '@/lib/public-image';
+import { PUBLISHER_REF, SCHEMA_IDS } from '@/lib/structured-data';
+import { getMarkdownTwinPath } from '@/lib/urls';
 
 interface Props {
   title: string;
@@ -22,11 +25,11 @@ interface Props {
   prevPage?: string;
   nextPage?: string;
   ogType?: string;
-  ogImageWidth?: number;
-  ogImageHeight?: number;
+  /** Path of the page this one duplicates; defaults to the page itself. */
+  canonicalPath?: string;
+  /** Keep the page out of search indexes (error pages). */
+  noindex?: boolean;
 }
-
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const {
   title,
@@ -37,9 +40,12 @@ const {
   prevPage,
   nextPage,
   ogType = 'website',
-  ogImageWidth = 1200,
-  ogImageHeight = 630,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
 } = Astro.props;
+const canonicalURL = new URL(canonicalPath, Astro.site);
+const imageSize = await getPublicImageSize(image);
+const markdownTwin = noindex ? null : getMarkdownTwinPath(canonicalPath);
 const absoluteImageUrl = new URL(image, Astro.site ?? Astro.url).href;
 const imageExtension = image.split('.').pop()?.toLowerCase();
 const imageMimeType =
@@ -52,7 +58,7 @@ const imageMimeType =
         : undefined;
 
 // Compute hreflang URLs for multilingual SEO
-const alternateUrls = getAlternateUrls(Astro.url.pathname).map((alt) => ({
+const alternateUrls = getAlternateUrls(canonicalPath).map((alt) => ({
   ...alt,
   href: new URL(alt.url, Astro.site).href,
 }));
@@ -104,14 +110,25 @@ const rssHref = new URL(`${langPrefix}/rss.xml`.replace(/^\//, ''), Astro.site);
 <!-- Header logo preload (prevents alt text flash on navigation) -->
 <link rel="preload" href="/images/logo_small_version_white.svg" as="image" type="image/svg+xml" />
 
-<!-- Canonical URL -->
-<link rel="canonical" href={canonicalURL} />
+{noindex ? (
+  <meta name="robots" content="noindex" />
+) : (
+  <>
+    <!-- Canonical URL -->
+    <link rel="canonical" href={canonicalURL} />
 
-<!-- Hreflang for multilingual SEO -->
-{alternateUrls.map((alt) => (
-  <link rel="alternate" hreflang={alt.lang} href={alt.href} />
-))}
-<link rel="alternate" hreflang="x-default" href={defaultHref} />
+    <!-- Hreflang for multilingual SEO -->
+    {alternateUrls.map((alt) => (
+      <link rel="alternate" hreflang={alt.lang} href={alt.href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={defaultHref} />
+  </>
+)}
+
+<!-- Markdown twin for AI agents -->
+{markdownTwin && (
+  <link rel="alternate" type="text/markdown" href={new URL(markdownTwin, Astro.site).href} />
+)}
 
 <!-- Search engine verification -->
 {ANALYTICS.verification.bing && (
@@ -138,8 +155,12 @@ const rssHref = new URL(`${langPrefix}/rss.xml`.replace(/^\//, ''), Astro.site);
 <meta property="og:image:secure_url" content={absoluteImageUrl} />
 {imageMimeType && <meta property="og:image:type" content={imageMimeType} />}
 <meta property="og:image:alt" content={title} />
-<meta property="og:image:width" content={String(ogImageWidth)} />
-<meta property="og:image:height" content={String(ogImageHeight)} />
+{imageSize && (
+  <>
+    <meta property="og:image:width" content={String(imageSize.width)} />
+    <meta property="og:image:height" content={String(imageSize.height)} />
+  </>
+)}
 <meta property="og:site_name" content={SITE_TITLE} />
 <meta property="og:locale" content={currentLocale} />
 {alternateLocales.map((locale) => (
@@ -147,12 +168,12 @@ const rssHref = new URL(`${langPrefix}/rss.xml`.replace(/^\//, ''), Astro.site);
 ))}
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonicalURL.href} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={absoluteImageUrl} />
-<meta property="twitter:image:alt" content={title} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL.href} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={absoluteImageUrl} />
+<meta name="twitter:image:alt" content={title} />
 <meta name="twitter:site" content="@XergioAleX" />
 <meta name="twitter:creator" content="@XergioAleX" />
 
@@ -165,10 +186,12 @@ const rssHref = new URL(`${langPrefix}/rss.xml`.replace(/^\//, ''), Astro.site);
   data={{
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': SCHEMA_IDS.website,
     name: SITE_TITLE,
     url: Astro.site?.href,
     inLanguage: ['en', 'es'],
     description: SITE_DESCRIPTION,
+    publisher: { '@id': SCHEMA_IDS.publisher },
   }}
 />
 
@@ -177,17 +200,14 @@ const rssHref = new URL(`${langPrefix}/rss.xml`.replace(/^\//, ''), Astro.site);
   data={{
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': SCHEMA_IDS.person,
     name: 'Sergio Alexander Florez Galeano',
     alternateName: 'XergioAleX',
     url: Astro.site?.href,
     image: new URL('/images/profile.png', Astro.site).href,
     description: 'CTO & Cofounder of DailyBot (Y Combinator S21). Computer Science Engineer, MSc in Data Science, with 14+ years building digital products.',
     jobTitle: 'CTO & Co-founder',
-    worksFor: {
-      '@type': 'Organization',
-      name: 'DailyBot',
-      url: 'https://dailybot.com',
-    },
+    worksFor: { '@id': SCHEMA_IDS.dailybot },
     alumniOf: [
       {
         '@type': 'Organization',
@@ -203,6 +223,9 @@ const rssHref = new URL(`${langPrefix}/rss.xml`.replace(/^\//, ''), Astro.site);
       'Software Engineering',
       'Artificial Intelligence',
       'Web Development',
+      'Astro Framework',
+      'Svelte',
+      'TypeScript',
       'DevOps',
       'Blockchain',
       'Algorithmic Trading',
@@ -219,13 +242,13 @@ const rssHref = new URL(`${langPrefix}/rss.xml`.replace(/^\//, ''), Astro.site);
         '@type': 'ContactPoint',
         contactType: 'general inquiries',
         email: 'xergioalex@gmail.com',
-        url: new URL('/contact', Astro.site).href,
+        url: new URL('/contact/', Astro.site).href,
         availableLanguage: ['en', 'es'],
       },
       {
         '@type': 'ContactPoint',
         contactType: 'technical support',
-        url: new URL('/developers', Astro.site).href,
+        url: new URL('/developers/', Astro.site).href,
         availableLanguage: ['en', 'es'],
       },
     ],
@@ -242,18 +265,12 @@ const rssHref = new URL(`${langPrefix}/rss.xml`.replace(/^\//, ''), Astro.site);
 <JsonLd
   data={{
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'XergioAleX',
+    ...PUBLISHER_REF,
     alternateName: 'XergioAleX.com',
-    url: Astro.site?.href,
     logo: new URL('/images/logo_small_version_white.svg', Astro.site).href,
     description:
       'The personal brand of Sergio Alexander Florez Galeano (XergioAleX): the publisher of xergioalex.com — software engineering, AI agents, algorithmic trading and startup writing, in English and Spanish.',
-    founder: {
-      '@type': 'Person',
-      name: 'Sergio Alexander Florez Galeano',
-      url: Astro.site?.href,
-    },
+    founder: { '@id': SCHEMA_IDS.person },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Pereira',
@@ -265,14 +282,14 @@ const rssHref = new URL(`${langPrefix}/rss.xml`.replace(/^\//, ''), Astro.site);
         '@type': 'ContactPoint',
         contactType: 'general inquiries',
         email: 'xergioalex@gmail.com',
-        url: new URL('/contact', Astro.site).href,
+        url: new URL('/contact/', Astro.site).href,
         availableLanguage: ['en', 'es'],
       },
       {
         '@type': 'ContactPoint',
         contactType: 'technical support',
         email: 'xergioalex@gmail.com',
-        url: new URL('/developers', Astro.site).href,
+        url: new URL('/developers/', Astro.site).href,
         availableLanguage: ['en', 'es'],
       },
     ],
@@ -290,8 +307,9 @@ const rssHref = new URL(`${langPrefix}/rss.xml`.replace(/^\//, ''), Astro.site);
   data={{
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': SCHEMA_IDS.dailybot,
     name: 'DailyBot',
-    url: 'https://www.dailybot.com',
+    url: 'https://www.dailybot.com/',
     description: 'AI-powered platform for asynchronous team collaboration',
     contactPoint: {
       '@type': 'ContactPoint',

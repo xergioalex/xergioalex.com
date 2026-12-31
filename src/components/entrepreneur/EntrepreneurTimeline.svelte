@@ -172,6 +172,8 @@ $: seriesPositionById = getSeriesPositionById(posts);
                     <img
                       src={post.data.heroImage}
                       alt={post.data.title}
+                      width="800"
+                      height="352"
                       class="w-full h-44 object-cover"
                       loading="lazy"
                     />
@@ -180,6 +182,8 @@ $: seriesPositionById = getSeriesPositionById(posts);
                   <img
                     src={post.data.heroImage}
                     alt={post.data.title}
+                    width="800"
+                    height="352"
                     class="w-full h-44 object-cover"
                     loading="lazy"
                   />

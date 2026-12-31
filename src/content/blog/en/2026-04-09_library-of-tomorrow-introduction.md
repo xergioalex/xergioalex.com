@@ -1,6 +1,6 @@
 ---
 title: 'The Library of Tomorrow: where science fiction meets reality'
-description: 'A sci-fi reading club is born inside the Pereira Tech Talks community. In this series I share reviews and reflections on the stories, movies, and tales we read and watch each week.'
+description: "A sci-fi reading club is born inside the Pereira Tech Talks community. This series shares reviews of the stories and movies we read and watch each week."
 pubDate: '2026-04-09'
 heroImage: '/images/blog/posts/library-of-tomorrow-introduction/hero.webp'
 heroLayout: 'side-by-side'

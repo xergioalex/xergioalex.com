@@ -1,8 +1,14 @@
 ---
 import BlogContainer from '@/components/blog/BlogContainer.astro';
+import JsonLd from '@/components/JsonLd.astro';
 import MainLayout from '@/layouts/MainLayout.astro';
 import type { Language } from '@/lib/i18n';
 import { getUrlPrefix } from '@/lib/i18n';
+import { fitMetaDescription } from '@/lib/meta-description';
+import {
+  buildBreadcrumbSchema,
+  buildCollectionPageSchema,
+} from '@/lib/structured-data';
 import { getTranslations } from '@/lib/translations';
 import type { BlogPostsResultType } from '@/lib/types';
 
@@ -18,20 +24,52 @@ const prefix = getUrlPrefix(lang);
 const { currentPage, totalPages } = blogPostsResult;
 const prevPage =
   currentPage > 1
-    ? new URL(`${prefix}/blog/page/${currentPage - 1}/`, Astro.site).href
+    ? new URL(
+        currentPage === 2
+          ? `${prefix}/blog/`
+          : `${prefix}/blog/page/${currentPage - 1}/`,
+        Astro.site
+      ).href
     : undefined;
 const nextPage =
   currentPage < totalPages
     ? new URL(`${prefix}/blog/page/${currentPage + 1}/`, Astro.site).href
     : undefined;
+
+// Page 1 repeats the blog home, so it points its canonical there.
+const canonicalPath =
+  currentPage === 1 ? `${prefix}/blog/` : Astro.url.pathname;
+const pageLabel = t.pageOf(currentPage, totalPages);
+const pageTitle = `${t.blogTitle} - ${pageLabel}`;
+const metaDescription = fitMetaDescription(
+  `${pageLabel}. ${t.blogDescription}`,
+  t.metaDescriptionTails
+);
+
+const collectionPageData = buildCollectionPageSchema({
+  name: pageTitle,
+  description: metaDescription,
+  lang,
+  path: canonicalPath,
+});
+const breadcrumbData = buildBreadcrumbSchema([
+  { name: t.nav.home, path: `${prefix}/` },
+  { name: t.nav.blog, path: `${prefix}/blog/` },
+  ...(currentPage > 1 ? [{ name: pageLabel, path: canonicalPath }] : []),
+]);
 ---
 
 <MainLayout
   lang={lang}
-  title={t.blogTitle}
-  description={t.blogDescription}
+  title={pageTitle}
+  description={metaDescription}
+  canonicalPath={canonicalPath}
   prevPage={prevPage}
   nextPage={nextPage}
 >
+  <Fragment slot="head">
+    <JsonLd data={collectionPageData} />
+    <JsonLd data={breadcrumbData} />
+  </Fragment>
   <BlogContainer blogPostsResult={blogPostsResult} lang={lang} />
 </MainLayout>

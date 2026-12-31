@@ -1,6 +1,6 @@
 ---
 title: 'Isaac Asimov and his work: the man who saw the future before anyone else'
-description: 'A journey through the life and work of Isaac Asimov, from the Foundation saga to the Three Laws of Robotics, and why his predictions are coming true in the age of artificial intelligence.'
+description: "The life and work of Isaac Asimov, from the Foundation saga to the Three Laws of Robotics, and why his predictions are coming true in the age of AI."
 pubDate: '2026-04-10'
 heroImage: '/images/blog/posts/isaac-asimov-and-his-work/hero-en.webp'
 heroLayout: 'side-by-side'

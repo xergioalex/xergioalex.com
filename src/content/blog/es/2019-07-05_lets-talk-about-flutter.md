@@ -1,6 +1,6 @@
 ---
 title: "Hablemos de Flutter"
-description: "Por qué el desarrollo cross-platform importa y cómo el modelo de widgets de Flutter cambió mi enfoque para construir apps móviles. De la mentalidad React a la magia de Dart."
+description: "Por qué importa el desarrollo cross-platform y cómo el modelo de widgets de Flutter cambió mi enfoque para construir apps móviles. De React a Dart."
 pubDate: "2019-07-05"
 heroImage: "/images/blog/posts/lets-talk-about-flutter/hero.webp"
 heroLayout: "side-by-side"

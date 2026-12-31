@@ -1,75 +1,132 @@
 ---
 title: "Curriculum Vitae — XergioAleX"
-description: "CTO & Co-founder | Full Stack Developer | Entrepreneur. 14+ years building and scaling digital products."
-lastUpdated: 2026-03-09
+description: "Professional resume of Sergio Alexander Florez Galeano — CTO at DailyBot (YC S21), Full Stack Developer with 14+ years of experience in tech."
+lastUpdated: 2026-12-25
 ---
+
+CTO & Cofounder | Full Stack Developer | Entrepreneur
 
 ## Professional Summary
 
-14+ years building and scaling digital products. Full-stack engineer across frontend, backend, DevOps, and AI. Leading the engineering team at [DailyBot](https://dailybot.com), a [Y Combinator (S21)](https://www.ycombinator.com/companies/dailybot) company. My expertise spans full-stack development, system architecture, AI/ML integration, and scaling SaaS products. Passionate about solving complex problems through elegant technical solutions and fostering innovation.
-
----
+Technology leader with 14+ years of experience building and scaling digital products. Full-stack engineer who works across frontend, backend, DevOps, and AI — building whatever the product needs. Currently serving as CTO and Cofounder of DailyBot (Y Combinator S21), leading the engineering team behind a modern collaboration platform that enables human teams and AI agents to work together seamlessly, with unified transparency across hybrid teams and intelligent workflows. Computer Science Engineer with an MSc in Data Science, combining deep technical expertise with entrepreneurial vision.
 
 ## Work Experience
 
-### CTO & Co-founder — DailyBot (2020–Present)
+### CTO & Cofounder
 
-Leading technical vision and engineering team for an AI-powered collaboration platform. Architecture, AI features, AWS infrastructure, engineering excellence. Y Combinator S21 batch.
+Jan 2020 - Present
 
-- Scaled platform to $2M+ ARR
-- Y Combinator S21 batch — shaped product vision and business strategy
-- Raised Series A funding
-- Built AI-powered product features serving hundreds of teams
-- Managing 35+ team members across engineering, product, and design
-- Architected scalable microservices infrastructure on AWS
+DailyBot (Y Combinator S21)
 
-### Co-founder & Organizer — [Pereira Tech Talks](https://pereiratech.org) (2016–Present)
+Leading the technical vision and engineering team behind DailyBot, a modern collaboration platform that enables both human teams and AI agents to work together seamlessly. It provides unified transparency and visibility into work across hybrid teams and intelligent workflows—all inside Slack, Microsoft Teams, and Google Chat.
 
-Building and growing a tech community in Colombia. 700+ members, 50+ events, 30+ talks. Bringing developers, designers, and entrepreneurs together to share knowledge.
+- Architected and built the platform from the ground up, scaling to thousands of teams worldwide
+- Led the company through Y Combinator S21 batch, accelerating growth and product development
+- Designed AI-powered features for automated standups, workflow automation, and team analytics
+- Built integrations with Slack, Microsoft Teams, Google Chat, and Discord
+- Managed cloud infrastructure on AWS with serverless architecture
 
-### Full Stack Developer — Bambu - Meditacion (2018–2020)
+### Cofounder & Organizer
 
-Building a meditation and wellness platform. Full-stack development with modern web technologies.
+2016 - Present
 
-### Technical Lead & Executive — Rocka Venture Builder (2014–2020)
+Pereira Tech Talks
 
-Leading technical teams and building multiple digital products. Architecture, team leadership, and product development across several startup ventures.
+Co-founded a technology community focused on knowledge sharing and connecting tech professionals in Colombia.
 
-### Frontend & Backend Developer — Universidad Tecnologica de Pereira (2012–2014)
+- Organized regular tech meetups and conferences (PyCon, Python Pereira, PereiraJs)
+- Speaker on Docker, serverless, TypeScript, AI, blockchain, and WebVR
+- Grew the community to become a reference in the local tech ecosystem
 
-Early career building academic and institutional software. PHP, JavaScript, and web application development.
+### Full Stack Developer
 
----
+Apr 2018 - Jan 2020
+
+Bambú - Meditación y Mindfulness
+
+Developed the meditation and mindfulness mobile app for Spanish speakers. Bambú offers guided meditations, sounds, and music for relaxation. Incubated at Rocka Venture Builder.
+
+- Built full-stack mobile application with high-quality guided content
+- Collaborated with experts to deliver meditation and mindfulness experiences
+- Contributed to product development within a venture builder ecosystem
+
+### Technical Lead & Executive
+
+Oct 2014 - Jan 2020
+
+Rocka - Venture Builder
+
+Helped build, support, and empower digital businesses worldwide. Rocka is a venture builder focused on tech startups, offering product development and strategy for entrepreneurs.
+
+- Led technical execution across multiple ventures and product teams
+- Designed and built digital products from idea to launch
+- Implemented DevOps practices including Docker, CI/CD, and cloud infrastructure
+
+### Frontend & Backend Web Developer
+
+Jul 2012 - Mar 2014
+
+Universidad Tecnológica de Pereira
+
+Administration and maintenance of websites. Development of applications with PHP frameworks (Kohana, CodeIgniter, Symfony). Layout with HTML5, CSS3, and JavaScript.
+
+- Built and maintained institutional web applications
+- Developed full-stack solutions with PHP frameworks
+- Delivered responsive layouts with modern web standards
 
 ## Education
 
-- **MSc in Data Science** (2017–2021) — Applied data science, machine learning, and statistical analysis
-- **BSc in Computer Science** (2009–2014) — Universidad Tecnologica de Pereira. Foundations in algorithms, data structures, and software engineering
+### MSc in Data Science
 
----
+2017 - 2021
+
+Universidad Tecnológica de Pereira
+
+Data visualization, statistical analysis, artificial intelligence, machine learning, natural language processing (NLP), big data, and advanced database management.
+
+### BSc in Computer Science
+
+2009 - 2014
+
+Universidad Tecnológica de Pereira
+
+Web development, algorithm analysis and optimization, software architecture, database administration (SQL, MySQL, Postgres, Oracle). Languages: DrRacket, C/C++, Java, Python, PHP, JavaScript.
 
 ## Technical Skills
 
-- **Languages:** TypeScript, JavaScript, Python, Go, Kotlin, C++, SQL
-- **Frontend:** React, Vue, Alpine.js, Svelte, Astro, Tailwind CSS
-- **Backend:** Node.js, Django, Express, REST APIs, GraphQL
-- **DevOps & Cloud:** Docker, AWS, Serverless, CI/CD, Terraform, Linux, Bash
-- **Data & AI:** Machine Learning, Data Science, LLMs, AI Integration, Prompt Engineering
-- **Tools:** Git, Cypress, Biome, Jira
+Full-stack engineer who works across frontend, backend, DevOps, and AI. I build whatever the product needs — from APIs and UIs to infrastructure and ML pipelines. Current stack:
 
----
+### Languages
+
+TypeScript, JavaScript, Python, Go, Kotlin, C++, SQL
+
+### Frontend
+
+React, Vue, Alpine.js, Svelte, Astro, Tailwind CSS, HTML/CSS
+
+### Backend
+
+Node.js, Django, Express, REST APIs, GraphQL
+
+### DevOps & Cloud
+
+Docker, AWS, Serverless, CI/CD, Terraform, Linux, Bash
+
+### Data & AI
+
+Machine Learning, Data Science, LLMs, AI Integration
+
+### Tools
+
+Git, Cypress, Biome, Jira
 
 ## Languages
 
-- Spanish (Native)
-- English (Professional)
+- Spanish — Native
+- English — Professional proficiency
 
----
+## Let's Connect
 
-## Links
+Interested in collaborating, speaking at your event, or discussing a project? I'm always open to new opportunities.
 
-- [About me](/about)
-- [Portfolio](/portfolio)
-- [Get in touch](/contact)
-- [GitHub: @xergioalex](https://github.com/xergioalex)
-- [LinkedIn: @xergioalex](https://www.linkedin.com/in/xergioalex/)
+- [Get in Touch](/contact/)

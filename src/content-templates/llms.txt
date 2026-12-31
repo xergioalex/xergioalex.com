@@ -38,6 +38,7 @@ How to consume it:
 - [DailyBot](https://xergioalex.com/dailybot/): DailyBot product stories and startup journey
 - [Trading](https://xergioalex.com/trading/): Trading journal and market analysis
 - [Entrepreneur](https://xergioalex.com/entrepreneur/): Entrepreneurship and Y Combinator journey
+- [Slides](https://xergioalex.com/slides/): Every presentation deck, native and external
 - [Hobbies](https://xergioalex.com/hobbies/): Personal interests and side pursuits
 - [Foodie](https://xergioalex.com/foodie/): Food and travel notes
 
@@ -53,12 +54,7 @@ How to consume it:
 
 ## Blog Series
 
-- [Building XergioAleX.com](https://xergioalex.com/blog/series/building-xergioalex/): How the site was built from scratch with Astro (7 chapters): architecture, Lighthouse 100, analytics, content collections, multilingual support, deployment, and AI bot tracking
-- [Trading Journey](https://xergioalex.com/blog/series/trading-journey/): From manual to algorithmic trading (3 chapters): futures, forex, and market profile
-- [AEO: From Invisible to Cited](https://xergioalex.com/blog/series/aeo-from-invisible-to-cited/): Answer Engine Optimization (4 chapters): what it is, how AI search engines work, Markdown for Agents implementation, and measuring AEO results
-- [Working with Agents](https://xergioalex.com/blog/series/working-with-agents/): From writing code to orchestrating AI agents (9 chapters): the orchestrator role, directing agents, the permanent hackathon, agents with their own money, the skill layer, the harness layer, deep work plans, loop engineering, and making something agents want
-- [When Colombia Shook](https://xergioalex.com/blog/series/colombia-earthquake-2026/): The magnitude 7.4 earthquake that hit western Colombia on August 10, 2026, reported from Pereira with every figure sourced and dated: what happened, why the buildings that fell fell, and the civic software built in response. Chapter 1 published; later chapters in progress
-- [The AGI Race](https://xergioalex.com/blog/series/the-agi-race/): The frontier-model race toward AGI-class AI, told as it happened: Anthropic's too-dangerous-to-release Mythos, the Fable 5 launch-suspension-return saga, China's open-weight challengers, and OpenAI's first "Critical" model. 2 chapters published; 3 more scheduled September 2026
+{{series-list}}
 
 ## Languages
 
@@ -80,8 +76,8 @@ All pages and blog posts are available as native Markdown for AI agents:
 
 Named entry points for developers and agents. Every one is a stable URL:
 
-- [XergioAleX.com Developer Portal](https://xergioalex.com/developers): API quickstart, endpoint reference, error model, versioning policy, MCP server, CLI and the full agent surface
-- [XergioAleX.com Developer Portal (Spanish)](https://xergioalex.com/es/developers): the same portal in Spanish
+- [XergioAleX.com Developer Portal](https://xergioalex.com/developers/): API quickstart, endpoint reference, error model, versioning policy, MCP server, CLI and the full agent surface
+- [XergioAleX.com Developer Portal (Spanish)](https://xergioalex.com/es/developers/): the same portal in Spanish
 - [XergioAleX.com API index](https://xergioalex.com/api/index.json): every endpoint with fully-resolved URLs — the entry point for agents
 - [XergioAleX.com OpenAPI specification](https://xergioalex.com/openapi.json): OpenAPI 3.1, every operation with an operationId, a typed response schema and the rate-limit/deprecation headers
 - [XergioAleX.com MCP server](https://xergioalex.com/mcp): Streamable HTTP MCP server (protocol 2025-06-18) with six read-only tools
@@ -91,7 +87,7 @@ Named entry points for developers and agents. Every one is a stable URL:
 - [XergioAleX.com Agent Skills index](https://xergioalex.com/.well-known/agent-skills/index.json): the agent-readiness conventions this site implements
 - [XergioAleX.com API catalog](https://xergioalex.com/.well-known/api-catalog): RFC 9727 linkset
 - [XergioAleX.com auth policy](https://xergioalex.com/auth.md): Auth.md — public, anonymous, read-only
-- [Privacy](https://xergioalex.com/privacy): what the site collects and what it does not
+- [Privacy](https://xergioalex.com/privacy/): what the site collects and what it does not
 
 ## Machine-Readable Feeds
 

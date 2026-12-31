@@ -14,6 +14,8 @@ export let lang: Language = 'en';
 export let seriesTitle: string = '';
 export let seriesDescription: string = '';
 export let seriesHeroImage: string | undefined = undefined;
+/** Real size of the hero, for the full-size view. */
+export let seriesHeroSize: { width: number; height: number } | null = null;
 export let pageSize: number = 30;
 export let emptyStateMessage: string = '';
 export let topicTagNames: string[] = [];
@@ -405,6 +407,8 @@ function formatDate(pubDate: string): string {
             src={seriesHeroImage}
             alt={seriesTitle}
             class="hero-lightbox-image"
+            width={seriesHeroSize?.width}
+            height={seriesHeroSize?.height}
             loading="eager"
             decoding="async"
           />

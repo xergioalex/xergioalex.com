@@ -1,5 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
 
+import { normalizeMarkdownLinks, withTrailingSlash } from './urls';
+
 const SITE_URL = 'https://xergioalex.com';
 
 /**
@@ -95,7 +97,9 @@ function generateSiteNavigation(lang: string): string {
     lines.push(`**${sectionTitle}:**`);
     for (const link of section.links) {
       const label = link.label[lang] || link.label.en;
-      const url = link.external ? link.path : `${prefix}${link.path}`;
+      const url = link.external
+        ? link.path
+        : withTrailingSlash(`${prefix}${link.path}`);
       lines.push(`- [${label}](${url})`);
     }
     lines.push('');
@@ -126,6 +130,15 @@ interface BlogIndexOptions {
 interface PageSerializeOptions {
   slug: string;
   lang: string;
+  /** Post list the HTML page shows below its prose. */
+  timeline?: { heading: string; entries: PageTimelineEntry[] };
+}
+
+interface PageTimelineEntry {
+  title: string;
+  slug: string;
+  description: string;
+  pubDate: string;
 }
 
 function formatDate(date: Date): string {
@@ -163,7 +176,7 @@ export function serializePostToAgentMarkdown(
   const { title, description, pubDate, updatedDate, tags, heroImage } =
     post.data;
   const prefix = buildUrlPrefix(lang);
-  const canonicalUrl = `${SITE_URL}${prefix}/blog/${slug}`;
+  const canonicalUrl = `${SITE_URL}${prefix}/blog/${slug}/`;
 
   const lines: string[] = [];
 
@@ -189,7 +202,7 @@ export function serializePostToAgentMarkdown(
   lines.push('');
 
   if (post.body) {
-    lines.push(post.body.trim());
+    lines.push(normalizeMarkdownLinks(post.body.trim()));
   }
 
   lines.push(generateSiteNavigation(lang));
@@ -207,7 +220,7 @@ export function serializeBlogIndexToMarkdown(
 ): string {
   const { lang, title, description } = options;
   const prefix = buildUrlPrefix(lang);
-  const canonicalUrl = `${SITE_URL}${prefix}/blog`;
+  const canonicalUrl = `${SITE_URL}${prefix}/blog/`;
 
   const lines: string[] = [];
 
@@ -262,7 +275,7 @@ export function serializeSeriesIndexToMarkdown(
 ): string {
   const { slug, seriesTitle, seriesDescription, lang } = options;
   const prefix = buildUrlPrefix(lang);
-  const canonicalUrl = `${SITE_URL}${prefix}/blog/series/${slug}`;
+  const canonicalUrl = `${SITE_URL}${prefix}/blog/series/${slug}/`;
 
   const lines: string[] = [];
 
@@ -319,7 +332,7 @@ export function serializeSeriesListingToMarkdown(
 ): string {
   const { lang, title, description } = options;
   const prefix = buildUrlPrefix(lang);
-  const canonicalUrl = `${SITE_URL}${prefix}/blog/series`;
+  const canonicalUrl = `${SITE_URL}${prefix}/blog/series/`;
 
   const lines: string[] = [];
 
@@ -383,7 +396,7 @@ export function serializeSlideDeckToMarkdown(
   const { slug, lang } = options;
   const data = deck.data;
   const prefix = buildUrlPrefix(lang);
-  const canonicalUrl = `${SITE_URL}${prefix}/slides/${slug}`;
+  const canonicalUrl = `${SITE_URL}${prefix}/slides/${slug}/`;
 
   const lines: string[] = [];
 
@@ -410,7 +423,7 @@ export function serializeSlideDeckToMarkdown(
     lines.push(event);
   }
   if (data.relatedPost) {
-    lines.push(`Related post: ${SITE_URL}${prefix}/blog/${data.relatedPost}`);
+    lines.push(`Related post: ${SITE_URL}${prefix}/blog/${data.relatedPost}/`);
   }
   lines.push('Author: Sergio Alexander Florez Galeano (XergioAleX)');
   lines.push('');
@@ -434,7 +447,7 @@ export function serializeSlideDeckToMarkdown(
     const heading = lang === 'es' ? 'Contenido' : 'Content';
     lines.push(`## ${heading}`);
     lines.push('');
-    lines.push(deck.body.trim());
+    lines.push(normalizeMarkdownLinks(deck.body.trim()));
   }
 
   lines.push(generateSiteNavigation(lang));
@@ -452,7 +465,7 @@ export function serializeSlidesIndexToMarkdown(
 ): string {
   const { lang, title, description } = options;
   const prefix = buildUrlPrefix(lang);
-  const canonicalUrl = `${SITE_URL}${prefix}/slides`;
+  const canonicalUrl = `${SITE_URL}${prefix}/slides/`;
 
   const lines: string[] = [];
 
@@ -494,10 +507,11 @@ export function serializePageToAgentMarkdown(
   page: CollectionEntry<'pages'>,
   options: PageSerializeOptions
 ): string {
-  const { slug, lang } = options;
+  const { slug, lang, timeline } = options;
   const { title, description } = page.data;
   const prefix = buildUrlPrefix(lang);
-  const pagePath = slug === 'index' ? '' : `/${slug}`;
+  const pagePath =
+    page.data.canonicalPath ?? (slug === 'index' ? '/' : `/${slug}/`);
   const canonicalUrl = `${SITE_URL}${prefix}${pagePath}`;
 
   const lines: string[] = [];
@@ -519,7 +533,16 @@ export function serializePageToAgentMarkdown(
   lines.push('');
 
   if (page.body) {
-    lines.push(page.body.trim());
+    lines.push(normalizeMarkdownLinks(page.body.trim()));
+  }
+
+  if (timeline && timeline.entries.length > 0) {
+    lines.push('', `## ${timeline.heading}`, '');
+    for (const entry of timeline.entries) {
+      lines.push(
+        `- [${entry.title}](${prefix}/blog/${entry.slug}.md) — ${entry.description} (${entry.pubDate.slice(0, 10)})`
+      );
+    }
   }
 
   lines.push(generateSiteNavigation(lang));

@@ -1,6 +1,6 @@
 ---
 title: 'NoSQL y MongoDB'
-description: 'Cuando las tablas SQL no son suficientes — mi introducción a las bases de datos NoSQL, el modelo de documentos de MongoDB, y cuándo elegir flexibilidad sobre schemas rígidos.'
+description: "Cuando las tablas SQL no son suficientes: mi introducción a NoSQL, el modelo de documentos de MongoDB y cuándo elegir flexibilidad sobre schemas rígidos."
 pubDate: '2016-12-13'
 heroImage: '/images/blog/posts/nosql-and-mongodb/hero.webp'
 heroLayout: 'banner'

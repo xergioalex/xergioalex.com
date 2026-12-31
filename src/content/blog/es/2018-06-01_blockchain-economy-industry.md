@@ -1,6 +1,6 @@
 ---
 title: '¿Qué es el Blockchain y cómo está transformando radicalmente la economía y la industria?'
-description: 'Desde los orígenes del Bitcoin hasta la revolución industrial — explorando cómo la tecnología blockchain está redefiniendo el dinero, la confianza y el futuro de la propiedad digital.'
+description: "De los orígenes de Bitcoin a la revolución industrial: cómo la tecnología blockchain está redefiniendo el dinero, la confianza y la propiedad digital."
 pubDate: '2018-06-01'
 heroImage: '/images/blog/posts/blockchain-economy-industry/hero.webp'
 heroLayout: 'banner'

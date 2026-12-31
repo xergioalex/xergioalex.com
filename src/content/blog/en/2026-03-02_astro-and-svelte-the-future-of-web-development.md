@@ -282,14 +282,14 @@ On my own site, [xergioalex.com](https://xergioalex.com), the results are a bit 
 **Desktop — 100/100/100/100:**
 
 <figure>
-<img src="/images/blog/posts/astro-and-svelte-the-future-of-web-development/pagespeed-desktop.webp" alt="Google PageSpeed Insights desktop results for xergioalex.com showing perfect 100 scores in Performance, Accessibility, Best Practices, and SEO — with 0.3s First Contentful Paint, 0.3s LCP, 0ms Total Blocking Time, 0 CLS, and 0.5s Speed Index" width="1208" height="932" loading="lazy" />
+<img src="/images/blog/posts/astro-and-svelte-the-future-of-web-development/pagespeed-desktop.webp" alt="Google PageSpeed Insights desktop results for xergioalex.com showing perfect 100 scores in Performance, Accessibility, Best Practices, and SEO — with 0.3s First Contentful Paint, 0.3s LCP, 0ms Total Blocking Time, 0 CLS, and 0.5s Speed Index" width="1208" height="987" loading="lazy" />
 <figcaption>Desktop results — 0.3s LCP, 0ms TBT. A full Astro + Svelte site with search, timelines, and dark mode, not a stripped-down demo.</figcaption>
 </figure>
 
 **Mobile — 100/100/100/100:**
 
 <figure>
-<img src="/images/blog/posts/astro-and-svelte-the-future-of-web-development/pagespeed-mobile.webp" alt="Google PageSpeed Insights mobile results for xergioalex.com showing perfect 100 scores in Performance, Accessibility, Best Practices, and SEO — with 0.9s First Contentful Paint, 1.5s LCP, 0ms Total Blocking Time, 0 CLS, and 0.9s Speed Index" width="1208" height="932" loading="lazy" />
+<img src="/images/blog/posts/astro-and-svelte-the-future-of-web-development/pagespeed-mobile.webp" alt="Google PageSpeed Insights mobile results for xergioalex.com showing perfect 100 scores in Performance, Accessibility, Best Practices, and SEO — with 0.9s First Contentful Paint, 1.5s LCP, 0ms Total Blocking Time, 0 CLS, and 0.9s Speed Index" width="1208" height="983" loading="lazy" />
 <figcaption>Mobile results — Google's throttled environment, the hardest target. Zero TBT and CLS, under 1s FCP.</figcaption>
 </figure>
 
