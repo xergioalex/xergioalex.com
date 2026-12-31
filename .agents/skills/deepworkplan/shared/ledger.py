@@ -52,6 +52,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -63,8 +64,11 @@ sys.dont_write_bytecode = True  # never leave caches inside an installed pack
 import contract_v6  # noqa: E402  (sibling module, same directory)
 
 LEDGER_IDENTITY = 'dwp-ledger/6.0'
-# F-24: a v7 plan's records name the v7 ledger (same code, v7 generation).
-LEDGER_IDENTITY_BY_GENERATION = {'v6': LEDGER_IDENTITY, 'v7': 'dwp-ledger/7.0'}
+# F-24: a plan's records name the ledger of its generation (same code). A
+# v8 plan has its own journal and snapshot generations (journal-event/v8,
+# plan-snapshot/v8; spec/LOOP_ENGINEERING.md section 3), so its records
+# name the v8 ledger.
+LEDGER_IDENTITY_BY_GENERATION = {'v6': LEDGER_IDENTITY, 'v7': 'dwp-ledger/7.0', 'v8': 'dwp-ledger/8.0'}
 
 
 def ledger_identity(contract):
@@ -79,6 +83,13 @@ LOCK_STALE_SECONDS = 900
 # publishes under its own label, beside plan-contract/v6 and
 # journal-event/v6, and is described by spec/schema/plan-snapshot-v6.schema.json.
 STATE_SCHEMA_URL = 'https://deepworkplan.com/schema/plan-snapshot/v6.json'
+# v8 plans project into plan-snapshot/v8: the v6 snapshot with `blocker` as
+# the plan's active structured blocker (object or null) and `blocked` as a
+# derived task status (spec/LOOP_ENGINEERING.md section 3). v6 and v7 plans
+# keep plan-snapshot/v6 byte for byte.
+STATE_SCHEMA_URL_V8 = 'https://deepworkplan.com/schema/plan-snapshot/v8.json'
+SNAPSHOT_URL_BY_GENERATION = {'v6': STATE_SCHEMA_URL, 'v7': STATE_SCHEMA_URL,
+                              'v8': STATE_SCHEMA_URL_V8}
 
 # RFC 9.1 again, for the plan identity: the v6 manifest is its own new
 # generation (the v1/v2/v5 manifest shapes are frozen), and it carries the
@@ -90,8 +101,13 @@ MANIFEST_SCHEMA_URL = 'https://deepworkplan.com/schema/plan-manifest/v6.json'
 # plans project into the unchanged v6 snapshot shape (positions are keyed
 # by event type, so the `delegation` type needs no new snapshot schema).
 MANIFEST_SCHEMA_URL_V7 = 'https://deepworkplan.com/schema/plan-manifest/v7.json'
+# v8 plans keep the v7 manifest line (spec/LOOP_ENGINEERING.md section 5):
+# the manifest's shape and its contract pointer are unchanged, so a new
+# manifest URL would add a generation without a difference. The v8
+# generation changes the contract, the journal and the snapshot.
 MANIFEST_URL_BY_GENERATION = {'v6': MANIFEST_SCHEMA_URL,
-                              'v7': MANIFEST_SCHEMA_URL_V7}
+                              'v7': MANIFEST_SCHEMA_URL_V7,
+                              'v8': MANIFEST_SCHEMA_URL_V7}
 MANIFEST_SCHEMA_URLS = tuple(MANIFEST_URL_BY_GENERATION.values())
 
 # Journal types that are render provenance, not plan state: they never
@@ -130,6 +146,10 @@ class PrerequisitesUnmet(ApprovalMissing):
 
 class CompletionRefused(LedgerError):
     """Completion refused on missing in-window accepted evidence. Exit 4."""
+
+
+class BlockerRefused(LedgerError):
+    """A blocker raise/resolve the record layer refuses (recorded). Exit 5."""
 
 
 # ---------------------------------------------------------------- plan load
@@ -227,8 +247,21 @@ def materialize_plan(plan_dir, contract_file, authority='developer',
             % (contract.get('plan'), folder))
     cid = contract_v6.compute_contract_id(contract)
     digest = plan_markdown_digest(plan_dir)
-    manifest_url = MANIFEST_URL_BY_GENERATION[
-        contract_v6.contract_generation(contract)]
+    generation = contract_v6.contract_generation(contract)
+    note_path = os.path.join(plan_dir, 'analysis_results', 'HUMAN_NOTE.md')
+    note_text = ''
+    if os.path.isfile(note_path):
+        with open(note_path, encoding='utf-8', errors='replace') as fh:
+            note_text = fh.read().strip()
+    if generation == 'v8' and not note_text:
+        # every plan keeps the human's request verbatim (create/v6.md);
+        # a v8 approval is recorded only next to it - the approved
+        # contract binds, the note is what it was derived from
+        raise LedgerError(
+            'materialize refused: no analysis_results/HUMAN_NOTE.md - '
+            'write the human\'s request verbatim there first (create/v6.md: '
+            'keep the request verbatim, then review); nothing was written')
+    manifest_url = MANIFEST_URL_BY_GENERATION[generation]
 
     # -- 1. manifest: the contract pointer (written first, A12) ----------
     manifest_path = os.path.join(plan_dir, 'manifest.json')
@@ -337,6 +370,22 @@ class PlanRecords:
             return self._read_json(single)
         raise LedgerError('no contract.json and no contracts/ chain in %s'
                           % self.dir)
+
+    def contract_chain(self):
+        """Every contract revision on disk (contract.json and contracts/),
+        in revision order: what a recorded event may cite."""
+        docs = []
+        single = os.path.join(self.dir, 'contract.json')
+        if os.path.isfile(single):
+            docs.append(self._read_json(single))
+        chain_dir = os.path.join(self.dir, 'contracts')
+        if os.path.isdir(chain_dir):
+            for name in sorted(os.listdir(chain_dir)):
+                if name.endswith('.json'):
+                    docs.append(self._read_json(os.path.join(chain_dir,
+                                                             name)))
+        return sorted(docs, key=lambda d: d.get('revision', 0)
+                      if isinstance(d.get('revision'), int) else 0)
 
     @staticmethod
     def _read_json(path):
@@ -538,6 +587,69 @@ class CooperativeLock:
 # Writer delegates to them, and scheduler.py imports them so the model and
 # the deterministic core can never disagree about what "satisfied" means.
 
+def normalize_command(command):
+    """A gate command in canonical shell form: a JSON string is split into
+    shell words, an argv list is taken as its words, and the words are
+    re-quoted with shlex.join. Comparing words (not whitespace-collapsed
+    text) keeps `grep "a  b"` and `grep "a b"` distinct, and an argv list
+    matches a declared check only when it is exactly that check's words."""
+    if isinstance(command, str):
+        try:
+            words = shlex.split(command)
+        except ValueError:  # unbalanced quotes: compare the raw words
+            words = command.split()
+    else:
+        words = [str(part) for part in (command or [])]
+    return shlex.join(words)
+
+
+def declared_checks_for(task, criterion):
+    """The normalized checks a task's gate_intent declares for a criterion:
+    the only commands whose run may become its observed evidence."""
+    return {normalize_command(g.get('check'))
+            for g in (task or {}).get('gate_intent', [])
+            if g.get('criterion') == criterion and
+            isinstance(g.get('check'), str)}
+
+
+def undeclared_gate_runs(contracts, events):
+    """Recorded gate_run events whose command is not the check their task
+    declares for their criterion, as (seq, task, criterion, command).
+
+    ``contracts`` is one contract or the whole revision chain: a run is
+    judged against the revision whose id it cites (any revision when it
+    cites none). Replay flags mismatches without rewriting history: a
+    journal written before the runner enforced the binding (or by hand)
+    is reported, never repaired in place."""
+    if isinstance(contracts, dict):
+        contracts = [contracts]
+    contracts = [c for c in (contracts or []) if isinstance(c, dict)]
+    by_id = {}
+    for doc in contracts:
+        cid = doc.get('contract_id') or contract_v6.compute_contract_id(doc)
+        by_id[cid] = doc
+    out = []
+    for event in events:
+        # only observed runs claim the declared check ran: a sign-off
+        # (trust asserted) and an imported v5 record (trust imported) carry
+        # their own provenance and are judged by their own rules
+        if event.get('type') != 'gate_run' or \
+                event.get('trust', 'observed') != 'observed':
+            continue
+        task, criterion = event.get('task'), event.get('criterion')
+        command = normalize_command(event.get('command'))
+        cited = by_id.get(event.get('contract_id'))
+        candidates = [cited] if cited is not None else contracts
+        declared = set()
+        for doc in candidates:
+            for t in doc.get('tasks', []):
+                if t.get('id') == task:
+                    declared |= declared_checks_for(t, criterion)
+        if command not in declared:
+            out.append((event.get('seq'), task, criterion, command))
+    return out
+
+
 def task_start_seq_of(events, task_id):
     """The seq of the task's latest task_start event, or None."""
     start = None
@@ -566,7 +678,7 @@ def criterion_states(contract, events, task_id):
     if task is None:
         raise LedgerError('task %r is not in the contract' % task_id)
     start = task_start_seq_of(events, task_id)
-    accepted_by = {c['id']: c.get('accepted_evidence', [])
+    accepted_by = {c['id']: (c.get('accepted_evidence') or [])
                    for c in contract['acceptance']['criteria']}
     invalid_before = invalidated_before(events)
     states = []
@@ -654,11 +766,64 @@ def invalidated_before(events):
     return found
 
 
+def active_blocker(events):
+    """The plan's active structured blocker, or None (v8; a read-only fold).
+
+    At most one blocker is active per plan (the writer refuses a second
+    task's raise). A re-raise on the same task updates reason, needs, class
+    and resolver but keeps `since` - the episode started at the first
+    raise. A resolution ends the episode. Deterministic: `since` is the
+    raising event's ts, never the wall clock.
+    """
+    active = None
+    for event in events:
+        if event.get('type') != 'blocker':
+            continue
+        if event.get('action') == 'raised':
+            record = {'task': event.get('task'),
+                      'reason': event.get('reason'),
+                      'since': event.get('ts'),
+                      'needs': event.get('needs'),
+                      'class': event.get('class')}
+            if active is not None and active.get('task') == record['task']:
+                record['since'] = active['since']
+            if 'resolver' in event:
+                record['resolver'] = event['resolver']
+            active = record
+        elif event.get('action') == 'resolved' and active is not None and \
+                active.get('task') == event.get('task'):
+            active = None
+    return active
+
+
 def task_complete(contract, events, task_id):
     """True when every gate_intent criterion has in-window accepted
-    evidence (the same zero-test predicate complete_task enforces)."""
+    evidence (the same zero-test predicate complete_task enforces) and no
+    unresolved blocker holds the task (LOOP_ENGINEERING.md section 3)."""
+    blocker = active_blocker(events)
+    if blocker is not None and blocker.get('task') == task_id:
+        return False
     return all(state.get('satisfied')
                for state in criterion_states(contract, events, task_id))
+
+
+def completion_findings(contract, events, task_id):
+    """Why ``complete_task`` would still refuse a task whose criteria are
+    satisfied: declared invariants not verified since its start, and
+    delegations still open. Read-only; the one predicate plan_status and
+    next_action share with the writer's guarded closure."""
+    findings = list(invariant_findings(
+        contract, events, task_start_seq_of(events, task_id)))
+    latest = {}
+    for event in events:
+        if isinstance(event, dict) and event.get('type') == 'delegation' \
+                and event.get('task') == task_id:
+            latest[event.get('delegation_id')] = event
+    still_open = sorted(str(did) for did, ev in latest.items()
+                        if ev.get('state') == 'launched')
+    # one finding per open delegation: closing one of several is progress
+    findings.extend('delegation still open: %s' % did for did in still_open)
+    return findings
 
 
 def snapshot_bytes(state):
@@ -851,6 +1016,12 @@ class Writer:
                 'gate_run records are produced only by the gate executor '
                 '(ledger.py gate) — a mediated write can never be '
                 'observed evidence (A1)')
+        if etype == 'blocker':
+            raise LedgerError(
+                'blocker records are produced only by `ledger.py block` and '
+                '`ledger.py unblock` (one active blocker per plan; lead '
+                'refused for C1/C2/C5/C6) - a raw append cannot bypass them '
+                '(LOOP_ENGINEERING.md section 3)')
         if etype == 'delegation':
             raise LedgerError(
                 'delegation records are produced only by `ledger.py '
@@ -1079,6 +1250,18 @@ class Writer:
                 'criterion %r is not declared in task %s gate_intent %s — '
                 'the linkage cannot be chosen after the run' %
                 (criterion, task_id, sorted(intents)))
+        # The command is the check the contract declared for this
+        # criterion (whitespace-normalized), never one the agent chose: an
+        # allowed-class command such as `python3 -c pass` would otherwise
+        # mint observed evidence for a check that never ran.
+        declared_checks = declared_checks_for(task, criterion)
+        if normalize_command(command) not in declared_checks:
+            raise LedgerError(
+                'gate command %r is not the check task %s declares for %s '
+                '(%s) — observed evidence is recorded only for the declared '
+                'check; changing the check is a contract amendment (refine)'
+                % (normalize_command(command), task_id, criterion,
+                   ' | '.join(sorted(declared_checks)) or 'none'))
         start = task_start_seq_of(self.events, task_id)
         if start is None:
             raise LedgerError(
@@ -1130,7 +1313,7 @@ class Writer:
             fh.write('$ %s\n\n--- stdout ---\n%s\n--- stderr ---\n%s\n'
                      '--- exit %d ---\n' % (command, out, err, exit_code))
         payload = {'command': command if isinstance(command, str)
-                   else ' '.join(command),
+                   else shlex.join(command),
                    'cwd': os.path.abspath(gate_cwd),
                    'timeout_seconds': timeout,
                    'exit_code': exit_code,
@@ -1281,6 +1464,15 @@ class Writer:
         root = self.repo_root()
         revision, rev_ok = self._git(['rev-parse', 'HEAD'], root)
         dirty, _dirty_ok = self._git(['status', '--porcelain'], root)
+        if dirty and rev_ok and self._controlled_criteria(task):
+            # D3-3 makes every control on a dirty-start attempt unavailable.
+            # Say so now, while committing first still fixes it (ADR 0006).
+            sys.stderr.write(
+                'WARNING: %s starts on a dirty working tree and owns a '
+                'controlled criterion (%s): every control pair on this '
+                'attempt will be control_unavailable (D3-3). Commit the '
+                'work in progress before starting.\n'
+                % (task_id, ', '.join(self._controlled_criteria(task))))
         payload = {'task': task_id,
                    'fingerprint': {'revision': revision if rev_ok
                                                   and revision else 'none',
@@ -1289,6 +1481,16 @@ class Writer:
                            actor=actor or {'kind': 'agent',
                                            'identity': 'caller'},
                            idempotent=True)
+
+    def _controlled_criteria(self, task):
+        """Criteria in the task's gate intent that declare a control pair."""
+        owned = {i.get('criterion') for i in task.get('gate_intent', [])}
+        return sorted(
+            c.get('id') for c in
+            self.r.contract.get('acceptance', {}).get('criteria', [])
+            if c.get('id') in owned and
+            (c.get('control') or {}).get('kind') in ('regression',
+                                                     'discrimination'))
 
     def run_control(self, task_id, criterion, command, artifacts,
                     timeout=600):
@@ -1369,7 +1571,13 @@ class Writer:
                    'cannot be materialized from a fingerprint alone')
         elif dirty:
             why = ('starting fingerprint carries a dirty component - the '
-                   'old leg cannot be faithfully materialized (D3-3)')
+                   'old leg cannot be faithfully materialized (D3-3); '
+                   'recovery works only before the fix is written: commit '
+                   'or set aside the unrelated work in progress, then '
+                   'restarting the task (ledger.py start) opens a new '
+                   'attempt with a clean starting fingerprint - once the '
+                   'fix is in the tree, a restart puts it in the old leg '
+                   'and the pair records non_discriminating')
         else:
             worktree = os.path.join(tempfile.mkdtemp(
                 prefix='dwp-control-'), 'old-leg')
@@ -1454,6 +1662,9 @@ class Writer:
         in_progress. A restart reopens the evidence window, so a
         restarted task derives in_progress again until fresh evidence
         lands."""
+        blocker = active_blocker(self.events)
+        if blocker is not None and blocker.get('task') == task_id:
+            return 'blocked'        # v8 only: blocker events exist from v8
         if self.task_start_seq(task_id) is None:
             return 'pending'
         if task_complete(self.r.contract, self.events, task_id):
@@ -1482,8 +1693,10 @@ class Writer:
             seq = event.get('seq', 0)
             if etype and seq > positions.get(etype, {}).get('seq', 0):
                 positions[etype] = {'seq': seq}
+        generation = contract_v6.contract_generation(self.r.contract)
         state = {
-            'schema': STATE_SCHEMA_URL,
+            'schema': SNAPSHOT_URL_BY_GENERATION.get(generation,
+                                                     STATE_SCHEMA_URL),
             'plan': self.r.contract['plan'],
             'contract_id': self.r.contract_id,
             'contract_revision': self.r.contract.get('revision', 1),
@@ -1497,7 +1710,11 @@ class Writer:
             'positions': positions,
             'resources': self._resource_totals(),
             'checkpoint': self._last_authority_question(),
-            'blocker': None,
+            # v8: the active structured blocker (LOOP_ENGINEERING.md
+            # section 3); v6/v7 projections keep the reserved null.
+            'blocker': (active_blocker(self.events)
+                        if contract_v6.generation_at_least(generation, 'v8')
+                        else None),
         }
         archives = self.r.archives()
         if archives:
@@ -1750,6 +1967,22 @@ class Writer:
         """Refuse completion unless every gate_intent criterion has
         in-window accepted evidence (zero-test control)."""
         self._check_position()
+        blocker = active_blocker(self.events)
+        if blocker is not None and blocker.get('task') == task_id:
+            self._append_raw('refusal',
+                             {'subject': task_id, 'stage': 'gate',
+                              'reason': 'unresolved blocker (%s): %s - '
+                                        'resolve it with `ledger.py '
+                                        'unblock` first' %
+                                        (blocker.get('class'),
+                                         blocker.get('needs'))},
+                             actor={'kind': 'helper',
+                                    'identity': LEDGER_IDENTITY},
+                             ts=_utc_now())
+            raise CompletionRefused(
+                'completion of %s refused: an unresolved blocker holds it '
+                '(%s, needs: %s) - resolve it with `ledger.py unblock` first'
+                % (task_id, blocker.get('class'), blocker.get('needs')))
         open_delegations = sorted(
             did for did, ev in self.delegations(task_id).items()
             if ev.get('state') == 'launched')
@@ -1800,7 +2033,108 @@ class Writer:
                 'completion of %s refused: %d criterion(s) lack in-window '
                 'accepted evidence (zero-test control)' %
                 (task_id, len(missing)))
+        self._warn_undecided_controls(task_id, states)
         return states
+
+    def _warn_undecided_controls(self, task_id, states):
+        """Spec §5.1.4, made visible without blocking (ADR 0006).
+
+        A criterion that declares no control closed on ordinary evidence:
+        nothing shows its gate failing on a seeded defect. Warn once per
+        criterion and attempt, and record the finding as an observation so
+        the compliance audit can count it. Controlled criteria already need
+        a control pair; 'exempt' is a decision with a rationale. Never
+        refuses: enforcement is a deferred v8 candidate.
+        """
+        declared = {c.get('id'): c for c in
+                    self.r.contract.get('acceptance', {}).get('criteria', [])}
+        start = self.task_start_seq(task_id) or 0
+        already = {e.get('statement') for e in self.events
+                   if e.get('type') == 'observation' and
+                   e.get('seq', 0) >= start}
+        for state in states:
+            crit = declared.get(state.get('criterion')) or {}
+            # only gate-closed criteria can show a seeded-defect failure;
+            # a decided control (incl. exempt) is not this finding
+            if crit.get('control') or \
+                    'observed' not in crit.get('accepted_evidence', []):
+                continue
+            statement = ('§5.1.4 control missing: %s closed on ordinary '
+                         'evidence with no declared control (declare '
+                         'regression/discrimination, or exempt with a '
+                         'rationale)' % crit.get('id'))
+            if statement in already:
+                continue
+            sys.stderr.write('WARNING: %s\n' % statement)
+            self._append_raw('observation', {'statement': statement},
+                             actor={'kind': 'helper',
+                                    'identity': LEDGER_IDENTITY},
+                             ts=_utc_now(), trust='asserted',
+                             evidence_path='contract.json',
+                             note='mediated by the ledger reading the '
+                                  'contract at completion of %s '
+                                  '(non-blocking)' % task_id)
+
+    # -- structured blockers (v8, spec/LOOP_ENGINEERING.md section 3) -------
+
+    def _refuse_blocker(self, subject, reason):
+        self._append_raw('refusal', {'subject': subject, 'stage': 'authorize',
+                                     'reason': reason},
+                         actor={'kind': 'helper',
+                                'identity': LEDGER_IDENTITY},
+                         ts=_utc_now())
+        raise BlockerRefused('blocker refused: %s' % reason)
+
+    def blocker(self, op, task_id, payload=None, actor=None, note=None):
+        """Raise or resolve the plan's structured blocker (writes).
+
+        raise: a v8 plan, a task of this contract that is not complete, no
+        other task's blocker active, and a payload of exactly reason, needs
+        (one line), class (C1..C7) and an optional resolver (lead|human;
+        absent = human; lead refused for C1/C2/C5/C6). resolve: the active
+        blocker of that task. Every refusal is recorded. The only writer of
+        `blocker` events: a raw append is refused.
+        """
+        self._check_position()
+        actor = actor or {'kind': 'agent', 'identity': 'caller'}
+        subject = '%s %s' % ('block' if op == 'raise' else 'unblock', task_id)
+        generation = contract_v6.contract_generation(self.r.contract)
+        if not contract_v6.generation_at_least(generation, 'v8'):
+            self._refuse_blocker(subject, 'this plan is %s - structured '
+                                 'blockers are recorded from v8 (older plans '
+                                 'keep their lifecycle)' % generation)
+        if not any(t.get('id') == task_id
+                   for t in self.r.contract.get('tasks', [])):
+            self._refuse_blocker(subject, 'unknown task')
+        active = active_blocker(self.events)
+        if op == 'resolve':
+            if active is None or active.get('task') != task_id:
+                self._refuse_blocker(subject, 'no unresolved blocker holds '
+                                     'this task')
+            return self._append_raw('blocker', {'task': task_id,
+                                                'action': 'resolved'},
+                                    actor, _utc_now(), note=note)
+        if op != 'raise':
+            raise LedgerError('blocker op must be raise or resolve')
+        if not isinstance(payload, dict):
+            raise LedgerError('block --json must be a JSON object')
+        unknown = sorted(set(payload) - {'reason', 'needs', 'class',
+                                         'resolver'})
+        if unknown:
+            self._refuse_blocker(subject, 'unknown blocker field(s): %s '
+                                 '(reason, needs, class, resolver)'
+                                 % ', '.join(unknown))
+        if active is not None and active.get('task') != task_id:
+            self._refuse_blocker(subject, 'the plan is already blocked on %s '
+                                 '- resolve that blocker first (one active '
+                                 'blocker per plan)' % active.get('task'))
+        if self.task_status(task_id) == 'completed':
+            self._refuse_blocker(subject, 'the task is already complete')
+        body = dict(payload, task=task_id, action='raised')
+        problems = contract_v6.blocker_payload_errors(body, 'blocker')
+        if problems:
+            self._refuse_blocker(subject, problems[0])
+        return self._append_raw('blocker', body, actor, _utc_now(), note=note)
 
     # -- delegation (v7, spec/V7_CONTRACT.md section 3) ----------------------
 
@@ -1852,10 +2186,10 @@ class Writer:
         if not isinstance(payload, dict):
             raise LedgerError('delegate --json must be a JSON object')
         if op == 'launch':
-            if contract_v6.contract_generation(contract) != 'v7':
+            if not contract_v6.generation_at_least(contract_v6.contract_generation(contract), 'v7'):
                 self._refuse_delegation(task_id, 'this plan is %s - only v7 '
-                                        'plans record delegation (v6 plans '
-                                        'keep their lifecycle)' %
+                                        'and later plans record delegation '
+                                        '(v6 plans keep their lifecycle)' %
                                         contract_v6.contract_generation(
                                             contract))
             granted = contract.get('permissions', {}).get('granted', [])
@@ -2370,6 +2704,16 @@ def self_test():
             check('gate criterion must bind to gate_intent', False)
         except LedgerError:
             check('gate criterion bound to gate_intent', True)
+        # 3b-bis. D1: only the declared check may become observed evidence
+        try:
+            writer.run_gate('T-implement', 'python3 -c pass',
+                            criterion='AC-one')
+            check('an undeclared command must be refused', False)
+        except LedgerError:
+            check('an undeclared command is refused (bound to the check)',
+                  True)
+        check('undeclared refusal records no gate_run',
+              not undeclared_gate_runs(writer.r.contract, writer.events))
         # 3c. the real executor produces the observed record and it
         # satisfies in-window
         run = writer.run_gate('T-implement', 'true', criterion='AC-one')
@@ -2391,7 +2735,7 @@ def self_test():
              'observable_check': 'true exits 0',
              'accepted_evidence': ['observed']})
         contract_two['tasks'][0]['gate_intent'].append(
-            {'criterion': 'AC-two', 'check': 'true exits 0'})
+            {'criterion': 'AC-two', 'check': 'true'})
         writer.r.contract = contract_two
         fresh = writer.run_gate('T-implement', 'true', criterion='AC-two')
         check('a different criterion never replays another linkage',
@@ -2700,7 +3044,10 @@ def main(argv):
              '--human-note FILE '
              '| delegate '
              'launch|observe|collect|cancel --task T [--json OBJ] '
-             '[--caps JSON]} [options]')
+             '[--caps JSON] '
+             '| block --task T --json \'{"reason":..,"needs":..,'
+             '"class":"C1".."C7"[,"resolver":"lead"|"human"]}\' '
+             '| unblock --task T [--note TEXT]} [options]')
     if any(arg in ('-h', '--help') for arg in argv):
         print(usage)
         return 0
@@ -2807,6 +3154,36 @@ def main(argv):
                                                 event['state'], event['seq']))
                 return 0
             except DelegationRefused as exc:
+                print('REFUSED: %s' % exc)
+                return 5
+            finally:
+                lock.release()
+        if args.command in ('block', 'unblock'):
+            if not args.task:
+                print('%s requires --task' % args.command)
+                return 2
+            if args.command == 'block' and not args.json:
+                print('block requires --json with reason, needs and class')
+                return 2
+            rec, lock, writer = _writer_for(args, args.force)
+            try:
+                event = writer.blocker(
+                    'raise' if args.command == 'block' else 'resolve',
+                    args.task,
+                    json.loads(args.json) if args.json else None,
+                    actor={'kind': args.actor_kind,
+                           'identity': args.actor_identity},
+                    note=args.note)
+                writer.project()
+                if args.command == 'block':
+                    print('OK: %s blocked at seq %d (%s, resolver %s)' %
+                          (args.task, event['seq'], event['class'],
+                           event.get('resolver', 'human')))
+                else:
+                    print('OK: %s unblocked at seq %d' % (args.task,
+                                                         event['seq']))
+                return 0
+            except BlockerRefused as exc:
                 print('REFUSED: %s' % exc)
                 return 5
             finally:

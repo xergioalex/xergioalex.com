@@ -40,6 +40,7 @@ This skill is the mandatory workflow for creating new blog posts in this reposit
 - Does NOT create new tags (uses existing tags from `src/content/tags/`)
 - Does NOT modify existing posts (use `content-writer` agent for rewrites, `doc-edit` for minor edits)
 - Does NOT create pages (use `add-page` skill)
+- Does NOT design or generate images (use `/blog-visuals` when the text is ready)
 - Does NOT download or optimize images (use `/optimize-image` skill or `pnpm run images:optimize`)
 - Does NOT create interactive Svelte components
 
@@ -182,6 +183,8 @@ ls public/images/blog/posts/ public/images/blog/shared/ 2>/dev/null
 ### Step 3: Create Primary Language Version
 
 Create `src/content/blog/{$LANG}/YYYY-MM-DD_{slug}.md`
+
+**No image yet?** Finish the text first, and then run `/blog-visuals {slug}`: it proposes the visual world, and makes the hero in both languages, the illustrations and the diagrams.
 
 **Image setup:** If a hero image is provided:
 1. Verify the image folder exists: `public/images/blog/posts/{slug}/`

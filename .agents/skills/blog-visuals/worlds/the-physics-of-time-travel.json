@@ -1,0 +1,41 @@
+{
+  "folder": "public/images/blog/posts/the-physics-of-time-travel",
+  "style": "vintage science-fiction paperback cover of the sixties, painted gouache with visible brush and paper grain, deep midnight blue (#101B3B) and teal, warm brass (#D9A441) as the only bright color, elegant geometric shapes, big quiet spaces, a sense of wonder. The same small traveler in a long coat, seen from behind, appears in each cover. Tall elegant art-deco lettering painted on the cover.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "THE PHYSICS OF TIME TRAVEL in brass, large",
+      "scene": "A wormhole drawn like a scientific plate: two funnels of a brass grid, joined by a thin throat, and at each mouth a different sky, one with a young star and one with an old red star. The small traveler stands on the edge of the first funnel with a notebook. The upper left is quiet for the title.",
+      "ref": [
+        "tmp/visuals/playing-with-time/hero-en.png"
+      ]
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "LA FÍSICA DEL VIAJE EN EL TIEMPO in brass, large, with the accent on Í",
+      "scene": "A wormhole drawn like a scientific plate: two funnels of a brass grid, joined by a thin throat, and at each mouth a different sky, one with a young star and one with an old red star. The small traveler stands on the edge of the first funnel with a notebook. The upper left is quiet for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    },
+    {
+      "id": "the-bill",
+      "aspect": "3:2",
+      "scene": "An elegant cosmic restaurant at night, open to the stars. A waiter made of shadow, with white gloves, hands over an endless paper bill that falls from the table, crosses the floor and goes up to the sky, and on the paper there are only little drawings of suns and galaxies in rows, no numbers. The small traveler in the long coat, seen from behind, looks at an almost empty purse.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "A traveler with an empty purse receives an endless bill where suns and galaxies are listed instead of prices.",
+        "es": "Un viajero con la billetera vacía recibe una cuenta interminable donde, en vez de precios, hay soles y galaxias."
+      },
+      "caption": {
+        "en": "Physics does not say no. It brings the bill.",
+        "es": "La física no dice que no. Trae la cuenta."
+      }
+    }
+  ]
+}

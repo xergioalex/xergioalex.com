@@ -1,9 +1,9 @@
 ---
-title: "The Frontier Is a Free Download: China's Open-Weight Wave"
-description: "China's labs matched the frontier on agentic work and made it a free download. What the 'near Mythos' claim gets right, what it misses, and what it costs."
+title: "China's Open AI Models: Almost at the Frontier, and Free"
+description: "GLM, Kimi and DeepSeek tie the best models on some exams and fall behind on others. How close China's open weights really are, and what they do to your bill."
 pubDate: "2026-09-05"
-heroImage: "/images/blog/posts/chinese-frontier-models-closing-the-gap/hero.webp"
-heroLayout: "banner"
+heroImage: "/images/blog/posts/chinese-frontier-models-closing-the-gap/hero-en.webp"
+heroLayout: "side-by-side"
 tags: ["tech", "ai-agents", "personal"]
 keywords: ["Kimi K3 open weights", "Chinese AI models vs Claude", "GLM-5.3 benchmarks", "DeepSeek V4 pricing", "open weight frontier models 2026", "China AI models Mythos gap", "Terminal-Bench Chinese models", "AI export controls open weights"]
 series: "the-agi-race"
@@ -11,104 +11,101 @@ seriesOrder: 3
 draft: true
 ---
 
-For eighteen days in June, you could not rent the most guarded AI model in the West. You could download a near-match for free.
+On June 12, an order from the US government ended with [Fable 5 switched off all over the world](/blog/claude-fable-5-mythos-unleashed/). It was the best model Anthropic sold to the public. On June 13, a lab in Beijing called Z.ai handed GLM-5.2 to its subscribers. Three days later it [put the weights online](https://simonwillison.net/2026/Jun/17/glm-52/), under an MIT license (use it for whatever you like, selling included), for anyone who wanted to download them.
 
-That sentence took me three weeks to actually believe. I lived through the first half of it in real time — [the export-control suspension](/blog/claude-fable-5-mythos-unleashed/), the model switched off worldwide, the whole drama of the filtered frontier pulling its own plug. The second half I had to go looking for, because nobody wrote headlines about it. While Fable 5 sat dark, the Chinese labs were shipping frontier-adjacent models as downloadable weights, to anyone, in any country, for the cost of a hard drive. No vetting, no coalition — and no phone call from the Commerce Department.
+The weights are the file with everything the model learned. GLM-5.2's takes up 1.51 terabytes. When a lab publishes them, people talk about an **open-weight** model: you can run it on your own machines and change it, and nobody can switch it off on you.
 
-Simon Willison — the developer whose model write-ups I've trusted longer than any benchmark site — said it out loud in [July 2025](https://simonwillison.net/2025/Jul/30/chinese-models/): *"Something that has become undeniable this month is that the best available open weight models now come from the Chinese AI labs."* Back then he was comparing them with Mistral, Gemma and Llama. What's new in 2026 is the comparison group. When Willison calls something undeniable, it's not a hot take. It's a man who tests these things for a living conceding the ground moved under him.
+GLM-5.2 was no Fable 5. It couldn't even take images. But on Code Arena's web development ranking it sat in second place, right behind Fable. For two weeks, first place was switched off and second place was a free download.
 
-I want to be honest about where I started, because this chapter is partly a correction — mine. I assumed "Chinese models are near Mythos level" was benchmark-season exaggeration, the kind of claim that melts on contact with an independent test. Then I read the tables. The claim turned out to be partly true, partly false, and the line between the two halves is the most interesting thing in the entire race. So let me draw the line carefully.
+I used to think "Chinese models are almost at Mythos level" (Mythos being the Anthropic model that Fable came from) was the usual exaggeration, the kind that melts on contact with the first independent test. Then I read the tables. By the measurements published in 2026, the best Chinese models are between two and eight months behind the best closed ones, and the range is that wide because it depends on who measures and what they ask.
 
----
+## Four months without a break
 
-## Six Launches, Four Months, Zero Press Conferences
+The wave started before June. DeepSeek V4 came out on April 24 with an MIT license, and Simon Willison (co-creator of Django, who has spent years trying every model that ships) titled his review [*"almost on the frontier, a fraction of the price"*](https://simonwillison.net/2026/Apr/24/deepseek-v4/). GLM-5.2 arrived in June. On July 27, Moonshot, another Beijing lab, [published the weights of Kimi K3](https://simonwillison.net/2026/Jul/27/kimi-k3/), a monster with 2.8 trillion parameters, the numbers that get adjusted as a model learns. On August 14, Z.ai announced GLM-5.3, and two weeks later it was on [Hugging Face](https://huggingface.co/zai-org/GLM-5.3), the site where these files get published.
 
-The density of the wave is the story before any benchmark is. [DeepSeek V4](https://simonwillison.net/2026/Apr/24/deepseek-v4/) landed on April 24, seventeen days after Anthropic [unveiled Mythos Preview](/blog/claude-mythos-the-model-too-dangerous-to-release/): a 1.6-trillion-parameter mixture-of-experts with MIT-licensed weights. [GLM-5.2 followed](https://simonwillison.net/2026/Jun/17/glm-52/) the day after the suspension — on coding-plan subscriptions June 13, as open weights on June 16. In mid-July, Moonshot (the lab behind the Kimi models) [released Kimi K3](https://simonwillison.net/2026/Jul/27/kimi-k3/): 2.8 trillion parameters, a one-million-token context, and full open weights on Hugging Face by July 27. Alibaba answered with Qwen3.8-Max in early August. DeepSeek shipped its Pro tier to general availability on August 13. And on August 14, Z.ai — a lab most Western readers had never heard of — released GLM-5.3, which is where this story gets complicated.
+People were downloading them. According to Hugging Face, quoted by [CSIS](https://www.csis.org/analysis/what-know-about-chinese-ai-models) (a think tank in Washington), Chinese models made up 41% of the platform's downloads over a year, and have now passed the American ones.
 
-Six frontier-adjacent releases in under four months, from four labs, while the American frontier managed one public launch and one government suspension. Willison tracked the arc all year. In April he called DeepSeek V4 ["almost on the frontier, a fraction of the price."](https://simonwillison.net/2026/Apr/24/deepseek-v4/) In June he called GLM-5.2 ["probably the most powerful text-only open weights LLM."](https://simonwillison.net/2026/Jun/17/glm-52/) In July he called Kimi K3 [excellent](https://simonwillison.net/2026/Jul/27/kimi-k3/), while noting that [its own benchmark tables](https://simonwillison.net/2026/Jul/16/kimi-k3/) still had it losing to Fable 5 and GPT-5.6 Sol. The "almost" was shrinking. It wasn't gone.
+## GLM-5.3 against Fable 5, according to Z.ai
 
-And the world noticed quietly. Chinese models passed American ones in Hugging Face downloads this spring — 41 percent of the platform's downloads over the prior year, [per CSIS](https://www.csis.org/analysis/what-know-about-chinese-ai-models), the Washington security think tank. That number is not developers being curious. It is the world's builders routing, one dependency at a time, around an American frontier that keeps locking its own doors.
+With GLM-5.3, Z.ai [compared itself in public](https://z.ai/blog/glm-5.3) with the models it is chasing, and published the rows where it loses too. Here are five rows of [that table](https://huggingface.co/zai-org/GLM-5.3) (GPT-5.6 Sol is OpenAI's model):
 
----
+| Exam | What it measures | GLM-5.3 | Kimi K3 | Fable 5 | GPT-5.6 Sol |
+|---|---|---|---|---|---|
+| Terminal-Bench 2.1 | Work in the terminal | 88.2 | 88.3 | 88.0 | 88.8 |
+| Terminal-Bench 3.0 | The new version of the same exam | 28.3 | 17.4 | 33.7 | 34.6 |
+| SWE-Marathon | Long-haul coding | 42.5 | 48.1 | 33.1 | 42.5 |
+| CyberGym | Finding security flaws | 84.5 | 80.0 | 83.8* | 83.6 |
+| ExploitBench | Turning a flaw into an attack | 54.4 | 32.2 | 78.0* | 76.5 |
 
-## The Claim, Taken Apart
+*\* In the text of the announcement, Z.ai credits these two scores to Mythos 5, the version of Fable with fewer filters. All numbers are the lab's own.*
 
-"Near Mythos level" is doing a lot of work in one phrase, and the honest answer depends entirely on which capability you measure. The best evidence comes from an unexpected place: [Z.ai's own GLM-5.3 announcement](https://z.ai/blog/glm-5.3), which publishes a comparison table that includes Fable 5 and GPT-5.6 Sol — and names Mythos 5 in its cyber results. A Chinese lab voluntarily bench-marking itself against the American models it's chasing, footnotes and all. You don't do that if you're hiding something. You do it if you think you're close.
+The first row is the one that made headlines: four models within less than a point. The second is the same kind of work with new questions, and the distance comes back. Kimi ends up with about half of Fable's points. Once everybody scores 88, the exam can no longer tell you who is ahead.
 
-**On the work, it's a tie — and I keep having to retype that sentence in disbelief.** Terminal-Bench 2.1 is real terminal tasks, the bread and butter of agentic coding, and the spread across four labs is less than one point: GLM-5.3 at 88.2, Kimi K3 at 88.3, Fable 5 at 88.0, GPT-5.6 Sol at 88.8. On SWE-Marathon, a long-horizon coding test, Kimi K3 beats Fable 5 by fifteen points, 48.1 to 33.1, and edges GPT-5.6 Sol at 42.5; only Opus 4.8 stays ahead of it, at 48.8. On GDPval-AA v2, an economic-work benchmark evaluated by Artificial Analysis, GLM-5.3 topped the table at 1769 — for two and a half weeks, until [Fable 5.1 posted 1853 on September 1](https://www.anthropic.com/claude-fable-and-mythos-5-1).
+Security looks similar. GLM-5.3 gets the best score of the four at finding flaws, but finding a crack and building an attack that uses it are different trades, and in the second one it is far behind. Z.ai wrote it in its own announcement: *"Capability is growing fastest exactly where we are furthest behind."*
 
-Translation: for the work most of us actually delegate to these models — write the code, run the terminal, finish the task — the question "are they close?" is answered. The frontier isn't coming. It's here, and some of it has a download button.
+## How close are they? Change the questions
 
-**On one narrow capability, the crossover already happened.** CyberGym measures finding security vulnerabilities — the discipline that made Mythos terrifying. GLM-5.3 scored 84.5, above Mythos 5's 83.8 and GPT-5.6 Sol's 83.6. On that benchmark, by Z.ai's numbers, a Chinese model is the best in the world at discovering security flaws.
+CAISI, the US government center that evaluates AI models, gave DeepSeek V4 an exam with parts that had never been published. By DeepSeek's numbers, its model was level with others released two months earlier. By CAISI's, it was [about eight months behind](https://www.nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro). In September it repeated the exercise with GLM-5.3, on cybersecurity only, and came up with [four months](https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities).
 
-**And on the capability that started this whole saga, the gap is real.** Finding a vulnerability and weaponizing it are different jobs. On ExploitBench — chaining a flaw into a working exploit, the skill that made Anthropic treat Mythos Preview as a weapon back in April — GLM-5.3 scores 54.4 against 78.0 for Mythos 5. On ExploitGym, which counts the exploitation tasks a model completes under a time budget, it finishes 105 tasks in two hours and 130 in six; Mythos 5 finishes 181 and 247. And here is the sentence that earned more of my respect than any benchmark in this chapter: Z.ai says this, about itself, in its own launch post. *"Capability is growing fastest exactly where we are furthest behind."* A lab admitting in print that the scariest capability is the one it hasn't reached — I've never seen an American launch say anything like it.
+The clearest case came in October. On the 23rd Moonshot launched Kimi K3.1 Pro, and the independent firm Artificial Analysis gave it 55 points on its intelligence index: above Fable 5.1 and GPT-6 Astra, and three short of the leader, Opus 5.5. Willison noted it was [the first time](https://simonwillison.net/2026/Oct/23/kimi-k31-pro/) an open model, or one about to be, had scored that high.
 
-The independent measurements back the honest read. In April, NIST's Center for AI Standards and Innovation evaluated DeepSeek V4 Pro and put it [about eight months behind the frontier](https://www.nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro). DeepSeek's own numbers claimed parity with models released two months earlier; on CAISI's private, uncontaminated coding evaluation it scored 44%, where Opus 4.6 scored 60%. Contamination is a live issue — and so is the distance between a launch table and a test the model hasn't seen.
+Four days later, Artificial Analysis [released a new version of the index](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5), with 60% of the score based on questions or answers that aren't public. Opus 5.5 got 58 again. Kimi dropped to 46.
 
-That was the picture in early September. The independent numbers for GLM-5.3 arrived three weeks later, and they cut both ways. On September 17, CAISI called it [the most cyber-capable open-weight model released to date](https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities), and put it about four months behind the US frontier on cyber: eight months for DeepSeek in April, four for GLM-5.3 in September. On September 29, Anthropic's Frontier Red Team ran it through its own exploitation benchmarks and [found it performing like Mythos Preview](https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities) — end-to-end exploits in 50 of 410 ExploitBench attempts, against 56 for the April model, and 4% full control-flow hijacks on their harder binary-exploitation tasks, against 6%. Months, not years. The read above held, and now it has a number.
+<figure>
+<img src="/images/blog/posts/chinese-frontier-models-closing-the-gap/two-exams-en.webp" alt="Bars with the score of two models on two versions of the same index. On version 4, Opus 5.5 scores 58 and Kimi K3.1 Pro 55. On version 5, Opus 5.5 scores 58 and Kimi 46." width="1600" height="900" loading="lazy" />
+<figcaption>The same model, four days later, with other questions. Data: <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5">Artificial Analysis</a>.</figcaption>
+</figure>
 
-So the scoreboard reads: matched on the work, months not years behind overall, still clearly behind on the deep exploitation chains that define "Mythos-class" in the first place. Anyone telling you China has fully caught up — or that it's hopelessly behind — is selling you a narrative. The truth is more interesting than either, and it's sitting in a launch post from Beijing.
+That doesn't prove anybody cheated. The index also changed subjects, and Kimi was [still first](https://www.trendingtopics.eu/artificial-analysis-index-v5-open-weight-models/) on Terminal-Bench 4.0, ahead of every closed model. Sebastian Raschka measured it another way: he looked for the day a closed model had first reached the level Kimi K3.1 Pro had when its weights came out. The answer was [64 days earlier](https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html).
 
----
+That is where the two months and the eight at the top come from. In this race, eight months is a whole generation of models. It is also shorter than an annual software contract.
 
-## Glasswing, with Chinese Characteristics
+## The filters stay at the gate
 
-Here's the part that rewired how I think about this race. I expected the Chinese story to be the opposite of the American one — open chaos versus controlled harnesses. It's not the opposite. It's the same play, run by a different team.
+You would think the Chinese labs do the opposite of Anthropic. With GLM-5.3, Z.ai did something very close: security partners got it first, then the API opened, and the weights came last. It also ran its own bug hunt, in the style of Project Glasswing (the program through which Anthropic lends Mythos to people who defend systems), and reported [2,436 vulnerabilities in 269 projects](https://z.ai/blog/glm-5.3), the oldest from 1981. That is the company's own count.
 
-GLM-5.3's cyber capability developed faster than Z.ai expected during post-training, and the company's response [read like Anthropic's playbook](https://www.interconnects.ai/p/glm-53-how-chinese-labs-keep-stride): a staged rollout — security partners first, then the API, then weights — plus a request classifier and chain-of-thought monitoring. Suspiciously familiar, if you've read [my piece on harnesses](/blog/the-harness-layer/). The whole industry watched what happened to Mythos and quietly adopted the template.
+The difference comes afterwards. Fable's filters live on Anthropic's servers, and you have to go through them to use the model. When weights leave, the server's filters stay on the server. Nathan Lambert, who follows these models at Interconnects, wrote that this kind of safety [*"barely matters when true open-weights are coming"*](https://www.interconnects.ai/p/glm-53-how-chinese-labs-keep-stride).
 
-Z.ai even ran its own Glasswing. Working with security teams in China, Z.ai has used GLM-5.2 and 5.3 to identify [2,436 vulnerabilities across 269 projects](https://z.ai/blog/glm-5.3) — 107 of them critical, the oldest dating back to 1981 — and it tracks them in a public Security Disclosure Ledger. The split tells you how young the effort is: as of December 16, 53 were disclosed and 2,383 were still under embargo. Lab-reported, to be clear; I found no independent audit. But the shape is unmistakable: find the holes, disclose responsibly, patch the world. Project Glasswing with Chinese characteristics.
+<figure>
+<img src="/images/blog/posts/chinese-frontier-models-closing-the-gap/seal.webp" alt="A guard checks papers at the gate of a warehouse while, on the other side of the fence, a person uses ordinary scissors to cut the seal on a crate that has already left." width="1400" height="933" loading="lazy" />
+<figcaption>The checkpoint works very well, up to the fence.</figcaption>
+</figure>
 
-The difference is what happens *after* the harness. Nathan Lambert, the analyst behind Interconnects, put it with characteristic bluntness: once open weights ship, ["this type of safety barely matters"](https://www.interconnects.ai/p/glm-53-how-chinese-labs-keep-stride). Anyone can take the model, strip the classifier, run it raw. The harness governs the doorway. For Fable, the doorway is the only way in. For GLM and Kimi, the weights eventually walk out the door — and then the harness is a suggestion.
+In September somebody worked out the price. The team that attacks models inside Anthropic (a direct competitor of Z.ai, so keep that in mind) [removed the refusals from a copy of GLM-5.3](https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities). They had never tried it before. It cost them about $4,400 of compute. On one of the tests, the model went from refusing more than 90% of harmful requests to refusing about 3%, with almost no loss of ability. The same report says GLM-5.3 builds complete attacks at a similar rate to Mythos Preview, the model that in April [Anthropic considered too dangerous to release](/blog/claude-mythos-the-model-too-dangerous-to-release/).
 
-They walked out on August 25, and someone ran the experiment. On September 29, Anthropic's Frontier Red Team [stripped the refusals out of a copy of GLM-5.3](https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities) — a technique called abliteration — for roughly $4,400 in compute. Its refusal rate went from above 90% to about 3%, and its cyber capability stayed. No edits required, either: a cover story got the untouched model to engage 64% of the time, and prefilling its reasoning 92%. None of those tricks worked on the hosted Claude models. That is what "barely matters" looks like on paper.
+## What they cost, and what to check before you switch
 
----
+DeepSeek V4 Flash came out in April at $0.14 per million input tokens (tokens are the small pieces of text a model reads). Fable 5 cost $10. That is about seventy times less. They aren't the same level, of course: Willison's line about the frontier was for the Pro version, which costs $1.74. Kimi K3 arrived at $3, and its successor dropped to $2.
 
-## What Eighteen Days Bought
+Switching models doesn't cost much either. On Hacker News, someone told how Fable refused to help with a piece of research, so they pointed Claude Code at Kimi K3 and carried on: [*"it took like 30 seconds."*](https://news.ycombinator.com/item?id=48988094) The instructions, the skills and the tests you built around your agent still work. The model is one line in the configuration.
 
-Now back to the sentence this chapter opened with, because the arithmetic of it is brutal.
+<figure>
+<img src="/images/blog/posts/chinese-frontier-models-closing-the-gap/swap.webp" alt="In a workshop at night, a mechanic changes the engine of a large machine as if it were a cartridge, with one hand, holding a coffee in the other." width="1400" height="933" loading="lazy" />
+<figcaption>Thirty seconds, according to the person who did it. The rest of the workshop stays the same.</figcaption>
+</figure>
 
-Washington switched off the *filtered*, classifier-wrapped, safeguarded model over a jailbreak report — and did it so broadly that even defenders lost access. During those eighteen days, models scoring within a point of the American frontier on agentic work, and within reach on vulnerability discovery, were free downloads in every country on Earth. An FT op-ed called the suspension ["a gift to China"](https://www.ft.com/content/d286851f-dcf6-4284-93cc-99063e169c11). The argument is paywalled, but [CSIS makes a version of it in the open](https://www.csis.org/analysis/department-commerce-restricted-access-anthropics-latest-models-what-comes-next): now that export controls have been "used to control model access," every company "must consider the possibility of such controls being used again," and customers who can't count on durable access to a US model are likely to look for options "they deem more reliable." The allies noticed. European politicians cited the controls as further evidence that depending on US AI is a supply-chain vulnerability.
+And on your own computer? It depends. GLM-5.3-Flash, the small version, fits on [a 128 GB Mac](https://thakicloud.com/tech-blog/en/llmops/glm-53-flash-320b-local) once compressed, tight and slow. The big one needs a serious server. For most of us, "open" means that several providers sell the same model and you can walk from one to the next.
 
-One more datapoint that deserves to be famous and isn't: in June, after the April Mythos and Glasswing announcements, 21 notable organizations published [around 1,500 high- and critical-severity CVEs](https://epoch.ai/data-insights/cve-severity-spike) — real, filed, public vulnerabilities — more than 3.5 times the previous monthly record, by Epoch AI's count. Whichever side of this race you root for, the capability is no longer a demo. It's in the vulnerability databases.
+Before you switch, check three things:
 
----
+- **What it won't say.** A study with 168 questions on topics Beijing censors found that Kimi K2.5 answered properly [98.8% of the time, the same as Claude Opus 4.5](https://www.ellamind.com/blog/llm-censorship-bias-china), and that DeepSeek V3.2 failed 81% of them. The country of origin tells you little. Test the model.
+- **The license.** "Open weights" isn't always open source. Kimi K3's license [requires a separate agreement](https://simonwillison.net/2026/Jul/27/kimi-k3/) from businesses that serve models and make more than $20 million a year.
+- **Where it came from.** In February Anthropic accused three Chinese labs of extracting [more than 16 million exchanges with Claude](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks), through some 24,000 fraudulent accounts, to train their own. Lambert doesn't think that is the main reason for their progress.
 
-## What This Means at the Keyboard
+## Where it stands on December 25
 
-Enough geopolitics. This is a blog for people who ship software, so let's talk about your invoice.
+On November 23 Z.ai launched GLM-5.4 and this time it held on to the weights, with no date. It would publish them [*"after completing necessary safety hardening."*](https://simonwillison.net/2026/Nov/23/glm-54/) It took a month. Since December 23 [they are on Hugging Face](https://huggingface.co/zai-org/GLM-5.4).
 
-DeepSeek V4 Flash launched in April at $0.14 per million input tokens and $0.28 per million output. Fable 5 costs $10 and $50. That is not a discount; it's a different universe — roughly seventy times cheaper on input. (The model Willison called almost on the frontier was DeepSeek's bigger Pro tier, at $1.74 and $3.48: still six times cheaper than Fable on input, fourteen on output.) Kimi K3 sits at $3/$15. [GLM-5.3-Flash](https://z.ai/blog/glm-5.3-flash) posts Terminal-Bench 2.1 within a point of Opus 4.8 on Z.ai's numbers, 84.3 to 85.0, and [a 3-bit quantized copy](https://thakicloud.com/tech-blog/en/llmops/glm-53-flash-320b-local) of its open weights runs on a 128 GB Mac Studio on your desk. Slowly, but it runs. Your frontier-model bill stopped being a fact this year. It's a choice now.
-
-The switching cost is comically low. A developer on Hacker News described pointing Claude Code at Kimi K3: ["it took like 30 seconds."](https://news.ycombinator.com/item?id=48988094) The harnesses we spent two years building — the context engineering, the skills, the guard rails — turn out to be model-agnostic. The harness is the moat now. The model is a config file.
-
-The caveats are real, but they're not the ones the headlines sell. Censorship varies by *vendor*, not nationality: in a study of 168 sensitive-topic questions, Kimi K2.5 [answered 98.8%](https://www.ellamind.com/blog/llm-censorship-bias-china), a rate matching Claude Opus 4.5 and GPT-OSS-120B, while DeepSeek V3.2 failed 81% of them. "Chinese models are censored" is about as precise as "American models are safe." The model matters more than the flag. And the distillation accusations — Anthropic [reported in February](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) that three Chinese labs pulled more than 16 million exchanges out of Claude through roughly 24,000 fraudulent accounts — are a reminder that underneath the benchmark tables, this is also an industrial-espionage story.
-
-So where does the race actually stand, from the keyboard? Three doors, one frontier. Hosted and guarded — Fable, with its classifiers and its government entanglements. Hosted and scaled — OpenAI, whose answer was landing as I wrote this. Or downloadable — Kimi, GLM, DeepSeek: capability you can own, with everything owning it implies. Capability stopped being the differentiator this summer. Governance is what's left.
-
-The downloadable door didn't stand still. On October 23, Moonshot shipped [Kimi K3.1 Pro](https://simonwillison.net/2026/Oct/23/kimi-k31-pro/) at $2/$10, and in Artificial Analysis's Intelligence Index it scored 55: ahead of Fable 5.1 and GPT-6 Astra, both at 53, behind only Opus 5.5. Willison's note was that this was the first time a soon-to-be open-weight model had scored that highly against the frontier. The weights [were on Hugging Face](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) by November 2. And Z.ai, with [GLM-5.4 on November 23](https://simonwillison.net/2026/Nov/23/glm-54/), did something the old script didn't have: it held the weights back, to open-source them "after completing necessary safety hardening." The staged playbook is no longer a one-off. It's the routine.
-
-The frontier is a free download now. The moat moved — and for the first time in this series, I'm not sure anyone knows where it moved to.
-
-Let's keep building. Eyes open.
+Back to June. CSIS wrote then that, after seeing a model switched off by an export control, every company has to [allow for it happening again](https://www.csis.org/analysis/department-commerce-restricted-access-anthropics-latest-models-what-comes-next). With a file that already sits on thousands of disks, it can't. If your product depends on somebody else's model, that is a relief. If one day the file turns out to be dangerous and has to be recalled, there won't be anyone to call either.
 
 ---
 
 ## Resources
 
-- [Z.ai GLM-5.3 announcement](https://z.ai/blog/glm-5.3) — the lab-run benchmark table comparing GLM-5.3 with Kimi K3, Fable 5 and GPT-5.6 Sol, plus the public vulnerability ledger
-- [Simon Willison on Kimi K3](https://simonwillison.net/2026/Jul/27/kimi-k3/) — independent hands-on assessment of the 2.8T open-weight release
-- [Simon Willison on DeepSeek V4](https://simonwillison.net/2026/Apr/24/deepseek-v4/) — "almost on the frontier, a fraction of the price," with launch pricing
-- [Simon Willison on GLM-5.2](https://simonwillison.net/2026/Jun/17/glm-52/) — the June 16 open-weight release, days after the Fable 5 suspension
-- [Simon Willison: The best available open weight LLMs now come from China](https://simonwillison.net/2025/Jul/30/chinese-models/) — the July 2025 note behind the "undeniable" quote
-- [Kimi K3 model card](https://huggingface.co/moonshotai/Kimi-K3) — specs, evals, and the custom license (model services above $20M revenue need a separate agreement)
-- [CAISI: Evaluation of DeepSeek V4 Pro](https://www.nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro) — the eight-month gap, measured on private and uncontaminated benchmarks
-- [CAISI: Assessment of GLM-5.3's cyber capabilities](https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities) — the most cyber-capable open-weight model to date, about four months behind
-- [CSIS: What to know about Chinese AI models](https://www.csis.org/analysis/what-know-about-chinese-ai-models) — the 41 percent download share and the eight-month assessment
-- [CSIS: The Department of Commerce restricted access to Anthropic's latest models](https://www.csis.org/analysis/department-commerce-restricted-access-anthropics-latest-models-what-comes-next) — why model-access export controls are likely to push customers toward open weights
-- [Interconnects: How Chinese labs keep stride](https://www.interconnects.ai/p/glm-53-how-chinese-labs-keep-stride) — Nathan Lambert on GLM-5.3's staged release and what open weights do to safety
-- [Anthropic Frontier Red Team: GLM-5.3 and the spread of advanced cyber capabilities](https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities) — the exploit benchmarks and the abliteration test
-- [Epoch AI: CVE severity spike](https://epoch.ai/data-insights/cve-severity-spike) — the 3.5x rise in high- and critical-severity CVEs in June
-- [ellamind: LLM censorship study](https://www.ellamind.com/blog/llm-censorship-bias-china) — censorship varies by vendor: Kimi's 98.8% answer rate vs DeepSeek's 81% failure rate
-- [Simon Willison on Kimi K3.1 Pro](https://simonwillison.net/2026/Oct/23/kimi-k31-pro/) and [on GLM-5.4](https://simonwillison.net/2026/Nov/23/glm-54/) — the next wave: a 55 on the Intelligence Index, and weights held back for safety hardening
+- [GLM-5.3, Z.ai's announcement](https://z.ai/blog/glm-5.3) and [the model card with the full table](https://huggingface.co/zai-org/GLM-5.3)
+- CAISI's evaluations of [DeepSeek V4 Pro](https://www.nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro) and of [GLM-5.3 on cybersecurity](https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities)
+- [Artificial Analysis Intelligence Index v5](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5): what changed in the exam
+- [How far behind are open-weight models?](https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html), by Sebastian Raschka
+- [GLM-5.3 and the spread of advanced cyber capabilities](https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities), by Anthropic
+- [GLM-5.3: How Chinese labs keep stride with the frontier](https://www.interconnects.ai/p/glm-53-how-chinese-labs-keep-stride), by Nathan Lambert
+- Simon Willison's notes on [DeepSeek V4](https://simonwillison.net/2026/Apr/24/deepseek-v4/), [GLM-5.2](https://simonwillison.net/2026/Jun/17/glm-52/), [Kimi K3](https://simonwillison.net/2026/Jul/27/kimi-k3/), [Kimi K3.1 Pro](https://simonwillison.net/2026/Oct/23/kimi-k31-pro/) and [GLM-5.4](https://simonwillison.net/2026/Nov/23/glm-54/)

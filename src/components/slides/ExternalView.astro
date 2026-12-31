@@ -10,12 +10,15 @@ import { getTranslations } from '@/lib/translations';
 interface Props {
   deck: CollectionEntry<'slides'>;
   lang: Language;
-  jsonLd?: Record<string, unknown>;
+  /** Document title; the deck title alone stays in the heading. */
+  pageTitle: string;
+  jsonLd: Record<string, unknown>[];
   relatedPostHref?: string;
   relatedPostTitle?: string;
 }
 
-const { deck, lang, jsonLd, relatedPostHref, relatedPostTitle } = Astro.props;
+const { deck, lang, pageTitle, jsonLd, relatedPostHref, relatedPostTitle } =
+  Astro.props;
 const t = getTranslations(lang);
 const prefix = getUrlPrefix(lang);
 
@@ -32,12 +35,10 @@ const ctaText = t.slides.external.openCta.replace('{provider}', providerLabel);
 const isDraft = isDraftDeck(deck);
 ---
 
-<MainLayout lang={lang} title={data.title} description={data.description} image={data.heroImage}>
-  {jsonLd && (
-    <Fragment slot="head">
-      <JsonLd data={jsonLd} />
-    </Fragment>
-  )}
+<MainLayout lang={lang} title={pageTitle} description={data.description} image={data.heroImage}>
+  <Fragment slot="head">
+    {jsonLd.map((schema) => <JsonLd data={schema} />)}
+  </Fragment>
   <div class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
     {data.heroImage && (
       <div class="mb-8 rounded-xl overflow-hidden">
@@ -115,7 +116,7 @@ const isDraft = isDraftDeck(deck);
         {ctaText} →
       </a>
       <a
-        href={`${prefix}/slides`}
+        href={`${prefix}/slides/`}
         class="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
       >
         {t.slides.external.backToCatalog}

@@ -1,6 +1,6 @@
 ---
 title: "Librería musical en PHP: mi primera página web"
-description: "La historia detrás de mi primer proyecto web — el trabajo final del curso de bases de datos que se convirtió en mi introducción a PHP, SQLite y el desarrollo web."
+description: "La historia detrás de mi primer proyecto web: el trabajo final de un curso de bases de datos que me introdujo a PHP, SQLite y el desarrollo web."
 pubDate: "2015-11-27"
 heroImage: "/images/blog/posts/music-library-php-my-first-website/home.gif"
 heroLayout: "banner"

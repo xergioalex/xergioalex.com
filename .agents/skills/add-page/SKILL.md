@@ -262,4 +262,4 @@ $DYNAMIC: true
 - [add-blog-post](../add-blog-post/SKILL.md) - Create blog posts
 - [translate-sync](../translate-sync/SKILL.md) - Synchronize translations
 - docs/ARCHITECTURE.md - Routing details
-- src/pages/README.md - Page patterns
+- src/pages/_README.md - Page patterns

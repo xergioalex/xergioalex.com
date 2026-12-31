@@ -9,7 +9,14 @@ export const en: SiteTranslations = {
   siteTitle: 'XergioAleX',
   siteTitleFull: 'Sergio Florez — CTO & Co-founder at DailyBot (YC S21)',
   siteDescription:
-    'Personal website and blog by Sergio Alexander Florez Galeano',
+    'CTO & Co-founder at DailyBot (YC S21). Full Stack Developer, speaker, and tech entrepreneur with 14+ years building digital products from Colombia.',
+  metaDescriptionTails: [
+    'By Sergio Florez.',
+    'Articles by Sergio Florez, CTO at DailyBot.',
+    'Articles and talks by Sergio Florez (XergioAleX), CTO at DailyBot.',
+    'Articles, talks and projects by Sergio Florez (XergioAleX), CTO and co-founder at DailyBot.',
+    'Articles, talks and projects by Sergio Florez (XergioAleX), software engineer, CTO and co-founder at DailyBot.',
+  ],
 
   // Navigation
   nav: {
@@ -182,42 +189,42 @@ I currently focus on AI applications, developer productivity, and high-impact pr
         description:
           'Exploring artificial intelligence, machine learning, and emerging technologies to build innovative solutions.',
         icon: '\u{1F916}',
-        link: '/portfolio',
+        link: '/portfolio/',
       },
       {
         title: 'Entrepreneurship',
         description:
           'Building digital businesses and turning ideas into products that impact teams worldwide.',
         icon: '\u{1F680}',
-        link: '/entrepreneur',
+        link: '/entrepreneur/',
       },
       {
         title: 'Tech Community',
         description:
           'Sharing knowledge through tech talks, writing, mentoring, and building the local tech ecosystem.',
         icon: '\u{1F399}',
-        link: '/tech-talks',
+        link: '/tech-talks/',
       },
       {
         title: 'Trading & Markets',
         description:
           'Studying forex markets, developing algorithmic strategies, and understanding global economics.',
         icon: '\u{1F4C8}',
-        link: '/trading',
+        link: '/trading/',
       },
       {
         title: 'Sports & Outdoors',
         description:
           'Cycling, running, basketball, and mountain hiking keep me balanced and energized.',
         icon: '\u{1F6B4}',
-        link: '/hobbies',
+        link: '/hobbies/',
       },
       {
         title: 'Food & Culture',
         description:
           'Exploring restaurants, creating food content, and experimenting with cooking at home.',
         icon: '\u{1F37D}',
-        link: '/foodie',
+        link: '/foodie/',
       },
     ],
     quickFactsTitle: 'Quick Facts',
@@ -587,7 +594,7 @@ I currently focus on AI applications, developer productivity, and high-impact pr
     title: 'Slides',
     subtitle: 'Presentations, decks & visual stories',
     description:
-      'Browse all presentation decks by Sergio Alexander — from in-house Reveal.js slides to external talks hosted on other platforms.',
+      'Browse all presentation decks by Sergio Alexander Florez — from in-house Reveal.js slides to external talks hosted on other platforms.',
     heroDescription:
       'A collection of all my presentation decks — conference talks, meetup slides, and technical deep dives. Built in-house with Reveal.js or hosted on external platforms.',
     timelineTitle: 'My Slides',
@@ -892,7 +899,7 @@ I currently focus on AI applications, developer productivity, and high-impact pr
     description:
       "I'm always open to interesting conversations, collaboration opportunities, and new ideas. Whether you want to talk tech, entrepreneurship, or just say hello.",
     ctaText: 'Get in touch',
-    ctaLink: '/contact?topic=general&subject=General%20Inquiry',
+    ctaLink: '/contact/?topic=general&subject=General%20Inquiry',
   },
 
   // Search input
@@ -1118,7 +1125,7 @@ I currently focus on AI applications, developer productivity, and high-impact pr
     'the-agi-race':
       "The frontier-model race toward artificial general intelligence — from Anthropic's too-dangerous-to-release Mythos to China's challengers and OpenAI's answer, and what it means for the rest of us.",
     'playing-with-time':
-      'Science, paradoxes, and fiction — what really happens when you mess with time. From relativistic time dilation and wormholes to the tangled timelines of Dragon Ball Z.',
+      'What happens when you mess with time, according to science and according to fiction. From clocks that flew around the world to wormholes and the four timelines of Dragon Ball Z.',
     'colombia-earthquake-2026':
       'A magnitude 7.4 earthquake hit western Colombia on August 10, 2026. Among the cities affected, Pereira, my city, was one of the hardest hit. What happened, why the buildings that fell fell, and how developers answered with solutions in a matter of hours.',
   },

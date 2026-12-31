@@ -1,0 +1,54 @@
+{
+  "folder": "public/images/blog/posts/claude-fable-5-1-back-in-the-race",
+  "style": "Cinematic night painting with visible brush texture and film grain, one real place lit by one real lamp. Near-black background (#0B0A0D) with deep warm shadows, ember orange (#E8632F) as the only hot light, and one cold blue (#3F7FA6) for whatever is outside or out of reach. The orange light marks the leash and the lamp; the blue is the night outside the door. Lettering on covers: huge condensed sans-serif capitals in worn ivory (#F3E9D8), chipped like old paint, at the left, and a smaller second line in ember orange. No logos, no brand marks, no screens with text, no robots, no brains, no circuits, no floating panels.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "two lines at the left: FABLE 5.1, very large, in worn ivory; the price of the leash, smaller, in ember orange",
+      "scene": "The dirt track of an old greyhound stadium at night, seen from the side, almost empty stands in the dark. Two identical large black hounds, the same dog twice, run shoulder to shoulder toward the right under one floodlight. The nearer one wears a taut leash of glowing ember orange that goes back to the hand of a calm keeper in a long coat at the edge of the track; the other one, half a body ahead, drags a longer and looser cord. The distance between the two noses is small and clearly visible. Cold blue dust rises behind them. The left third is dark, empty track for the title."
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "two lines at the left: FABLE 5.1, very large, in worn ivory; el precio de la correa, smaller, in ember orange",
+      "scene": "The dirt track of an old greyhound stadium at night, seen from the side, almost empty stands in the dark. Two identical large black hounds, the same dog twice, run shoulder to shoulder toward the right under one floodlight. The nearer one wears a taut leash of glowing ember orange that goes back to the hand of a calm keeper in a long coat at the edge of the track; the other one, half a body ahead, drags a longer and looser cord. The distance between the two noses is small and clearly visible. Cold blue dust rises behind them. The left third is dark, empty track for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, light, colors and lettering style. Only the text changes, and it adapts to the space."
+    },
+    {
+      "id": "rereading",
+      "aspect": "3:2",
+      "scene": "An enormous archive at night with shelves that disappear into the dark. At a very long table, a clerk with rolled-up sleeves reads the first folder of a row of hundreds of identical open folders that stretches away toward us and gets lost in the distance. In the raised right hand waits one single small stamp, and at the far end of the table there is only one form to stamp. One orange desk lamp, cold blue moonlight from high windows. Dry humor, patient face. No text, letters or numbers anywhere in the picture.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "A clerk in an enormous archive rereads a very long row of folders from the first page before pressing a single stamp.",
+        "es": "Un oficinista en un archivo enorme vuelve a leer desde la primera página una fila larguísima de carpetas antes de poner un solo sello."
+      },
+      "caption": {
+        "en": "An agent before every step. Since September, rereading costs a quarter of what it did.",
+        "es": "Un agente antes de cada paso. Desde septiembre, releer cuesta la cuarta parte."
+      }
+    },
+    {
+      "id": "ledger",
+      "aspect": "3:2",
+      "scene": "A small stone gatehouse at night. An old keeper in a wool coat sits at a table by a heavy door that is slightly open, and strokes out one word in a thick logbook with a pen; the writing is only illegible scribbles. Next to the chair, a large, calm black dog lies with its head up and looks through the gap of the door at the cold blue night. Its ember-orange leash is tied to the leg of the table, not to the wall. One oil lamp. No text, letters or numbers anywhere in the picture.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "At night, a keeper sitting by a half-open door corrects a word in a logbook. Next to them, a large, calm dog looks outside with its leash on.",
+        "es": "De noche, un cuidador sentado junto a una puerta entreabierta corrige una palabra en su libro de registro. A su lado, un perro grande y tranquilo mira hacia afuera, con la correa puesta."
+      },
+      "caption": {
+        "en": "The dog is calm. The keeper has crossed out \"very.\"",
+        "es": "El perro está tranquilo. El cuidador borró el \"muy\"."
+      }
+    }
+  ]
+}

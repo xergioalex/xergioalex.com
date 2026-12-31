@@ -544,6 +544,28 @@ export async function getTimelineIndex(
 }
 
 /**
+ * Series that have at least one visible post in a language. A series whose
+ * posts are all drafts or scheduled gets no public page yet.
+ */
+export async function getSeriesWithPosts(
+  lang: string
+): Promise<CollectionEntry<'series'>[]> {
+  const [allSeries, allPosts] = await Promise.all([
+    getCollection('series'),
+    getCollection('blog'),
+  ]);
+  const active = new Set(
+    allPosts
+      .filter(
+        (post) =>
+          post.id.startsWith(`${lang}/`) && isPostVisibleInProduction(post)
+      )
+      .map((post) => post.data.series)
+  );
+  return allSeries.filter((series) => active.has(series.id));
+}
+
+/**
  * Build a full timeline index for a specific series and language.
  * Returns ALL matching posts as TimelineCardEntry[] sorted by seriesOrder ascending (chapter order).
  * Callers paginate client-side.

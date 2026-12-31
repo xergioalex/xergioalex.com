@@ -1,49 +1,56 @@
 ---
 title: "About Me — XergioAleX"
-description: "Learn more about my journey, passion for technology, and commitment to building great digital products and fostering innovation."
-lastUpdated: 2026-03-09
+description: "Get to know Sergio Alexander Florez Galeano — CTO at DailyBot (YC S21), entrepreneur, maker, and technology enthusiast building from Colombia."
+lastUpdated: 2026-12-25
 ---
 
-## Engineer, Builder, Community Leader
+Technology Enthusiast, Entrepreneur & Lifelong Learner
 
-I'm Sergio Florez, a Computer Science Engineer with a Master's degree in Data Science. Over the past 14+ years, I've been building digital products and leading engineering teams. Currently CTO and Co-founder of [DailyBot](https://dailybot.com), a [Y Combinator (S21)](https://www.ycombinator.com/companies/dailybot) company, and Co-founder of [Pereira Tech Talks](https://pereiratech.org), a tech community in Colombia.
+CTO & Cofounder of DailyBot (YC S21). Computer Science Engineer, MSc in Data Science, with 14+ years building digital products and businesses.
 
-I build technology that empowers teams. At DailyBot, I lead engineering for a collaboration platform where human teams and AI agents work together seamlessly. My focus is on product strategy, system architecture, and building reliable, scalable solutions.
+## Who I Am
 
-Before DailyBot, I spent years building digital products across different industries — from early-stage startups to production systems serving thousands of users. My interests span AI, 3D printing, IoT, physical computing, and open source. I believe in learning by building and sharing knowledge with others.
-
----
+I'm Sergio Alexander Florez Galeano, a Computer Science Engineer from Universidad Tecnológica de Pereira with a Master's degree in Data Science. For over 14 years, I've been building digital products, leading engineering teams, and co-founding technology ventures. Currently, I serve as CTO and Cofounder of DailyBot, a Y Combinator-backed platform (S21) that enables both human teams and AI agents to work together seamlessly—with unified transparency across hybrid teams and intelligent workflows inside Slack, Microsoft Teams, and Google Chat. Beyond my professional work, I'm a maker at heart — constantly exploring new technologies from AI and 3D printing to IoT and physical computing. I'm also the cofounder of Pereira Tech Talks, a tech community dedicated to connecting professionals and sharing knowledge. I believe in learning every day, building things from scratch, and sharing the journey with others — that's why I write this blog and speak at tech events.
 
 ## What Drives Me
 
-- **Building Digital Products** — From initial idea to millions of users, I love building technology that solves real problems. Over 113+ GitHub repositories, from open source tools to production systems. [See my portfolio](/portfolio)
-- **Community & Speaking** — Founded [Pereira Tech Talks](https://pereiratech.org), a tech community with 700+ members and 50+ events. 30+ speaking engagements at conferences about software engineering, AI, and innovation. [See my talks](/tech-talks)
-- **Continuous Learning** — Passionate about AI, web development, algorithmic trading, and pushing the boundaries of what's possible. Currently exploring GoLang and embodied AI.
+### [Technology & AI](/portfolio/)
 
----
+Exploring artificial intelligence, machine learning, and emerging technologies to build innovative solutions.
+
+### [Entrepreneurship](/entrepreneur/)
+
+Building digital businesses and turning ideas into products that impact teams worldwide.
+
+### [Tech Community](/tech-talks/)
+
+Sharing knowledge through tech talks, writing, mentoring, and building the local tech ecosystem.
+
+### [Trading & Markets](/trading/)
+
+Studying forex markets, developing algorithmic strategies, and understanding global economics.
+
+### [Sports & Outdoors](/hobbies/)
+
+Cycling, running, basketball, and mountain hiking keep me balanced and energized.
+
+### [Food & Culture](/foodie/)
+
+Exploring restaurants, creating food content, and experimenting with cooking at home.
 
 ## Quick Facts
 
-- Computer Science Engineer from Universidad Tecnologica de Pereira
-- MSc in Data Science
-- 14+ years in tech
-- CTO & Co-founder of [DailyBot](https://dailybot.com) ([Y Combinator S21](https://www.ycombinator.com/companies/dailybot))
-- Founded [Pereira Tech Talks](https://pereiratech.org) community (700+ members, 50+ events)
-- Open source contributor (113+ GitHub repositories)
-- Technology speaker at conferences (30+ talks)
-- Based in Colombia, open to remote collaboration worldwide
-- Avid gamer — Legend of Zelda and Hollow Knight fan
-- Science fiction reader — Isaac Asimov is a favorite author
-- Bilingual — Spanish (native) and English (professional)
-- Philosophy: build, ship, learn, repeat
+- Based in Colombia
+- Favorite games: The Legend of Zelda & Hollow Knight
+- Favorite reads: Isaac Asimov, sci-fi & dystopian futures
+- Currently learning: 3D printing, IoT & Physical AI
+- Languages: Spanish (native), English (professional)
+- 113+ repositories on GitHub
+- Philosophy: Build, learn, share, repeat
 
----
+## Want to Know More?
 
-## Let's Connect
+Check out my professional experience or get in touch — I'm always open to new conversations and collaborations.
 
-- [View my CV](/cv)
-- [Get in touch](/contact)
-- [GitHub: @xergioalex](https://github.com/xergioalex)
-- [LinkedIn: @xergioalex](https://www.linkedin.com/in/xergioalex/)
-- [X/Twitter: @XergioAleX](https://x.com/XergioAleX)
-- [Instagram: @xergioalex](https://www.instagram.com/xergioalex)
+- [View my CV](/cv/)
+- [Get in touch](/contact/)

@@ -83,7 +83,7 @@ import MainLayout from '../layouts/MainLayout.astro';
 
 - [Components Documentation](./components/README.md)
 - [Content Collections](./content/README.md)
-- [Pages & Routing](./pages/README.md)
+- [Pages & Routing](./pages/_README.md)
 - [Layouts](./layouts/README.md)
 - [Utilities & Types](./lib/README.md)
 - [Styling Guide](./styles/README.md)

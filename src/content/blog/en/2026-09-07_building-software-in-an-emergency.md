@@ -1,206 +1,161 @@
 ---
-title: 'Building Software in an Emergency'
-description: 'Within days there were more than twenty citizen aid tools. Why there were so many, what I learned building one of them, and what still keeps me up.'
+title: 'Building Software in an Emergency: The Earthquake Apps'
+description: 'Within a week of the earthquake there were more than twenty aid tools. Why so many appeared, what I learned building one, and what still bothers me.'
 pubDate: '2026-09-07'
+heroImage: "/images/blog/posts/building-software-in-an-emergency/hero-en.webp"
+heroLayout: "side-by-side"
 tags: ['tech', 'civic-tech', 'colombia', 'ai-agents', 'mcp', 'web-development']
-keywords: ['Colombia earthquake aid apps', 'civic tech emergency response', 'why so many emergency apps', 'building software in a disaster', 'public API without authentication', 'idempotency source externalId', 'MCP server for emergencies', 'missing persons data privacy', 'data freshness timestamps API', 'Cabuya interoperability protocol']
+keywords: ['Colombia earthquake apps', 'earthquake aid apps', 'why are there so many emergency apps', 'civic tech disaster response', 'building software in a disaster', 'what is idempotency in an API', 'public API without authentication', 'MCP server for emergencies', 'missing persons data privacy']
 series: 'colombia-earthquake-2026'
 seriesOrder: 2
 draft: true
 ---
 
-Day one: nothing. No power, no signal, and the only thing moving was people in the street looking for each other.
+On the first day there was nothing to build. Much of Pereira had no power and no signal, and people went out into the street to look for each other on foot.
 
-Day three: a design studio in Risaralda that until that week had been working on rural tourism had rebuilt its entire platform for emergency use. [It took them forty-two hours](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222).
+Two days later, a company run by a designer and anthropologist from Risaralda, which until that week had worked in rural tourism, had turned its mapping platform into an emergency tool. [It took them 42 hours](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222). Within a week there were more than twenty aid tools that on August 9 either didn't exist or did something else. I was working on one of them, [Corag](https://corag.org/), which connects people who want to help with people who need it.
 
-Day seven: there were more than twenty aid tools that hadn't existed on August 9.
-
-What happened in between is what this chapter is about.
+I wrote this chapter in early September 2026, with all of that still on top of us, and the version you're reading is current as of December 25. Anything that changed along the way carries its date.
 
 ---
 
-## What failed wasn't the goodwill
+## For the first few days there was nowhere to open an app
 
-Day one looked like this.
+In the [previous chapter](/blog/pereira-colombia-earthquake-2026/) I wrote that [3,403 base stations (the antennas cell phones connect to) went out of service](https://www.eltiempo.com/colombia/otras-ciudades/terremoto-que-sacudio-a-colombia-golpea-la-senal-movil-3-403-estaciones-quedan-fuera-de-servicio-en-siete-departamentos-3577513), 46.1% of the ones checked across seven departments. That number shapes everything below. In much of the city, information moved by radio, by paper taped to a wall, and because somebody walked over to where you were and told you.
 
-A WhatsApp group with four hundred people. Someone posts that a supply point on Avenida 30 de Agosto needs water. Forty people forward it. Two hours later that place is full and has stopped taking donations, but the message is already in nine other groups and will keep circulating for two more days. In the same thread there's a voice note saying a bridge is about to fail. Nobody knows who recorded it. Everybody forwards it.
+<figure>
+<img src="/images/blog/posts/building-software-in-an-emergency/paper-wall.webp" alt="Sepia illustration of a group of neighbors in front of a wall covered with handwritten sheets, while a volunteer tapes up another one and a man listens to a battery radio" width="1400" height="933" loading="lazy" />
+<figcaption>The first database of the emergency was paper and tape.</figcaption>
+</figure>
 
-Meanwhile a woman is trying to find out whether the shelter closest to her mother is still taking people, and the most recent thing she can find is a screenshot of a list with no date on it.
+Where there was signal, WhatsApp groups carried everything. Someone posts that a collection point on Avenida 30 de Agosto needs water. Forty people forward it. Two hours later the place is full, but the message is already in nine other groups and will keep going around for two more days. In the same thread there's a voice note saying a bridge is about to fail; nobody knows who recorded it. And a woman trying to find out whether the shelter closest to her mother is still taking people finds, as the most recent thing available, a screenshot of a list with no date.
 
-That wasn't a failure of goodwill. There was goodwill to spare.
-
-In the previous chapter I wrote that nearly half the region's cell network went down: **3,403 base stations out of service**, 46.1% of the ones checked across seven departments. It's worth repeating here because it's the constraint that shaped everything built that week.
-
-When I say WhatsApp and spreadsheets don't scale in an emergency, I want to be precise. It isn't that people were using the wrong tool. It's that for the first few days, across much of the city, **there was no tool**. Information moved by radio, by paper taped to a wall, and because somebody walked to where you were and told you.
-
-Everything that came after had to survive that.
+There was goodwill to spare. What we didn't have was a way to know which of those things were still true.
 
 ---
 
 ## "Isn't this just another app?"
 
-It's the obvious criticism, and it's reasonable enough to deserve a real answer instead of a defensive one.
+It's the obvious criticism, and a fair one. There were damage maps, collection-point boards, shelter directories, missing-person matching, lost-pet classifieds, rentals and a city government portal. Several overlapped. Some were built by people who didn't know the others existed.
 
-There are now more than twenty aid tools for this emergency. Damage maps. Supply-point dashboards. Shelter directories. Missing-person matching. A classifieds board for lost pets. A community rental board. A municipal portal. Several overlap. Some were built by people who didn't know the others existed.
+The skeptical reading is that it was ego: everyone wanted their own thing instead of helping with someone else's. I don't think that's what happened, though I'll admit there's a version of the story where it is.
 
-The skeptical reading is that this was ego: everyone wanted to build their own thing instead of contributing to someone else's, and the result is fragmentation dressed up as solidarity.
+Look at what four of them did. SismoVision took photos of cracks and gave preliminary guidance. Alluda tracked what each collection point was short on and what it had too much of. Encontrados.co compared a photo taken by a rescue worker with missing-person reports. SOS Pereira was the city's own portal, with building reports, public lists and a census of affected business owners. The data is different, the users are different, and a mistake in each one costs something very different. Asking a single app to do all of it would have taken months, and people needed it that week.
 
-I've thought about it honestly and I don't think that's what happened, though I'll admit there's a version of the story where it is.
-
-**Fragmentation isn't having many tools. It's having many tools that can't read each other.**
-
-Look at what these things actually do. SismoVision takes photos of cracked walls and gives preliminary structural guidance. Alluda tracks what each supply point is short on, city by city. Encontrados.co lets a rescue worker photograph someone in their care and match them against missing-person reports. SOS Pereira is the city government running a census of affected business owners.
-
-That's four different data models, four different users, four different update cycles and four different failure modes. A wall-crack reporting tool is not a supply-chain tool. A municipal census is not person-to-person aid. Asking one app to do all of it produces something that does none of it well and takes three months to build, and we didn't have three months.
-
-Specialization was the right answer. What was missing wasn't consolidation. It was bridges.
-
-What follows is what I learned building one of those bridges, in the order I ran into it, including the parts that still keep me up.
+So there were more than twenty apps because they solved different problems, and because some teams didn't know about the others. The first part seems right to me. What failed is that they couldn't read each other.
 
 ---
 
-## The timestamp is the product
+## The time goes first
 
-If I had to keep one design decision that separates a useful emergency tool from a harmful one, it's this: **does it tell the user when the information was last true?**
+If I had to keep a single design decision, it would be this one: the tool says when each piece of information was last true.
 
-Everything operational in this emergency had a shelf life measured in hours. A supply point stops taking donations. A shelter fills up. A hospital reopens. A road clears. A building that looked fine in the morning took a magnitude 4.8 aftershock overnight.
+Everything operational expired in hours. A collection point stops taking donations, a shelter fills up, a road clears, a building that looked sound in the morning takes an aftershock. When you're moving fast, the instinct is to render the data clean and move on. But "updated six hours ago" is more useful than a pretty card with no date, because the pretty card is convincing, and it can send someone across a city with rationed fuel to a closed door.
 
-The instinct when you're shipping fast is to render the data clean and move on. The right move is uglier: show the timestamp always, even when it embarrasses you. "Updated 6 hours ago" is more useful than a pretty card that implies a freshness it doesn't have. A polished list with no date is worse than an ugly one with a date, because the polished one is more convincing.
+[Unidos por Pereira](https://unidosporpereira.com/) and [Pereira Ayuda](https://pereiraayuda.com/) got this right from the start. I noticed it before I copied it.
 
-[Unidos por Pereira](https://unidosporpereira.com/) and [Pereira Ayuda](https://pereiraayuda.com/) got this right from day one. I noticed it before I copied it, which is its own small lesson.
-
-The corollary is harder: if you can't refresh a dataset, say so, or take it down. A stale directory that looks alive sends someone across the city, in a week with no fuel and restricted traffic, to a closed door.
+As of December 25, many of the records in Unidos por Pereira were still from August, and the page said so next to each one: "hace 130 días" (130 days ago), "Desactualizado" (out of date). Four months later, with nobody touching them, they weren't misleading anyone.
 
 ---
 
 ## What you shouldn't do, even when you can
 
-This is the real tension and it doesn't resolve cleanly: ship fast versus do no harm.
+The list of things a developer shouldn't do in an emergency turned out more specific than I expected.
 
-The list of what a developer shouldn't do in an emergency turned out far more specific than I expected.
+- **Don't copy personal data from other sites.** A list of missing people is public in one context and for one purpose. Taking it into another database because "it helps with matching" creates a record nobody agreed to.
+- **Don't publish phone numbers without explicit permission**, even if they're in a WhatsApp group. A group of four hundred people is not the public internet. Corag's API, for example, makes you declare in a field, `publishContact`, that the person agreed to have their contact shown.
+- **Don't promise what you can't sustain.** If your app implies that someone will show up, someone has to show up.
+- **Don't invent trust badges.** You don't have the authority to hand them out, and the police were already dealing with [people impersonating relief agencies and officials](https://www.elcolombiano.com/colombia/terremoto-alerta-por-estafadores-policia-suplantacion-director-sanidad-damnificados-EG39953869).
+- **Don't put up a button to a channel you haven't checked that same day.**
 
-**Don't scrape personal data.** Missing-person listings are public in a specific context and for a specific purpose. Copying them into your own database because "it helps with matching" creates a permanent record nobody consented to.
-
-**Don't publish private phone numbers**, even if someone posted theirs in a WhatsApp group. A group of four hundred is not the public internet.
-
-**Don't promise what you can't sustain.** If your app implies someone will show up, someone has to actually show up.
-
-**Don't invent trust rankings.** No lists of verified organizations, no badges, no ratings of relief agencies. You don't have the authority, and the police are already dealing with [people impersonating relief agencies and public officials](https://www.elcolombiano.com/colombia/terremoto-alerta-por-estafadores-policia-suplantacion-director-sanidad-damnificados-EG39953869).
-
-**Don't put a button through to a channel you haven't verified today.**
-
-The best counterexample in the whole ecosystem is Encontrados.co, which I keep coming back to. Rescue workers photograph someone in their care, the system matches them against missing-person reports, and **the photo is deleted after the match**. The most valuable piece of data in the system is also the one that most needs to stop existing. They built the deletion in from the start, in a week, under pressure. That's the bar. (As of December 16, 2026 the site was no longer loading; its host answered with a "deployment paused" notice.)
+The example I keep going back to is Encontrados.co. A rescue worker uploaded a photo of someone in their care, the system compared it and deleted it right away. That's a good instinct, and they had it within a week and under pressure. It wasn't a complete answer either: [by its own policy](https://github.com/Cabuya/cabuya.org/blob/main/docs/context/apps/APP_encontrados.md), the derived facial data was kept, and the reports filed by families, with name and photo, were public. I don't know how you search for a person without publishing that you're searching for them. I do know that each of those pieces of data needs a date on which it stops existing. (As of December 25, 2026 the site wasn't loading.)
 
 ---
 
-## The decision I'm least sure about
+## An open API, the decision I'm least sure about
 
-Corag documented a **public API with no authentication** during the emergency. Anyone can read the needs database and anyone can write to it. The reasoning was straightforward: friction is the enemy when other teams are trying to integrate at two in the morning, and an API key request process nobody is staffing is the same as having no API.
+An API is the door one program uses to ask another for data, or to send it some. Corag documented [a public one with no authentication](https://corag.org/developers/): anyone could read the needs database, and anyone could write to it without asking for a key. The reasoning was simple: if another team is trying to integrate at two in the morning, sending them off for a permission that nobody is there to grant is the same as having no API.
 
-I think it was the right call for the first few weeks. It's also the one I'd defend worst in a calm room, and I'd rather write down the real trade-off than the brochure version.
+I think it was right for the first few weeks. It's also the one I'd have the hardest time defending with a clear head. Nothing structural stops spam, or someone filling the map with fake needs so a neighborhood looks neglected. Those defenses get built later, usually once something has already gone wrong.
 
-**What you gain** is a base anyone can build on. Bots, dashboards, other apps and aggregators can read and write without asking permission or waiting on anyone.
-
-**What you're exposed to** is spam, data poisoning, and someone flooding the map with fake needs to make a neighborhood look neglected. Nothing structurally prevents it. Every mitigation lives downstream, and downstream mitigations are the ones you build after something has already gone wrong.
-
-**What I'd do differently, in the cold light:** leave reads open and put writes behind something cheap. Not an application form — something automatic, like a per-source token you can issue yourself that gets revoked when a source misbehaves. You keep the zero-friction property and gain traceability. I didn't push for that in week one because week one wasn't the week for it, and honestly I don't know whether that was good judgment or a rationalization.
+Now I'd leave reads open and put writes behind something cheap and automatic: a token (a password for programs) per source, which you issue to yourself and which gets revoked if that source misbehaves. I didn't push for it in the first week because it wasn't the week for it. I don't know whether that was good judgment or a rationalization.
 
 ---
 
-## Idempotency, or the difference between integrating and duplicating
+## Idempotency: the same need, five times
 
-This one I'm sure about, and it's the least glamorous item on the list.
+This one I am sure about, and it's the least glamorous thing on the list.
 
-When five different clients can write the same need to the same database, you will end up with that need five times unless the API refuses. [Corag's public API](https://corag.app/developers) is idempotent by design: every write carries a `source` and an `externalId`, and that pair always resolves to the same record.
+If five clients can write the same need to the same database, you'll end up with five needs unless the API refuses. Corag's asks for a `source` (who is sending it) and an `externalId` (what that record is called in their system) on every write. That pair always identifies the same record. If the network drops halfway and the client retries, no duplicate appears. That's called idempotency: repeating an operation leaves everything as if you'd done it once.
 
-That's it. That's the whole mechanism. And it's the difference between a shared database and a landfill.
+<figure>
+<img src="/images/blog/posts/building-software-in-an-emergency/idempotency-en.webp" alt="Diagram with two rows. On top, three deliveries of the same need without an identifier end up as three records. Below, the same three deliveries carry source and externalId and end up as a single record" width="1600" height="900" loading="lazy" />
+<figcaption>Two required fields separate a safe retry from a duplicate.</figcaption>
+</figure>
 
-Without it, every integration makes the data worse. With it, an aggregator can resync every ten minutes without fear, and a team that went down for a day can replay everything it missed. If you're building something others will write to, this is the first thing to get right. On day one it costs almost nothing. On day thirty it costs a migration and a deduplication script.
+With that, an aggregator can sync every ten minutes without fear, and a team that was down for a day can resend everything it missed. On the first day it costs almost nothing. A month later it costs a migration and a cleanup script.
 
----
-
-## When the client isn't a person
-
-Corag also documents a [remote MCP server](https://corag.app/developers) with three tools: `listar_emergencias`, `publicar_solicitud` and `publicar_ofrecimiento`. List emergencies, post a request, post an offer.
-
-If you haven't run into MCP yet, it's a protocol that lets an AI agent discover and call tools. Roughly what an OpenAPI spec does for a developer, except the consumer is a model rather than a person writing integration code.
-
-Why it matters in an emergency has nothing to do with the buzzword. It has to do with the fact that the set of people who could usefully query a needs database is much larger than the set of people who can write an HTTP client. A volunteer coordinator with an agent can ask what's needed in Dosquebradas right now and get a real answer from the live database, without anyone building her a dashboard. A neighborhood WhatsApp bot can post a request without a developer wiring it up.
-
-I'll be honest: this is the piece I'm most likely wrong about on impact. It's the newest and least proven thing on the list. But of everything we shipped, it's what made me think what's changing is the shape of civic software, not just its speed.
+It has a limit: it recognizes a retry from the same source. If two different apps report the same collection point, each with its own identifier, those are still two records. For that the apps have to agree on something, which is where [Cabuya](/blog/cabuya-the-fibre-that-ties/) came from.
 
 ---
 
-## Verification by corroboration, with a human closing
+## When the one asking is an agent
 
-The best case of this I saw is [Gravitas](https://mapa.gravitasworld.com/), the platform a design studio in Risaralda rebuilt for the emergency in 42 hours.
+Corag also documented an MCP server, the protocol an AI agent uses to discover and call tools. It has three: list emergencies, post a request and post an offer.
 
-Their rule, [as Juan Camilo Garzón described it to El Colombiano](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222): five people reporting the same supply point raises confidence far more than one lonely report that looks odd or unsupported. The AI narrows, an administrator confirms, and only then does it reach the map.
+The reason is that far more people could use a needs database than could program against an API. A volunteer coordinator with an agent can ask what's needed in Dosquebradas without anyone building her a dashboard. It's the newest and least proven piece of the lot, and the one I'm most likely overrating.
 
-What I want to underline is the direction of the loop. The model isn't the one deciding. The model is the filter that makes human review manageable when some 1,100 reports come in and there are five people.
-
-Anyone building citizen reporting ends up at some version of this, usually after publishing something false. They got there in 42 hours.
+A note from December, because the rule about dates applies to my own work too: on December 25, 2026 the addresses in that documentation weren't returning data. Corag had moved from corag.app to corag.org, and the API address was answering with the application's web page.
 
 ---
 
-## Design for a network that isn't there
+## Gravitas: five people and eleven hundred reports
 
-If your app assumes a live connection, it doesn't work on the day that matters.
+The platform built in 42 hours is called [Gravitas](https://mapa.gravitasworld.com/). By August 13 it had about 250 reports from citizens and another 850 taken from social media, official systems and other sources. The team was five people.
 
-What that means concretely: small payloads, aggressive caching, a read-only offline state that's actually useful, no blocking on third-party scripts and — this is the part engineers struggle with — an answer to how this information reaches someone with no signal.
-
-The honest answer for most of these tools, including the ones I worked on, is that it doesn't. It reaches someone who does have signal, who then walks over and tells them. Which is fine, as long as you design knowing that's the last hop, and don't build as if the phone in the shelter were the final destination.
+[Juan Camilo Garzón, its creator, explained to El Colombiano](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222) how they went through them. If five people report the same collection point, that weighs more than a single report that looks odd. The AI helps with that filter, and the administrators check that the place is actually operating. The model doesn't decide what's true: it takes volume off a review done by a person.
 
 ---
 
-## Don't rebuild what already exists
+## The last stretch is on foot
 
-The strongest impulse in the first 48 hours is to build all of it yourself, because integrating with someone else's half-finished project feels slower than starting clean.
+If your app assumes a connection, it doesn't work on the day that matters. That forces some concrete things: light pages, caching, an offline mode that at least lets you read, nothing that hangs waiting for somebody else's script.
 
-It isn't, and the math isn't close. Four teams building four supply maps produce four incomplete datasets and four confused user groups. One team building a map and three teams reading its API produce one dataset that improves every hour.
+It also forces you to answer how the information reaches a person with no signal. In almost all of these tools, including the ones I worked on, it doesn't. It reaches someone who does have signal, who walks over and tells them. That's fine, if you design for that messenger: a short text that can be copied onto paper, with the time on it.
 
-The proof is AquíAyuda, which centralizes aid information for the whole country by aggregating other people's sources without inventing data of its own. (As of December 16, 2026 its address was no longer loading: the certificate had expired.) That's the shape of the answer: not one app to rule them all, but a specialized layer that reads the others honestly and adds what none of them could do alone. It only works if the pieces underneath are legible, which is why the two entries in the whole ecosystem that encourage me most are the boring ones: [Pereira Responde](https://pereiraresponde.co/) publishes a documented API, and Corag publishes one with no authentication. You can build on an app with an API. An app without one is a dead end with a nice interface.
-
-Two things came out of that conversation between teams. One is [corag.app/ecosystem](https://corag.app/ecosystem/), the directory where I've put most of my hours: five categories as of December 2026, each entry describing what the tool says about itself, linking to it, and noting whether we could confirm a public API. The other is [Cabuya](https://cabuya.org/), an open protocol so applications publish and read the same data without needing anyone's approval.
-
-Two things about the directory I insisted on, and would insist on again.
-
-**Listing is not endorsing.** The page says so explicitly. In an emergency where [the police keep warning about fake donation campaigns](https://www.eluniversal.com.co/sucesos/2026/08/14/terremoto-en-colombia-evite-estafas-en-emergencias-y-desastres-policia-da-estas-recomendaciones/), the last thing anyone needs is a self-appointed trust badge. Describing a tool is not vouching for it.
-
-**"No confirmed API" means we couldn't confirm one, not that none exists.** Most of these teams are exhausted and shipping. Absence of documentation is not absence of capability, and writing it the other way would be a cheap shot at people doing the same work I am.
-
-And here's what nobody has measured yet: how many supply-point entries are out of date right now, in any of these tools, including the ones I help maintain. Nobody has audited the overlap to see how many reports are duplicated across four maps because the same neighbor posted them in four places. I also don't know which of them will still be running in three months. An honest directory should say what it can't see, and none of them sees those three things.
-
-I wrote that in September. On December 16, 2026, eleven of the twenty-one tools in the directory were still doing what they were listed for. One had closed on purpose and left a farewell page up as a record. Three opened somewhere else. Six were down: Encontrados.co was paused, AquíAyuda's certificate had expired, ayuda.red failed the TLS handshake, Reporte.co returned a server error, SOS Terremoto's domain was suspended, and the Encuentra tu mascota listing was a 404. Three and a half months, and nearly half the list had already answered that question.
+<figure>
+<img src="/images/blog/posts/building-software-in-an-emergency/last-hop.webp" alt="Sepia illustration of a volunteer in a vest reading aloud from a notebook to several families sitting at the entrance of a sports hall used as a shelter" width="1400" height="933" loading="lazy" />
+<figcaption>The end user often isn't holding the phone. Someone is reading it to them.</figcaption>
+</figure>
 
 ---
 
-## What AI actually did, and what it didn't
+## Listing without endorsing
 
-What everyone wants to talk about is that whole applications got built in hours. That happened. Gravitas was rebuilt in 42 hours by a studio that had been working on rural tourism. There are more than twenty tools that didn't exist three weeks ago. Part of that speed is unambiguously new.
+In the first 48 hours, integrating with somebody's half-finished project feels slower than starting from scratch. But four teams with four collection-point maps produce four incomplete lists. AquíAyuda went the other way: it gathered collection points across the country from other sources, and named them. You can only do that if the layer below can be read, which is why something as boring as [Pereira Responde's documented API](https://pereiraresponde.co/api/docs) made me so happy.
 
-Here's what I'd put next to it.
+I put most of my hours into [a directory](https://corag.org/ecosystem/) of all of them: what each one says about itself, its link, and whether we could confirm it had an API. I insisted on two things. First, that **listing is not endorsing**, and that the page say so. Describing a tool is not vouching for it. Second, that "no confirmed API" mean that we couldn't confirm one, and not that the team didn't have it. These were exhausted people doing the same work I was.
 
-Nobody can prove any of this saved a life. Not Corag, not any of the others. The missing-person count [swung by more than a hundred cases at a time](https://www.eltiempo.com/colombia/otras-ciudades/balance-oficial-de-la-ungrd-tras-terremoto-de-magnitud-7-4-en-colombia-273-fallecidos-3-824-heridos-y-377-desaparecidos-3578196) in a few days, and I would love to claim a slice of that. I can't. The cross-referencing that produced that figure happened across hospitals, shelters, official registries, family networks and, somewhere in the mix, software. Untangling the contribution isn't possible, and pretending otherwise would be exactly the behavior this series argues against.
+In September I closed this section with a doubt: I didn't know which of them would still be running in three months. As of December 16, eleven of the twenty-one were still doing what the directory said. What happened to the other ten is in [the next chapter](/blog/what-comes-next-after-the-earthquake/).
 
-What AI clearly did do was shorten the distance between someone thinking of a tool and the tool existing. That's real and it's enormous. What it didn't do was decide what to build, decide what's true, or answer for a wrong answer. Those three stayed entirely with us, and this week made me think they'll stay longer than the current conversation assumes.
+---
+
+## What the AI did
+
+There was a lot of talk about the speed, and it's true: whole applications appeared in a matter of hours. AI shortened the distance between someone thinking of a tool and the tool existing.
+
+But nobody can prove that any of this software saved a life. Not Corag, not the others. Between August 15 and 16 the national count of missing people dropped from 320 to 143, and I'd love to claim a share of that. I can't. [The UNGRD, Colombia's national disaster agency, explained](https://www.infobae.com/colombia/2026/08/17/terremoto-en-colombia-ungrd-explica-la-reduccion-en-el-registro-de-fallecidos-y-desaparecidos/) that it was a cleanup: they cross-checked the reports against records from the prosecutor's office, the forensic institute and the rescue agencies, and duplicates came out. It did not mean that 177 people had been found alive. By that same evening the figure was a different one: 194.
+
+Deciding what to build, what was true and who would answer for it if it was wrong stayed with us. Writing the code was the easy part.
 
 ---
 
 ## Resources
 
-- [corag.app/ecosystem — the directory of aid tools](https://corag.app/ecosystem/)
-- [Cabuya — open protocol so aid apps can read each other](https://cabuya.org/)
-- [Corag developer documentation — public API, OpenAPI specification and MCP server](https://corag.app/developers)
+- [Corag's directory of aid tools](https://corag.org/ecosystem/)
+- [Corag developer documentation: API, OpenAPI and MCP server](https://corag.org/developers/)
 - [Pereira Responde API documentation](https://pereiraresponde.co/api/docs)
-- [El Colombiano — how Gravitas verifies citizen reports](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222)
-- [MinTIC communications contingency plan](https://laopinion.co/colombia/mintic-activa-plan-de-contingencia-para-garantizar-las-comunicaciones-tras-terremoto)
-- [El País — nearly half the mobile antennas out of service](https://www.elpais.com.co/colombia/terremoto-en-colombia-casi-la-mitad-de-las-antenas-moviles-estan-fuera-de-servicio-estos-son-los-departamentos-mas-afectados-1143.html)
-- [DPL News — telcos, government and platforms activate emergency measures](https://dplnews.com/terremoto-en-colombia-activan-medidas-emergencia/)
-- [Colombian National Police — how to avoid donation scams](https://www.eluniversal.com.co/sucesos/2026/08/14/terremoto-en-colombia-evite-estafas-en-emergencias-y-desastres-policia-da-estas-recomendaciones/)
-
----
-
-The uncomfortable summary is that the hard parts of this were never technical. Shipping was the easy part. Deciding what deserved to exist, what deserved to be deleted, and what we had no right to claim: that's where all the real work was.
-
-Let's keep building. Carefully.
+- [Cabuya, the protocol that lets aid apps read each other](https://cabuya.org/)
+- [El Colombiano: how Gravitas organized and verified its reports](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222)
+- [El País: nearly half the mobile antennas out of service](https://www.elpais.com.co/colombia/terremoto-en-colombia-casi-la-mitad-de-las-antenas-moviles-estan-fuera-de-servicio-estos-son-los-departamentos-mas-afectados-1143.html)
+- [Colombian National Police: how to avoid scams during emergencies](https://www.eluniversal.com.co/sucesos/2026/08/14/terremoto-en-colombia-evite-estafas-en-emergencias-y-desastres-policia-da-estas-recomendaciones/)

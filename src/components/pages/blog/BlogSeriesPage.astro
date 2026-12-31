@@ -2,10 +2,17 @@
 import { getCollection } from 'astro:content';
 
 import SeriesInfiniteScroll from '@/components/blog/SeriesInfiniteScroll.svelte';
+import JsonLd from '@/components/JsonLd.astro';
 import MainLayout from '@/layouts/MainLayout.astro';
 import { getSeriesTimelineIndex, getSubtopicAccentMap } from '@/lib/blog';
 import { BLOG_PAGE_SIZE } from '@/lib/constances';
 import { getUrlPrefix, type Language } from '@/lib/i18n';
+import { fitMetaDescription } from '@/lib/meta-description';
+import { getPublicImageSize } from '@/lib/public-image';
+import {
+  buildBreadcrumbSchema,
+  buildCollectionPageSchema,
+} from '@/lib/structured-data';
 import { getTranslations } from '@/lib/translations';
 
 interface Props {
@@ -48,17 +55,40 @@ const seriesHeroImage =
   (lang === 'es' && series.data.heroImageEs) ||
   series.data.heroImage ||
   firstPostHero;
+const seriesHeroSize = seriesHeroImage
+  ? await getPublicImageSize(seriesHeroImage)
+  : null;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const metaDescription = fitMetaDescription(
+  localizedDescription || t.seriesPage.emptyState,
+  t.metaDescriptionTails
+);
+
+const collectionPageData = buildCollectionPageSchema({
+  name: localizedTitle,
+  description: metaDescription,
+  lang,
+  path: `${prefix}/blog/series/${slug}/`,
+});
+const breadcrumbData = buildBreadcrumbSchema([
+  { name: t.nav.home, path: `${prefix}/` },
+  { name: t.nav.blog, path: `${prefix}/blog/` },
+  { name: t.seriesPage.breadcrumb, path: `${prefix}/blog/series/` },
+  { name: localizedTitle, path: `${prefix}/blog/series/${slug}/` },
+]);
 ---
 
 <MainLayout
   lang={lang}
   title={`${localizedTitle} — ${t.seriesPage.title}`}
-  description={localizedDescription || t.seriesPage.emptyState}
+  description={metaDescription}
   image={seriesHeroImage}
   keywords={series.data.keywords}
-  ogType="article"
 >
+  <Fragment slot="head">
+    <JsonLd data={collectionPageData} />
+    <JsonLd data={breadcrumbData} />
+  </Fragment>
   <section class="py-10 sm:py-12 lg:py-16">
     <!-- Breadcrumb navigation -->
     <nav class="max-w-7xl mx-auto px-4 md:px-8 mb-6 flex flex-wrap items-center gap-x-2 text-sm" aria-label="Breadcrumb">
@@ -79,6 +109,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         seriesTitle={localizedTitle}
         seriesDescription={localizedDescription}
         seriesHeroImage={seriesHeroImage}
+        {seriesHeroSize}
         pageSize={BLOG_PAGE_SIZE}
         emptyStateMessage={t.seriesPage.emptyState}
         {topicTagNames}

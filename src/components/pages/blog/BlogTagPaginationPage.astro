@@ -1,7 +1,13 @@
 ---
 import BlogContainer from '@/components/blog/BlogContainer.astro';
+import JsonLd from '@/components/JsonLd.astro';
 import MainLayout from '@/layouts/MainLayout.astro';
-import type { Language } from '@/lib/i18n';
+import { getUrlPrefix, type Language } from '@/lib/i18n';
+import { fitMetaDescription } from '@/lib/meta-description';
+import {
+  buildBreadcrumbSchema,
+  buildCollectionPageSchema,
+} from '@/lib/structured-data';
 import { getTranslations } from '@/lib/translations';
 import type { BlogPostsResultType } from '@/lib/types';
 
@@ -15,12 +21,41 @@ interface Props {
 
 const { lang, blogPostsResult, currentTag, tag, page } = Astro.props;
 const t = getTranslations(lang);
+const prefix = getUrlPrefix(lang);
+
+const tagName = t.tagNames[tag] || tag;
+const tagTitle = t.postsTagged(tagName);
+const tagDescription = t.tagDescriptions[tag] || tagTitle;
+const pageLabel = t.pageOf(Number(page), blogPostsResult.totalPages);
+const pagePath = `${prefix}/blog/tag/${tag}/page/${page}/`;
+const pageTitle = `${tagTitle} - ${pageLabel}`;
+const metaDescription = fitMetaDescription(
+  `${pageLabel}. ${tagDescription}`,
+  t.metaDescriptionTails
+);
+
+const collectionPageData = buildCollectionPageSchema({
+  name: pageTitle,
+  description: metaDescription,
+  lang,
+  path: pagePath,
+});
+const breadcrumbData = buildBreadcrumbSchema([
+  { name: t.nav.home, path: `${prefix}/` },
+  { name: t.nav.blog, path: `${prefix}/blog/` },
+  { name: tagName, path: `${prefix}/blog/tag/${tag}/` },
+  { name: pageLabel, path: pagePath },
+]);
 ---
 
 <MainLayout
   lang={lang}
-  title={`${t.postsTagged(t.tagNames[tag] || tag)} - ${t.pageOf(Number(page), blogPostsResult.totalPages)}`}
-  description={t.tagDescriptions[tag] || t.postsTagged(t.tagNames[tag] || tag)}
+  title={pageTitle}
+  description={metaDescription}
 >
+  <Fragment slot="head">
+    <JsonLd data={collectionPageData} />
+    <JsonLd data={breadcrumbData} />
+  </Fragment>
   <BlogContainer blogPostsResult={blogPostsResult} currentTag={currentTag} lang={lang} />
 </MainLayout>

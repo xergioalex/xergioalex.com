@@ -2,10 +2,15 @@
 import { getCollection } from 'astro:content';
 
 import SeriesListingInfiniteScroll from '@/components/blog/SeriesListingInfiniteScroll.svelte';
+import JsonLd from '@/components/JsonLd.astro';
 import MainLayout from '@/layouts/MainLayout.astro';
 import { getSeriesTimelineIndex } from '@/lib/blog';
 import { BLOG_PAGE_SIZE } from '@/lib/constances';
 import { getUrlPrefix, type Language } from '@/lib/i18n';
+import {
+  buildBreadcrumbSchema,
+  buildCollectionPageSchema,
+} from '@/lib/structured-data';
 import { getTranslations } from '@/lib/translations';
 
 import type { SeriesListingEntry } from '@/pages/api/series/[lang]/index.json';
@@ -58,6 +63,18 @@ seriesWithMeta.sort((a, b) => {
 
 const initialSeries = seriesWithMeta.slice(0, BLOG_PAGE_SIZE);
 const seriesApiEndpoint = `/api/series/${lang}/index.json`;
+
+const collectionPageData = buildCollectionPageSchema({
+  name: t.seriesListingPage.title,
+  description: t.seriesListingPage.description,
+  lang,
+  path: `${prefix}/blog/series/`,
+});
+const breadcrumbData = buildBreadcrumbSchema([
+  { name: t.nav.home, path: `${prefix}/` },
+  { name: t.nav.blog, path: `${prefix}/blog/` },
+  { name: t.seriesPage.breadcrumb, path: `${prefix}/blog/series/` },
+]);
 ---
 
 <MainLayout
@@ -66,6 +83,10 @@ const seriesApiEndpoint = `/api/series/${lang}/index.json`;
   description={t.seriesListingPage.description}
   ogType="website"
 >
+  <Fragment slot="head">
+    <JsonLd data={collectionPageData} />
+    <JsonLd data={breadcrumbData} />
+  </Fragment>
   <section class="py-10 sm:py-12 lg:py-16">
     <!-- Breadcrumb -->
     <nav class="max-w-7xl mx-auto px-4 md:px-8 mb-6 flex flex-wrap items-center gap-x-2 text-sm" aria-label="Breadcrumb">

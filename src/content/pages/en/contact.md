@@ -1,51 +1,30 @@
 ---
 title: "Contact — XergioAleX"
-description: "Let's connect and build something together. Always open to new opportunities, collaborations, and conversations."
-lastUpdated: 2026-03-09
+description: "Get in touch with Sergio Alexander Florez Galeano — open to collaborations, speaking opportunities, and conversations about tech and startups."
+lastUpdated: 2026-12-25
 ---
 
-## Get in Touch
+Let's connect and build something together
 
-Always open to new opportunities, collaborations, and conversations. Whether you want to discuss technology, a project idea, a speaking opportunity, or just say hello.
+I'm always open to new opportunities, collaborations, and conversations. Whether you have a project idea, a speaking invitation, or just want to say hi — I'd love to hear from you.
 
----
+## Send a Message
 
-## Topics I'm Happy to Discuss
+The form is on the [contact page](/contact/).
 
-- Technology and software engineering
-- Speaking at tech events and conferences
-- Collaboration opportunities and consulting
-- Project ideas and startup building
-- [DailyBot](https://dailybot.com) and team productivity
-- Trading and financial markets
+## Connect With Me
 
----
-
-## Social Links
-
-- [GitHub: @xergioalex](https://github.com/xergioalex)
-- [LinkedIn: @xergioalex](https://www.linkedin.com/in/xergioalex/)
-- [X/Twitter: @XergioAleX](https://x.com/XergioAleX)
-- [Instagram: @xergioalex](https://www.instagram.com/xergioalex)
-
----
+- [GitHub @xergioalex](https://github.com/xergioalex)
+- [LinkedIn @xergioalex](https://linkedin.com/in/xergioalex)
+- [X (Twitter) @xergioalex](https://x.com/xergioalex)
+- [Instagram @xergioalex](https://instagram.com/xergioalex)
 
 ## Support My Work
 
-If my articles, open-source projects, or talks have helped you, you can sponsor my work on GitHub. It directly funds more free writing and open-source.
+If my articles, open-source projects, or talks have helped you, you can sponsor my work on GitHub. It directly funds more free writing and open-source — thank you!
 
-- [Sponsor on GitHub](https://github.com/sponsors/xergioalex)
-
----
+- [Sponsor my work](https://github.com/sponsors/xergioalex)
 
 ## Location
 
 Based in Colombia. Open to remote collaboration worldwide.
-
----
-
-## More About Me
-
-- [About me](/about)
-- [View my CV](/cv)
-- [Portfolio](/portfolio)

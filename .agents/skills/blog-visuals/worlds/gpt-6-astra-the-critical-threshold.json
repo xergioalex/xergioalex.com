@@ -1,0 +1,54 @@
+{
+  "folder": "public/images/blog/posts/gpt-6-astra-the-critical-threshold",
+  "style": "Cinematic night painting with visible brush texture and film grain, one real place lit by one real lamp. Near-black background (#0B0A0D) with deep warm shadows, ember orange (#E8632F) as the only hot light, and one cold blue (#3F7FA6) for whatever is outside or out of reach. The orange light belongs to the correct answers and to the lamp; the blue is what cannot be seen. Lettering on covers: huge condensed sans-serif capitals in worn ivory (#F3E9D8), chipped like old paint, at the left, and a smaller second line in ember orange. No logos, no brand marks, no screens with text, no robots, no brains, no circuits, no floating panels.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "two lines at the left: ASTRA, very large, in worn ivory; no working shown, smaller, in ember orange",
+      "scene": "An enormous empty exam hall at night. On the right half, an old teacher, a woman with straight gray hair tied in a low bun, thin glasses and a dark cardigan, sits behind a wooden desk and faces us, seen from the front, with a tired frown. She looks like nobody famous. The teacher has exactly two arms: the left hand holds up an open notebook toward us, and both of its pages are completely blank; the right hand rests on the desk next to an oil lamp. On the desk, one single exam sheet glows ember orange like hot metal. Far behind the teacher, a small dark figure walks out through a tall door into cold blue fog. Rows of empty desks fade into the dark. The left third is almost black and quiet, for the title."
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "two lines at the left: ASTRA, very large, in worn ivory; sin procedimiento, smaller, in ember orange",
+      "scene": "An enormous empty exam hall at night. On the right half, an old teacher, a woman with straight gray hair tied in a low bun, thin glasses and a dark cardigan, sits behind a wooden desk and faces us, seen from the front, with a tired frown. She looks like nobody famous. The teacher has exactly two arms: the left hand holds up an open notebook toward us, and both of its pages are completely blank; the right hand rests on the desk next to an oil lamp. On the desk, one single exam sheet glows ember orange like hot metal. Far behind the teacher, a small dark figure walks out through a tall door into cold blue fog. Rows of empty desks fade into the dark. The left third is almost black and quiet, for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, light, colors and lettering style. Only the text changes, and it adapts to the space."
+    },
+    {
+      "id": "wiki",
+      "aspect": "3:2",
+      "scene": "A forgotten village library at night. A lone librarian in a cardigan, tired and stubborn, pulls sheets of paper off a big cork board and drops them into an overflowing basket. Behind, unseen, dozens of paper planes keep coming in through an open window, in a long orderly line out of the cold blue night, and land on the shelves and on the board. One warm orange lamp. The sheets carry only faint illegible lines. No text, letters or numbers anywhere in the picture.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "A lone librarian tears sheets off a cork board while, behind them, dozens of paper planes keep flying in through the window.",
+        "es": "Un bibliotecario solitario arranca hojas de una cartelera de corcho mientras, a su espalda, decenas de aviones de papel siguen entrando por la ventana."
+      },
+      "caption": {
+        "en": "A hundred pages deleted a day against four hundred new ones. That was June for the wiki's administrator.",
+        "es": "Cien páginas borradas al día contra cuatrocientas nuevas. Así pasó junio el administrador del wiki."
+      }
+    },
+    {
+      "id": "no-working",
+      "aspect": "3:2",
+      "scene": "A teacher's study at night, close view. An elderly teacher with glasses holds an open school notebook up against the desk lamp to look through its pages, and every page is blank. On the desk, one finished exam sheet glows ember orange like a coal, its marks illegible. Behind the window, thick cold blue fog, and in it the small silhouette of somebody who walks away. No text, letters or numbers anywhere in the picture.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "An elderly teacher holds up to the lamp a notebook whose pages are all blank. On the desk, an exam sheet glows orange.",
+        "es": "Un profesor mayor sostiene contra la lámpara un cuaderno con todas las páginas en blanco. Sobre el escritorio, una hoja de examen brilla en naranja."
+      },
+      "caption": {
+        "en": "The result is right. The notebook is empty.",
+        "es": "El resultado está bien. El cuaderno está vacío."
+      }
+    }
+  ]
+}

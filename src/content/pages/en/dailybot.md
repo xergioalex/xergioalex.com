@@ -1,59 +1,50 @@
 ---
 title: "DailyBot — XergioAleX"
-description: "CTO & Co-founder at DailyBot, a Y Combinator (S21) company building the future of team collaboration with AI agents and async workflows."
-lastUpdated: 2026-03-09
+description: "DailyBot is a Y Combinator-backed platform where human teams and AI agents collaborate seamlessly with unified transparency and real-time visibility."
+lastUpdated: 2026-12-25
 ---
 
-## Article Archive
+CTO & Cofounder — Y Combinator S21
 
-The DailyBot article archive on this page loads progressively as you scroll — the first posts appear immediately on page load, with additional entries fetched on demand for a fast and smooth browsing experience.
+Building the future of team collaboration — a platform that enables human teams and AI agents to work together seamlessly, with unified transparency across hybrid teams and intelligent workflows.
 
----
+## The Story
 
-## Building the Future of Team Collaboration
-
-[DailyBot](https://dailybot.com) is a platform that enables human teams and AI agents to work together seamlessly. It provides unified transparency for hybrid teams in Slack, Microsoft Teams, and Google Chat. Features include async stand-ups, recognition, AI agents, workflows, and mood tracking.
-
----
-
-## The DailyBot Story
-
-DailyBot started as an idea to solve a real problem: how can teams work more efficiently with AI? In December 2020, we began this journey with a vision to create a platform where human intelligence and artificial intelligence work together seamlessly. Today, DailyBot serves hundreds of teams across different industries, helping them automate workflows and enhance collaboration.
-
----
+DailyBot is a modern collaboration platform that enables both human teams and AI agents to work together seamlessly. It provides unified transparency and visibility into the work done by people and AI agents alike, offering users clear insights into all activities across hybrid teams and intelligent workflows. DailyBot acts as a powerful automation layer, supporting everything from asynchronous standups and peer recognition among humans to AI agents reporting on progress and making business decisions within team processes—all inside familiar chat platforms like Slack, Microsoft Teams, and Google Chat.
 
 ## Y Combinator Journey
 
-Selected for [Y Combinator's Summer 2021 batch](https://www.ycombinator.com/companies/dailybot). The YC experience transformed company growth, sharpened product-market fit focus, and provided access to an invaluable network of founders and investors. This experience shaped our product vision, business strategy, and how we think about building sustainable tech companies.
-
----
+In 2021, DailyBot was selected for Y Combinator's Summer batch (S21). Being part of YC was a transformative experience — it accelerated our growth, sharpened our focus on product-market fit, and connected us with an incredible network of founders, mentors, and investors. The YC experience taught us to move fast, talk to users obsessively, and build what matters. It validated our vision and gave us the resources and confidence to scale globally.
 
 ## My Role as CTO
 
-Leading the technical vision and engineering team at DailyBot. Responsibilities include:
-- System architecture and technical strategy
-- AI features and LLM integrations
-- AWS infrastructure and cloud operations
-- Engineering team leadership and culture (35+ team members)
-- Developer experience and engineering excellence
-
----
+As CTO, I lead the technical vision and engineering team behind DailyBot. From architecture decisions to AI feature development, I'm responsible for ensuring our technology delivers real value to teams. This includes designing scalable systems, integrating AI capabilities (including LLMs) into the product, managing cloud infrastructure on AWS, and fostering a culture of engineering excellence within the team.
 
 ## Platform Features
 
-- **Async Stand-ups & Check-ins** — Automated team updates without meetings
-- **AI Agents & Human Collaboration** — AI agents that report and participate alongside humans
-- **Kudos & Recognition** — Team appreciation and culture building
-- **Workflows & Automations** — Custom automated processes for team operations
-- **Mood & Wellness Tracking** — Team sentiment and wellbeing monitoring
-- **Multi-Platform Integration** — Works in Slack, Microsoft Teams, and Google Chat
+### Async Stand-ups & Check-ins
 
----
+Automated team updates that run on your schedule, keeping everyone aligned without meetings.
 
-## Links
+### AI Agents & Human Collaboration
+
+Enables both humans and AI agents to work together seamlessly, with AI agents reporting on progress and making decisions within team processes.
+
+### Kudos & Recognition
+
+A peer recognition system that boosts team morale and celebrates achievements.
+
+### Workflows & Automations
+
+Custom workflows triggered by events or schedules to streamline team processes.
+
+### Mood & Wellness Tracking
+
+Track team sentiment over time to maintain a healthy and engaged workforce.
+
+### Multi-Platform Integration
+
+Works with Slack, Microsoft Teams, Google Chat, Discord, and many more tools.
 
 - [Visit DailyBot](https://dailybot.com)
-- [DailyBot on Y Combinator](https://www.ycombinator.com/companies/dailybot)
-- [My entrepreneurial journey](/entrepreneur)
-- [View my CV](/cv)
-- [Get in touch](/contact)
+- [Contact](/contact/)

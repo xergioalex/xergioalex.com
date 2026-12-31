@@ -1,135 +1,132 @@
 ---
-title: 'Lo que sigue'
-description: 'La fase de rescate dura semanas y la reconstrucción dura años. Cómo ayudar hoy, cómo no caer en estafas, y qué sobrevive cuando se apagan las cámaras.'
+title: 'Lo que sigue: Colombia, cuatro meses después del terremoto'
+description: 'Cuatro meses después del terremoto de Colombia: las cifras, la plata que falta, cómo ayudar sin caer en estafas y qué quedó de las apps de emergencia.'
 pubDate: '2026-09-07'
+heroImage: "/images/blog/posts/what-comes-next-after-the-earthquake/hero-es.webp"
+heroLayout: "side-by-side"
 tags: ['tech', 'personal', 'civic-tech', 'colombia']
-keywords: ['cómo ayudar a los damnificados del terremoto', 'evitar estafas con donaciones Colombia', 'cuánto cuesta la reconstrucción tras el terremoto', 'cómo aportar a proyectos de tecnología cívica', 'recuperación a largo plazo desastres', 'datos abiertos después de una emergencia', 'plan de reconstrucción Pereira']
+keywords: ['terremoto Colombia 2026 cifras', 'cuántos muertos dejó el terremoto de Colombia', 'cuánto cuesta la reconstrucción del terremoto', 'cómo ayudar a los damnificados del terremoto', 'estafas con donaciones terremoto', 'auxilio de arriendo damnificados Pereira', 'reconstrucción de Pereira', 'implosión edificio Invico']
 series: 'colombia-earthquake-2026'
 seriesOrder: 3
 draft: true
 ---
 
-La fase de rescate de un desastre dura unas dos semanas. La reconstrucción dura años, y para el tercer mes casi nadie está mirando.
+El domingo 29 de noviembre de 2026, [el edificio Invico cayó en menos de dos segundos](https://www.infobae.com/colombia/2026/11/29/edificio-invico-en-pereira-ya-fue-demolido-asi-fue-la-implosion-que-pone-fin-al-dolor-del-terremoto-del-10-agosto/). Llevaba 53 años sobre la avenida Circunvalar de Pereira y tres meses y medio en riesgo de colapso. Es el edificio del que hablé en [el primer capítulo](/es/blog/pereira-colombia-earthquake-2026/), el que perdió el piso doce. Fue la primera gran estructura implosionada en las ciudades que golpeó el terremoto. En Pereira quedan más de mil edificaciones por demoler, según la secretaria de Infraestructura, y al menos quince necesitan voladura controlada.
 
-De esa brecha quiero hablar, porque todo lo que aparece en esta serie se construyó durante las dos semanas.
-
----
-
-## Dónde va la reconstrucción de verdad
-
-El Gobierno declaró tres días de duelo nacional el 10 de agosto y la situación de desastre nacional mediante el [**Decreto 1171 del 11 de agosto de 2026**](https://dapre.presidencia.gov.co/normativa/normativa/DECRETO%20No.%201171%20DEL%2011%20DE%20AGOSTO%20DE%202026.pdf), vigente por doce meses y prorrogable por doce más, seguido de [una emergencia económica anunciada el 12 de agosto](https://colombiaone.com/2026/08/12/de-la-espriella-announces-economic-emergency-and-creation-of-a-miracle-fund/) para financiar la reconstrucción. A las familias afectadas se les prometieron subsidios de arriendo, el pago de sus servicios públicos por parte del Estado y plazos tributarios aplazados.
-
-Cuánto cuesta todavía está sin resolver, y prefiero mostrarte el rango en vez de escoger un número:
-
-| Fuente | Estimación |
-|--------|-----------|
-| BTG Pactual, primera semana ([Portafolio](https://www.portafolio.co/economia/reconstruir-a-colombia-tras-el-terremoto-tendria-un-costo-inicial-de-20-billones-segun-estimaciones-preliminares-500175), [La República](https://www.larepublica.co/especiales/catastrofe-nacional/la-reconstruccion-por-el-terremoto-costaria-us-6-350-millones-lo-que-equivale-a-1-del-pib-4457501)) | $20 billones COP (US$6.350 millones), ~1 % del PIB |
-| [Oxford Economics](https://colombiaone.com/2026/08/13/colombia-earthquake-economic-impact/), 13 de agosto | US$990 – US$1.980 millones, 0,2–0,4 % del PIB |
-| [Modelo PAGER del USGS](https://colombiaone.com/2026/08/13/colombia-earthquake-economic-impact/), primeras horas | 0–7 % del PIB, peor caso cerca de US$40.000 millones |
-| [Primera evaluación del Gobierno](https://colombiaone.com/2026/08/18/colombia-releases-first-estimate-of-earthquake-damage-costs/), 18 de agosto | cerca de $30 billones (unos US$9.600 millones) |
-| [Evaluación del PNUD y la UNGRD](https://www.eltiempo.com/economia/sectores/el-terremoto-dejo-danos-equivalentes-al-2-3-del-pib-segun-evaluacion-del-pnud-3582238), 28 de agosto | $42,1 billones, ~2,3 % del PIB |
-
-Esas cifras se contradicen por un orden de magnitud, y la razón no es que alguien mienta. Miden cosas distintas. Unas cuentan daño físico directo; otras, pérdida económica total incluyendo la actividad que no va a ocurrir; las del USGS son modelos probabilísticos automáticos publicados en las primeras horas, antes de que existiera censo alguno. Cualquiera que cite una de ellas como *el* número te está diciendo más sobre su argumento que sobre el daño.
-
-Eso fue en agosto. En octubre la estimación se volvió un plan: el PAE, el plan nacional de recuperación, [programó $58,29 billones para 2026–2030](https://portal.gestiondelriesgo.gov.co/pae), con $8,21 billones identificados al inicio. [El Colombiano, que obtuvo el documento completo](https://www.elcolombiano.com/colombia/terremoto-la-ruta-del-dinero-detras-de-la-brecha-financiera-para-apoyar-a-damnificados-PI42790825), puso la brecha de financiación en $43,25 billones, y habló con damnificados que a los tres meses seguían esperando el subsidio de arriendo que les habían prometido. El alivio tributario que rigió del 17 de septiembre al 19 de noviembre recaudó [$3,17 billones](https://www.portafolio.co/economia/dian-recaudo-3-17-billones-con-alivio-tributario-y-supero-en-17-2-la-meta-prevista-para-la-reconstruccion-507006), 17 % por encima de la meta.
-
-En lo local: el gobernador de Risaralda, Juan Diego Patiño Ochoa, [anunció que solicitaría](https://www.lafm.com.co/actualidad/risaralda-reconstruccion-viviendas-terremoto-colombia-2026-sesenta-y-siete-mil-millones-de-pesos-regalias-408019) unos **$67 mil millones COP** del sistema de regalías, dirigidos sobre todo a vivienda e infraestructura educativa. El censo de edificaciones de Pereira arrancó el 12 de agosto y es lo que con el tiempo va a convertir todo esto de estimación en hecho. A finales de noviembre la ciudad contaba más de mil edificaciones por demoler, al menos quince con voladura controlada. El 29 de noviembre de 2026, [el edificio Invico fue implosionado](https://www.infobae.com/colombia/2026/11/29/edificio-invico-en-pereira-ya-fue-demolido-asi-fue-la-implosion-que-pone-fin-al-dolor-del-terremoto-del-10-agosto): la primera gran estructura en caer en las ciudades golpeadas por el sismo.
-
-A nivel nacional, [el conteo de la UNGRD del 15 de agosto](https://www.eltiempo.com/colombia/otras-ciudades/balance-oficial-de-la-ungrd-este-15-de-agosto-tras-terremoto-de-7-4-en-colombia-294-fallecidos-3-935-heridos-320-desaparecidos-y-353-rescatados-3578602) registraba 81.506 viviendas averiadas y 14.493 destruidas, más 298 vías, 44 puentes, 59 acueductos, 241 centros de salud y 2.612 instituciones educativas.
-
-Esas dos últimas categorías son la razón por la que esto no se acaba en un año. Cuatro meses después, las cifras con las que trabaja el [plan nacional de recuperación](https://portal.gestiondelriesgo.gov.co/pae) eran 203.301 viviendas averiadas, 51.778 destruidas y 5.309 sedes educativas afectadas, 547 de ellas por reconstruir desde cero.
+Empecé este capítulo en septiembre, cuando todavía se hablaba del terremoto a toda hora, con una preocupación: el rescate dura semanas, la reconstrucción dura años, y casi todo lo que habíamos construido en software se hizo durante las semanas. Las cifras de abajo tienen corte a diciembre.
 
 ---
 
-## Si eres vecino
+## Cuatro meses después, en cifras
 
-Arranca por la categoría, no por un enlace que te reenviaron. [El directorio](https://corag.app/ecosystem/) está organizado por lo que de verdad necesitas: ayuda directa, reporte de daños, acopio y logística, personas, mascotas.
+En el primer capítulo usé el balance del 21 de agosto: 329 personas fallecidas y 247 desaparecidas. El [consolidado de octubre del plan nacional de recuperación](https://portal.gestiondelriesgo.gov.co/pae) registra **358 fallecidas, 98 desaparecidas y 4.238 heridas**. No encontré un corte oficial más reciente. En octubre todavía había noventa y ocho personas sin aparecer.
 
-Dos cosas concretas que vale la pena conocer y que casi nadie tiene en el radar:
+El mismo documento cuenta 778.281 personas afectadas en 409 municipios, 203.301 viviendas averiadas y 51.778 destruidas. A mediados de agosto [las destruidas iban en 14.493](https://www.eltiempo.com/colombia/otras-ciudades/balance-oficial-de-la-ungrd-este-15-de-agosto-tras-terremoto-de-7-4-en-colombia-294-fallecidos-3-935-heridos-320-desaparecidos-y-353-rescatados-3578602). También hay 5.309 sedes educativas afectadas, y 547 tienen que reconstruirse por completo.
 
-- **[PereiraVive](https://pereiravive.com/)** es un tablero comunitario y gratuito de arriendos, y permite **reportar precios abusivos**. Si te acaban de doblar el arriendo, ahí es donde queda constancia.
-- **Encuentra tu mascota** era el clasificado de mascotas perdidas. Solo los equipos oficiales sacaron catorce animales de los escombros en Pereira. Al 16 de diciembre de 2026, la dirección que listaba el directorio daba un 404, y el anuncio más reciente del sitio era de 2022.
-
-Y revisa la fecha de cualquier dato operativo antes de moverte. Las necesidades de un centro de acopio cambian en cuatro horas.
-
----
-
-## Si manejas una organización o un punto de acopio
-
-Publica qué necesitas, publica también de qué te sobra, y **publica la hora en que actualizaste**.
-
-La mitad del excedente importa más de lo que la gente cree. Un centro ahogado en ropa usada mientras tres cuadras más allá otro no tiene agua es la falla más común de todo este sistema, y es enteramente un problema de información.
-
-Si puedes exponer tus datos en cualquier formato legible por máquina — así sea un archivo JSON que regeneras a mano dos veces al día — los agregadores pueden jalar de ti en vez de transcribirte. Esa es la diferencia entre estar en un mapa y estar en seis.
+<figure>
+<img src="/images/blog/posts/what-comes-next-after-the-earthquake/school.webp" alt="Ilustración en tonos sepia de obreros y vecinos que levantan los muros de una escuela pequeña en una ladera verde, mientras unos niños dan clase bajo una carpa al lado" width="1400" height="933" loading="lazy" />
+<figcaption>De todo lo que hay que volver a levantar, 547 obras son escuelas completas.</figcaption>
+</figure>
 
 ---
 
-## Si eres desarrollador
+## Cuánto cuesta la reconstrucción depende de qué cuentes
 
-**Lee antes de escribir.** Pregúntate si la cosa ya existe, y después si la puedes leer. [Pereira Responde publica una API documentada](https://pereiraresponde.co/api/docs). [La API pública de Corag](https://corag.app/developers) es sin autenticación e idempotente, con un servidor MCP al lado. Si una herramienta sobre la que quieres construir no tiene documentación pública, escríbele al equipo — la mayoría te pasa un endpoint, porque no están compitiendo contigo.
+El plan nacional de recuperación, de octubre de 2026, suma $58,29 billones hasta 2030. Antes de llegar ahí hubo otras cinco cifras:
 
-**Haz las escrituras idempotentes desde el día uno.** `source` + `externalId`. No cuesta nada ahora y cuesta una migración después.
+| Fuente | Qué estima | Monto |
+|--------|-----------|-------|
+| [USGS, modelo automático](https://colombiaone.com/2026/08/13/colombia-earthquake-economic-impact/), primeras horas | Pérdidas posibles | Entre 0 y 7 % del PIB; peor caso, cerca de US$40.000 millones |
+| [BTG Pactual](https://www.larepublica.co/especiales/catastrofe-nacional/la-reconstruccion-por-el-terremoto-costaria-us-6-350-millones-lo-que-equivale-a-1-del-pib-4457501), primera semana | Primer esfuerzo fiscal | $20 billones (US$6.350 millones), 1 % del PIB |
+| [Oxford Economics](https://colombiaone.com/2026/08/13/colombia-earthquake-economic-impact/), 13 de agosto | Daño directo | US$990 a US$1.980 millones |
+| [Gobierno](https://colombiaone.com/2026/08/18/colombia-releases-first-estimate-of-earthquake-damage-costs/), 18 de agosto | Pérdidas físicas directas | Cerca de $30 billones |
+| [PNUD y UNGRD](https://www.eltiempo.com/economia/sectores/el-terremoto-dejo-danos-equivalentes-al-2-3-del-pib-segun-evaluacion-del-pnud-3582238), 28 de agosto | Daño físico directo | $42,1 billones, 2,3 % del PIB |
+| [Plan nacional (PAE)](https://portal.gestiondelriesgo.gov.co/pae), octubre | Programas de recuperación, 2026 a 2030 | $58,29 billones |
 
-**Ponle marca de tiempo a todo.**
+(Son billones colombianos, millones de millones. La UNGRD es la unidad nacional que coordina la respuesta a emergencias.) Los montos no se pueden comparar uno contra otro. Unos miden daño, otro mide lo que habría que gastar primero, y el último, un plan de cinco años. Quien cite uno solo sin decir cuál es está contando la mitad.
 
-**No toques datos personales que no necesites**, y borra los que sí necesitas apenas termine el trabajo — como Encontrados.co borraba la foto después del match (al 16 de diciembre de 2026 el sitio estaba pausado).
+Y un plan no es plata en la mano. [El Colombiano consiguió el documento completo](https://www.elcolombiano.com/colombia/terremoto-la-ruta-del-dinero-detras-de-la-brecha-financiera-para-apoyar-a-damnificados-PI42790825): faltan por financiar **$43,25 billones**. Eso, si se cuenta lo que las gobernaciones y alcaldías esperan aportar. Sin esa parte, los recursos identificados son $8,21 billones y la brecha sube a $50,08 billones. Entre septiembre y noviembre, un alivio tributario creado para ayudar a pagar esto [recaudó $3,17 billones](https://www.portafolio.co/economia/dian-recaudo-3-17-billones-con-alivio-tributario-y-supero-en-17-2-la-meta-prevista-para-la-reconstruccion-507006), 17,2 % por encima de la meta.
 
-**Propón tu herramienta al directorio** si no está. Hay un formulario, lo lee una persona, y la inclusión no es automática. Y si encuentras algo mal descrito en el listado — incluido algo que yo haya escrito en esta serie — dilo.
-
-**No silencies las otras piezas.** En este ecosistema nadie gana por quedar de último en pie.
-
----
-
-## Antes de donar
-
-La Policía, a través de la DIJÍN, viene alertando desde la primera semana sobre un conjunto de estafas específicas, y vale la pena conocerlas por nombre:
-
-- **Suplantación de organismos de socorro**, líderes sociales y funcionarios públicos, con falsas campañas de recolección. El Colombiano documentó [a alguien haciéndose pasar por director de Sanidad](https://www.elcolombiano.com/colombia/terremoto-alerta-por-estafadores-policia-suplantacion-director-sanidad-damnificados-EG39953869).
-- **Cuentas robadas de WhatsApp y de redes**, usadas para escribirles a los contactos cercanos de la víctima y pedirles dinero con mensajes engañosos.
-- **Enlaces fraudulentos** por WhatsApp, SMS y redes sociales.
-
-La recomendación oficial es validar por canales que puedas verificar de forma independiente: Cruz Roja, alcaldías, gobernaciones, Defensa Civil.
-
-Agrego una mía, ya que la serie lleva defendiéndola desde el primer capítulo: **prefiere a quien te muestre evidencia de entrega antes que a quien te cuente la historia más urgente.** La urgencia es fácil de fingir. Un registro de entrega, menos.
-
-A propósito no publico números de cuenta ni enlaces de pago en ninguna parte de esta serie. Si alguien lee esto en seis meses, cualquier canal que yo hubiera listado pudo haber cambiado de manos.
+En la calle se ve de otra forma. El Gobierno anunció [un auxilio de arriendo de $1.050.000 mensuales por tres meses](https://minvivienda.gov.co/sala-de-prensa/desde-pereira-el-presidente-abelardo-de-la-espriella-anuncio-nuevas-medidas-para-familias-de-risaralda-damnificadas-por-el-terremoto), con entregas desde el 31 de agosto. A finales de octubre, El Colombiano habló en Pereira con una mujer que seguía esperándolo, en la casa de su mamá, con su esposo y su hijo. En diciembre, [el Ministerio de Vivienda reportó](https://minvivienda.gov.co/sala-de-prensa/minvivienda-pone-la-primera-piedra-de-macroproyecto-de-vivienda-de-interes-social-para-la-reconstruccion-de-pereira) que 3.726 hogares de Risaralda se habían postulado a la primera convocatoria para comprar vivienda. La oferta en el departamento era de 499.
 
 ---
 
-## Qué sobrevive cuando se apagan las cámaras
+## Si necesitas ayuda por el terremoto, o quieres darla
 
-Esta es la parte que de verdad me preocupa.
+Empieza por lo que necesitas y no por el enlace que te reenviaron. [El directorio](https://corag.org/ecosystem/) está organizado así: ayuda directa, daños, acopio, personas, mascotas. Antes de moverte, mira la fecha del dato. En agosto las necesidades de un centro de acopio cambiaban en horas.
 
-Más de veinte herramientas se construyeron en unas dos semanas. Varias las hicieron dos o tres personas, de noche, a punta de adrenalina, sin financiación y sin plan más allá de la emergencia. [Gravitas se adaptó en 42 horas](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222) por un estudio cuyo negocio real es el turismo rural. En algún momento ese estudio tiene que volver al turismo rural. Al 16 de diciembre de 2026, su mapa de emergencia seguía en línea.
+Dos que siguen sirviendo ahora que el problema es dónde vivir y no dónde pasar la noche: [PereiraVive](https://pereiravive.com/), un tablero gratuito de arriendos donde también se pueden denunciar cobros abusivos, y [SOS Pereira](https://sospereira.com/), el portal de la alcaldía, que en diciembre explicaba cómo postularse al subsidio de mejoramiento de vivienda. El trámite es gratuito y no necesita intermediarios. Si alguien te cobra por hacerlo, desconfía.
 
-La reconstrucción va para años. Nada de esta lista se construyó para durar años. Ese desfase no es un reproche a nadie — construir para la emergencia era lo correcto — pero es un problema real que llega en una fecha predecible.
+Si manejas un punto de acopio, publica qué te falta, qué te sobra y a qué hora lo actualizaste. Lo que sobra importa: un centro ahogado en ropa usada mientras a tres cuadras otro no tiene agua es un problema de información. Un archivo que actualices a mano dos veces al día ya le sirve a otra app para leerte sin tener que transcribirte.
 
-No creo que la respuesta sea que las veinte se vuelvan productos sostenibles. La mayoría no lo hará, ni debería. Algunas ya son redundantes. Algunas resolvieron un problema que solo existió la semana uno.
+---
 
-Lo que yo creo que sobrevive son **los datos y las interfaces hacia ellos**. Un mapa es una renderización; el conjunto de datos de edificaciones dañadas, puntos de acopio, albergues y vivienda es el activo. Si esos datos son abiertos, documentados y legibles, cuando un mantenedor se queme o un dominio se venza, otro los puede retomar en una tarde. Si están encerrados dentro de una SPA sin API, se mueren con el proyecto y la próxima vez empezamos de cero.
+## Antes de donar: las tres estafas
 
-Así que lo útil en el mes dos, en mi opinión, es poco glamoroso: sacar los datos de debajo de las interfaces. Documentar los endpoints. Escribir el esquema. Entregarle el histórico a alguien institucional — una universidad, la alcaldía, quien sea que todavía vaya a existir en 2029.
+Desde la primera semana la Policía viene alertando sobre [tres estafas](https://www.eluniversal.com.co/sucesos/2026/08/14/terremoto-en-colombia-evite-estafas-en-emergencias-y-desastres-policia-da-estas-recomendaciones/):
 
-Esa es la versión donde el próximo terremoto arranca desde algo en vez de desde nada. Y va a haber un próximo. Colombia tiene unos [2.500 eventos sísmicos al mes](https://www2.sgc.gov.co/Noticias/Paginas/Colombia-es-un-pais-de-sismos.aspx), la mayoría demasiado pequeños para sentirlos, no los podemos predecir, y la única variable que controlamos es lo que hayamos construido y lo que hayamos dejado escrito.
+- Falsas campañas a nombre de organismos de socorro, líderes sociales o entidades, que piden consignar a cuentas personales.
+- Cuentas de WhatsApp o de redes robadas, desde las que le piden dinero a los contactos de la víctima.
+- Enlaces fraudulentos por mensaje de texto, WhatsApp, correo o redes.
+
+La recomendación es confirmar siempre por el canal oficial de la entidad, buscado por tu cuenta. Le agrego una mía: prefiere a quien te muestre evidencia de lo que entregó antes que a quien te cuente la historia más urgente. La urgencia es fácil de fingir.
+
+En esta serie no publico números de cuenta ni enlaces de pago. Si alguien lee esto en un año, cualquier canal que yo hubiera puesto pudo haber cambiado de manos.
+
+---
+
+## Qué pasó con las veintiuna herramientas
+
+En septiembre me preguntaba cuántas de las herramientas iban a sobrevivir. Varias las hicieron dos o tres personas, de noche, sin financiación y sin un plan para después. Al 16 de diciembre de 2026, de las veintiuna del directorio, once seguían haciendo lo mismo, tres se habían mudado o cambiado, una había cerrado y seis no cargaban.
+
+<figure>
+<img src="/images/blog/posts/what-comes-next-after-the-earthquake/twenty-one-tools-es.webp" alt="Gráfico de veintiún puntos que representan las herramientas del directorio al 16 de diciembre de 2026: once seguían haciendo lo mismo, tres se habían mudado o transformado, una cerró con una despedida y seis no cargaban" width="1600" height="900" loading="lazy" />
+<figcaption>Las veintiuna herramientas del directorio de Corag, con corte al 16 de diciembre de 2026.</figcaption>
+</figure>
+
+Las seis que no cargaban fallaban por razones que suenan pequeñas: un certificado vencido, un dominio suspendido, un despliegue en pausa. Nueve días después, el clasificado de mascotas había vuelto, con una lista de 32 animales reunidos con su familia. Las otras cinco seguían caídas.
+
+No lo digo como reproche. Construir para la emergencia era lo correcto, y varias de estas herramientas ya cumplieron. [Pereira Unida](https://pereiraunida.com/) cerró a propósito y lo hizo muy bien: dejó una página de despedida que da las gracias, dice que ya no recibe solicitudes y conserva el mapa como recuerdo. Así nadie pide ayuda en un lugar donde nadie contesta.
+
+---
+
+## El siguiente terremoto llegó en sesenta días
+
+En la primera versión de este texto escribí que iba a haber un próximo terremoto, que no lo podíamos predecir y que lo útil era dejar algo desde donde empezar. Colombia tiene en promedio [unos 2.500 sismos al mes](https://www2.sgc.gov.co/Noticias/Paginas/Colombia-es-un-pais-de-sismos.aspx), y muchos ni se sienten.
+
+El 9 de octubre, [un sismo de magnitud 7,7 sacudió Panamá](https://www.latintimes.com/panama-hit-77-quake-147-aftershocks-27-injured-cathedral-collapsed-600040). Dejó 27 heridos y ningún fallecido, según las autoridades panameñas. Y una de las herramientas de nuestro directorio, [Mapa del terremoto](https://www.mapadelterremoto.com/), que había nacido para Colombia, abrió una versión para Panamá con la misma estructura: distritos, réplicas, daños, cada dato con su fuente. [La de Colombia](https://www.mapadelterremoto.com/colombia) sigue ahí, con la fecha de su última actualización.
+
+Eso es lo que me gustaría que sobreviviera. No las veintiuna aplicaciones, sino la posibilidad de no empezar de cero. Un mapa se puede volver a dibujar. Los datos de edificaciones dañadas, de albergues y de puntos de acopio, no: si quedan encerrados en una aplicación, se van con ella el día que se venza el dominio.
+
+<figure>
+<img src="/images/blog/posts/what-comes-next-after-the-earthquake/handover.webp" alt="Ilustración en tonos sepia de una mujer joven que entrega una caja de fichas y mapas a un archivista en una sala con estantes altos, con la ciudad y sus grúas al otro lado de la ventana" width="1400" height="933" loading="lazy" />
+<figcaption>Lo que un proyecto de tres personas aprendió en agosto necesita un lugar que siga abierto en 2030.</figcaption>
+</figure>
+
+Así que, si eres desarrollador y tienes una de estas herramientas:
+
+- **Saca los datos de debajo de la interfaz.** Un archivo descargable, con el esquema escrito y sin datos personales.
+- **Borra los datos de personas** que ya no necesites. Que la emergencia haya pasado es una buena razón para hacerlo.
+- **Entrégale el histórico a alguien que vaya a existir en 2030**: una universidad, la alcaldía, un archivo.
+- **Si vas a cerrar, dilo en la página.** Un aviso cuesta media hora y evita que alguien espere una respuesta que no va a llegar.
+
+Y si vas a construir una nueva, primero mira si puedes leer una que ya exista. Casi todos los equipos prefieren compartir un endpoint a tener un competidor.
+
+---
+
+## El mes siete
+
+En el primer capítulo conté tres días sin luz, sin agua y sin señal, y cómo la gente llenó ese vacío con lo que tenía. Para las primeras dos semanas somos muy buenos. Nos cuesta más el mes siete, cuando la noticia ya es otra y todavía hay familias que no han podido volver a su casa.
+
+El mes siete es marzo. Falta poco, y todavía estamos a tiempo de llegar distinto.
 
 ---
 
 ## Recursos
 
-- [corag.app/ecosystem — el directorio vivo](https://corag.app/ecosystem/)
-- [Policía Nacional — cómo evitar estafas en emergencias](https://www.eluniversal.com.co/sucesos/2026/08/14/terremoto-en-colombia-evite-estafas-en-emergencias-y-desastres-policia-da-estas-recomendaciones/)
-- [Portafolio — la primera estimación de BTG Pactual: $20 billones](https://www.portafolio.co/economia/reconstruir-a-colombia-tras-el-terremoto-tendria-un-costo-inicial-de-20-billones-segun-estimaciones-preliminares-500175)
-- [UNGRD — el plan nacional de recuperación (PAE Sismo 2026), con las cifras consolidadas](https://portal.gestiondelriesgo.gov.co/pae)
-- [El Colombiano — el plan de reconstrucción y su brecha de financiación de $43,25 billones](https://www.elcolombiano.com/colombia/terremoto-la-ruta-del-dinero-detras-de-la-brecha-financiera-para-apoyar-a-damnificados-PI42790825)
-- [LA FM — Risaralda busca regalías para vivienda e infraestructura educativa](https://www.lafm.com.co/actualidad/risaralda-reconstruccion-viviendas-terremoto-colombia-2026-sesenta-y-siete-mil-millones-de-pesos-regalias-408019)
-- [Documentación para desarrolladores de Corag](https://corag.app/developers)
-
----
-
-En el primer artículo describí tres días sin servicios públicos y sin comunicación. Lo que llenó ese silencio fue gente apareciendo con lo que tenía.
-
-Aparecer nunca fue la parte difícil. Los colombianos somos extremadamente buenos para las primeras dos semanas. En lo que históricamente somos peores es en el mes siete, cuando la noticia ya se movió y la familia del albergue sigue en el albergue.
-
-Lo que vayamos a dejar de todo esto — los datos, el código, la costumbre de leer el trabajo del otro en vez de reconstruirlo — hay que construirlo ahora, mientras a todo el mundo todavía le importa.
-
-A seguir construyendo.
+- [UNGRD: plan nacional de recuperación (PAE Sismo 2026), con las cifras consolidadas](https://portal.gestiondelriesgo.gov.co/pae)
+- [Decreto 1171 de 2026: situación de desastre nacional por doce meses, prorrogable](https://cancilleria.gov.co/normograma/compilacion/docs/decreto_1171_2026.htm)
+- [El Colombiano: la ruta del dinero y la brecha de financiación](https://www.elcolombiano.com/colombia/terremoto-la-ruta-del-dinero-detras-de-la-brecha-financiera-para-apoyar-a-damnificados-PI42790825)
+- [Ministerio de Vivienda: convocatorias para hogares damnificados de Risaralda](https://minvivienda.gov.co/sala-de-prensa/minvivienda-pone-la-primera-piedra-de-macroproyecto-de-vivienda-de-interes-social-para-la-reconstruccion-de-pereira)
+- [Policía Nacional: cómo evitar estafas en emergencias](https://www.eluniversal.com.co/sucesos/2026/08/14/terremoto-en-colombia-evite-estafas-en-emergencias-y-desastres-policia-da-estas-recomendaciones/)
+- [El directorio de herramientas de ayuda de Corag](https://corag.org/ecosystem/)

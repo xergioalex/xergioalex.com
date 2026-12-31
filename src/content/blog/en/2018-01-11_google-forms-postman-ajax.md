@@ -1,6 +1,6 @@
 ---
 title: "How to Submit Google Forms via Postman and Ajax"
-description: "Connect a static contact form to Google Forms via HTTP POST — no iframe needed. Step-by-step guide with Postman and jQuery Ajax."
+description: "Connect a static contact form to Google Forms via HTTP POST, with no iframe needed. A step-by-step guide with Postman and jQuery Ajax."
 pubDate: "2018-01-11"
 heroImage: "/images/blog/posts/google-forms-postman-ajax/hero.webp"
 heroLayout: "banner"

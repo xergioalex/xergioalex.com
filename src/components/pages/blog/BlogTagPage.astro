@@ -1,7 +1,13 @@
 ---
 import BlogContainer from '@/components/blog/BlogContainer.astro';
+import JsonLd from '@/components/JsonLd.astro';
 import MainLayout from '@/layouts/MainLayout.astro';
-import type { Language } from '@/lib/i18n';
+import { getUrlPrefix, type Language } from '@/lib/i18n';
+import { fitMetaDescription } from '@/lib/meta-description';
+import {
+  buildBreadcrumbSchema,
+  buildCollectionPageSchema,
+} from '@/lib/structured-data';
 import { getTranslations } from '@/lib/translations';
 import type { BlogPostsResultType } from '@/lib/types';
 
@@ -14,12 +20,37 @@ interface Props {
 
 const { lang, blogPostsResult, currentTag, tag } = Astro.props;
 const t = getTranslations(lang);
+const prefix = getUrlPrefix(lang);
+
+const tagName = t.tagNames[tag] || tag;
+const tagTitle = t.postsTagged(tagName);
+const tagDescription = t.tagDescriptions[tag] || tagTitle;
+const metaDescription = fitMetaDescription(
+  tagDescription,
+  t.metaDescriptionTails
+);
+
+const collectionPageData = buildCollectionPageSchema({
+  name: tagTitle,
+  description: metaDescription,
+  lang,
+  path: `${prefix}/blog/tag/${tag}/`,
+});
+const breadcrumbData = buildBreadcrumbSchema([
+  { name: t.nav.home, path: `${prefix}/` },
+  { name: t.nav.blog, path: `${prefix}/blog/` },
+  { name: tagName, path: `${prefix}/blog/tag/${tag}/` },
+]);
 ---
 
 <MainLayout
   lang={lang}
-  title={t.postsTagged(t.tagNames[tag] || tag)}
-  description={t.tagDescriptions[tag] || t.postsTagged(t.tagNames[tag] || tag)}
+  title={tagTitle}
+  description={metaDescription}
 >
+  <Fragment slot="head">
+    <JsonLd data={collectionPageData} />
+    <JsonLd data={breadcrumbData} />
+  </Fragment>
   <BlogContainer blogPostsResult={blogPostsResult} currentTag={currentTag} lang={lang} />
 </MainLayout>

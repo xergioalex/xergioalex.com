@@ -1,0 +1,96 @@
+{
+  "folder": "../blood-lab/public/art",
+  "style": "scratchboard engraving on black board: dense fine ivory hatching (#F3E9D8) on near-black (#0B0B0D), strong contrast, retro-computing editorial illustration with dry humor. One single glowing color, signal red #E5383B, used only for what matters in the story. The scene is centered and fades into plain black toward all the edges.",
+  "images": [
+    {
+      "id": "text",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A librarian on roller skates flies along an endless shelf and pulls out exactly one book, which glows. A trail of loose pages floats behind.",
+      "ref": [
+        "public/images/blog/posts/blood-programming-language-lab/hero.webp"
+      ]
+    },
+    {
+      "id": "data",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A darkroom of the fifties crossed with an archive: photographs hang to dry from a rope, reels and small drawers all around, and one photograph is appearing with light in its tray.",
+      "ref": [
+        "public/images/blog/posts/blood-programming-language-lab/hero.webp"
+      ]
+    },
+    {
+      "id": "worlds",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A watchmaker with a magnifying glass leans over a glass dome with a complete tiny world inside: clouds, birds, a small volcano, a lighthouse. The light of the volcano shines on the watchmaker's face.",
+      "ref": [
+        "public/images/blog/posts/blood-programming-language-lab/hero.webp"
+      ]
+    },
+    {
+      "id": "spectacle",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "Backstage of a small theater: someone pulls many ropes at the same time, and on the stage a galaxy, sparks and waves of light made of paper and wire come alive for a full audience in shadow.",
+      "ref": [
+        "public/images/blog/posts/blood-programming-language-lab/hero.webp"
+      ]
+    },
+    {
+      "id": "hello",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A very small and very new robot, still with its packing paper and an open box, says hello to eight people of different sizes who bend to look at it. Only its little chest lamp glows.",
+      "ref": [
+        "public/images/blog/posts/blood-programming-language-lab/hero.webp"
+      ]
+    },
+    {
+      "id": "ownership",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A lost-and-found office: a robot clerk ties a thin glowing thread from each object, an umbrella, a guitar, a suitcase, to the wrist of its owner. One thread on the floor is loose and leads nowhere, and the clerk looks at it with worry.",
+      "ref": [
+        "public/images/blog/posts/blood-programming-language-lab/hero.webp"
+      ]
+    },
+    {
+      "id": "effects",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A customs desk for tiny robots: each one opens its little suitcase in front of a patient officer robot, and inside there is a clock, a key, a letter. The stamp that the officer uses glows.",
+      "ref": [
+        "public/images/blog/posts/blood-programming-language-lab/hero.webp"
+      ]
+    },
+    {
+      "id": "proof",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A huge sculpture made of thousands of wooden blocks falls apart softly, and a calm robot holds in its open hand the only three small blocks that glow.",
+      "ref": [
+        "public/images/blog/posts/blood-programming-language-lab/hero.webp"
+      ]
+    },
+    {
+      "id": "time",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "A train station at night where many little robots leave at the same time on different tracks, and a station keeper with a list waits, because nobody closes the station until the last one comes home. The lantern glows.",
+      "ref": [
+        "public/images/blog/posts/blood-programming-language-lab/hero.webp"
+      ]
+    },
+    {
+      "id": "frontier",
+      "aspect": "16:9",
+      "width": 1100,
+      "scene": "The edge of a map: a small explorer robot plants a lamp at the end of a half-built wooden bridge over the fog. Behind it there is a small lit camp. In front, only blank paper.",
+      "ref": [
+        "public/images/blog/posts/blood-programming-language-lab/hero.webp"
+      ]
+    }
+  ]
+}

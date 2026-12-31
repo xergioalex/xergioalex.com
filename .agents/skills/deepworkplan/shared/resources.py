@@ -524,11 +524,13 @@ def addon_status(key, repo_root=None, addons_dir=None, timeout=DETECT_TIMEOUT_S)
     spec = det.get('interface_from')
     found = _read_interface(spec, stdout) if spec else None
     verdict['interface'] = found
+    accepted = pinned if isinstance(pinned, list) else [pinned]
     if found is None:
         verdict['reason'] = 'interface unreadable; treated as not available'
-    elif found != pinned:
-        verdict['reason'] = ('unknown interface major %d (pinned %d); treated '
-                             'as not available' % (found, pinned))
+    elif found not in accepted:
+        verdict['reason'] = ('unknown interface major %d (accepted %s); '
+                             'treated as not available'
+                             % (found, '/'.join(str(a) for a in accepted)))
     else:
         verdict['compatible'] = True
     return verdict
@@ -590,6 +592,7 @@ def effective_abilities(host_caps=None, dwp_root=None, home=None,
             warnings.append('addon %s: enabled but contributes nothing — %s'
                             % (key, verdict['reason']))
         elif verdict['reason'] and (not verdict['descriptor_ok'] or
+                                    verdict['detected'] or
                                     verdict.get('state') ==
                                     'installed-without-surface'):
             warnings.append('addon %s: %s' % (key, verdict['reason']))

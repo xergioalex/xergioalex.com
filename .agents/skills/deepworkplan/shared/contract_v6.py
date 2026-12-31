@@ -37,11 +37,23 @@ JOURNAL_SCHEMA_URL = 'https://deepworkplan.com/schema/journal-event/v6.json'
 # carry exactly its generation's journal URL (mixed generations refused).
 CONTRACT_SCHEMA_URL_V7 = 'https://deepworkplan.com/schema/plan-contract/v7.json'
 JOURNAL_SCHEMA_URL_V7 = 'https://deepworkplan.com/schema/journal-event/v7.json'
-CONTRACT_GENERATIONS = {CONTRACT_SCHEMA_URL: 'v6', CONTRACT_SCHEMA_URL_V7: 'v7'}
-JOURNAL_GENERATIONS = {JOURNAL_SCHEMA_URL: 'v6', JOURNAL_SCHEMA_URL_V7: 'v7'}
-JOURNAL_URL_BY_GENERATION = {'v6': JOURNAL_SCHEMA_URL, 'v7': JOURNAL_SCHEMA_URL_V7}
+CONTRACT_SCHEMA_URL_V8 = 'https://deepworkplan.com/schema/plan-contract/v8.json'
+JOURNAL_SCHEMA_URL_V8 = 'https://deepworkplan.com/schema/journal-event/v8.json'
+
+# The v8 generation (spec/LOOP_ENGINEERING.md) adds one optional top-level
+# `autonomy` block to v7 — the plan's recorded authority for the loop — and
+# its own journal generation: journal-event/v8 = v7 + the `blocker` event
+# (structured blockers, LOOP_ENGINEERING.md section 3). The manifest line
+# stays plan-manifest/v7: the manifest's shape and pointer do not change.
+CONTRACT_GENERATIONS = {CONTRACT_SCHEMA_URL: 'v6', CONTRACT_SCHEMA_URL_V7: 'v7',
+                        CONTRACT_SCHEMA_URL_V8: 'v8'}
+JOURNAL_GENERATIONS = {JOURNAL_SCHEMA_URL: 'v6', JOURNAL_SCHEMA_URL_V7: 'v7',
+                       JOURNAL_SCHEMA_URL_V8: 'v8'}
+JOURNAL_URL_BY_GENERATION = {'v6': JOURNAL_SCHEMA_URL, 'v7': JOURNAL_SCHEMA_URL_V7,
+                              'v8': JOURNAL_SCHEMA_URL_V8}
 CONTRACT_URL_BY_GENERATION = {'v6': CONTRACT_SCHEMA_URL,
-                              'v7': CONTRACT_SCHEMA_URL_V7}
+                              'v7': CONTRACT_SCHEMA_URL_V7,
+                              'v8': CONTRACT_SCHEMA_URL_V8}
 
 # v7 delegation (spec/V7_CONTRACT.md section 3; ecosystem contract 2.5).
 DELEGATION_TRANSPORTS = ('headless', 'interactive')
@@ -51,8 +63,19 @@ ID_ADDON = re.compile(r'^[a-z][a-z0-9-]{0,63}$')
 DIGEST = re.compile(r'^sha256:[0-9a-f]{64}$')
 
 
+# The contract generations in order: a feature gated on a generation is
+# available to every later one (spec/LOOP_ENGINEERING.md §5).
+GENERATION_ORDER = ('v6', 'v7', 'v8')
+
+
+def generation_at_least(generation, floor):
+    """True when `generation` is `floor` or a later contract generation."""
+    return (generation in GENERATION_ORDER
+            and GENERATION_ORDER.index(generation) >= GENERATION_ORDER.index(floor))
+
+
 def contract_generation(doc):
-    """'v6' or 'v7' from the contract's schema URL, else None."""
+    """'v6', 'v7' or 'v8' from the contract's schema URL, else None."""
     if not isinstance(doc, dict):
         return None
     return CONTRACT_GENERATIONS.get(doc.get('schema'))
@@ -105,6 +128,23 @@ JOURNAL_EVENT_TYPES = ('task_start', 'approval', 'gate_run', 'observation',
 
 # v7 catalog: the v6 catalog plus `delegation` (V7_CONTRACT.md section 3).
 JOURNAL_EVENT_TYPES_V7 = JOURNAL_EVENT_TYPES + ('delegation',)
+# v8 catalog: the v7 catalog plus `blocker` (LOOP_ENGINEERING.md section 3).
+JOURNAL_EVENT_TYPES_V8 = JOURNAL_EVENT_TYPES_V7 + ('blocker',)
+JOURNAL_CATALOG_BY_GENERATION = {'v6': JOURNAL_EVENT_TYPES,
+                                 'v7': JOURNAL_EVENT_TYPES_V7,
+                                 'v8': JOURNAL_EVENT_TYPES_V8}
+
+# v8 structured blockers (LOOP_ENGINEERING.md section 3). The class is the
+# escalation class of AGENT_PROTOCOL.md section 7.5; `resolver` says who may
+# resolve it (absent = human). `lead` is refused for the classes that by
+# definition need a human: approval (C1), a consent or login screen (C2),
+# damage (C5) and terms (C6).
+BLOCKER_ACTIONS = ('raised', 'resolved')
+BLOCKER_CLASSES = ('C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7')
+BLOCKER_RESOLVERS = ('lead', 'human')
+BLOCKER_HUMAN_ONLY_CLASSES = ('C1', 'C2', 'C5', 'C6')
+BLOCKER_REASON_MAX = 1000
+BLOCKER_NEEDS_MAX = 500
 
 # Types whose payload carries evidence and therefore a trust label.
 EVIDENCE_TYPES = ('gate_run', 'observation', 'resource_sample',
@@ -206,6 +246,68 @@ def _closed(obj, known, path, errors):
 
 # ---------------------------------------------------------------- contract
 
+# v8 autonomy block (spec/LOOP_ENGINEERING.md): the plan's recorded
+# authority for the loop. Closed keys; every default is the conservative one.
+AUTONOMY_KEYS = ('stall_budget', 'promptable', 'notify', 'brain', 'queue',
+                 'appointment', 'successor_kinds')
+# Leadership POLICY only (LOOP_ENGINEERING.md section 2.1): who may lead
+# next is a runtime fact kept in herdr-peers' lead record, never here.
+AUTONOMY_APPOINTMENT = ('allowed', 'forbidden')
+AUTONOMY_NOTIFY_TARGETS = ('dailybot',)
+AUTONOMY_QUEUE_STARTS = ('prompt-lead', 'launch', 'none')
+# herdr-peers' exact form (MACHINE_RE): a machine id is passed to Herdr
+# as an argument and must never read as an option, so it cannot start with '-'.
+PANE_ADDRESS = re.compile(r"^(?:local|[A-Za-z0-9][A-Za-z0-9._-]{0,63}):[A-Za-z0-9]{1,32}:[A-Za-z0-9]{1,32}$")
+
+
+def autonomy_errors(doc):
+    """Errors in the optional v8 `autonomy` block; empty means valid (or
+    absent — the block is optional and its defaults are conservative)."""
+    block = doc.get('autonomy')
+    if block is None:
+        return []
+    if not isinstance(block, dict):
+        return ['autonomy: expected an object']
+    errors = []
+    _closed(block, set(AUTONOMY_KEYS), 'autonomy', errors)
+    budget = block.get('stall_budget')
+    if 'stall_budget' in block and (not isinstance(budget, int) or isinstance(budget, bool)
+                                    or not 1 <= budget <= 10):
+        errors.append('autonomy.stall_budget: an integer from 1 to 10 loop prompts')
+    promptable = block.get('promptable')
+    if 'promptable' in block:
+        if not isinstance(promptable, list) or not promptable:
+            errors.append('autonomy.promptable: a non-empty list of pane addresses')
+        else:
+            for addr in promptable:
+                if not isinstance(addr, str) or not PANE_ADDRESS.fullmatch(addr):
+                    errors.append('autonomy.promptable: %r is not a pane address' % (addr,))
+    notify = block.get('notify')
+    if 'notify' in block:
+        if not isinstance(notify, list) or not notify:
+            errors.append('autonomy.notify: a non-empty list of targets')
+        else:
+            for target in notify:
+                if target not in AUTONOMY_NOTIFY_TARGETS:
+                    errors.append('autonomy.notify: unknown target %r' % (target,))
+    if 'brain' in block and not isinstance(block['brain'], bool):
+        errors.append('autonomy.brain: a boolean (may a brain act on this plan)')
+    queue = block.get('queue')
+    if 'queue' in block and queue not in AUTONOMY_QUEUE_STARTS:
+        errors.append('autonomy.queue: one of %s' % ', '.join(AUTONOMY_QUEUE_STARTS))
+    if 'appointment' in block and block['appointment'] not in AUTONOMY_APPOINTMENT:
+        errors.append('autonomy.appointment: one of %s'
+                      % ', '.join(AUTONOMY_APPOINTMENT))
+    kinds = block.get('successor_kinds')
+    if 'successor_kinds' in block:
+        if not isinstance(kinds, list) or not 1 <= len(kinds) <= 16 or \
+                not all(isinstance(k, str) and AGENT_KIND.match(k) for k in kinds) \
+                or len(set(kinds)) != len(kinds):
+            errors.append('autonomy.successor_kinds: 1-16 distinct agent kinds '
+                          '(lowercase, e.g. claude, codex); never a pane or account')
+    return errors
+
+
 def contract_errors(doc, parents=None):
     """All validation errors for one v6 contract document.
 
@@ -216,12 +318,20 @@ def contract_errors(doc, parents=None):
     errors = []
     if not isinstance(doc, dict):
         return ['contract: expected a JSON object']
-    _closed(doc, {'schema', 'spec_version', 'plan', 'revision',
-                  'contract_id', 'parent_contract_id', 'created_at', 'title',
-                  'outcome', 'acceptance', 'invariants', 'scope',
-                  'authorization', 'permissions', 'dependencies',
-                  'resource_envelope', 'scheduling', 'tasks'}, 'contract',
-            errors)
+    generation = contract_generation(doc)
+    allowed = {'schema', 'spec_version', 'plan', 'revision',
+               'contract_id', 'parent_contract_id', 'created_at', 'title',
+               'outcome', 'acceptance', 'invariants', 'scope',
+               'authorization', 'permissions', 'dependencies',
+               'resource_envelope', 'scheduling', 'tasks'}
+    if generation == 'v8':
+        allowed.add('autonomy')
+    _closed(doc, allowed, 'contract', errors)
+    if 'autonomy' in doc and generation != 'v8':
+        errors.append('contract.autonomy: only the v8 generation carries the '
+                      'autonomy block (generations never mix)')
+    if generation == 'v8':
+        errors.extend(autonomy_errors(doc))
     declared = doc.get('schema')
     if declared not in CONTRACT_GENERATIONS:
         # Mixed-era refusal (section 9.1): v5 and older documents keep their
@@ -300,10 +410,91 @@ def contract_errors(doc, parents=None):
     _permissions_errors(doc, errors)
     _dependencies_errors(doc, errors)
     _envelope_errors(doc, errors)
-    _scheduling_errors(doc, errors)
+    v8 = generation == 'v8'
+    _scheduling_errors(doc, errors, v8=v8)
     _tasks_errors(doc, criteria, errors,
-                  v7=CONTRACT_GENERATIONS[declared] == 'v7')
+                  v7=generation_at_least(CONTRACT_GENERATIONS[declared], 'v7'),
+                  v8=v8)
     return errors
+
+
+# Path words and file names that mark a shared interface: two writers
+# touching any of them can collide semantically even when their files differ
+# (R8, ADR 0006). Words match whole path tokens (split on / . _ -), so
+# "protocol/" is not "proto"; prose files (.md, .txt, .rst) never match.
+SHARED_INTERFACE_WORDS = ('schema', 'schemas', 'migration', 'migrations',
+                          'generated', 'openapi', 'proto', 'protos')
+SHARED_INTERFACE_FILES = ('package.json', 'pyproject.toml', 'go.mod',
+                          'cargo.toml')
+
+
+def _is_shared_interface(path):
+    lowered = path.lower().rstrip('/')
+    name = lowered.rsplit('/', 1)[-1]
+    if name in SHARED_INTERFACE_FILES or name.endswith('.lock') or \
+            name.endswith('lock.json') or name.endswith('.proto'):
+        return True
+    if name.endswith(('.md', '.txt', '.rst')):
+        return False        # prose about a schema is not the schema
+    tokens = set(t for t in re.split(r'[/._-]+', lowered) if t)
+    return bool(tokens & set(SHARED_INTERFACE_WORDS))
+
+
+def _prerequisite_closure(tasks):
+    """task id -> every task id it transitively depends on."""
+    direct = {t.get('id'): set(t.get('prerequisites') or []) for t in tasks}
+    closure = {}
+    for tid in direct:
+        seen, stack = set(), list(direct[tid])
+        while stack:
+            dep = stack.pop()
+            if dep not in seen:
+                seen.add(dep)
+                stack.extend(direct.get(dep, ()))
+        closure[tid] = seen
+    return closure
+
+
+def _surfaces_overlap(a, b):
+    a, b = a.rstrip('/'), b.rstrip('/')
+    return a == b or a.startswith(b + '/') or b.startswith(a + '/')
+
+
+def parallel_overlap_warnings(doc):
+    """Warn (never refuse) when two tasks that may run concurrently are both
+    marked parallel_safe yet share a touched surface or a shared interface.
+
+    File non-overlap is not semantic safety: schemas, migrations, generated
+    artifacts and lockfiles couple writers whose paths differ. Tasks ordered
+    by a prerequisite chain never run concurrently and are skipped.
+    """
+    tasks = [t for t in doc.get('tasks', []) if t.get('parallel_safe') is True]
+    deps = _prerequisite_closure(doc.get('tasks', []))
+    warnings = []
+    for i, first in enumerate(tasks):
+        for second in tasks[i + 1:]:
+            a, b = first.get('id'), second.get('id')
+            if a in deps.get(b, ()) or b in deps.get(a, ()):
+                continue
+            sa = first.get('touched_surface') or []
+            sb = second.get('touched_surface') or []
+            shared = sorted({x for x in sa for y in sb
+                             if _surfaces_overlap(x, y)})
+            if shared:
+                warnings.append(
+                    'parallel_safe tasks %s and %s share touched surface %s - '
+                    'they can collide when run concurrently; order them or '
+                    'split the surface' % (a, b, ', '.join(shared)))
+                continue
+            ia = [x for x in sa if _is_shared_interface(x)]
+            ib = [y for y in sb if _is_shared_interface(y)]
+            if ia and ib:
+                warnings.append(
+                    'parallel_safe tasks %s and %s both touch shared '
+                    'interfaces (%s / %s) - file non-overlap is not semantic '
+                    'safety; declare one owner or order them'
+                    % (a, b, ', '.join(ia), ', '.join(ib)))
+    return warnings
 
 
 def closure_errors(doc, warnings=None):
@@ -672,7 +863,70 @@ def _envelope_errors(doc, errors):
                           '(A5); asserted samples are advisory-only' % path)
 
 
-def _scheduling_errors(doc, errors):
+# v8 orchestration fields (V7_CONTRACT.md section 7): optional, closed, and
+# read by the lead's per-task policy (guide/swarm.md section 17.4). They
+# grant nothing: delegation still needs the agent_delegation grant.
+ROUTING_KEYS = ('kind_preference', 'vendor', 'size', 'class')
+ROUTING_VENDOR = ('same', 'different', 'any')
+ROUTING_SIZE = ('short', 'long')
+# a task class the developer's model policy maps to a model; never a model name
+ROUTING_CLASS = ('reasoning', 'execution')
+WORKER_EXHAUSTION = ('repick_same_kind', 'repick_any', 'park')
+AGENT_KIND = re.compile(r'^[a-z][a-z0-9-]{0,31}$')
+# kind@profile, profile names only: no dot, so an e-mail address can never
+# be recorded as a pool entry; no account id, key or token belongs here.
+POOL_ENTRY = re.compile(r'^[a-z][a-z0-9-]{0,31}@[A-Za-z0-9][A-Za-z0-9_-]{0,63}$')
+POOL_MAX = 64
+
+
+def _routing_errors(task, path, errors):
+    routing = task.get('routing')
+    rpath = path + '.routing'
+    if not isinstance(routing, dict) or not routing:
+        errors.append('%s: expected a non-empty object' % rpath)
+        return
+    _closed(routing, set(ROUTING_KEYS), rpath, errors)
+    if 'kind_preference' in routing:
+        kinds = routing['kind_preference']
+        if (not isinstance(kinds, list) or not 1 <= len(kinds) <= 8
+                or len(set(map(str, kinds))) != len(kinds)
+                or not all(isinstance(k, str) and AGENT_KIND.match(k)
+                           for k in kinds)):
+            errors.append('%s.kind_preference: 1-8 distinct agent kinds '
+                          '(lowercase, e.g. claude, codex), in priority '
+                          'order' % rpath)
+    if 'vendor' in routing and routing['vendor'] not in ROUTING_VENDOR:
+        errors.append('%s.vendor: one of %s' % (rpath, ', '.join(ROUTING_VENDOR)))
+    if 'size' in routing and routing['size'] not in ROUTING_SIZE:
+        errors.append('%s.size: one of %s' % (rpath, ', '.join(ROUTING_SIZE)))
+    if 'class' in routing and routing['class'] not in ROUTING_CLASS:
+        errors.append('%s.class: one of %s (a task class, never a model name)'
+                      % (rpath, ', '.join(ROUTING_CLASS)))
+
+
+def _orchestration_errors(sched, path, errors):
+    if 'worker_exhaustion' in sched and \
+            sched['worker_exhaustion'] not in WORKER_EXHAUSTION:
+        errors.append('%s.worker_exhaustion: one of %s'
+                      % (path, ', '.join(WORKER_EXHAUSTION)))
+    if 'pool' in sched:
+        pool = sched['pool']
+        if not isinstance(pool, list) or not 1 <= len(pool) <= POOL_MAX:
+            errors.append('%s.pool: a list of 1-%d kind@profile entries'
+                          % (path, POOL_MAX))
+            return
+        if len(set(map(str, pool))) != len(pool):
+            errors.append('%s.pool: duplicate entries' % path)
+        for entry in pool:
+            if not isinstance(entry, str) or not POOL_ENTRY.match(entry):
+                # Never echo the value: a refused entry may be an address or
+                # a credential pasted by mistake.
+                errors.append('%s.pool: an entry is not kind@profile (a '
+                              'profile name only - never an e-mail, account '
+                              'id or key)' % path)
+
+
+def _scheduling_errors(doc, errors, v8=False):
     """RFC section 5: caps and handoff conditions are CONTRACT-declared.
 
     The whole block is optional: an absent field means the deterministic
@@ -687,9 +941,12 @@ def _scheduling_errors(doc, errors):
         errors.append('contract.scheduling: expected an object')
         return
     path = 'contract.scheduling'
-    _closed(sched, {'starvation_threshold_events',
-                    'max_adaptations_per_task', 'max_retries_per_gate',
-                    'handoff'}, path, errors)
+    known = {'starvation_threshold_events', 'max_adaptations_per_task',
+             'max_retries_per_gate', 'handoff'}
+    if v8:
+        known = known | {'worker_exhaustion', 'pool'}
+        _orchestration_errors(sched, path, errors)
+    _closed(sched, known, path, errors)
     thresholds = (('starvation_threshold_events', 1),
                   ('max_adaptations_per_task', 0),
                   ('max_retries_per_gate', 0))
@@ -714,7 +971,7 @@ def _scheduling_errors(doc, errors):
                                   'string' % (hpath, key))
 
 
-def _tasks_errors(doc, criteria_ids, errors, v7=False):
+def _tasks_errors(doc, criteria_ids, errors, v7=False, v8=False):
     tasks = doc.get('tasks')
     if not isinstance(tasks, list) or not tasks:
         errors.append('contract.tasks: expected a non-empty list')
@@ -734,6 +991,10 @@ def _tasks_errors(doc, criteria_ids, errors, v7=False):
             if 'parallel_safe' in task and \
                     not isinstance(task['parallel_safe'], bool):
                 errors.append('%s.parallel_safe: expected a boolean' % path)
+        if v8:
+            known = known | {'routing'}
+            if 'routing' in task:
+                _routing_errors(task, path, errors)
         _closed(task, known, path, errors)
         tid = _field(task, 'id', 'str?', path, errors)
         if tid is not None:
@@ -844,8 +1105,7 @@ def journal_event_errors(event, contract=None):
                       (expected or JOURNAL_SCHEMA_URL, event_url))
         return errors
     etype = event.get('type')
-    catalog = JOURNAL_EVENT_TYPES_V7 if \
-        JOURNAL_GENERATIONS[event_url] == 'v7' else JOURNAL_EVENT_TYPES
+    catalog = JOURNAL_CATALOG_BY_GENERATION[JOURNAL_GENERATIONS[event_url]]
     if etype not in catalog:
         errors.append('event.type: unknown event type %r (closed catalog: '
                       '%s)' % (etype, ', '.join(catalog)))
@@ -1336,7 +1596,66 @@ def _v_delegation(event, errors):
                       'asserted until the parent runner observes it)')
 
 
+def blocker_payload_errors(event, path='event'):
+    """Errors in one blocker raise/resolve payload (LOOP_ENGINEERING.md
+    section 3); shared by the journal validator and the ledger's writer so
+    a refusal names the same rule either way."""
+    errors = []
+    tid = event.get('task')
+    if not isinstance(tid, str) or not ID_TASK.match(tid):
+        errors.append('%s.task: expected a T-* id' % path)
+    action = event.get('action')
+    if action not in BLOCKER_ACTIONS:
+        errors.append('%s.action: expected raised/resolved' % path)
+        return errors
+    if action == 'resolved':
+        extra = sorted(k for k in ('reason', 'needs', 'class', 'resolver')
+                       if k in event)
+        if extra:
+            errors.append('%s: a resolution carries only the task (and an '
+                          'optional note), not %s' % (path, ', '.join(extra)))
+        return errors
+    reason = event.get('reason')
+    if not isinstance(reason, str) or not reason.strip() or \
+            len(reason) > BLOCKER_REASON_MAX:
+        errors.append('%s.reason: expected a non-empty string (<= %d chars)'
+                      % (path, BLOCKER_REASON_MAX))
+    needs = event.get('needs')
+    if not isinstance(needs, str) or not needs.strip() or \
+            len(needs) > BLOCKER_NEEDS_MAX or '\n' in needs or '\r' in needs:
+        errors.append('%s.needs: expected one non-empty line (<= %d chars) '
+                      'saying what unblocks the task' % (path, BLOCKER_NEEDS_MAX))
+    klass = event.get('class')
+    if klass not in BLOCKER_CLASSES:
+        errors.append('%s.class: expected one of %s (AGENT_PROTOCOL.md 7.5)'
+                      % (path, '/'.join(BLOCKER_CLASSES)))
+    if 'resolver' in event:
+        resolver = event['resolver']
+        if resolver not in BLOCKER_RESOLVERS:
+            errors.append('%s.resolver: expected lead/human (absent = human)'
+                          % path)
+        elif resolver == 'lead' and klass in BLOCKER_HUMAN_ONLY_CLASSES:
+            errors.append('%s.resolver: lead is refused for %s - approval, '
+                          'consent or login, damage and terms are the '
+                          "human's (LOOP_ENGINEERING.md section 3)"
+                          % (path, klass))
+    return errors
+
+
+def _v_blocker(event, errors):
+    """LOOP_ENGINEERING.md section 3: one blocker raise or resolution.
+
+    Not an evidence type (no trust label). Recorded only by the ledger's
+    block/unblock helper, never by a raw append.
+    """
+    _closed(event, {'schema', 'type', 'seq', 'ts', 'plan', 'contract_id',
+                    'actor', 'note', 'task', 'action', 'reason', 'needs',
+                    'class', 'resolver'}, 'event', errors)
+    errors.extend(blocker_payload_errors(event))
+
+
 _EVENT_VALIDATORS = {
+    'blocker': _v_blocker,
     'delegation': _v_delegation,
     'task_start': _v_task_start,
     'approval': _v_approval,
@@ -1643,6 +1962,27 @@ def self_test():
     v6_marked['tasks'][0]['parallel_safe'] = True
     if not contract_errors(v6_marked):
         failures.append('parallel_safe under the v6 URL must fail')
+    # The parallel_safe overlap warning (R8): a dropped or inverted check
+    # must fail the self-test, not only the external bats suite.
+    def overlap_pair(surface_a, surface_b, chained=False):
+        return {'tasks': [
+            {'id': 'T-a', 'parallel_safe': True,
+             'touched_surface': [surface_a]},
+            {'id': 'T-b', 'parallel_safe': True,
+             'touched_surface': [surface_b],
+             'prerequisites': ['T-a'] if chained else []}]}
+    for label, doc, expected in (
+            ('same-path parallel_safe pair warns',
+             overlap_pair('src/product.py', 'src/product.py'), 1),
+            ('prerequisite-chained pair is silent',
+             overlap_pair('src/product.py', 'src/product.py', True), 0),
+            ('disjoint parallel_safe pair is silent',
+             overlap_pair('src/a.py', 'src/b.py'), 0)):
+        probes[0] += 1
+        got = len(parallel_overlap_warnings(doc))
+        if got != expected:
+            failures.append('%s: expected %d warning(s), got %d'
+                            % (label, expected, got))
     v7_stamped = dict(v7, contract_id=compute_contract_id(v7))
     delegation = {'schema': JOURNAL_SCHEMA_URL_V7, 'type': 'delegation',
                   'seq': 1, 'ts': '2026-10-09T00:00:00Z',
@@ -1667,6 +2007,129 @@ def self_test():
         ev = dict(delegation)
         mutate(ev)
         if not journal_event_errors(ev, against):
+            failures.append('mutant %r should fail' % label)
+    # v8 generation (LOOP_ENGINEERING.md section 3): the blocker event is
+    # valid only under the v8 journal URL, and its rules hold.
+    v8 = json.loads(json.dumps(v7))
+    v8['schema'] = CONTRACT_SCHEMA_URL_V8
+    v8_stamped = dict(v8, contract_id=compute_contract_id(v8))
+    raised = {'schema': JOURNAL_SCHEMA_URL_V8, 'type': 'blocker', 'seq': 2,
+              'ts': '2026-11-16T00:00:00Z', 'plan': v8['plan'],
+              'contract_id': v8_stamped['contract_id'],
+              'actor': {'kind': 'agent', 'identity': 'selftest'},
+              'task': v8['tasks'][0]['id'], 'action': 'raised',
+              'reason': 'the fixture repository is missing',
+              'needs': 'clone the fixture repository', 'class': 'C3',
+              'resolver': 'lead'}
+    resolved = dict({k: v for k, v in raised.items()
+                     if k not in ('reason', 'needs', 'class', 'resolver')},
+                    action='resolved', seq=3)
+    for label, event in (('a v8 blocker raise', raised),
+                         ('a v8 blocker resolution', resolved)):
+        probes[0] += 1
+        if journal_event_errors(event, v8_stamped):
+            failures.append('%s should be valid: %s'
+                            % (label, journal_event_errors(event,
+                                                           v8_stamped)[:1]))
+    for label, mutate, against in (
+            ('blocker under the v7 journal URL',
+             lambda e: e.update(schema=JOURNAL_SCHEMA_URL_V7), v7_stamped),
+            ('v8 event under a v7 contract', lambda e: None, v7_stamped),
+            ('lead resolver on a C1 blocker',
+             lambda e: e.update({'class': 'C1'}), v8_stamped),
+            ('lead resolver on a C2 blocker',
+             lambda e: e.update({'class': 'C2'}), v8_stamped),
+            ('lead resolver on a C5 blocker',
+             lambda e: e.update({'class': 'C5'}), v8_stamped),
+            ('lead resolver on a C6 blocker',
+             lambda e: e.update({'class': 'C6'}), v8_stamped),
+            ('blocker without a class', lambda e: e.pop('class'), v8_stamped),
+            ('multi-line needs',
+             lambda e: e.update(needs='one\ntwo'), v8_stamped),
+            ('unknown resolver',
+             lambda e: e.update(resolver='brain'), v8_stamped),
+            ('blocker claims trust',
+             lambda e: e.update(trust='asserted'), v8_stamped)):
+        probes[0] += 1
+        ev = dict(raised)
+        mutate(ev)
+        if not journal_event_errors(ev, against):
+            failures.append('mutant %r should fail' % label)
+    # v8 orchestration fields (V7_CONTRACT.md section 7): valid on v8 only.
+    orch = json.loads(json.dumps(v8))
+    orch['tasks'][0]['routing'] = {'kind_preference': ['claude', 'codex'],
+                                   'vendor': 'different', 'size': 'long',
+                                   'class': 'reasoning'}
+    orch['scheduling'] = {'worker_exhaustion': 'repick_any',
+                          'pool': ['claude@work', 'codex@default']}
+    probes[0] += 1
+    if contract_errors(orch):
+        failures.append('v8 orchestration fields should be valid: %s'
+                        % contract_errors(orch)[:2])
+
+    def _orch(mutate):
+        c = json.loads(json.dumps(orch))
+        mutate(c)
+        return c
+
+    for label, doc in (
+            ('routing on a v7 contract', _orch(
+                lambda c: c.update(schema=CONTRACT_SCHEMA_URL_V7))),
+            ('pool on a v7 contract', _orch(lambda c: (
+                c.update(schema=CONTRACT_SCHEMA_URL_V7),
+                c['tasks'][0].pop('routing')))),
+            ('unknown routing key', _orch(
+                lambda c: c['tasks'][0]['routing'].update(model='x'))),
+            ('empty routing', _orch(
+                lambda c: c['tasks'][0].update(routing={}))),
+            ('unknown vendor', _orch(
+                lambda c: c['tasks'][0]['routing'].update(vendor='cheapest'))),
+            ('unknown size', _orch(
+                lambda c: c['tasks'][0]['routing'].update(size='huge'))),
+            ('a model name as the class', _orch(
+                lambda c: c['tasks'][0]['routing'].update(
+                    **{'class': 'gpt-5-codex'}))),
+            ('duplicate kinds', _orch(
+                lambda c: c['tasks'][0]['routing'].update(
+                    kind_preference=['claude', 'claude']))),
+            ('uppercase kind', _orch(
+                lambda c: c['tasks'][0]['routing'].update(
+                    kind_preference=['Claude']))),
+            ('unknown exhaustion policy', _orch(
+                lambda c: c['scheduling'].update(worker_exhaustion='retry'))),
+            ('e-mail in the pool', _orch(
+                lambda c: c['scheduling'].update(pool=['claude@me.example']))),
+            ('bare profile in the pool', _orch(
+                lambda c: c['scheduling'].update(pool=['work']))),
+            ('empty pool', _orch(
+                lambda c: c['scheduling'].update(pool=[]))),
+            ('duplicate pool entry', _orch(
+                lambda c: c['scheduling'].update(
+                    pool=['claude@work', 'claude@work'])))):
+        probes[0] += 1
+        if not contract_errors(doc):
+            failures.append('mutant %r should fail' % label)
+    # v8 leadership policy (LOOP_ENGINEERING.md section 2.1): policy only.
+    lead = json.loads(json.dumps(v8))
+    lead['autonomy'] = {'appointment': 'allowed',
+                        'successor_kinds': ['claude', 'codex']}
+    probes[0] += 1
+    if contract_errors(lead):
+        failures.append('v8 leadership policy should be valid: %s'
+                        % contract_errors(lead)[:2])
+    for label, block in (
+            ('unknown appointment', {'appointment': 'auto'}),
+            ('a pane as a successor', {'successor_kinds': ['local:w1:p1']}),
+            ('an account as a successor', {'successor_kinds': ['claude@work']}),
+            ('empty successor kinds', {'successor_kinds': []}),
+            ('duplicate successor kinds',
+             {'successor_kinds': ['claude', 'claude']}),
+            ('succession panes in the contract',
+             {'succession': ['local:w1:p1']})):
+        probes[0] += 1
+        doc = json.loads(json.dumps(v8))
+        doc['autonomy'] = block
+        if not contract_errors(doc):
             failures.append('mutant %r should fail' % label)
     return (not failures, failures, probes[0])
 
@@ -1746,6 +2209,7 @@ def main(argv):
         warnings = []
         if not errors:
             draft = closure_errors(doc, warnings) + gate_command_errors(doc)
+            warnings += parallel_overlap_warnings(doc)
             if recorded:
                 # an already-materialized contract (e.g. a migration's
                 # records-only synthesis): draft checks are advisories

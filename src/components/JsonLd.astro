@@ -1,4 +1,6 @@
 ---
+import { serializeJsonLd } from '@/lib/structured-data';
+
 interface Props {
   data: Record<string, unknown>;
 }
@@ -6,4 +8,4 @@ interface Props {
 const { data } = Astro.props;
 ---
 
-<script type="application/ld+json" is:inline set:html={JSON.stringify(data)} />
+<script type="application/ld+json" is:inline set:html={serializeJsonLd(data)} />

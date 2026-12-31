@@ -1,0 +1,38 @@
+{
+  "folder": "public/images/blog/posts/kotlin-multiplatform-from-zero",
+  "style": "flat screen-print poster in the style of alpine travel posters: big clean shapes, paper grain, a gradient sky from violet #6B4EFF to warm orange #FF8A3D, dark plum shadows, cream light. Rounded bold travel-poster lettering.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "KOTLIN MULTIPLATFORM in cream, large, and under it, smaller, FROM ZERO",
+      "scene": "Two lighthouses of clearly different architecture, one round and one square, stand on the same mountain, and the cutaway of the rock shows that both share one luminous foundation: one single stair, one library, one generator. A hiker with a backpack starts the path at the bottom. The sky above is quiet for the title."
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "KOTLIN MULTIPLATFORM in cream, large, and under it, smaller, DESDE CERO",
+      "scene": "Two lighthouses of clearly different architecture, one round and one square, stand on the same mountain, and the cutaway of the rock shows that both share one luminous foundation: one single stair, one library, one generator. A hiker with a backpack starts the path at the bottom. The sky above is quiet for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    },
+    {
+      "id": "same-leak",
+      "aspect": "3:2",
+      "ref": [
+        "hero-en"
+      ],
+      "scene": "Cutaway of two lighthouses side by side on the same mountain at dusk, one round and plastered, one square and built of stone blocks. Inside each one runs the same copper water pipe with the same crack in the same place. In the round lighthouse, a woman in overalls on a small ladder has just finished wrapping her pipe with a bright orange patch and wipes her forehead, satisfied. In the square lighthouse, a man in an armchair reads a book calmly while the identical pipe sprays water behind him and the water already covers his boots. Warm lamplight inside, violet and orange sky outside. No letters or signs anywhere.",
+      "alt": {
+        "en": "Cutaway of two lighthouses, one round and one square, with the same pipe. In the round one, a woman finishes fixing a leak; in the square one, a man reads calmly while the water reaches his boots.",
+        "es": "Corte de dos faros, uno redondo y uno cuadrado, con la misma tubería. En el redondo, una mujer termina de reparar una fuga; en el cuadrado, un hombre lee tranquilo mientras el agua le llega a las botas."
+      },
+      "caption": {
+        "en": "Fixed on Android. iOS hasn't heard yet.",
+        "es": "En Android ya quedó. En iOS todavía no se enteran."
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "folder": "public/images/blog/posts/chinese-frontier-models-closing-the-gap",
+  "style": "Cinematic night painting with visible brush texture and film grain, one real place lit by one real lamp. Near-black background (#0B0A0D) with deep warm shadows, ember orange (#E8632F) as the only hot light, and one cold blue (#3F7FA6) for whatever is outside or out of reach. The orange light belongs to what is open and given away; the blue belongs to what is closed. Lettering on covers: huge condensed sans-serif capitals in worn ivory (#F3E9D8), chipped like old paint, at the left, and a smaller second line in ember orange. No logos, no brand marks, no screens with text, no robots, no brains, no circuits, no floating panels.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "two lines at the left: ALMOST, very large, in worn ivory; AND FREE, smaller, in ember orange",
+      "scene": "A narrow market street at night after rain. In the middle distance, a grand shop with a stone front is closed: its tall steel shutter is down, a heavy padlock and a paper seal hang from it, and only cold blue light comes from a street lamp above. Right next to it, on the right side of the picture, a small wooden stall is wide open under one ember-orange lamp, and a vendor in an apron hands plain wooden crates to people who carry them away on their shoulders and on bicycles, in every direction. A man in a suit who came for the grand shop stands before the shutter and turns his head toward the stall. The left third is dark wet wall, empty for the title."
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "two lines at the left: CASI, very large, in worn ivory; Y GRATIS, smaller, in ember orange",
+      "scene": "A narrow market street at night after rain. In the middle distance, a grand shop with a stone front is closed: its tall steel shutter is down, a heavy padlock and a paper seal hang from it, and only cold blue light comes from a street lamp above. Right next to it, on the right side of the picture, a small wooden stall is wide open under one ember-orange lamp, and a vendor in an apron hands plain wooden crates to people who carry them away on their shoulders and on bicycles, in every direction. A man in a suit who came for the grand shop stands before the shutter and turns his head toward the stall. The left third is dark wet wall, empty for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, light, colors and lettering style. Only the text changes, and it adapts to the space."
+    },
+    {
+      "id": "seal",
+      "aspect": "3:2",
+      "scene": "The yard of a warehouse at night, cut in two by a tall wire fence with a gate. On the left, inside, a guard in a plain uniform sits in a lit booth and studies a thick pile of papers with great care, one finger on the line. On the right, outside, a person kneels beside a wooden crate that has already left and calmly cuts its seal with ordinary kitchen scissors. More crates like it are already going away on a hand cart. Orange light from the booth, cold blue outside. No text, letters or numbers anywhere in the picture.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "A guard checks papers at the gate of a warehouse while, on the other side of the fence, a person uses ordinary scissors to cut the seal on a crate that has already left.",
+        "es": "Un guardia revisa papeles en la puerta de un depósito mientras, del otro lado de la reja, una persona corta con unas tijeras comunes el sello de una caja que ya salió."
+      },
+      "caption": {
+        "en": "The checkpoint works very well, up to the fence.",
+        "es": "El control funciona muy bien hasta la reja."
+      }
+    },
+    {
+      "id": "swap",
+      "aspect": "3:2",
+      "scene": "A small mechanical workshop at night with one hanging lamp. A woman mechanic in overalls slides a glowing orange engine block, the size of a loaf of bread, into the slot of a big old machine full of belts and levers, with one hand and without looking stressed; she holds a cup of coffee in the other. The previous engine, dark and cold blue, rests on the bench. All her tools hang in perfect order on the wall behind. No text, letters or numbers anywhere in the picture.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "In a workshop at night, a mechanic changes the engine of a large machine as if it were a cartridge, with one hand, holding a coffee in the other.",
+        "es": "En un taller nocturno, una mecánica cambia el motor de una máquina grande como quien cambia un cartucho, con una sola mano y el café en la otra."
+      },
+      "caption": {
+        "en": "Thirty seconds, according to the person who did it. The rest of the workshop stays the same.",
+        "es": "Treinta segundos, según quien lo hizo. El resto del taller queda igual."
+      }
+    }
+  ]
+}

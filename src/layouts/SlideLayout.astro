@@ -12,6 +12,8 @@ import { getTranslations } from '@/lib/translations';
 interface Props {
   lang: Language;
   title: string;
+  /** Document title; `title` alone names the deck in its heading. */
+  pageTitle: string;
   description: string;
   image?: string;
   deckSlug: string;
@@ -24,6 +26,7 @@ interface Props {
 const {
   lang,
   title,
+  pageTitle,
   description,
   image,
   deckSlug,
@@ -35,10 +38,10 @@ const {
 
 const t = getTranslations(lang);
 const prefix = getUrlPrefix(lang);
-const catalogUrl = `${prefix}/slides`;
+const catalogUrl = `${prefix}/slides/`;
 const alternateLang = lang === 'en' ? 'es' : 'en';
 const alternatePrefix = getUrlPrefix(alternateLang);
-const alternateUrl = `${alternatePrefix}/slides/${deckSlug}`;
+const alternateUrl = `${alternatePrefix}/slides/${deckSlug}/`;
 const tb = t.slides.toolbar;
 const backLabel = SITE_TITLE.split(' - ')[0];
 ---
@@ -46,16 +49,18 @@ const backLabel = SITE_TITLE.split(' - ')[0];
 <html lang={lang}>
   <head>
     <BaseHead
-      title={`${title} | ${SITE_TITLE}`}
+      title={pageTitle}
       description={description}
       image={image}
       lang={lang}
       keywords={keywords}
-      ogType="article"
     />
     <slot name="head" />
   </head>
   <body class="reveal-theme-dark" style="margin:0; padding:0; overflow:hidden;">
+    {/* Reveal renders the deck in the browser; this names the page without it. */}
+    <main style="display:contents">
+    <h1 class="sr-only">{title}</h1>
 
     <a href={catalogUrl} id="slide-back" class="slide-back-link" aria-label={tb.backToCatalog}>
       <span aria-hidden="true">←</span>
@@ -167,6 +172,7 @@ const backLabel = SITE_TITLE.split(' - ')[0];
     <div class="reveal" id="reveal-deck">
       <slot />
     </div>
+    </main>
 
     <script is:inline>
       (function() {

@@ -1,0 +1,22 @@
+{
+  "folder": "public/images/blog/series/playing-with-time",
+  "style": "vintage science-fiction paperback cover of the sixties, painted gouache with visible brush and paper grain, deep midnight blue (#101B3B) and teal, warm brass (#D9A441) as the only bright color, elegant geometric shapes, big quiet spaces, a sense of wonder. The same small traveler in a long coat, seen from behind, appears in each cover. Tall elegant art-deco lettering painted on the cover.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "PLAYING WITH TIME in brass, large",
+      "scene": "A colossal brass pocket watch floats over a dark calm sea, open like a door, and its inside is a staircase that goes down into stars. The small traveler stands on a pier in front of it. The left side of the sky is quiet for the title."
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "JUGANDO CON EL TIEMPO in brass, large",
+      "scene": "A colossal brass pocket watch floats over a dark calm sea, open like a door, and its inside is a staircase that goes down into stars. The small traveler stands on a pier in front of it. The left side of the sky is quiet for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    }
+  ]
+}

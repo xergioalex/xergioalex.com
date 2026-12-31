@@ -1,0 +1,57 @@
+{
+  "folder": "public/images/blog/posts/what-comes-next-after-the-earthquake",
+  "style": "warm editorial illustration on sepia paper (#F0C469 sky, dark umber #3A1A0C ink), detailed and realistic Andean Colombian city at golden light, thin concentric seismograph lines printed over the sky, sober and hopeful, never catastrophic. Bold dark umber sans-serif headline.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "What Comes Next, in two lines",
+      "scene": "Months later, in the late afternoon: a street of an Andean city where half of the houses are already painted in bright colors and the other half still has bamboo scaffolds. A neighbor on a ladder paints a door, two others mix cement, and a news van drives away small in the distance. The sky on the upper left is quiet for the headline.",
+      "ref": [
+        "public/images/blog/posts/pereira-colombia-earthquake-2026/hero-en.webp"
+      ]
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "Lo que sigue, in two lines",
+      "scene": "Months later, in the late afternoon: a street of an Andean city where half of the houses are already painted in bright colors and the other half still has bamboo scaffolds. A neighbor on a ladder paints a door, two others mix cement, and a news van drives away small in the distance. The sky on the upper left is quiet for the headline.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    },
+    {
+      "id": "school",
+      "aspect": "3:2",
+      "scene": "Mid morning on a green Andean hillside. Workers with helmets and neighbors raise the walls of a small one-floor school, with clean new columns, steel bars and bamboo scaffolds. Next to it, under a big white tent, about ten children sit at desks and look at a teacher who points at a blank green board. A wheelbarrow and a stack of bricks are in the foreground, and the city is far below. Hopeful and quiet mood, with no ruins in the picture. No text, letters or numbers anywhere in the picture.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "Sepia illustration of workers and neighbors raising the walls of a small school on a green hillside while children have class under a tent next to it",
+        "es": "Ilustración en tonos sepia de obreros y vecinos que levantan los muros de una escuela pequeña en una ladera verde, mientras unos niños dan clase bajo una carpa al lado"
+      },
+      "caption": {
+        "en": "Of everything that has to go back up, 547 jobs are entire schools.",
+        "es": "De todo lo que hay que volver a levantar, 547 obras son escuelas completas."
+      }
+    },
+    {
+      "id": "handover",
+      "aspect": "3:2",
+      "scene": "A quiet reading room of a public archive with tall wooden shelves and one long table. A young woman with a backpack hands an open cardboard box full of index cards, rolled maps and one small hard drive to an older archivist with rolled sleeves, who receives it with both hands. An empty space waits for the box on the shelf behind. Through the large window, the Andean city at golden hour shows two construction cranes among the buildings. No text, letters or numbers anywhere in the picture.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "Sepia illustration of a young woman handing a box of index cards and maps to an archivist in a room with tall shelves, with the city and its cranes on the other side of the window",
+        "es": "Ilustración en tonos sepia de una mujer joven que entrega una caja de fichas y mapas a un archivista en una sala con estantes altos, con la ciudad y sus grúas al otro lado de la ventana"
+      },
+      "caption": {
+        "en": "What a three-person project learned in August needs a place that will still be open in 2030.",
+        "es": "Lo que un proyecto de tres personas aprendió en agosto necesita un lugar que siga abierto en 2030."
+      }
+    }
+  ]
+}

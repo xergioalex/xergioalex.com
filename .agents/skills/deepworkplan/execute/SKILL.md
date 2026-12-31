@@ -1,7 +1,7 @@
 ---
 name: deepworkplan-execute
 description: Execute Lite or Full Deep Work Plans task-by-task — select validation from the actual surface, preserve state and evidence, recover safely, and finish with the Final Review.
-version: "7.8.0"
+version: "8.2.0"
 documentation_url: https://deepworkplan.com
 user-invocable: true
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
@@ -21,8 +21,7 @@ rule the loop runs on — strict order, gate selection from the actual surface,
 STOP-on-fail, task-local closure, commit format, the state-update command,
 the Final Review — is stated inline in the steps below. A default session
 reads **no** guide, spec or shared companion before Task 1; companions load
-when their moment arrives. (This ordering is deliberate: reading companions
-"to be safe" is the failure mode this tiering removed.)
+when their moment arrives.
 
 - **Essential now (before the first task):**
   [`../shared/context.sh`](../shared/context.sh) — **run** it
@@ -31,12 +30,18 @@ when their moment arrives. (This ordering is deliberate: reading companions
   t0 set — the operative rules the loop needs are inline below.
 - **Conditional — read only when the trigger fires:**
   - [`v6.md`](v6.md) (this directory) — read only when Step 2.0 detects a
-    v6 or v7 plan; it carries the whole task loop.
-  - [`delegation.md`](delegation.md) — read only when a v7 plan granting
+    v6, v7 or v8 plan; it carries the whole task loop.
+  - [`delegation.md`](delegation.md) — read only when a v7 or v8 plan granting
     `agent_delegation` delegates a task.
-  - [`../guide/swarm.md`](../guide/swarm.md) §17 — read only when the
-    agentkit addon is enabled (capacity check at each task boundary:
-    `../shared/swarm.py capacity`) or a handoff or succession is in play.
+  - [`debate.md`](debate.md) — read only when a listed decision task runs.
+  - [`../guide/swarm.md`](../guide/swarm.md) §17 — read only when `ak`
+    is on `PATH` (`command -v ak`; the capacity check at each task boundary,
+    `../shared/swarm.py capacity`, is read-only and needs no addon or grant)
+    or a handoff or succession is in play.
+  - [`../addons/herdr/SKILL.md`](../addons/herdr/SKILL.md) — read only when
+    `HERDR_ENV=1` and the herdr addon is enabled: at plan start, claim the
+    plan's lead record, `--succession` when successors are known
+    ("Plan loop").
   - [`../spec/LITE_PLANS.md`](../spec/LITE_PLANS.md) — read only when the
     plan README declares `Plan Format: Lite` or a v2 state line (anchored
     task records, approval axis, promotion recovery).
@@ -424,8 +429,8 @@ Rules (strict):
    with the optional addon installed and authorized; a failed report never
    blocks.
 
-8. **Show the compact result (Step 6) and move to the next `[ ]` task** (agentkit
-   enabled: the §17 capacity check first). Do not
+8. **Show the compact result (Step 6) and move to the next `[ ]` task** (`ak` on
+   `PATH`: the §17 capacity check first). Do not
    ask whether to continue after a successful task — inside the plan's
    authorization the answer is already yes.
 

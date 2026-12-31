@@ -24,7 +24,7 @@
  *    (draft-ietf-httpapi-ratelimit-headers-11), so agents can self-throttle.
  *    See `src/lib/rate-limit.ts`.
  *
- * Non-bot, non-markdown requests that succeed pass through with zero overhead.
+ * Other successful requests pass through; HTML pages only gain `Vary: Accept`.
  */
 
 import {
@@ -469,7 +469,7 @@ async function handleErrorResponse(
   context: EventContext,
   response: Response
 ): Promise<Response> {
-  if (response.status < 400) return response;
+  if (response.status < 400) return varyHtmlOnAccept(response);
 
   const { pathname } = new URL(context.request.url);
   const accept = context.request.headers.get('accept') || '';
@@ -513,6 +513,17 @@ function withHeaders(
     wrapped.headers.set(name, value);
   }
   return wrapped;
+}
+
+/**
+ * Pages answer `Accept: text/markdown` with their Markdown twin, so the HTML
+ * representation must also tell caches that it depends on `Accept`.
+ */
+function varyHtmlOnAccept(response: Response): Response {
+  const contentType = response.headers.get('Content-Type') ?? '';
+  return contentType.startsWith('text/html')
+    ? withHeaders(response, { Vary: 'Accept' })
+    : response;
 }
 
 /** Client identity for the per-IP quota. */

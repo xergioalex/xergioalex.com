@@ -9,7 +9,14 @@ export const es: SiteTranslations = {
   siteTitle: 'XergioAleX',
   siteTitleFull: 'Sergio Florez — CTO y Cofundador en DailyBot (YC S21)',
   siteDescription:
-    'Sitio web personal y blog de Sergio Alexander Florez Galeano',
+    'CTO y cofundador de DailyBot (YC S21). Desarrollador full stack, conferencista y emprendedor con más de 14 años creando productos digitales en Colombia.',
+  metaDescriptionTails: [
+    'Por Sergio Florez.',
+    'Artículos de Sergio Florez, CTO de DailyBot.',
+    'Artículos y charlas de Sergio Florez (XergioAleX), CTO de DailyBot.',
+    'Artículos, charlas y proyectos de Sergio Florez (XergioAleX), CTO y cofundador de DailyBot.',
+    'Artículos, charlas y proyectos de Sergio Florez (XergioAleX), ingeniero de software, CTO y cofundador de DailyBot.',
+  ],
 
   // Navigation
   nav: {
@@ -183,42 +190,42 @@ Actualmente estoy enfocado en aplicaciones de IA, productividad para developers 
         description:
           'Explorando inteligencia artificial, machine learning y tecnolog\u00EDas emergentes para crear soluciones innovadoras.',
         icon: '\u{1F916}',
-        link: '/es/portfolio',
+        link: '/es/portfolio/',
       },
       {
         title: 'Emprendimiento',
         description:
           'Construyendo negocios digitales y transformando ideas en productos que impactan equipos en todo el mundo.',
         icon: '\u{1F680}',
-        link: '/es/entrepreneur',
+        link: '/es/entrepreneur/',
       },
       {
         title: 'Comunidad Tech',
         description:
           'Compartiendo conocimiento a trav\u00E9s de charlas tech, escritura, mentor\u00EDa y construyendo el ecosistema tech local.',
         icon: '\u{1F399}',
-        link: '/es/tech-talks',
+        link: '/es/tech-talks/',
       },
       {
         title: 'Trading y Mercados',
         description:
           'Estudiando mercados forex, desarrollando estrategias algor\u00EDtmicas y entendiendo la econom\u00EDa global.',
         icon: '\u{1F4C8}',
-        link: '/es/trading',
+        link: '/es/trading/',
       },
       {
         title: 'Deportes y Naturaleza',
         description:
           'Ciclismo, running, baloncesto y senderismo de monta\u00F1a me mantienen en equilibrio y lleno de energ\u00EDa.',
         icon: '\u{1F6B4}',
-        link: '/es/hobbies',
+        link: '/es/hobbies/',
       },
       {
         title: 'Comida y Cultura',
         description:
           'Explorando restaurantes, creando contenido gastron\u00F3mico y experimentando con la cocina en casa.',
         icon: '\u{1F37D}',
-        link: '/es/foodie',
+        link: '/es/foodie/',
       },
     ],
     quickFactsTitle: 'Datos r\u00E1pidos',
@@ -900,7 +907,7 @@ Actualmente estoy enfocado en aplicaciones de IA, productividad para developers 
     description:
       'Siempre estoy abierto a conversaciones interesantes, oportunidades de colaboración e ideas nuevas. Ya sea para hablar de tech, emprendimiento o simplemente saludar.',
     ctaText: 'Ponte en contacto',
-    ctaLink: '/es/contact?topic=general&subject=Consulta%20General',
+    ctaLink: '/es/contact/?topic=general&subject=Consulta%20General',
   },
 
   // Search input
@@ -1129,7 +1136,7 @@ Actualmente estoy enfocado en aplicaciones de IA, productividad para developers 
     'the-agi-race':
       'La carrera de modelos frontera hacia la inteligencia artificial general — desde el Mythos de Anthropic, "demasiado peligroso para liberar", hasta los retadores chinos y la respuesta de OpenAI, y lo que significa para el resto de nosotros.',
     'playing-with-time':
-      'Ciencia, paradojas y ficción — qué pasa de verdad cuando te metes con el tiempo. Desde la dilatación temporal y los agujeros de gusano hasta las enredadas líneas temporales de Dragon Ball Z.',
+      'Qué pasa cuando te metes con el tiempo, según la ciencia y según la ficción. De unos relojes que viajaron en avión a los agujeros de gusano y las cuatro líneas temporales de Dragon Ball Z.',
     'colombia-earthquake-2026':
       'El 10 de agosto de 2026 un terremoto de magnitud 7,4 golpeó el occidente de Colombia. Entre las ciudades afectadas, Pereira, mi ciudad, fue una de las más golpeadas. Qué pasó, por qué se cayó lo que se cayó, y cómo los desarrolladores respondieron con soluciones en cuestión de horas.',
   },

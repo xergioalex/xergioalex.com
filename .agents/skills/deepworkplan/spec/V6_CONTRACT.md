@@ -54,6 +54,12 @@ cannot express are enforced by the runtime validator and are binding:
 - The task graph MUST be a DAG: dangling prerequisite references and
   cycles are invalid graphs and MUST be refused.
 - Every `gate_intent.criterion` MUST reference a declared criterion.
+- A `gate_intent.check` closed by `observed` evidence MUST be the exact
+  runnable command its gate executes: `ledger.py gate` records observed
+  evidence only for that command (`PLAN_STATE.md`, the closed mint rule).
+  A prose check (for example a v5 record imported with no runnable
+  command) can be closed only by a sign-off or imported evidence until an
+  amendment declares a runnable check.
 - `permissions.granted` and `permissions.not_granted` MUST be disjoint
   subsets of the closed capability set
   (`gate_command_exec`, `fs_write_plan_scope`, `fs_write_repo_scope`,
@@ -174,7 +180,14 @@ semantics — that limit is stated here and MUST NOT be papered over.
 records `control_unavailable` — an unavailable old leg carries no
 outcome, never a synthesized old-tree result. The old leg carries exactly
 the declared `check_artifacts` paths back to the starting-fingerprint
-worktree; the declaration is the whitelist.
+worktree; the declaration is the whitelist. Because a dirty start voids every
+control on the attempt, `ledger.py start` warns when a task that owns a
+controlled criterion starts on a dirty tree. The recovery works only
+before the fix is written: commit or set aside the unrelated work in
+progress and restart the task, which opens a new attempt with a clean
+starting fingerprint. Once the fix is in the tree, a restart puts it in the
+old leg and the pair records `non_discriminating`. D3-3 itself is unchanged
+(ADR 0006).
 
 ## 4. Validation (two halves, one contract)
 

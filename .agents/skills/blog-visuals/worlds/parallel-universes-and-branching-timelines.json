@@ -1,0 +1,41 @@
+{
+  "folder": "public/images/blog/posts/parallel-universes-and-branching-timelines",
+  "style": "vintage science-fiction paperback cover of the sixties, painted gouache with visible brush and paper grain, deep midnight blue (#101B3B) and teal, warm brass (#D9A441) as the only bright color, elegant geometric shapes, big quiet spaces, a sense of wonder. The same small traveler in a long coat, seen from behind, appears in each cover. Tall elegant art-deco lettering painted on the cover.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "PARALLEL UNIVERSES in brass, large",
+      "scene": "A gigantic brass tree grows at night from one trunk and divides into hundreds of branches. In each fork hangs a glass sphere with the same small house in a different life: with snow, with a garden, in ruins, by the sea. The small traveler looks up from the root. The left side is quiet for the title.",
+      "ref": [
+        "tmp/visuals/playing-with-time/hero-en.png"
+      ]
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "UNIVERSOS PARALELOS in brass, large",
+      "scene": "A gigantic brass tree grows at night from one trunk and divides into hundreds of branches. In each fork hangs a glass sphere with the same small house in a different life: with snow, with a garden, in ruins, by the sea. The small traveler looks up from the root. The left side is quiet for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    },
+    {
+      "id": "two-homes",
+      "aspect": "3:2",
+      "scene": "Two versions of the same small town by a river, face to face like a mirror, joined by a thin brass bridge. The one on the right is bright, with lights in the windows, gardens and people at a long table. The one on the left is grey, in ruins and silent. The small traveler walks back over the bridge from the bright one to the ruined one, with a small suitcase.",
+      "ref": [
+        "hero-en"
+      ],
+      "alt": {
+        "en": "A traveler crosses a bridge from a town full of light back to the same town in ruins.",
+        "es": "Un viajero cruza un puente desde un pueblo lleno de luz, de vuelta al mismo pueblo en ruinas."
+      },
+      "caption": {
+        "en": "The rescued world is the one next door. Home is still where it was.",
+        "es": "El mundo que se salvó es el de al lado. La casa sigue como estaba."
+      }
+    }
+  ]
+}

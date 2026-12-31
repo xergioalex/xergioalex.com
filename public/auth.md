@@ -59,4 +59,4 @@ live OAuth flows today:
 ## Contact
 
 Questions about agent access: **xergioalex@dailybot.com** —
-or [https://xergioalex.com/contact](https://xergioalex.com/contact).
+or [https://xergioalex.com/contact/](https://xergioalex.com/contact/).

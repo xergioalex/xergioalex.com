@@ -86,7 +86,7 @@ The logo is a fusion of the letter **K** for Katherine and the psychology symbol
 <figure>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; margin: 1.5rem 0;">
   <img src="/images/blog/posts/building-kathelopez-website/psychology-symbol.webp" alt="The psychology symbol (Ψ), the Greek letter psi" width="400" height="400" loading="lazy" />
-  <img src="/images/blog/posts/building-kathelopez-website/logo.webp" alt="kathelopez.com final logo — AK monogram with blue-to-pink gradient" width="400" height="400" loading="lazy" />
+  <img src="/images/blog/posts/building-kathelopez-website/logo.webp" alt="kathelopez.com final logo — AK monogram with blue-to-pink gradient" width="400" height="413" loading="lazy" />
 </div>
 <figcaption>The psi symbol (left) fused with the letter K to create the AK monogram (right) — any psychologist recognizes both instantly.</figcaption>
 </figure>

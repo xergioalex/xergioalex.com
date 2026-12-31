@@ -1,6 +1,6 @@
 ---
 title: 'Introducción a Meteor.js'
-description: 'Mi primera charla tech — construir una app de chat en tiempo real con Meteor.js desde cero hasta un prototipo funcionando en minutos, con datos reactivos y sin configurar WebSockets.'
+description: "Mi primera charla tech: construir un chat en tiempo real con Meteor.js, de cero a un prototipo en minutos, con datos reactivos y sin configurar WebSockets."
 pubDate: '2016-11-25'
 heroImage: '/images/blog/posts/introduction-to-meteorjs/hero.webp'
 heroLayout: 'banner'

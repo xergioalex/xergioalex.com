@@ -1,6 +1,6 @@
 ---
 title: "Una tarde, una app de chat, un framework que cambió mi forma de pensar"
-description: "La historia de construir un chat en tiempo real completamente funcional con Meteor.js en una sola tarde — para demostrarle a una sala de desarrolladores que sí se podía."
+description: "La historia de construir un chat en tiempo real con Meteor.js en una sola tarde, para demostrarle a una sala de desarrolladores que sí se podía."
 pubDate: "2016-09-27"
 heroImage: "/images/blog/posts/rocka-chat-tutorial/hero.webp"
 heroLayout: "side-by-side"

@@ -1,0 +1,54 @@
+{
+  "folder": "public/images/blog/posts/behind-dailybot-astro-migration",
+  "style": "isometric technical illustration printed like a blueprint: deep blue paper (#123A63), fine white construction lines, some areas painted in warm cream and one accent, safety yellow #FFC83D, used only for the floor that holds everybody and for one word of the title. Precise, friendly, with small human details. Clean engineering lettering.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "BUILD THE FLOOR, NOT THE CEILING, large, with the word FLOOR in yellow",
+      "scene": "The cutaway of a building under construction. At the bottom, an engineer finishes a solid illuminated yellow floor with guard rails, cables and checks. Over that floor, four people who are not engineers, with a paint roller, a notebook, a megaphone and a plant, calmly put up their own rooms like modular blocks. Behind, a crane carries away an old heavy facade. The upper left is quiet for the title."
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "CONSTRUIR EL PISO, NO EL TECHO, large, with the word PISO in yellow",
+      "scene": "The cutaway of a building under construction. At the bottom, an engineer finishes a solid illuminated yellow floor with guard rails, cables and checks. Over that floor, four people who are not engineers, with a paint roller, a notebook, a megaphone and a plant, calmly put up their own rooms like modular blocks. Behind, a crane carries away an old heavy facade. The upper left is quiet for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    },
+    {
+      "id": "schema-gate",
+      "aspect": "3:2",
+      "ref": [
+        "hero-en"
+      ],
+      "scene": "The entrance of a building site drawn in isometric view. A solid yellow gate has an opening shaped exactly like a wooden crate, and complete crates slide through it on rollers toward the site. One crate with a missing corner piece is stopped at the opening and does not fit. A man in a sweater with a notebook under his arm looks at the crate and searches his own pocket, where the corner of the missing piece shows. White construction lines and cream areas on deep blue paper; only the gate is yellow. No letters.",
+      "alt": {
+        "en": "Blueprint-style illustration: at the entrance of a building site, a yellow gate shaped exactly like a box lets the complete boxes through and stops one that is missing a piece; a man with a notebook looks at it and searches his pocket for the piece.",
+        "es": "Ilustración tipo plano: en la entrada de una obra, una compuerta amarilla con la forma exacta de una caja deja pasar las cajas completas y detiene una a la que le falta una pieza; un hombre con un cuaderno la mira y busca la pieza en su bolsillo."
+      },
+      "caption": {
+        "en": "A schema is a doorman with no friends: it sends my boxes back too.",
+        "es": "Un esquema es un portero sin amigos: a mí también me devuelve cajas."
+      }
+    },
+    {
+      "id": "quiet-tuesday",
+      "aspect": "3:2",
+      "ref": [
+        "hero-en"
+      ],
+      "scene": "Isometric cutaway of a room and the space below its floor. Below a lit solid yellow floor, among beams and tidy cables, an engineer with a hard hat calmly tightens one bolt, with a cup of coffee on a beam nearby. On top of the floor, three people who are not engineers work happily: one paints a wall, one pushes an armchair, one hangs an empty picture frame. None of them looks down. Cream light above, deep blue below; only the floor is yellow. No letters.",
+      "alt": {
+        "en": "Blueprint-style illustration: under a lit yellow floor, an engineer tightens a bolt with a cup of coffee nearby; above, three people paint, move furniture and hang a picture without looking down.",
+        "es": "Ilustración tipo plano: debajo de un piso amarillo iluminado, un ingeniero aprieta un tornillo con una taza de café al lado; encima, tres personas pintan, mueven un mueble y cuelgan un cuadro sin mirar hacia abajo."
+      },
+      "caption": {
+        "en": "A normal Tuesday. Nobody has asked for me.",
+        "es": "Un martes normal. Nadie ha preguntado por mí."
+      }
+    }
+  ]
+}

@@ -90,14 +90,14 @@ warn() {
 
 # The newest repository provenance this checker accepts. Plans are judged by
 # generation inside plan_contract.py (v6/v7 records, v5 and older shapes).
-SUPPORTED_SPEC="7.0.0"
+SUPPORTED_SPEC="8.0.0"
 
 # The standard's released series: 2.x and 4.x are historical (repositories and
 # plans onboarded before each jump stay valid, DWP_SPECIFICATION.md §6.5), 5.x
-# and 6.x are retained, and 7.x is current. There is no 3.x standard — the v3 launch was a product release,
+# 6.x and 7.x are retained, and 8.x is current. There is no 3.x standard — the v3 launch was a product release,
 # not a standard bump (the series are mapped in DWP_SPECIFICATION.md "Status").
 standard_series_ok() {  # $1 = declared version; bash 3.2 safe
-  case "${1%%.*}" in 2|4|5|6|7) return 0 ;; *) return 1 ;; esac
+  case "${1%%.*}" in 2|4|5|6|7|8) return 0 ;; *) return 1 ;; esac
 }
 
 version_le() {
@@ -145,6 +145,16 @@ check_repo() {
       fail "$d/"
     fi
   done
+
+  # An agent whose model: holds an abstract tier fails to start in a harness
+  # that reads model: as a model name (author/SKILL.md "Model tiers").
+  local tiered=""
+  if [ -d .agents/agents ]; then
+    tiered="$(grep -lE '^model:[[:space:]]*(light|standard|heavy)[[:space:]]*$' .agents/agents/*.md 2>/dev/null | tr '\n' ' ' || true)"
+  fi
+  if [ -n "$tiered" ]; then
+    warn "agents with a tier as model: ${tiered% } (move the tier to the body; set a harness model or omit model:)"
+  fi
 
   if [ -e .claude ]; then
     pass ".claude resolves"
@@ -219,7 +229,7 @@ check_repo_standard() {
       return 0
     fi
     if ! standard_series_ok "$declared"; then
-      fail "AGENTS.md declares DWP standard $declared, which is not a DWP standard (the series are 2.x, 4.x, 5.x and 6.x historical and 7.x current; there is no 3.x) — correct the provenance line"
+      fail "AGENTS.md declares DWP standard $declared, which is not a DWP standard (the series are 2.x and 4.x historical, 5.x, 6.x and 7.x retained, 8.x current; there is no 3.x) — correct the provenance line"
       return 0
     fi
     pass "AGENTS.md declares DWP standard $declared"

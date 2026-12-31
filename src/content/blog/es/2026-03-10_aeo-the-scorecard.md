@@ -1,6 +1,6 @@
 ---
 title: "El Marcador: Cómo Medir lo que la IA No Te Dice"
-description: "La medición AEO está años por detrás de la optimización AEO. Esto es lo que tiene la industria, lo que todavía falta, y un framework de auditoría que te da algo concreto con qué trabajar."
+description: "La medición AEO está años por detrás de la optimización AEO. Qué tiene la industria, qué falta todavía y un framework de auditoría concreto para empezar."
 pubDate: "2026-03-10T14:00:00"
 heroImage: "/images/blog/posts/aeo-the-scorecard/hero.webp"
 heroLayout: "side-by-side"

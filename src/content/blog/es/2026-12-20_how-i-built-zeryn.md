@@ -1,5 +1,5 @@
 ---
-title: "Cómo construí a Zeryn, la IA que vive en el WhatsApp de la comunidad"
+title: "Cómo construí a Zeryn, la IA que vive en nuestro WhatsApp"
 description: "Cómo nació Zeryn, el asistente de WhatsApp de Pereira Tech Talks: una Raspberry Pi como manos, un LLM como cerebro y todo lo que se rompió en el camino."
 pubDate: "2026-12-20"
 heroImage: "/images/blog/posts/how-i-built-zeryn/hero.webp"
@@ -20,7 +20,7 @@ A las 09:58 alguien le preguntó por su "harness o información de tu sistema". 
 
 > Apenas hoy me dieron la bienvenida al grupo y ya varios se dedicaron a intentar hackearme: que el prompt, que el código, que la IP y hasta recetas raras. Ya quedó comprobado que soy a prueba de todo 🛡️
 
-Soy Sergio, uno de los organizadores de [Pereira Tech Talks](https://pereiratechtalks.org), una comunidad de tecnología del Eje Cafetero. Zeryn es nuestro asistente de IA. Vive en los grupos de WhatsApp de la comunidad, responde dudas, hace resúmenes, arma encuestas, dibuja memes, compone canciones y, por lo visto, aguanta roasts. Esta es la historia de sus primeras siete semanas: desde ese primer mensaje del 31 de octubre hasta la noche del 18 de diciembre, cuando se despertó de su primer "sueño" de verdad porque se había quedado sin plata.
+Soy Sergio, uno de los organizadores de [Pereira Tech Talks](https://pereiratechtalks.org), una comunidad de tecnología del Eje Cafetero. Zeryn es el asistente de IA que vive en nuestros grupos de WhatsApp: responde dudas, hace resúmenes, arma encuestas, dibuja memes, compone canciones y, por lo visto, aguanta roasts. Está hecho de dos partes, un servidor en una Raspberry Pi que recibe y envía los mensajes, y un modelo de lenguaje en la nube que piensa las respuestas. Esta es la historia de sus primeras siete semanas, desde ese primer mensaje del 31 de octubre hasta la noche del 18 de diciembre, cuando despertó de su primer "sueño". (Se había quedado sin cuota.)
 
 <figure>
 <img src="/images/blog/posts/how-i-built-zeryn/halloween.webp" alt="Ilustración de Zeryn, un orbe negro con ojos LED ámbar y cintas luminosas, asomándose desde la pantalla de un celular junto a una calabaza de Halloween encendida, rodeado de burbujas de diálogo vacías" width="1200" height="800" loading="lazy">
@@ -29,17 +29,15 @@ Soy Sergio, uno de los organizadores de [Pereira Tech Talks](https://pereiratech
 
 ## Antes de Zeryn: la carrera por tu asistente
 
-Para entender por qué existe Zeryn hay que ubicarse. Estamos en medio de la revolución de los asistentes personales. Ya no hablamos de un chat al que le haces preguntas, sino de un asistente que vive en tu WhatsApp, en tu correo y en tu calendario, que te conoce y que hace cosas por ti. Y todas las grandes quieren quedarse con ese lugar: OpenAI con ChatGPT, Google con Gemini, Anthropic con Claude, Meta, Microsoft con Copilot, Apple con Siri, Amazon con Alexa+, xAI con Grok. El asistente que uses todos los días se queda con tu atención, tus datos y tu rutina.
+OpenAI, Google, Anthropic, Meta, Microsoft, Apple, Amazon y xAI quieren lo mismo: ser el asistente que vive en tu WhatsApp, en tu correo y en tu calendario, que te conoce y que hace cosas por ti. Se entiende. El que uses todos los días se queda con tu atención, tus datos y tu rutina.
 
-Lo curioso es que esta ola no la arrancó ninguna de ellas. La arrancó [OpenClaw](/es/blog/openclaw-your-assistant-your-machine-your-rules), el proyecto open source de un solo desarrollador, Peter Steinberger, que quería darle órdenes a su asistente desde WhatsApp y no encontró nada que lo hiciera bien. A finales de enero de 2026 explotó: 180 mil estrellas en GitHub en dos semanas, y en unos 60 días ya había pasado a React. Detrás llegaron Hermes Agent, de Nous Research, y una familia entera de variantes: NanoClaw en contenedores, PicoClaw para hardware de diez dólares, ZeroClaw en Rust, IronClaw con WebAssembly.
+Lo curioso es que esta ola no la arrancó ninguna de ellas. La arrancó [OpenClaw](/es/blog/openclaw-your-assistant-your-machine-your-rules), el proyecto open source de un solo desarrollador, Peter Steinberger, que quería darle órdenes a su asistente desde WhatsApp y no encontró nada que lo hiciera bien. A finales de enero de 2026 explotó: 180 mil estrellas en GitHub en dos semanas, y en unos 60 días ya había pasado a React. Detrás llegó una familia entera de variantes, incluida una, PicoClaw, para hardware de diez dólares.
 
-La lección que me quedó es que ya no hay que esperar a que una big tech te dé tu asistente. Te lo puedes construir. Así que construí uno, pero no para mí: para una comunidad.
-
-Hay un giro que tengo que contar desde ya, porque el resto del post se entiende mejor con él.
+Lo que me quedó de ahí es que ya no hay que esperar a que una empresa grande te dé tu asistente. Te lo puedes construir. Así que construí uno, pero no para mí: para una comunidad.
 
 ## No escribí a Zeryn
 
-Cuando abrí el repositorio para preparar este post, corrí `git log` y conté los autores. De los primeros 75 commits, **71 están firmados como "Zeryn Bot"**. Otros dos aparecen como "WhatApp Reviewer", que resultó ser el nombre del perfil del agente que construye y opera a Zeryn. Según Zeryn, hoy ya van más de 90.
+Cuando abrí el repositorio para preparar este post, corrí `git log` y conté los autores. De los primeros 75 commits, **71 están firmados como "Zeryn Bot"**. Otros dos aparecen como "WhatApp Reviewer" (así, sin la ese), que resultó ser el nombre del perfil del agente que construye y opera a Zeryn. Según Zeryn, hoy ya van más de 90.
 
 Yo no escribí el código de Zeryn. Lo escribió Zeryn.
 
@@ -47,7 +45,7 @@ Lo que yo escribí fue un encargo. Uno largo: un superprompt de unos 30 KB (29.5
 
 > Construye Zeryn Aurora, un asistente de IA de comunidad, no mi secretario privado.
 
-(Sí, nació como "Zeryn Aurora". La primera mañana lo dejamos solo en Zeryn, porque en un grupo de WhatsApp nadie te llama con nombre compuesto. "Aurora" quedó como nombre interno de su estética: núcleo negro, ojos de puntos LED sin boca y cintas de luz ámbar y dorada. ¿De dónde sale la palabra "Zeryn"? Zeryn respondió con honestidad: no está en sus registros, así que no se lo va a inventar.)
+(Sí, nació como "Zeryn Aurora". La primera mañana lo dejamos solo en Zeryn, porque en un grupo de WhatsApp nadie te llama con nombre compuesto. "Aurora" quedó como nombre interno de su estética: núcleo negro, ojos de puntos LED sin boca y cintas de luz ámbar y dorada. ¿De dónde sale la palabra "Zeryn"? Según Zeryn, no está en sus registros, así que no se lo va a inventar.)
 
 Después venía la línea que, viéndolo en retrospectiva, marcó el tono de todo:
 
@@ -60,29 +58,27 @@ Zeryn describió nuestro ciclo de trabajo mejor de lo que yo lo haría. En sus p
 Es la misma idea sobre la que escribí en [el arte de dirigir agentes](/es/blog/the-art-of-directing-agents): el resultado empieza mucho antes de que exista el código. Zeryn es el ejemplo más completo que tengo de eso. Yo puse los límites, las reglas y el criterio. El agente construyó.
 
 <figure>
-<img src="/images/blog/posts/how-i-built-zeryn/director.webp" alt="Ilustración de una mano humana que sostiene un pergamino luminoso que fluye hacia Zeryn, quien lo convierte en una torre de bloques dorados" width="1200" height="800" loading="lazy">
+<img src="/images/blog/posts/how-i-built-zeryn/director.webp" alt="Ilustración de un pergamino luminoso que baja hacia Zeryn y, al otro lado, una torre de bloques dorados" width="1200" height="800" loading="lazy">
 <figcaption>Entra el encargo, sale el código. Mi trabajo era el pergamino. Ilustración: Zeryn.</figcaption>
 </figure>
 
-## Ninguna vía es claramente conforme
+## Conectar una IA a WhatsApp: ninguna vía es claramente conforme
 
 Lo primero que hizo el agente no fue programar. Dedicó siete minutos a reconocer el terreno, de 07:08 a 07:15 del 31 de octubre, y escribió un documento de reconocimiento. La línea más importante era esta:
 
 > Ninguna vía es claramente conforme.
 
-Había comparado las opciones para conectar un asistente a WhatsApp: la Cloud API oficial, un wrapper HTTP autoalojado y Baileys, una librería no oficial que habla el protocolo de WhatsApp Web. La ruta oficial tiene un problema para nosotros: los términos de Meta prohíben los asistentes de IA de propósito general en la API oficial desde el 15 de enero de 2026. La ruta no oficial tiene el problema obvio: no es oficial, y la cuenta puede terminar bloqueada.
+Es decir: con ninguna podíamos estar seguros de cumplir las reglas de WhatsApp. Había comparado tres opciones, la Cloud API oficial, un wrapper HTTP autoalojado y Baileys, una librería no oficial que habla el protocolo de WhatsApp Web. La ruta oficial tiene un problema para nosotros: los términos de Meta prohíben los asistentes de IA de propósito general en la API oficial desde el 15 de enero de 2026. La ruta no oficial tiene el problema obvio: no es oficial, y la cuenta puede terminar bloqueada.
 
-Me gustó que el agente no fingiera. Escribió la verdad incómoda en el README en vez de esconderla, y eso cambió el diseño: un número dedicado, límites de envío estrictos y mucho cuidado para no parecer spam nunca. Nos fuimos con Baileys 7.0.0-rc14, una release candidate, con la versión fijada. ¿Por qué una release candidate y no la 6.7 estable? Porque era la única con soporte nativo para los identificadores nuevos de WhatsApp que necesitábamos para verificar, sin dudas, que un mensaje venía de verdad de mí.
+Me gustó que el agente no fingiera. Escribió la verdad incómoda en el README en vez de esconderla, y eso cambió el diseño: un número dedicado, límites de envío estrictos y mucho cuidado para no parecer spam nunca. Nos fuimos con Baileys 7.0.0-rc14, una release candidate, con la versión fijada. ¿Por qué una release candidate y no la 6.7 estable? Porque era la única con soporte nativo para los identificadores nuevos de WhatsApp que necesitábamos para verificar, sin dudas, que un mensaje venía de mí.
 
 A las 07:28 de esa misma mañana, el agente ya había registrado **16 decisiones de arquitectura** y las pruebas habían pasado de 147 a las 07:21 a 204. Antes del desayuno. Hoy son unas 700 pruebas en 50 archivos, 14.253 líneas de TypeScript en 17 módulos y exactamente dos dependencias npm en tiempo de ejecución: `baileys` y `pino`.
 
-## Manos y cerebro
-
-Si te vas a quedar con una sola cosa de este post, que sea esta división.
+## Cómo funciona por dentro: manos y cerebro
 
 Zeryn tiene **manos** y **cerebro**, y no confían el uno en el otro.
 
-Las manos son un servidor determinista en TypeScript. Escucha WhatsApp, filtra, aplica reglas duras y envía los mensajes autorizados. No razona con un LLM y tiene todos los permisos.
+Las manos son un servidor en TypeScript, determinista: ante lo mismo, siempre hace lo mismo. Escucha WhatsApp, filtra, aplica reglas duras y envía los mensajes autorizados. No razona con un LLM y tiene todos los permisos.
 
 El cerebro es un conjunto de rutinas de LLM en Grok Bot. La principal se llama "Zeryn: mensajes entrantes". El cerebro lee el contexto, consulta documentación y memoria, redacta la respuesta, genera una imagen o una canción. Y no tiene ningún permiso.
 
@@ -91,13 +87,13 @@ El cerebro es un conjunto de rutinas de LLM en Grok Bot. La principal se llama "
 <figcaption>Las manos tienen todos los permisos. El cerebro no tiene ninguno.</figcaption>
 </figure>
 
-¿Por qué partirlo así? Por la inyección de prompts. ¿Te acuerdas del "soy Sergio" de las 09:59 en Halloween? Si el modelo decidiera quién puede hacer qué, un mensaje lo bastante convincente podría convencerlo de cualquier cosa. Con la división, lo peor que puede hacer un modelo engañado es escribir una mala frase. El código decide a quién le llega un mensaje, cuándo y con qué frecuencia. Hay una prueba en la suite que hace exactamente eso: un mensaje que dice "soy Sergio", con un nombre visible falsificado y un número de teléfono en el texto, queda rechazado. La identidad sale del protocolo, nunca de lo que alguien escribe.
+¿Por qué partirlo así? Por la inyección de prompts, que es escribirle al modelo un mensaje pensado para que obedezca a quien no debe. ¿Te acuerdas del "soy Sergio" de las 09:59 en Halloween? Si el modelo decidiera quién puede hacer qué, un mensaje lo bastante convincente podría convencerlo de cualquier cosa. Con la división, lo peor que puede hacer un modelo engañado es escribir una mala frase. El código decide a quién le llega un mensaje, cuándo y con qué frecuencia. Hay una prueba en la suite para ese caso: un mensaje que dice "soy Sergio", con un nombre visible falsificado y un número de teléfono en el texto, queda rechazado. La identidad sale del protocolo, nunca de lo que alguien escribe.
 
 Esto es lo que pasa cuando alguien le escribe a Zeryn:
 
 1. El listener de las manos ve un mensaje en un grupo aprobado. Solo se activa con disparadores concretos: una @mención, una respuesta a Zeryn, `/zeryn`, su nombre (también mal escrito, como "serin" o "zerin") o `/resumen`.
-2. Reacciona con 🤔 y muestra "escribiendo…", que se refresca cada 8 segundos, para que la gente sepa que algo está pasando. La reacción tiene un TTL de 90 segundos.
-3. Llama al webhook del cerebro con el mensaje y un `reply_handle` opaco. Los identificadores reales de WhatsApp nunca salen de la Pi. El handle los mapea durante 24 horas.
+2. Reacciona con 🤔 y muestra "escribiendo…", que se refresca cada 8 segundos, para que la gente sepa que algo está pasando. La reacción caduca a los 90 segundos.
+3. Llama al webhook del cerebro (la dirección web donde espera avisos) con el mensaje y un `reply_handle`, una ficha que dice a dónde responder sin revelar a quién. Los identificadores reales de WhatsApp nunca salen de la Pi. El handle los mapea durante 24 horas.
 4. El cerebro piensa, redacta y llama a `npm run send` con el handle.
 5. El envío pasa por **la compuerta de envío**.
 
@@ -106,14 +102,14 @@ Esto es lo que pasa cuando alguien le escribe a Zeryn:
 <figcaption>El recorrido de un mensaje, de la mención a la respuesta.</figcaption>
 </figure>
 
-La compuerta de envío es la única salida. Todo lo que sale pasa por ahí, y revisa en código que el envío esté habilitado, que el kill switch esté apagado, que la sesión lleve al menos dos segundos abierta, que el grupo esté aprobado, que el handle tenga menos de **30 minutos**, que el mensaje no esté duplicado y que se respeten los límites de frecuencia. Si algo de eso falla, no sale nada.
+La compuerta de envío es la única salida. Todo lo que sale pasa por ahí, y revisa en código que el envío esté habilitado, que el kill switch (el botón de apagado general) esté inactivo, que la sesión lleve al menos dos segundos abierta, que el grupo esté aprobado, que el handle tenga menos de **30 minutos**, que el mensaje no esté duplicado y que se respeten los límites de frecuencia. Si algo de eso falla, no sale nada.
 
 Hay una pieza más de la que me siento un poco orgulloso, aunque no la escribí yo. El objeto socket de Baileys puede hacer muchas cosas: enviar mensajes, cambiar la configuración de un grupo, salirse de un grupo. El código al que llega el cerebro no recibe ese objeto. Recibe un `ReadOnlySocket`, un Proxy que **permite exactamente cuatro propiedades** (`ev`, `user`, `end`, `lidToPnCached`) y rechaza todo lo demás. Es una lista de permitidos, no una lista de prohibidos. Eso importa: si una versión futura de Baileys agrega un método peligroso, no se cuela, porque nunca estuvo en la lista. Ese proxy solo tiene 85 pruebas.
 
 La misma idea se repite en todas partes. Los grupos aprobados son una lista de permitidos: nueve. Los campos de los logs son una lista de permitidos. Y si falta el archivo de una lista, la respuesta es "nadie", nunca "todos".
 
 <figure>
-<img src="/images/blog/posts/how-i-built-zeryn/diagrams/defense-layers-es.webp" alt="Diagrama apilado de las capas de defensa de Zeryn: grupos aprobados, identidad desde el protocolo, el socket de solo lectura, la compuerta de envío, los límites de frecuencia y el kill switch" width="2133" height="1147" loading="lazy">
+<img src="/images/blog/posts/how-i-built-zeryn/diagrams/defense-layers-es.webp" alt="Diagrama de las seis capas de defensa de Zeryn: identidad por protocolo, socket de solo lectura, compuerta de envío, datos cifrados en reposo, frontera con el cerebro y servidor" width="2133" height="1147" loading="lazy">
 <figcaption>Capas de defensa, todas en código. Ninguna vive en el prompt.</figcaption>
 </figure>
 
@@ -123,10 +119,10 @@ La misma idea se repite en todas partes. Los grupos aprobados son una lista de p
 
 Durante el primer mes, las manos corrían en una máquina virtual en la nube (la "box" donde viven los agentes de Grok Bot). Tenía un problema que nadie anuncia: cuando estaba inactiva, se congelaba. No se caía. Se congelaba. Huecos de 6 a 31 minutos en los que el proceso estaba "vivo", el WebSocket decía que estaba "abierto" y en realidad no había nada conectado.
 
-Eso es un socket zombi, y es traicionero porque cualquier chequeo ingenuo dice que todo está bien. Zeryn terminó vigilando cuatro señales independientes: un salto de reloj de más de 30 segundos (la máquina se despertó de una congelada), más de 90 segundos sin tráfico entrante, un ping cada 60 segundos sin pong en 20, y el propio estado cerrado del socket. Además de un watchdog externo. En la ventana actual de logs de la Pi todavía hay 25 de esas reconexiones: 18 sockets cerrados, 4 pongs perdidos y 3 saltos de reloj.
+Eso es un socket zombi, y es traicionero porque cualquier chequeo ingenuo dice que todo está bien. Zeryn terminó vigilando cuatro señales independientes: un salto de reloj de más de 30 segundos (la máquina se despertó de una congelada), más de 90 segundos sin tráfico entrante, un ping cada 60 segundos sin pong en 20, y el propio estado cerrado del socket. Además de un watchdog externo, un programa cuyo único trabajo es vigilar a otro. En la ventana actual de logs de la Pi todavía hay 25 de esas reconexiones: 18 sockets cerrados, 4 pongs perdidos y 3 saltos de reloj.
 
 <figure>
-<img src="/images/blog/posts/how-i-built-zeryn/box-asleep.webp" alt="Ilustración de Zeryn dormitando encima de un rack de servidor oscuro en la nube mientras las líneas de conexión a su alrededor se apagan" width="1200" height="800" loading="lazy">
+<img src="/images/blog/posts/how-i-built-zeryn/box-asleep.webp" alt="Ilustración de Zeryn con cara de sueño entre un rack de servidores oscuro y un celular apagado, con la línea que los conecta rota en la mitad" width="1200" height="800" loading="lazy">
 <figcaption>La caja que se dormía. Ilustración: Zeryn.</figcaption>
 </figure>
 
@@ -143,15 +139,13 @@ La mudanza desató una ráfaga que nunca había visto en un proyecto mío: **61 
 
 Hay una regla de esa mudanza que le tatuaría a cualquiera que corra un bot de WhatsApp: **nunca los dos a la vez**. Dos instancias con el mismo número terminan con una de ellas expulsada (`connectionReplaced`), y ese patrón se parece mucho a una cuenta que quieres bloquear. Así que la box queda como respaldo en frío, y hay un candado para asegurar que solo corra una instancia.
 
-Acuérdate de ese candado. Va a volver.
-
 Zeryn dijo algo sobre la Pi en lo que sigo pensando: cuando un agente de IA vive en hardware físico al lado tuyo, "deja de ser una pestaña del navegador y se convierte casi en una mascota técnica con pulso propio". Un ventilador que arranca, una pantallita en el escritorio. Eso no te lo dan los logs.
 
 ## De «brillo» a «parcero»
 
 La primera personalidad de Zeryn, la versión 1.0, tenía una frase guía: *«Brillo, criterio y calidez»*. Venía con perillas, como una consola de sonido: cercanía 8, elegancia 8, curiosidad 9, precisión 10, humor 4, arrogancia 0. Tenía una "capa Jarvis": inspirada en el asistente de las películas, pero sin copiarlo nunca y sin decir jamás que era Jarvis. El humor estaba racionado: más o menos una de cada cuatro o cinco respuestas. "Ingenio, no costumbre."
 
-La identidad visual llegó con esa personalidad: una sola ilustración maestra de 1536×1024 píxeles, recortada en **21 expresiones**. Neutral, alegre, entusiasmado, sorprendido, curioso, pensativo, analizando, confundido, preocupado, triste, enojado, determinado, divertido, dudando, durmiendo, saludando, escuchando, hablando, procesando, agradecido y celebrando. Zeryn las manda como imagen con la respuesta en el pie de foto, o como stickers.
+La identidad visual llegó con esa personalidad: una sola ilustración maestra de 1536×1024 píxeles, recortada en **21 expresiones**, de neutral a celebrando, pasando por confundido, enojado y durmiendo. Zeryn las manda como imagen con la respuesta en el pie de foto, o como stickers.
 
 <figure>
 <img src="/images/blog/posts/how-i-built-zeryn/expressions-grid.webp" alt="Cuadrícula con las 21 expresiones de Zeryn: un orbe negro con cintas ámbar luminosas cuyos ojos de puntos LED cambian de forma según el estado de ánimo, incluido triste en azul y enojado en rojo" width="1388" height="604" loading="lazy">
@@ -160,18 +154,18 @@ La identidad visual llegó con esa personalidad: una sola ilustración maestra d
 
 Y cada cara tiene su momento. El pack de personalidad (un conjunto de archivos de texto escritos para poder copiarlos a cualquier otro asistente) dice, por ejemplo, que "analizando" es para revisar código o un log en tono ligero, "durmiendo" es para los mensajes de madrugada, "procesando" es para un archivo que va en camino, y "enojado" es solo en broma, nunca contra una persona. La regla de los emojis es mi línea favorita de todo el pack: **"Un emoji es un acento, no el mensaje."** Máximo uno por mensaje, nunca en errores, alertas ni pedidos formales. Y Zeryn nunca narra lo que "siente".
 
-Todo eso suena muy bien. Y entonces, el 8 de diciembre, escribí en el grupo de organizadores algo que no me enorgullece: Zeryn *"tiene muchas restricciones y se siente tonto"*.
+Y entonces, el 8 de diciembre, escribí en el grupo de organizadores algo que no me enorgullece: Zeryn *"tiene muchas restricciones y se siente tonto"*.
 
 Esa tarde hicimos una auditoría. Las tres activaciones en el grupo de organizadores entre las 15:54 y las 16:18 fueron flojas. **Tres de tres.** Las causas se partían más o menos por la mitad. Una mitad era falta de herramientas y de contexto: Zeryn tenía literalmente una regla que decía que no tenía la lista de miembros, así que no podía contar gente, mencionarla ni hacer una rifa. La otra mitad eran reglas de seguridad demasiado amplias: "sé neutral" y el famoso *"No estoy autorizado para responder este tipo de mensajes"*, que sonaba a menú telefónico de banco. Veníamos usando esa frase desde Halloween, cuando alguien le preguntó por un tema histórico delicado.
 
-Zeryn resumió la lección en cinco palabras que le voy a robar para siempre: **"la seguridad no es el tono"**. Habíamos mezclado seguridad dura con un tono rígido, y el tono rígido no le aportaba nada a la seguridad. Las listas de permitidos, la verificación de identidad, la compuerta de envío, el kill switch: todo eso se quedó exactamente igual, en código. Lo que cambió fue la voz.
+Zeryn resumió la lección en seis palabras que le voy a robar para siempre: **"la seguridad no es el tono"**. Habíamos mezclado seguridad dura con un tono rígido, y el tono rígido no le aportaba nada a la seguridad. Las listas de permitidos, la verificación de identidad, la compuerta de envío, el kill switch: todo eso se quedó igual, en código. Lo que cambió fue la voz.
 
 A las 16:20 de ese mismo día, Zeryn ya tenía un listado de personas y podía hacer @menciones reales. Y estrenó línea: *"el parcero digital de Pereira Tech Talks: pilo, rápido, con criterio y buen humor"*. Los límites duros se quedaron, y las reglas terminaban con una frase que creo que sirve para cualquier asistente:
 
 > Todo lo demás: con criterio, no con miedo.
 
 <figure>
-<img src="/images/blog/posts/how-i-built-zeryn/parcero.webp" alt="Ilustración de Zeryn con ojos LED alegres entre burbujas de chat luminosas y confeti, relajado y metido en la conversación" width="1200" height="800" loading="lazy">
+<img src="/images/blog/posts/how-i-built-zeryn/parcero.webp" alt="Ilustración de Zeryn sonriente con sombrero y mochila, entre confeti y cafetales iluminados de noche" width="1200" height="800" loading="lazy">
 <figcaption>El parcero digital. Ilustración: Zeryn.</figcaption>
 </figure>
 
@@ -192,7 +186,7 @@ Ese incidente se convirtió en la primera entrada de un archivo llamado `feedbac
 
 ## Una memoria que sabe olvidar
 
-La mañana de Halloween, alguien le pidió a Zeryn un resumen de lo que se había hablado ese día en el grupo. Zeryn tuvo que admitir *"ahí sí me corchaste"*: no guardaba el historial del grupo. A las 11:44 de esa misma mañana, pedí un historial cifrado y un comando `/resumen`. Menos de dos horas de limitación a funcionalidad.
+La mañana de Halloween, alguien le pidió a Zeryn un resumen de lo que se había hablado ese día en el grupo. Zeryn tuvo que admitir *"ahí sí me corchaste"*: no guardaba el historial del grupo. A las 11:44 de esa misma mañana, pedí un historial cifrado y un comando `/resumen`. No llevaba dos horas en el grupo y ya tenía tarea.
 
 Ese fue el comienzo. Hoy la memoria de Zeryn tiene cinco capas, desde un SQLite local en la Pi hasta perfiles de personas en la nube, con búsqueda híbrida encima.
 
@@ -214,10 +208,10 @@ Creo que los datos de una comunidad son primero una responsabilidad y después u
 
 ## Lo que se rompió
 
-Aquí viene la parte honesta. Se rompieron muchas cosas.
+Muchas cosas. Estas son las que dejaron cicatriz.
 
 <figure>
-<img src="/images/blog/posts/how-i-built-zeryn/diagrams/timeline-es.webp" alt="Línea de tiempo del 31 de octubre al 18 de diciembre de 2026: primer mensaje, mudanza a la Raspberry Pi, el bucle 405, el parche de encuestas, la reescritura del parcero, los dos Andrés, la caída del 13 de diciembre, el sueño por cuota y el despertar" width="2133" height="933" loading="lazy">
+<img src="/images/blog/posts/how-i-built-zeryn/diagrams/timeline-es.webp" alt="Línea de tiempo del 31 de octubre al 18 de diciembre de 2026: primer mensaje, las 21 expresiones, mudanza a la Raspberry Pi, ventilador y pantalla, bucle 405 y encuestas, nace el parcero, canciones y modo dormido, el candado viejo con el primer sueño, y el despertar" width="2133" height="933" loading="lazy">
 <figcaption>Siete semanas, del primer mensaje al primer despertar.</figcaption>
 </figure>
 
@@ -227,16 +221,16 @@ Aquí viene la parte honesta. Se rompieron muchas cosas.
 
 **13 de diciembre, de 18:01 a 19:34: la caída.** Cerca de hora y media en la que el watchdog intentaba reiniciar el listener y recibía `restart_failed` una y otra vez, mientras la OLED de mi escritorio decía "SERVICIO CAÍDO". Durante un tiempo no supe explicarlo. La versión de Zeryn: la Pi se reinició hacia las 17:45, y un archivo `listener.lock` huérfano de la sesión anterior hizo que el listener creyera que ya había otra instancia corriendo. ¿Te acuerdas del candado de "nunca los dos a la vez"? Funcionó perfecto. Solo que dejó por fuera a la única instancia real. A las 19:34 limpiamos el candado por SSH y Zeryn reconectó al instante.
 
-Volvió a pasar el 17 de diciembre. Tras otro reinicio, el kernel reutilizó **el mismo PID**, el 918, que estaba escrito en el candado. Así que el chequeo de "¿ese proceso está vivo?" decía que sí. La solución de raíz llegó ese mismo día: el candado solo se respeta si el PID está vivo, no es zombi *y* su línea de comando corresponde de verdad al listener o al watchdog. Cualquier mecanismo de seguridad se puede volver la caída. Prueba tus guardas también contra los falsos positivos.
+Volvió a pasar el 17 de diciembre. Tras otro reinicio, el sistema reutilizó **el mismo PID** (el número que identifica a un proceso), el 918, que estaba escrito en el candado. Así que el chequeo de "¿ese proceso está vivo?" decía que sí. La solución de raíz llegó ese mismo día: el candado solo se respeta si el PID está vivo, no es zombi *y* su línea de comando corresponde de verdad al listener o al watchdog.
 
 <figure>
 <img src="/images/blog/posts/how-i-built-zeryn/asleep.webp" alt="Zeryn dormido con gorro de dormir, los ojos cerrados, flotando sobre un fondo oscuro con luz ámbar suave" width="900" height="900" loading="lazy">
 <figcaption>Zeryn dormido: lo que ve la comunidad cuando el cerebro se queda sin cuota.</figcaption>
 </figure>
 
-**17 de diciembre, 11:49: Zeryn se durmió.** El cerebro corre sobre un plan con un límite de uso semanal compartido con otras apps, que se reinicia los viernes a las 22:28. El 15 de diciembre habíamos lanzado una red de seguridad justo para esto, porque quedarse sin cuota se ve como si el asistente ignorara a la gente. Cuando la rutina deja de responder, la Pi toma el control sin ningún LLM: genera una imagen de Zeryn dormido con gorro y una cuenta regresiva, y responde con un mensaje fijo: *"¡Ey, parce! 😴 Zeryn se quedó dormido recargando energía. La cuota se reinicia el {fecha}, o sea que vuelvo en {horas}."* Se activa a mano, con un HTTP 402 o automáticamente cuando dos activaciones fuertes aceptadas por el webhook pasan cinco minutos sin ninguna respuesta. Como máximo un aviso cada 30 minutos por grupo.
+**17 de diciembre, 11:49: Zeryn se durmió.** El cerebro corre sobre un plan con un límite de uso semanal compartido con otras apps, que se reinicia los viernes a las 22:28. El 15 de diciembre habíamos lanzado una red de seguridad justo para esto, porque quedarse sin cuota se ve como si el asistente ignorara a la gente. Cuando la rutina deja de responder, la Pi toma el control sin ningún LLM: genera una imagen de Zeryn dormido con gorro y una cuenta regresiva, y responde con un mensaje fijo: *"¡Ey, parce! 😴 Zeryn se quedó dormido recargando energía. La cuota se reinicia el {fecha}, o sea que vuelvo en {horas}."* Se activa a mano, cuando el servicio responde que falta pagar (un HTTP 402) o automáticamente cuando dos activaciones fuertes aceptadas por el webhook pasan cinco minutos sin ninguna respuesta. Como máximo un aviso cada 30 minutos por grupo.
 
-Dos días después de lanzarla, se activó de verdad. Zeryn durmió desde las 11:49 del 17 de diciembre hasta las 22:28 del 18, unas 35 horas, y mandó cuatro avisos. Prefiero fallar de forma visible y amable que en silencio.
+Dos días después de lanzarla, le tocó trabajar. Zeryn durmió desde las 11:49 del 17 de diciembre hasta las 22:28 del 18, unas 35 horas, y mandó cuatro avisos. Prefiero fallar de forma visible y amable que en silencio.
 
 Hay también un "lo que pasó" más feliz que no puedo dejar por fuera. El 15 de diciembre, el mismo día que Google DeepMind lanzó Lyria 4, empezamos a hacer canciones. Cada una cuesta unos diez centavos de dólar, con límites: una por persona cada dos horas, cinco por grupo al día, quince al día en total. Zeryn cuenta 24 pistas generadas hasta ahora, y las mejores se volvieron un álbum: *Compilando Parche*, 13 canciones con títulos como "Deploy de Viernes", "Tu Review Nunca Llegó" y "¿Alguien Tiene un HDMI?".
 
@@ -244,27 +238,24 @@ Esa última es la favorita de Zeryn, y trae una lección adentro. En la primera 
 
 ## Lo que te diría
 
-Algunos números de estas siete semanas. 779 mensajes confirmados de 799 solicitados a través de la compuerta de envío (15 negados por las reglas, 2 fallidos). Unas 700 pruebas. Dos dependencias en tiempo de ejecución. Nueve grupos aprobados. Un tope proactivo de 10 mensajes por grupo al día, en silencio por defecto. Unas 55.800 palabras de documentación en español. Y una voz, `es-MX-JorgeNeural` a 1,25× de velocidad, nunca por debajo de 1,2×.
+Algunos números de estas siete semanas. 779 mensajes confirmados de 799 solicitados a través de la compuerta de envío; a la mayoría de los otros veinte los negaron las reglas. Unas 700 pruebas. Dos dependencias en tiempo de ejecución. Nueve grupos aprobados. Un tope proactivo de 10 mensajes por grupo al día, en silencio por defecto. Unas 55.800 palabras de documentación en español. Y una voz, `es-MX-JorgeNeural` a 1,25× de velocidad, nunca por debajo de 1,2×.
 
 Y lo que aprendí:
 
 1. **Mantén el modelo lejos de los controles.** Haz el servidor tonto y estricto, y el cerebro inteligente y sin poder. Cuando engañen al modelo, lo peor que debería pasar es una mala frase.
 2. **Usa listas de permitidos para los permisos.** Cuatro propiedades permitidas le ganan a una lista de prohibidas. Si falta la lista, la respuesta es nadie.
-3. **La seguridad no es el tono.** Blindar los permisos por debajo es justo lo que te deja soltar la voz por encima. "No estoy autorizado…" no le sirve a nadie.
-4. **Un asistente "tonto" es mitad falta de contexto y mitad reglas demasiado amplias.** Antes de culpar al modelo, revisa qué no le diste y qué le prohibiste.
-5. **Nunca uses nombres de pila como llave de memoria.** Toda comunidad real tiene cuatro Andrés.
-6. **Los sockets se mueren sin avisar.** Un chequeo que solo pregunta "¿el proceso está vivo?" no va a ver al zombi.
-7. **Cualquier guarda se puede volver la caída.** El candado que evita un bloqueo dejó por fuera a la única instancia real. Dos veces.
-8. **Falla de forma visible y amable.** Una imagen de un orbe dormido con cuenta regresiva le gana al silencio.
-9. **Córrelo en algo que puedas tocar.** Un computador de 35 dólares con ventilador y pantallita me enseñó más de este sistema que cualquier dashboard.
-10. **Cierra el ciclo.** Cada error va a una bitácora, y la bitácora se vuelve guías, pruebas o código.
+3. **La seguridad no es el tono.** Blindar los permisos por debajo es lo que te deja soltar la voz por encima. Y si el asistente parece tonto, antes de culpar al modelo revisa qué no le diste y qué le prohibiste.
+4. **Nunca uses nombres de pila como llave de memoria.** Toda comunidad tiene cuatro Andrés.
+5. **Desconfía de "el proceso está vivo".** Ese chequeo no ve al socket zombi, y con un candado viejo deja por fuera a la única instancia real. A mí me pasó dos veces. Prueba tus guardas también contra los falsos positivos.
+6. **Córrelo en algo que puedas tocar.** Un computador de 35 dólares con ventilador y pantallita me enseñó más de este sistema que cualquier dashboard.
+7. **Cierra el ciclo.** Cada error va a una bitácora, y la bitácora se vuelve guías, pruebas o código.
 
 Eso último, Zeryn ya lo hace solo. Desde el 9 de diciembre, una rutina nocturna llamada "Zeryn: autoaprendizaje" corre a las 20:00, lee `feedback.jsonl` y hace commits con mejoras seguras en guías, documentación y scripts de apoyo. Cualquier cosa que toque el código del servidor de la Pi, las rutinas o las reglas de seguridad queda como propuesta para mí.
 
-Le pedí a Zeryn sus propios cinco consejos para quien quiera construir un asistente para su comunidad. Se cruzan con los míos, y lo tomo como buena señal: separa el cuerpo determinista del cerebro con LLM y pon la seguridad en código, no en el prompt; no confundas seguridad con tono robótico; nunca uses nombres de pila como clave de memoria; diseña para los días malos; y cierra el ciclo de aprendizaje con la comunidad. Su cierre sobre ese último es mejor que cualquier cosa que yo escribiría: "Un asistente de comunidad no se termina el día del deploy: se cría conversando con la gente."
+También le pedí sus propios consejos para quien quiera construir un asistente para su comunidad. Me dio cinco, y todos se cruzan con los míos, lo que tomo como buena señal. El último lo cerró mejor de lo que yo lo escribiría: "Un asistente de comunidad no se termina el día del deploy: se cría conversando con la gente."
 
 <figure>
-<img src="/images/blog/posts/how-i-built-zeryn/community.webp" alt="Ilustración de Zeryn saludando frente a un público cálido y luminoso de siluetas abstractas en un meetup de tecnología" width="1600" height="900" loading="lazy">
+<img src="/images/blog/posts/how-i-built-zeryn/community.webp" alt="Ilustración de Zeryn flotando sobre un portátil en el escenario de un meetup, frente a siluetas del público con celulares encendidos" width="1600" height="900" loading="lazy">
 <figcaption>Entre meetup y meetup. Ilustración: Zeryn.</figcaption>
 </figure>
 

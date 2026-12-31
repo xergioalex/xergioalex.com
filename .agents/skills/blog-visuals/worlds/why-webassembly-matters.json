@@ -1,0 +1,23 @@
+{
+  "folder": "public/images/blog/posts/why-webassembly-matters",
+  "style": "scratchboard engraving on black board: dense fine ivory hatching (#F3E9D8) on near-black (#0B0912), strong contrast, retro-computing editorial illustration with dry humor. One single glowing color, violet #8B6CF6, used only for what matters in the story and for one word of the title. Heavy condensed poster lettering cut in the same engraving, integrated with the scene.",
+  "images": [
+    {
+      "id": "hero-en",
+      "aspect": "16:9",
+      "title": "the large word WEBASSEMBLY in ivory, and under it, smaller, THE QUIET GUEST in glowing violet",
+      "scene": "The cutaway of a tall old apartment building at night, seen from the front like a doll house: in every room somebody works on something different, a drawing table, a photo studio, a cinema, a game arcade, a library, a chess board. In the ground-floor hall, very small and well mannered, a guest in a hat sits on a violet-glowing suitcase, and thin violet light runs from the suitcase through the walls to all the rooms. Nobody has noticed the guest. The building fills the right half, and the dark left half is empty for the title.",
+      "file": "hero"
+    },
+    {
+      "id": "hero-es",
+      "aspect": "16:9",
+      "title": "the large word WEBASSEMBLY in ivory, and under it, smaller, EL INVITADO SILENCIOSO in glowing violet",
+      "scene": "The cutaway of a tall old apartment building at night, seen from the front like a doll house: in every room somebody works on something different, a drawing table, a photo studio, a cinema, a game arcade, a library, a chess board. In the ground-floor hall, very small and well mannered, a guest in a hat sits on a violet-glowing suitcase, and thin violet light runs from the suitcase through the walls to all the rooms. Nobody has noticed the guest. The building fills the right half, and the dark left half is empty for the title.",
+      "ref": [
+        "hero-en"
+      ],
+      "keep": "Same picture as the reference: same composition, characters, colors and lettering style. Only the text changes, and it adapts to the space."
+    }
+  ]
+}

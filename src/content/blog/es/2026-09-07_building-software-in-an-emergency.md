@@ -1,206 +1,161 @@
 ---
-title: 'Construir software en una emergencia'
-description: 'En días había más de veinte herramientas ciudadanas de ayuda. Por qué fueron tantas, qué aprendí construyendo una, y lo que aún no me deja tranquilo.'
+title: 'Construir software en una emergencia: las apps del terremoto'
+description: 'En una semana hubo más de veinte herramientas de ayuda tras el terremoto. Por qué fueron tantas, qué aprendí en una de ellas y lo que aún me inquieta.'
 pubDate: '2026-09-07'
+heroImage: "/images/blog/posts/building-software-in-an-emergency/hero-es.webp"
+heroLayout: "side-by-side"
 tags: ['tech', 'civic-tech', 'colombia', 'ai-agents', 'mcp', 'web-development']
-keywords: ['apps de ayuda terremoto Colombia', 'tecnología cívica emergencias', 'por qué hay tantas apps de emergencia', 'construir software en un desastre', 'API pública sin autenticación', 'idempotencia source externalId', 'servidor MCP para emergencias', 'privacidad datos personas desaparecidas', 'frescura del dato timestamps API', 'protocolo Cabuya interoperabilidad']
+keywords: ['apps de ayuda terremoto Colombia', 'apps terremoto Pereira', 'por qué hay tantas apps de emergencia', 'tecnología cívica en emergencias', 'construir software en un desastre', 'qué es idempotencia en una API', 'API pública sin autenticación', 'servidor MCP para emergencias', 'privacidad de datos de personas desaparecidas']
 series: 'colombia-earthquake-2026'
 seriesOrder: 2
 draft: true
 ---
 
-Día uno: nada. No había luz, no había señal, y lo único que se movía era la gente en la calle buscándose.
+El primer día no hubo nada que construir. Gran parte de Pereira estaba sin luz y sin señal, y la gente salió a la calle a buscarse a pie.
 
-Día tres: un estudio de diseño de Risaralda que hasta esa semana trabajaba en turismo rural había rehecho su plataforma entera para uso de emergencia. [Le tomó cuarenta y dos horas](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222).
+Dos días después, la empresa de un diseñador y antropólogo risaraldense, dedicada hasta esa semana al turismo rural, ya tenía su plataforma de mapas convertida en una herramienta de emergencia. [Les tomó 42 horas](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222). A la semana había más de veinte herramientas de ayuda que el 9 de agosto no existían o servían para otra cosa. Yo estaba en una de ellas, [Corag](https://corag.org/), que conecta a quien quiere ayudar con quien necesita ayuda.
 
-Día siete: existían más de veinte herramientas de ayuda que no existían el 9 de agosto.
-
-Lo que pasó en medio es de lo que trata este capítulo.
+Escribí este capítulo a comienzos de septiembre de 2026, con todo eso todavía encima, y la versión que estás leyendo tiene corte al 25 de diciembre. Lo que cambió en el camino lleva su fecha.
 
 ---
 
-## Lo que falló no fue la buena voluntad
+## Los primeros días no había dónde abrir una app
 
-El día uno se veía así.
+En el [capítulo anterior](/es/blog/pereira-colombia-earthquake-2026/) conté que [3.403 estaciones base (las antenas de los celulares) quedaron fuera de servicio](https://www.eltiempo.com/colombia/otras-ciudades/terremoto-que-sacudio-a-colombia-golpea-la-senal-movil-3-403-estaciones-quedan-fuera-de-servicio-en-siete-departamentos-3577513), el 46,1 % de las revisadas en siete departamentos. Esa cifra condiciona todo lo que sigue. En buena parte de la ciudad la información se movió por radio, por papeles pegados en una pared y porque alguien caminó hasta donde estabas a contarte.
 
-Un grupo de WhatsApp con cuatrocientas personas. Alguien publica que un centro de acopio en la Avenida 30 de Agosto necesita agua. Cuarenta personas lo reenvían. Dos horas después ese centro está lleno y dejó de recibir, pero el mensaje ya está en otros nueve grupos y va a seguir circulando dos días más. En el mismo hilo hay una nota de voz diciendo que un puente está a punto de fallar. Nadie sabe quién la grabó. Todo el mundo la reenvía.
+<figure>
+<img src="/images/blog/posts/building-software-in-an-emergency/paper-wall.webp" alt="Ilustración en tonos sepia de un grupo de vecinos frente a una pared cubierta de hojas escritas a mano, mientras una voluntaria pega otra hoja y un hombre escucha un radio de pilas" width="1400" height="933" loading="lazy" />
+<figcaption>La primera base de datos de la emergencia fue de papel y cinta.</figcaption>
+</figure>
 
-Mientras tanto una señora está tratando de averiguar si el albergue más cercano a su mamá todavía recibe gente, y lo más reciente que encuentra es la captura de pantalla de una lista sin fecha.
+Donde había señal, los grupos de WhatsApp cargaban con todo. Alguien publica que un centro de acopio en la Avenida 30 de Agosto necesita agua. Cuarenta personas lo reenvían. Dos horas después el centro está lleno, pero el mensaje ya va por otros nueve grupos y va a seguir circulando dos días más. En el mismo hilo hay una nota de voz que dice que un puente está a punto de fallar; nadie sabe quién la grabó. Y una señora que intenta averiguar si el albergue más cercano a su mamá todavía recibe gente encuentra, como dato más reciente, la captura de una lista sin fecha.
 
-Eso no fue una falla de buena voluntad. Buena voluntad sobraba.
-
-En el capítulo anterior conté que casi la mitad de la red celular de la región se cayó: **3.403 estaciones base fuera de servicio**, el 46,1 % de las revisadas en siete departamentos. Vale la pena repetirlo acá porque es la restricción que condicionó todo lo que se construyó esa semana.
-
-Cuando digo que WhatsApp y las hojas de cálculo no escalan en una emergencia, quiero ser preciso. No es que la gente estuviera usando la herramienta equivocada. Es que durante los primeros días, en buena parte de la ciudad, **no había herramienta**. La información se movió por radio, por papel pegado en una pared, y porque alguien caminó hasta donde estabas a contarte.
-
-Todo lo que apareció después tuvo que sobrevivir a eso.
+Buena voluntad sobraba. Faltaba saber cuáles de esas cosas seguían siendo ciertas.
 
 ---
 
 ## "¿Esto no es otra app más?"
 
-Es la crítica obvia, y es lo bastante razonable como para merecer una respuesta de verdad en vez de una defensiva.
+Es la crítica obvia, y es razonable. Había mapas de daños, tableros de centros de acopio, directorios de albergues, cruces de personas desaparecidas, clasificados de mascotas, arriendos y un portal municipal. Varias se traslapaban. Algunas las construyó gente que no sabía que las otras existían.
 
-Hoy existen más de veinte herramientas de ayuda para esta emergencia. Mapas de daños. Tableros de centros de acopio. Directorios de albergues. Cruce de personas desaparecidas. Un clasificado de mascotas perdidas. Un tablero comunitario de arriendos. Un portal municipal. Varias se traslapan. Algunas las construyó gente que no sabía que las otras existían.
+La lectura escéptica es que fue ego: cada quien quiso lo suyo en vez de aportar a lo de otro. No creo que haya sido eso, aunque admito que existe una versión de la historia donde sí.
 
-La lectura escéptica es que esto fue ego: todo el mundo quiso construir lo suyo en vez de aportar a lo de otro, y el resultado es fragmentación disfrazada de solidaridad.
+Mira lo que hacían cuatro de ellas. SismoVision recibía fotos de grietas y daba una orientación preliminar. Alluda llevaba el control de qué le faltaba y qué le sobraba a cada centro de acopio. Encontrados.co comparaba la foto que tomaba un rescatista con los reportes de personas desaparecidas. SOS Pereira era el portal de la alcaldía, con reportes de edificaciones, listados públicos y un censo de empresarios afectados. Los datos son distintos, los usuarios también, y equivocarse en cada una cuesta cosas muy diferentes. Pedirle a una sola app que hiciera todo eso habría tomado meses, y la necesidad era de esa semana.
 
-Lo he pensado con honestidad y no creo que sea lo que pasó, aunque admito que existe una versión de la historia donde sí.
-
-**Fragmentación no es tener muchas herramientas. Es tener muchas herramientas que no se pueden leer entre sí.**
-
-Mira lo que estas cosas hacen de verdad. SismoVision recibe fotos de grietas en muros y da orientación estructural preliminar. Alluda lleva el control de qué le falta a cada centro de acopio, por ciudad. Encontrados.co le permite a un rescatista fotografiar a alguien que está a su cuidado y cruzarlo contra reportes de desaparecidos. SOS Pereira es la alcaldía levantando un censo de empresarios afectados.
-
-Son cuatro modelos de datos distintos, cuatro usuarios distintos, cuatro ciclos de actualización distintos y cuatro modos de falla distintos. Una herramienta de reporte de grietas no es una herramienta de cadena de suministro. Un censo municipal no es ayuda persona a persona. Pedirle a una sola app que haga todo produce algo que no hace bien nada y que se demora tres meses en construir, y no teníamos tres meses.
-
-La especialización fue la respuesta correcta. Lo que faltaba no era consolidación. Eran puentes.
-
-Lo que sigue es lo que aprendí construyendo uno de esos puentes, en el orden en que me lo fui encontrando, incluido lo que todavía no me deja tranquilo.
+Hubo más de veinte apps, entonces, porque resolvían problemas distintos y porque algunos equipos no sabían de los otros. Lo primero me parece correcto. Lo que falló es que no se podían leer entre ellas.
 
 ---
 
-## La marca de tiempo es el producto
+## La hora va primero
 
-Si tuviera que quedarme con una sola decisión de diseño que separa una herramienta de emergencia útil de una dañina, sería esta: **¿le dice al usuario cuándo fue cierta la información por última vez?**
+Si tuviera que quedarme con una sola decisión de diseño, sería esta: que la herramienta diga cuándo fue cierto por última vez cada dato.
 
-Todo lo operativo en esta emergencia tenía una vida útil que se medía en horas. Un centro de acopio deja de recibir. Un albergue se llena. Un hospital reabre. Una vía se despeja. Un edificio que amaneció bien recibió una réplica de 4,8 de madrugada.
+Todo lo operativo caducaba en horas. Un centro de acopio deja de recibir, un albergue se llena, una vía se despeja, un edificio que amaneció firme recibe una réplica. Cuando uno va rápido, el instinto es pintar el dato limpio y seguir. Pero "actualizado hace seis horas" sirve más que una tarjeta bonita sin fecha, porque la tarjeta bonita convence, y puede mandar a alguien a cruzar una ciudad con la gasolina racionada hasta una puerta cerrada.
 
-El instinto cuando estás produciendo rápido es renderizar el dato limpio y seguir. La jugada correcta es más fea: muestra la marca de tiempo siempre, incluso cuando te avergüence. "Actualizado hace seis horas" es más útil que una tarjeta bonita que insinúa una frescura que no tiene. Una lista pulida sin fecha es peor que una fea con fecha, porque la pulida convence más.
+[Unidos por Pereira](https://unidosporpereira.com/) y [Pereira Ayuda](https://pereiraayuda.com/) lo hicieron bien desde el comienzo. Yo lo noté antes de copiarlo.
 
-[Unidos por Pereira](https://unidosporpereira.com/) y [Pereira Ayuda](https://pereiraayuda.com/) lo hicieron bien desde el primer día. Yo lo noté antes de copiarlo, lo cual es su propia lección pequeña.
-
-El corolario es más duro: si no puedes refrescar un conjunto de datos, dilo, o bájalo. Un directorio desactualizado que parece vivo manda a alguien a cruzar la ciudad, en una semana sin gasolina y con circulación restringida, hasta una puerta cerrada.
+Al 25 de diciembre, muchos de los registros de Unidos por Pereira seguían siendo de agosto, y la página lo decía junto a cada uno: "hace 130 días", "Desactualizado". Cuatro meses después, sin que nadie los haya tocado, no engañaban a nadie.
 
 ---
 
 ## Lo que no se debe hacer, aunque se pueda
 
-Esta es la tensión de verdad y no se resuelve limpiamente: producir rápido contra no hacer daño.
+La lista de lo que un desarrollador no debería hacer en una emergencia me resultó más específica de lo que esperaba.
 
-La lista de lo que un desarrollador no debería hacer en una emergencia resultó mucho más específica de lo que esperaba.
+- **No copies datos personales de otros sitios.** Un listado de personas desaparecidas es público en un contexto y para un propósito. Llevárselo a otra base porque "ayuda al cruce" crea un registro que nadie consintió.
+- **No publiques teléfonos sin permiso explícito**, aunque estén en un grupo de WhatsApp. Un grupo de cuatrocientas personas no es la internet pública. La API de Corag, por ejemplo, obliga a declarar en un campo, `publishContact`, que esa persona aceptó que su contacto se muestre.
+- **No prometas lo que no puedes sostener.** Si tu app insinúa que alguien va a llegar, alguien tiene que llegar.
+- **No inventes sellos de confianza.** No tienes la autoridad para darlos, y la Policía ya estaba lidiando con [gente que suplantaba a organismos de socorro y a funcionarios](https://www.elcolombiano.com/colombia/terremoto-alerta-por-estafadores-policia-suplantacion-director-sanidad-damnificados-EG39953869).
+- **No pongas un botón hacia un canal que no verificaste ese mismo día.**
 
-**No hagas scraping de datos personales.** Los listados de personas desaparecidas son públicos en un contexto específico y para un propósito específico. Copiarlos a tu propia base porque "ayuda al cruce" crea un registro permanente que nadie consintió.
-
-**No publiques teléfonos privados**, aunque alguien haya puesto el suyo en un grupo de WhatsApp. Un grupo de cuatrocientos no es la internet pública.
-
-**No prometas lo que no puedes sostener.** Si tu app insinúa que alguien va a aparecer, alguien tiene que aparecer de verdad.
-
-**No inventes rankings de confianza.** Nada de listas de organizaciones verificadas, ni sellos, ni calificaciones de organismos de socorro. No tienes la autoridad, y la Policía ya está lidiando con [gente suplantando organismos de socorro y funcionarios públicos](https://www.elcolombiano.com/colombia/terremoto-alerta-por-estafadores-policia-suplantacion-director-sanidad-damnificados-EG39953869).
-
-**No pongas un botón hacia un canal que no verificaste hoy.**
-
-El mejor contraejemplo de todo el ecosistema es Encontrados.co, al que sigo volviendo. Los rescatistas fotografían a alguien que está a su cuidado, el sistema lo cruza contra reportes de desaparecidos, y **la foto se borra después del match**. El dato más valioso del sistema es también el que más necesita dejar de existir. Construyeron el borrado desde el principio, en una semana, bajo presión. Esa es la vara. (Al 16 de diciembre de 2026 el sitio ya no cargaba; su hosting respondía con un aviso de "deployment paused".)
+El ejemplo al que vuelvo es Encontrados.co. El rescatista subía la foto de alguien que tenía a su cuidado, el sistema la comparaba y la borraba de inmediato. Es un buen instinto, y lo tuvieron en una semana y bajo presión. Tampoco era una solución completa: [según su propia política](https://github.com/Cabuya/cabuya.org/blob/main/docs/context/apps/APP_encontrados.md), se conservaban los datos faciales derivados, y los reportes que hacían las familias, con nombre y foto, quedaban públicos. No sé cómo se busca a una persona sin publicar que se la busca. Sí sé que cada dato de esos necesita una fecha para dejar de existir. (Al 25 de diciembre de 2026 el sitio no cargaba.)
 
 ---
 
-## La decisión de la que menos seguro estoy
+## Una API abierta, la decisión de la que menos seguro estoy
 
-Corag documentó una **API pública sin autenticación** durante la emergencia. Cualquiera puede leer la base de necesidades y cualquiera puede escribir en ella. El razonamiento era directo: la fricción es el enemigo cuando otros equipos están intentando integrarse a las dos de la mañana, y un proceso de solicitud de llave que nadie atiende equivale a no tener API.
+Una API es la puerta por la que un programa le pide o le manda datos a otro. Corag documentó [una pública y sin autenticación](https://corag.org/developers/): cualquiera podía leer la base de necesidades, y cualquiera podía escribir en ella sin pedir una llave. El razonamiento era directo: si otro equipo está intentando integrarse a las dos de la mañana, mandarlo a pedir un permiso que nadie va a tramitar equivale a no tener API.
 
-Creo que fue la decisión correcta para las primeras semanas. También es la que peor defendería en una sala tranquila, y prefiero dejar escrito el intercambio real en vez de la versión de folleto.
+Creo que fue lo correcto para las primeras semanas. También es lo que peor defendería con calma. Nada impide de raíz el spam, ni que alguien llene el mapa de necesidades falsas para que un barrio parezca desatendido. Esas defensas se construyen después, casi siempre cuando algo ya salió mal.
 
-**Lo que ganas** es una base sobre la que cualquiera puede construir de verdad. Bots, tableros, otras aplicaciones y agregadores pueden leer y escribir sin pedir permiso ni esperar a nadie.
-
-**A qué quedas expuesto** es a spam, a envenenamiento de datos y a que alguien inunde el mapa con necesidades falsas para hacer ver un barrio como desatendido. Nada lo impide estructuralmente. Todas las mitigaciones quedan aguas abajo, y las mitigaciones aguas abajo son las que construyes después de que algo salió mal.
-
-**Qué haría distinto, en frío:** dejar las lecturas abiertas y poner la escritura detrás de algo barato. No un formulario de solicitud, sino algo automático, tipo un token por fuente que puedas emitirte solo y que se revoque cuando una fuente se porte mal. Conservas la fricción cero y ganas trazabilidad. No empujé por eso en la semana uno porque la semana uno no era la semana para eso, y honestamente no sé si eso fue buen criterio o una racionalización.
+Hoy dejaría la lectura abierta y pondría la escritura detrás de algo barato y automático: un token (una clave) por fuente, que cada quien se emite solo y que se revoca si esa fuente se porta mal. No lo propuse la primera semana porque no era la semana para eso. No sé si fue buen criterio o una racionalización.
 
 ---
 
-## Idempotencia, o la diferencia entre integrar y duplicar
+## Idempotencia: la misma necesidad, cinco veces
 
-De esta sí estoy seguro, y es el punto menos glamoroso de la lista.
+De esto sí estoy seguro, y es lo menos vistoso de la lista.
 
-Cuando cinco clientes distintos pueden escribir la misma necesidad en la misma base, vas a terminar con la misma necesidad cinco veces a menos que la API se niegue. La [API pública de Corag](https://corag.app/developers) es idempotente por diseño: cada escritura lleva un `source` y un `externalId`, y ese par siempre resuelve al mismo registro.
+Si cinco clientes pueden escribir la misma necesidad en la misma base, vas a terminar con cinco necesidades, a menos que la API se niegue. La de Corag pide en cada escritura un `source` (quién la manda) y un `externalId` (cómo se llama ese registro en su sistema). Ese par identifica siempre el mismo registro. Si la red se cae a mitad de camino y el cliente reintenta, no aparece un duplicado. Eso se llama idempotencia: repetir una operación deja todo igual que hacerla una sola vez.
 
-Eso es todo. Ese es el mecanismo completo. Y es la diferencia entre una base compartida y un botadero.
+<figure>
+<img src="/images/blog/posts/building-software-in-an-emergency/idempotency-es.webp" alt="Diagrama con dos filas. Arriba, tres envíos de la misma necesidad sin identificador terminan en tres registros. Abajo, los mismos tres envíos llevan source y externalId y terminan en un solo registro" width="1600" height="900" loading="lazy" />
+<figcaption>Dos campos obligatorios separan un reintento seguro de un duplicado.</figcaption>
+</figure>
 
-Sin eso, cada integración empeora los datos. Con eso, un agregador puede resincronizar cada diez minutos sin miedo, y un equipo que se cayó un día puede reproducir todo lo que se perdió. Si estás construyendo algo en lo que otros van a escribir, esto es lo primero que hay que hacer bien. En el día uno no cuesta casi nada. En el día treinta cuesta una migración y un script de deduplicación.
+Con eso, un agregador puede sincronizar cada diez minutos sin miedo, y un equipo que se cayó un día puede volver a mandar todo lo que se perdió. El primer día cuesta casi nada. Un mes después cuesta una migración y un script para limpiar duplicados.
 
----
-
-## Cuando el que consulta no es una persona
-
-Corag también documenta un [servidor MCP remoto](https://corag.app/developers) con tres herramientas: `listar_emergencias`, `publicar_solicitud` y `publicar_ofrecimiento`. Listar emergencias, publicar una solicitud, publicar un ofrecimiento.
-
-Si todavía no te has topado con MCP, es un protocolo que le permite a un agente de IA descubrir y llamar herramientas. Más o menos lo que una especificación OpenAPI hace por un desarrollador, salvo que el consumidor es un modelo y no una persona escribiendo código de integración.
-
-Por qué importa en una emergencia no tiene que ver con la palabra de moda. Tiene que ver con que el conjunto de personas que podría consultar útilmente la base de necesidades es mucho más grande que el conjunto de personas capaces de escribir un cliente HTTP. Una coordinadora de voluntarios con un agente puede preguntar qué se necesita en Dosquebradas ahora mismo y obtener una respuesta real de la base viva, sin que nadie le construya un tablero. Un bot de WhatsApp de un barrio puede publicar una solicitud sin que un desarrollador lo cablee.
-
-Voy a ser honesto: esta es la pieza en la que es más probable que me esté equivocando sobre el impacto. Es lo más nuevo y lo menos probado de la lista. Pero de todo lo que sacamos, es lo que me hizo pensar que lo que está cambiando es la forma del software cívico, y no solo su velocidad.
+Tiene un límite: reconoce el reintento de una misma fuente. Si dos apps distintas reportan el mismo centro de acopio, cada una con su identificador, siguen siendo dos registros. Para eso hace falta que las apps se pongan de acuerdo, y de ahí salió [Cabuya](/es/blog/cabuya-the-fibre-that-ties/).
 
 ---
 
-## Verificación por corroboración, con un humano cerrando
+## Cuando el que consulta es un agente
 
-El mejor caso que vi de esto es [Gravitas](https://mapa.gravitasworld.com/), la plataforma que un estudio de diseño de Risaralda rehizo para la emergencia en 42 horas.
+Corag también documentó un servidor MCP, el protocolo con el que un agente de IA descubre y llama herramientas. Tiene tres: listar emergencias, publicar una solicitud y publicar un ofrecimiento.
 
-Su regla, [como se la describió Juan Camilo Garzón a El Colombiano](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222): cinco personas reportando el mismo centro de acopio suben la confianza mucho más que un reporte solitario que se ve raro o sin respaldo. La IA reduce, un administrador confirma, y ahí sí llega al mapa.
+La razón es que hay mucha más gente que podría aprovechar una base de necesidades que gente capaz de programar contra una API. Una coordinadora de voluntarios con un agente puede preguntar qué se necesita en Dosquebradas sin que nadie le construya un tablero. Es la pieza más nueva y menos probada de todas, y la que más fácil puedo estar sobrevalorando.
 
-Lo que quiero subrayar es la dirección del ciclo. El modelo no es quien decide. El modelo es el filtro que hace manejable la revisión humana cuando llegan unos 1.100 reportes y son cinco personas.
-
-Cualquiera que construya reportes ciudadanos termina llegando a alguna versión de esto, normalmente después de publicar algo falso. Ellos llegaron en 42 horas.
+Una nota de diciembre, porque la regla de la fecha también aplica para lo mío: el 25 de diciembre de 2026 las direcciones que aparecen en esa documentación no devolvían datos. Corag se había mudado de corag.app a corag.org, y la dirección de la API respondía con la página de la aplicación.
 
 ---
 
-## Diseñar para una red que no está
+## Gravitas: cinco personas y mil cien reportes
 
-Si tu app asume conexión viva, no funciona el día que importa.
+La plataforma de las 42 horas se llama [Gravitas](https://mapa.gravitasworld.com/). El 13 de agosto llevaba unos 250 reportes ciudadanos y otros 850 tomados de redes, sistemas oficiales y otras fuentes. El equipo eran cinco personas.
 
-Lo que eso implica en concreto: cargas pequeñas, caché agresivo, un estado offline de solo lectura que sirva, no bloquear en scripts de terceros y, esta es la parte que a los ingenieros nos cuesta, una respuesta a cómo llega esta información a alguien que no tiene señal.
-
-La respuesta honesta para la mayoría de estas herramientas, incluidas en las que yo trabajé, es que no llega. Llega a alguien que sí tiene señal y que después camina hasta allá y le cuenta. Lo cual está bien, siempre que diseñes sabiendo que ese es el último salto, y no construyas como si el celular en el albergue fuera el destino final.
+[Juan Camilo Garzón, su creador, le explicó a El Colombiano](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222) cómo los revisaban. Si cinco personas reportan el mismo centro de acopio, eso pesa más que un reporte suelto que se ve extraño. La IA ayuda con ese filtro, y los administradores verifican que el centro funcione. El modelo no decide qué es verdad: le quita volumen a la revisión que hace una persona.
 
 ---
 
-## No reconstruyas lo que ya existe
+## El último tramo se camina
 
-El impulso más fuerte en las primeras 48 horas es construirlo todo tú, porque integrarse con el proyecto a medio terminar de otro se siente más lento que arrancar limpio.
+Si tu app supone que hay conexión, no funciona el día que importa. Eso obliga a cosas concretas: páginas livianas, caché, un modo sin conexión que al menos deje leer, nada que se bloquee esperando un script de otro.
 
-No lo es, y la cuenta no está ni cerca. Cuatro equipos construyendo cuatro mapas de acopio producen cuatro conjuntos de datos incompletos y cuatro grupos de usuarios confundidos. Un equipo construyendo un mapa y tres equipos leyendo su API producen un conjunto de datos que mejora cada hora.
+Y obliga a responder cómo le llega la información a quien no tiene señal. En casi todas estas herramientas, incluidas en las que trabajé, no le llega. Le llega a alguien que sí tiene señal, que camina hasta allá y le cuenta. Está bien, si diseñas para esa persona: un texto corto, que se pueda copiar en un papel y que lleve la hora.
 
-La prueba está en AquíAyuda, que centraliza la información de ayuda para todo el país agregando fuentes ajenas sin inventar datos propios. (Al 16 de diciembre de 2026 su dirección ya no cargaba: el certificado estaba vencido.) Esa es la forma de la respuesta: no una app para gobernarlas a todas, sino una capa especializada que lee a las demás con honestidad y agrega lo que ninguna podía hacer sola. Solo funciona si las piezas de abajo son legibles, y por eso las dos entradas que más me animan de todo el ecosistema son las aburridas: [Pereira Responde](https://pereiraresponde.co/) publica una API documentada, y Corag publica la suya sin autenticación. Sobre una app con API se puede construir. Una app sin API es un callejón sin salida con buena interfaz.
-
-De esa conversación entre equipos salieron dos cosas. Una es [corag.app/ecosystem](https://corag.app/ecosystem/), el directorio donde he puesto la mayor parte de mis horas: cinco categorías al 16 de diciembre de 2026, cada entrada describe lo que la herramienta dice de sí misma, enlaza a ella y anota si pudimos confirmar una API pública. La otra es [Cabuya](https://cabuya.org/es/), un protocolo abierto para que las aplicaciones publiquen y lean los mismos datos sin depender de que alguien las autorice.
-
-Dos cosas del directorio en las que insistí, y en las que volvería a insistir.
-
-**Listar no es avalar.** La página lo dice explícitamente. En una emergencia donde [la Policía viene alertando sobre falsas campañas de donación](https://www.eluniversal.com.co/sucesos/2026/08/14/terremoto-en-colombia-evite-estafas-en-emergencias-y-desastres-policia-da-estas-recomendaciones/), lo último que le sirve a alguien es un sello de confianza autoproclamado. Describir una herramienta no es responder por ella.
-
-**"Sin API confirmada" significa que no pudimos confirmarla, no que no exista.** La mayoría de estos equipos está agotada y produciendo. Ausencia de documentación no es ausencia de capacidad, y escribirlo al revés sería un golpe barato contra gente que hace el mismo trabajo que yo.
-
-Y lo que nadie ha medido todavía: cuántas entradas de centros de acopio están desactualizadas en este momento, en cualquiera de estas herramientas, incluidas las que yo ayudo a mantener. Nadie ha auditado el traslape para ver cuántos reportes están duplicados en cuatro mapas porque el mismo vecino los subió en cuatro lados. Tampoco sé cuáles van a seguir funcionando en tres meses. Un directorio honesto debería decir qué no alcanza a ver, y esas tres cosas no las ve ninguno.
-
-Eso lo escribí en septiembre. El 16 de diciembre de 2026, once de las veintiuna herramientas del directorio seguían haciendo lo que se listaba de ellas. Una había cerrado a propósito y dejó una página de despedida como recuerdo. Tres abrían en otro lado. Seis estaban caídas: Encontrados.co estaba pausado, el certificado de AquíAyuda se había vencido, ayuda.red fallaba en el handshake TLS, Reporte.co devolvía un error de servidor, el dominio de SOS Terremoto estaba suspendido y el enlace de Encuentra tu mascota daba un 404. Tres meses y medio, y casi la mitad de la lista ya había respondido esa pregunta.
+<figure>
+<img src="/images/blog/posts/building-software-in-an-emergency/last-hop.webp" alt="Ilustración en tonos sepia de una voluntaria con chaleco que lee en voz alta una libreta a varias familias sentadas a la entrada de un coliseo usado como albergue" width="1400" height="933" loading="lazy" />
+<figcaption>El usuario final muchas veces no tiene el celular en la mano. Tiene a alguien que le lee.</figcaption>
+</figure>
 
 ---
 
-## Qué hizo la IA de verdad, y qué no
+## Listar sin avalar
 
-De lo que todo el mundo quiere hablar es de que se construyeron aplicaciones enteras en horas. Eso pasó. Gravitas se rehizo en 42 horas por un estudio que venía trabajando en turismo rural. Existen más de veinte herramientas que hace tres semanas no existían. Parte de esa velocidad es inequívocamente nueva.
+En las primeras 48 horas, integrarse con el proyecto a medio terminar de otro se siente más lento que empezar de cero. Pero cuatro equipos con cuatro mapas de acopio producen cuatro listas incompletas. AquíAyuda tomó el otro camino: reunía centros de acopio de todo el país a partir de otras fuentes, y las nombraba. Solo se puede hacer eso si lo de abajo se deja leer, y por eso me alegró tanto ver algo tan aburrido como la [API documentada de Pereira Responde](https://pereiraresponde.co/api/docs).
 
-Esto es lo que pongo al lado.
+Yo puse la mayor parte de mis horas en [un directorio](https://corag.org/ecosystem/) de todas ellas: qué dice cada una de sí misma, su enlace y si pudimos confirmar que tuviera una API. Insistí en dos cosas. La primera, que **listar no es avalar**, y que la página lo dijera. Describir una herramienta no es responder por ella. La segunda, que "sin API confirmada" significara que nosotros no la pudimos confirmar, y no que el equipo no la tuviera. Era gente agotada haciendo el mismo trabajo que yo.
 
-Nadie puede demostrar que algo de esto salvó una vida. Ni Corag, ni ninguna de las otras. El conteo de desaparecidos [se movió en bloques de más de cien casos](https://www.eltiempo.com/colombia/otras-ciudades/balance-oficial-de-la-ungrd-tras-terremoto-de-magnitud-7-4-en-colombia-273-fallecidos-3-824-heridos-y-377-desaparecidos-3578196) en pocos días, y me encantaría reclamar una tajada de eso. No puedo. El cruce que produjo esa cifra ocurrió entre hospitales, albergues, registros oficiales, redes familiares y, en algún punto de la mezcla, software. Desenredar la contribución no es posible, y fingir lo contrario sería exactamente la conducta contra la que argumenta esta serie.
+En septiembre cerré esta sección con una duda: no sabía cuáles iban a seguir funcionando en tres meses. Al 16 de diciembre, once de las veintiuna seguían haciendo lo que decía el directorio. Lo que pasó con las otras diez está en [el capítulo que sigue](/es/blog/what-comes-next-after-the-earthquake/).
 
-Lo que la IA sí hizo con claridad fue acortar la distancia entre que a alguien se le ocurra una herramienta y que la herramienta exista. Eso es real y es enorme. Lo que no hizo fue decidir qué construir, decidir qué es cierto, ni responder por una respuesta equivocada. Esas tres se quedaron enteras con nosotros, y esta semana me hizo pensar que se van a quedar más tiempo del que asume la conversación actual.
+---
+
+## Lo que hizo la IA
+
+Se habló mucho de la velocidad, y es cierto: hubo aplicaciones completas en cuestión de horas. La IA acortó la distancia entre que a alguien se le ocurriera una herramienta y que la herramienta existiera.
+
+Pero nadie puede demostrar que algo de este software salvó una vida. Ni Corag ni las demás. Entre el 15 y el 16 de agosto el conteo nacional de desaparecidos bajó de 320 a 143, y me encantaría atribuirnos una parte. No se puede. [La UNGRD, la unidad nacional que coordina la respuesta a emergencias, explicó](https://www.infobae.com/colombia/2026/08/17/terremoto-en-colombia-ungrd-explica-la-reduccion-en-el-registro-de-fallecidos-y-desaparecidos/) que fue una depuración: cruzaron los reportes con los registros de la Fiscalía, Medicina Legal y los organismos de socorro, y salieron duplicados. No significaba que 177 personas hubieran aparecido con vida. Esa misma tarde la cifra ya era otra: 194.
+
+Decidir qué construir, qué era cierto y quién respondía si estaba mal siguió siendo asunto nuestro. Escribir el código fue lo fácil.
 
 ---
 
 ## Recursos
 
-- [corag.app/ecosystem — el directorio de herramientas de ayuda](https://corag.app/ecosystem/)
-- [Cabuya — protocolo abierto para que las apps de ayuda se lean entre sí](https://cabuya.org/es/)
-- [Documentación para desarrolladores de Corag: API pública, especificación OpenAPI y servidor MCP](https://corag.app/developers)
+- [El directorio de herramientas de ayuda de Corag](https://corag.org/ecosystem/)
+- [Documentación de Corag para desarrolladores: API, OpenAPI y servidor MCP](https://corag.org/developers/)
 - [Documentación de la API de Pereira Responde](https://pereiraresponde.co/api/docs)
-- [El Colombiano — cómo verifica Gravitas los reportes ciudadanos](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222)
-- [Plan de contingencia del MinTIC para las comunicaciones](https://laopinion.co/colombia/mintic-activa-plan-de-contingencia-para-garantizar-las-comunicaciones-tras-terremoto)
-- [El País — casi la mitad de las antenas móviles fuera de servicio](https://www.elpais.com.co/colombia/terremoto-en-colombia-casi-la-mitad-de-las-antenas-moviles-estan-fuera-de-servicio-estos-son-los-departamentos-mas-afectados-1143.html)
-- [DPL News — telcos, gobierno y plataformas activan medidas de emergencia](https://dplnews.com/terremoto-en-colombia-activan-medidas-emergencia/)
-- [Policía Nacional — recomendaciones para evitar estafas con donaciones](https://www.eluniversal.com.co/sucesos/2026/08/14/terremoto-en-colombia-evite-estafas-en-emergencias-y-desastres-policia-da-estas-recomendaciones/)
-
----
-
-El resumen incómodo es que las partes difíciles de esto nunca fueron técnicas. Producir fue lo fácil. Decidir qué merecía existir, qué merecía borrarse y qué no teníamos derecho a reclamar: ahí estuvo todo el trabajo real.
-
-A seguir construyendo. Con cuidado.
+- [Cabuya, el protocolo para que las apps de ayuda se lean entre ellas](https://cabuya.org/es/)
+- [El Colombiano: cómo Gravitas organizó y verificó los reportes](https://www.elcolombiano.com/tecnologia/plataforma-ia-organiza-ayudas-voluntarios-recursos-terremoto-colombia-KC39918222)
+- [El País: casi la mitad de las antenas móviles, fuera de servicio](https://www.elpais.com.co/colombia/terremoto-en-colombia-casi-la-mitad-de-las-antenas-moviles-estan-fuera-de-servicio-estos-son-los-departamentos-mas-afectados-1143.html)
+- [Policía Nacional: recomendaciones para evitar estafas en emergencias](https://www.eluniversal.com.co/sucesos/2026/08/14/terremoto-en-colombia-evite-estafas-en-emergencias-y-desastres-policia-da-estas-recomendaciones/)

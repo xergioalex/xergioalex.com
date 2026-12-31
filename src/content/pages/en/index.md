@@ -1,85 +1,91 @@
 ---
 title: "XergioAleX — CTO & Co-founder at DailyBot (YC S21)"
-description: "Personal website of Sergio Florez (XergioAleX). CTO & Co-founder at DailyBot (YC S21), Full Stack Developer, speaker, and tech entrepreneur with 14+ years building digital products."
-lastUpdated: 2026-03-09
+description: "CTO & Co-founder at DailyBot (YC S21). Full Stack Developer, speaker, and tech entrepreneur with 14+ years building digital products from Colombia."
+lastUpdated: 2026-12-25
 ---
 
-## CTO at DailyBot (YC S21) · Builder of Digital Products
+CTO at DailyBot (YC S21) · Builder of Digital Products
 
 I build technology that empowers teams. CTO & Co-founder at [DailyBot (YC S21)](https://dailybot.com), a collaboration platform where human teams and AI agents work together. 14+ years shipping digital products, from AI-powered platforms to open source tools.
 
----
+- [GitHub](https://github.com/xergioalex)
+- [LinkedIn](https://www.linkedin.com/in/xergioalex/)
+- [X](https://x.com/XergioAleX)
+- [Instagram](https://www.instagram.com/xergioalex)
 
-## About Me
+## Hello, I'm Sergio
 
-Today I lead engineering at [DailyBot (YC S21)](https://dailybot.com), a modern collaboration platform that enables human teams and AI agents to work together seamlessly. I focus on product strategy, system architecture, and building reliable, scalable solutions.
+Today I lead engineering at DailyBot (YC S21), a modern collaboration platform that enables human teams and AI agents to work together seamlessly. I focus on product strategy, AI-powered workflows, and reliable systems that help hybrid teams move faster. My strengths are turning complex ideas into simple products, scaling engineering teams, and shipping end-to-end: architecture, execution, and iteration based on real user feedback. I currently focus on AI applications, developer productivity, and high-impact products that combine speed, quality, and measurable business results.
 
-Before DailyBot, I spent years building digital products across different industries — from early-stage startups to production systems serving thousands of users. Computer Science Engineer, MSc in Data Science, and a deep passion for solving complex problems through elegant technical solutions.
+- [Learn more about me](/about/)
+- [View my CV](/cv/)
 
-- [More about me](/about)
-- [View my CV](/cv)
+## DailyBot (YC S21)
 
----
+### CTO & Cofounder
 
-## DailyBot — Building the Future of Team Collaboration
+I have led the development of a modern collaboration platform that enables both human teams and AI agents to work together seamlessly. It provides unified transparency and visibility into work across hybrid teams and intelligent workflows—supporting async standups, peer recognition, and AI agents reporting on progress—all inside Slack, Microsoft Teams, and Google Chat. In 2021, we were selected by Y Combinator, which accelerated our growth and reinforced our focus on customer satisfaction. 🚀
 
-[DailyBot](https://dailybot.com) is a SaaS platform that brings human teams and AI agents together for seamless collaboration. We were part of [Y Combinator's S21 batch](https://www.ycombinator.com/companies/dailybot), which was transformative — it provided mentorship, network, and resources to accelerate our growth.
+- [Learn more about DailyBot](/dailybot/#timeline)
 
-As CTO, I lead the engineering team in building a scalable, AI-powered platform. My focus is on product engineering, system architecture, and ensuring we deliver innovative solutions that empower teams.
+## Latest DailyBot Articles
 
-- [Read the DailyBot story](/dailybot)
+- [View all DailyBot articles →](/dailybot/#timeline)
 
----
+## What I Built
 
-## Portfolio — What I've Built
+### Entrepreneur, maker & tech enthusiast
 
-Over 14+ years, I've built diverse digital products across different industries and scales. My journey reflects a commitment to learning new technologies, solving complex problems, and creating user-centric solutions. 113+ repositories on GitHub, from open source tools to production systems.
+Beyond DailyBot, I'm an entrepreneur and maker passionate about technology. I build side projects, explore AI, and contribute to open source — from Moltbot (AI on Raspberry Pi) to Syntro (AI-powered support) to SysPrompt (LLM prompt management). With 113+ repositories on GitHub, I believe the best way to learn is to build something real.
 
-- [Explore my portfolio](/portfolio)
-- [GitHub: @xergioalex](https://github.com/xergioalex)
+- [View portfolio](/portfolio/)
 
----
+## Portfolio & Projects
 
-## Tech Talks & Community
+- [View all portfolio posts →](/portfolio/#timeline)
 
-I founded [Pereira Tech Talks](https://pereiratech.org) to create a space where engineers and tech enthusiasts in my hometown can learn, connect, and grow together. 700+ members, 50+ events, covering topics from AI and web development to startup building and career growth. 30+ speaking engagements at conferences and events.
+## Community & Speaking
 
-- [See my talks](/tech-talks)
+### Sharing knowledge, building ecosystems
 
----
+I co-founded Pereira Tech Talks, a tech community dedicated to connecting professionals and sharing knowledge in Colombia. As a speaker, I've talked about Docker, serverless architectures, conversational AI, blockchain, and more at conferences and meetups across the region. The community has grown into a platform where developers, designers, and entrepreneurs connect, learn from each other, and push the boundaries of what's possible. I believe technology grows faster when we share what we learn — that's why I write this blog and speak at events.
 
-## Trading & Markets
+- [Explore community & talks](/tech-talks/#timeline)
 
-My exploration of algorithmic trading, market analysis, and financial markets from a software engineer's perspective. I approach trading with a systematic, data-driven mindset — combining algorithmic analysis, technical analysis, and risk management principles.
+## Recent Tech Talks
 
-- [Read my trading journal](/trading)
+- [View all tech talks →](/tech-talks/#timeline)
 
----
+## Trading
+
+### Enthusiastic trader & Algorithmic trading learner
+
+As an enthusiastic trader, I have dedicated the last two years to training in the foreign exchange market (forex) and deepening my knowledge of algorithmic trading, with the goal of optimizing and automating my investment strategies. I am motivated by continuous learning and financial market research, always looking for new tools and approaches to improve my performance and make more informed decisions.
+
+- [Learn more about trading](/trading/#timeline)
+
+## Trading Journal
+
+- [View all trading entries →](/trading/#timeline)
 
 ## Beyond Code
 
-Life is more than just code. I'm passionate about cycling, gaming, sci-fi novels, cooking, and outdoor adventures. A balanced life is crucial for personal growth, creativity, and sustainable productivity.
+### What fuels the builder
 
-- [Hobbies & interests](/hobbies)
-- [Foodie adventures](/foodie)
+When I'm not building products, I'm exploring other passions. I love reading, especially science fiction — Isaac Asimov is one of my favorite authors — and films about time travel, dystopian futures, and space exploration. I study financial markets and algorithmic trading to understand the world of business from a different angle. I stay active through cycling, running, and basketball — sports keep me energized and disciplined. And I love discovering great food and sharing culinary finds. Life is better when you're curious about everything.
 
----
+- [More about my interests](/hobbies/)
 
-## Blog
+## Latest Articles
 
-Technical articles about software engineering, DevOps, AI, trading, entrepreneurship, and the journey of building digital products. Written from real experience — with code, failures, and lessons learned.
+- [View all posts →](/blog/)
 
-- [Read the blog](/blog)
-- [Browse blog series](/blog/series/) — curated collections of articles organized into thematic series
+## Let's Connect
 
----
+I'm always open to interesting conversations, collaboration opportunities, and new ideas. Whether you want to talk tech, entrepreneurship, or just say hello.
 
-## Get In Touch
-
-Have a project idea, want to collaborate, or just want to chat? I'm always interested in connecting with builders, founders, and tech enthusiasts.
-
-- [Contact me](/contact)
-- [GitHub: @xergioalex](https://github.com/xergioalex)
-- [LinkedIn: @xergioalex](https://www.linkedin.com/in/xergioalex/)
-- [X/Twitter: @XergioAleX](https://x.com/XergioAleX)
-- [Instagram: @xergioalex](https://www.instagram.com/xergioalex)
+- [GitHub](https://github.com/xergioalex)
+- [LinkedIn](https://www.linkedin.com/in/xergioalex/)
+- [X](https://x.com/XergioAleX)
+- [Instagram](https://www.instagram.com/xergioalex)
+- [Get in touch](/contact/)

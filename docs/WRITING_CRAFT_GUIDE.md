@@ -330,6 +330,8 @@ Never cross-link across languages. A Spanish post should only link to Spanish ve
 
 ## 8. Images and Figures
 
+Which images a post needs, where they go and how to make them in the visual world of its theme: [`blog-visuals`](../.agents/skills/blog-visuals/SKILL.md).
+
 ### Always use `<figure>` + `<figcaption>`
 
 Never use plain Markdown image syntax (`![alt](src)`) for in-body images. Always use the full figure pattern:

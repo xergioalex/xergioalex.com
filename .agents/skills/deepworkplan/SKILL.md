@@ -1,7 +1,7 @@
 ---
 name: deepworkplan
 description: DeepWorkPlan — turn any repo AI-first and run Deep Work Plans. Routes to create, execute, refine, resume, status, verify, upgrade, and repo-onboarding sub-skills based on intent. Use when the developer wants to plan, execute, manage, or verify structured multi-task work, or make a repository AI-agent-ready.
-version: "7.8.0"
+version: "8.2.0"
 documentation_url: https://deepworkplan.com
 user-invocable: true
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
@@ -10,17 +10,12 @@ metadata: {"openclaw":{"emoji":"🧠","homepage":"https://deepworkplan.com","req
 
 # DeepWorkPlan — Methodology Skill (Router)
 
-Models matter; context matters more. The **DeepWorkPlan** skill turns any
-repository into a structured environment — context, guardrails, and a durable
-plan — where any coding agent executes reliably on short or long work. It makes
-the repository "AI-first" — `AGENTS.md` + `docs/` + per-module docs + `.agents/`
-(with the `.claude → .agents` and `.cursor → .agents` symlinks) — and runs structured **Deep Work
-Plans**: Lite plans for bounded work and Full task-file plans for longer work;
-an AI agent creates, refines, executes task-by-task,
-and resumes. All plan output lands in a gitignored `.dwp/` directory
-at the repo root (`.dwp/plans/`).
+The repository is the harness.
+**Spec-first, loop-closed: the repository is the harness and the plan runs itself to done.** Plans are Lite (bounded work) or Full (task files, longer work). Planning is spec-first per episode: the plan precedes the code, with acceptance criteria, as git-ignored, exportable `.dwp/plans/` state any agent can resume, not a maintained specification. Loop engineering registers a lead and its succession; an optional daemon a human starts nudges without adding authority. Plans run within their recorded authority and gates; the method works alone.
 
-Source of truth: <https://deepworkplan.com>. License: MIT.
+DWP measures the instruction bytes each flow loads. It has not shown a general saving in provider tokens.
+
+Source: <https://deepworkplan.com>.
 
 ## Start here (first run)
 
@@ -47,8 +42,7 @@ plain install). Before routing anywhere else:
    confirm, objectively, that the repository now meets the standard (AGENTS.md with
    real commands, the `.agents/` catalog, the gitignored `.dwp/`, and so on).
 4. **Then plan and execute.** With the harness in place, create and execute Deep
-   Work Plans (below) — long-horizon, gated, resumable work an agent can run
-   autonomously for hours.
+   Work Plans (below) — gated, resumable work an agent can loop to done.
 
 **If the repository is already AI-first but its harness predates this skill** —
 `AGENTS.md` / `.agents/` exist, yet there is no `DWP standard:` provenance line,
@@ -92,12 +86,6 @@ by intent **silently** — do not announce the detection or the routing decision
 (no "the repo is already AI-first" / "routing to the create sub-skill"
 preamble). Just begin the matched sub-skill's flow directly.
 
-## What it does
-
-This is the **router**. It does not run any flow itself — it maps the
-developer's intent to the right sub-skill and tells the agent to read that
-sub-skill's `SKILL.md` and execute it there.
-
 ## Trust boundary (write scope)
 
 `allowed-tools` includes write-capable `Edit`, `Write`, and `Bash` because the
@@ -125,7 +113,7 @@ full guarantees and a runnable self-audit live in
 
 ## For the agent — routing rules
 
-When the developer wants to plan, execute, or manage structured work, or make a
+This router runs no flow itself. When the developer wants to plan, execute, or manage structured work, or make a
 repo AI-agent-ready, match the intent below and **read that sub-skill's
 `SKILL.md` to execute it**. Do not answer directly — each sub-skill carries the
 full step-by-step flow.
@@ -156,22 +144,26 @@ developer which they mean before routing.
   continuation *within* the flow the developer requested; it never widens a
   read-only request into execution, and it never turns a direct edit into a
   plan.
+- **A continue prompt** ("the plan tool's next-action step") runs
+  `python3 shared/next_action.py --plan <dir> --nudge`; do the one action it
+  prints (`spec/PLAN_STATE.md` §10), not resume's assessment. Read
+  `execute/SKILL.md` first if not yet read; a host loop
+  (`/loop`, `/goal`) ends on `loop: stop` (`guide/loops.md`).
 - **Status and verify stay read-only.** They report; they never execute tasks
   or mutate files — regardless of how they are invoked.
 - **Plan generation is detected, never assumed.** A plan folder carrying a
   `manifest.json` contract pointer, a `contract.json`, or a `contracts/`
-  revision chain is **v6** (contract generation v6 or v7,
-  `spec/V7_CONTRACT.md`) — create and execute route it through their
+  revision chain is **v6** (contract generation v6–v8,
+  `spec/V6_LIFECYCLE.md`) — create and execute route it through their
   `v6.md` loops (contract, journal, scheduler, verified closure). Anything
   else keeps the recorded v5 lifecycle, is never migrated silently, and a
   v5-only runner that meets a v6 plan reports it as unsupported rather
   than approximating it. Both generations can coexist in one `.dwp/`.
 - **Hosts without slash commands use the same flows by name.** Invoke the
   sub-skill as `#deepworkplan-create` or in plain text ("run
-  deepworkplan-create"); the flows themselves are plain file reads, edits and
-  shell commands (`shared/troubleshooting.md` §5 states the capability
-  fallbacks). Flow discovery is local: the pack and the repo's `.agents/`
-  index live on disk — nothing routes through a network service.
+  deepworkplan-create"): plain file reads, edits and shell commands
+  (`shared/troubleshooting.md` §5: capability fallbacks), discovered on
+  disk — nothing routes through a network service.
 
 ### Normative specification (ships with the skill)
 

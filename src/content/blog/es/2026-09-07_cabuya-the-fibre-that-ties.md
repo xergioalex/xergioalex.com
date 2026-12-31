@@ -1,56 +1,53 @@
 ---
-title: 'Cabuya: la fibra que ata'
-description: 'Veinte apps de ayuda que no podían leerse entre ellas. Cabuya es el protocolo abierto que construimos para atarlas: la fibra con que se teje la ayuda.'
+title: 'Cabuya: un protocolo para que las apps de ayuda se lean'
+description: 'Dos apps de ayuda, la misma dirección y estados contrarios. Cabuya es el protocolo abierto que creamos para que se lean entre ellas, y así va en diciembre.'
 pubDate: '2026-09-07'
 heroImage: '/images/blog/posts/cabuya-the-fibre-that-ties/hero.webp'
 heroLayout: 'side-by-side'
 tags: ['tech', 'portfolio', 'civic-tech', 'colombia']
-keywords: ['protocolo Cabuya', 'qué es Cabuya', 'interoperabilidad apps de ayuda', 'protocolo abierto emergencias', 'estándar de datos para desastres', 'esquema JSON ayuda humanitaria', 'tecnología cívica Colombia', 'coger la cabuya significado']
+keywords: ['qué es Cabuya', 'protocolo Cabuya', 'interoperabilidad de apps de ayuda', 'protocolo abierto para emergencias', 'estándar de datos para desastres', 'apps terremoto Colombia', 'tecnología cívica Colombia', 'qué significa cabuya', 'coger la cabuya significado']
 series: 'colombia-earthquake-2026'
 seriesOrder: 4
 draft: true
 ---
 
-Toma una necesidad. Agua, en un centro de acopio del sur de la ciudad. Un vecino la publica donde puede — un grupo de WhatsApp, un formulario, un pin en un mapa — y después la publica otra vez en otro lado, porque nadie, incluido el vecino, sabe cuál mapa está mirando cada quien. Cuatro mapas terminan sosteniendo la misma necesidad. Tres horas después el centro está lleno. Un mapa se entera. Los otros tres siguen mandando gente.
+Calle 43 # 13-74, Dosquebradas. Seis días después del terremoto, una app de ayuda decía que el centro de acopio del colegio María Auxiliadora estaba **activo**. Otra, con la misma dirección, decía **"cerrado ahora"**. Si ibas a llevar un mercado, la respuesta dependía de cuál abrieras primero.
 
-Ese era el estado del arte en la segunda semana del terremoto: más de veinte apps de ayuda, cuatro mapas de suministros para la misma ciudad, y ni una sola capaz de leer a otra. Antes en esta serie escribí que la fragmentación no es tener muchas herramientas — es tener muchas herramientas que no pueden leerse entre ellas. Lo que no tenía entonces era la respuesta.
+El caso quedó anotado en [un análisis de veinte aplicaciones](https://github.com/Cabuya/cabuya.org/blob/main/docs/context/APPS_MATRIX.md) hecho esa semana, junto con unos veinte parecidos: el mismo albergue o el mismo acopio repetido en dos o tres apps, con nombres distintos y a veces con estados contrarios. Seis de esas apps listaban albergues y acopios de Pereira. Ninguna estaba equivocada a propósito. Simplemente no tenían cómo leerse.
 
-Este capítulo trata de la respuesta. Se llama Cabuya, y la revelación de intereses va primero: yo estaba en la sala. Soy una de las personas que la creó, así que lee todo lo que diga sobre ella con eso en mente. Voy a intentar ser más duro con ella de lo que lo sería un comunicado de prensa — el protocolo mismo tiene una regla para eso.
+De ahí salió Cabuya. Cabuya es un protocolo abierto para que las apps de ayuda publiquen sus albergues y centros de acopio en un mismo formato, y así puedan leerse entre ellas. No soy neutral en esto: soy una de las personas que lo creó, y también apoyo a Corag, una de las apps que aparecen en su registro.
 
----
-
-## No otra app
-
-La jugada obvia era construir la app número veintiuno: la que unifica todo. También es la equivocada, y a estas alturas el argumento ya es viejo. Un reportador de grietas no es una cadena de suministro. Un censo municipal no es ayuda de persona a persona. Meter todo eso en un solo producto produce algo que no hace nada bien y tarda tres meses que no teníamos. La especialización fue la respuesta correcta en la primera semana, y lo sigue siendo.
-
-Lo que faltaba no era consolidación. Faltaba una forma compartida — un acuerdo sobre cómo se ve un registro, para que cualquier app pueda leer a cualquier otra sin una integración a la medida por cada pareja. Un protocolo, en el sentido aburrido de la palabra. El mismo truco de los contenedores de carga: nadie estandarizó los barcos, estandarizaron la caja, y de pronto todas las grúas y trenes y camiones del mundo podían moverla.
-
-La matemática fue lo que me convenció. Con veinte apps, las integraciones bilaterales son 190 apretones de manos — ciento noventa conversaciones entre equipos agotados, casi todo trabajo repetido. Un esquema compartido es un solo acuerdo. El ecosistema ya tenía las semillas: Corag publicaba una API sin autenticación, Pereira Responde tenía la suya documentada. Que dos apps se lean entre ellas es un favor. Que veinte publiquen la misma forma es infraestructura.
+Los datos sobre el estado del proyecto tienen corte al 25 de diciembre de 2026.
 
 ---
 
-## Seis días
+## Ciento noventa conversaciones
 
-El protocolo tiene un acta fundacional, [ratificada el 16 de agosto de 2026](https://github.com/Cabuya/cabuya.org/tree/main/docs/context) (a seis días del terremoto) por un fundador y un grupo de trabajo, en un conjunto de documentos públicos, versionados y con cero datos personales.
+La salida obvia era construir la app número veintiuno, la que reúne a todas. Ya expliqué en [el capítulo sobre las herramientas](/es/blog/building-software-in-an-emergency/) por qué no me convence: un mapa de grietas y un inventario de acopio no son el mismo producto, y está bien que los hagan equipos distintos.
 
-Antes de que existiera un solo esquema hubo una fase de análisis: alguien se dio a la tarea de recorrer las más de veinte apps, catalogar qué guardaba cada una, modelar las entidades debajo de todo eso, revisar el estado del arte y trabajar las preguntas de gobernanza y de marca. El acta conserva sus propias advertencias a la vista, y eso te dice de qué cultura se trata: *"The DIVIPOLA codes were never verified"* (los códigos DIVIPOLA nunca se verificaron), donde DIVIPOLA es el sistema de códigos municipales sobre el que después construimos. Y la frase en la que más pienso: *"Analysis is not adoption"* (analizar no es adoptar). Aparecer en esa matriz no significaba nada. El protocolo se iba a juzgar por lo que los equipos publicaran de verdad, nada más.
+La otra salida era que las apps se integraran entre ellas. Con veinte aplicaciones hay 190 parejas posibles. Eso son 190 conversaciones entre equipos agotados para resolver, casi siempre, el mismo problema. Fue la cuenta que me convenció. Si todas publican sus datos con la misma forma, el acuerdo es uno.
 
-Esa frase es toda la disciplina. He visto suficientes páginas de proyecto para saber cómo se cuentan estas historias normalmente: post de lanzamiento, gráfica de adopción, victoria. El acta se negó a eso desde el día uno.
+<figure>
+<img src="/images/blog/posts/cabuya-the-fibre-that-ties/pairs-or-format-es.webp" alt="Diagrama con dos círculos de veinte puntos. A la izquierda, cada punto está unido con todos los demás por 190 líneas. A la derecha, los veinte puntos están unidos a un mismo anillo de cuerda, el formato común" width="1600" height="900" loading="lazy" />
+<figcaption>Veinte aplicaciones, de las dos maneras. Cada línea de la izquierda es una integración que alguien tendría que construir y mantener.</figcaption>
+</figure>
+
+Con los contenedores de carga pasó algo parecido. Los barcos siguieron siendo distintos; lo que se volvió igual fue la caja, y con eso cualquier grúa pudo moverla.
+
+El 15 de agosto hubo una mesa técnica con varios de los equipos, que señaló la duplicación como el problema central y pidió un protocolo de comunicación entre aplicaciones. Al día siguiente, a seis días del terremoto, quedó ratificada [el acta fundacional](https://github.com/Cabuya/cabuya.org/tree/main/docs/context), que es pública y no contiene datos personales. Tiene una frase a la que vuelvo seguido: *"Analysis is not adoption"* ("analizar no es adoptar"). Que tu app apareciera en el análisis no significaba que hubieras aceptado nada.
 
 ---
 
-## Cuatro pasos y una tarde
+## Cómo se integra una app: un archivo y una tarde
 
-Lo que Cabuya le pide a un equipo es casi vergonzosamente poco. La [página principal](https://cabuya.org/) lo pone en cuatro pasos, bajo un título que co-firmé y que sigo defendiendo: *"Four steps, and none of them need us"* (cuatro pasos, y ninguno nos necesita).
+A un equipo se le piden [cuatro pasos](https://cabuya.org/es/):
 
-1. **Publica un manifiesto.** Un archivo JSON en una ruta conocida que dice quién eres, qué publicas y con qué licencia.
-2. **Exporta un feed.** Tus lugares, en el esquema compartido. *"A static file at a stable URL is enough — no API required"* (basta un archivo estático en una URL estable; no se necesita API).
-3. **Corre el validador.** Descarga lo que publicaste y reporta lo que encontró, con cada hallazgo localizado y su corrección indicada.
-4. **Abre una entrada en el registro.** Un pull request. La medición ocurre del lado del protocolo y la puede ver cualquiera.
+1. **Publicar un manifiesto**: un archivo JSON en `/.well-known/cabuya.json` ([la carpeta donde un sitio se presenta ante otros programas](/es/blog/aeo-well-known-field-guide/)) que dice quién eres, qué publicas y con qué licencia.
+2. **Exportar los lugares** en el formato común. Sirve un archivo estático; no hace falta una API.
+3. **Correr el validador**, que descarga lo publicado y señala cada error con su corrección.
+4. **Abrir un pull request** (una propuesta de cambio en GitHub) para aparecer en el registro.
 
-Para una aplicación pequeña, todo eso es una tarde. No hay cuenta que crear, aprobación que esperar ni llave que te emitan: *"no permission to request, no partnership to sign"* (no hay permiso que pedir ni alianza que firmar). Hecha a mano, la guía rápida son cinco pasos: escribir el manifiesto, dejarlo en `/.well-known/cabuya.json`, evitar que el catch-all de tu app se lo trague, serializar tus lugares y correr el validador hasta que salga limpio para abrir el pull request del registro.
-
-Lo que significa unirse cabe en una línea, y es la que le quitó el miedo a los equipos: **tus datos siguen siendo tuyos; lo que viaja es una copia.** Tu app conserva su producto, sus usuarios y su base de datos exactamente como están. Lo que agregas es una copia pública de tus lugares en el formato compartido. Un registro recortado se ve así:
+Para una aplicación pequeña es una tarde de trabajo. No hay cuenta, ni llave, ni alguien que tenga que aprobarte. Tu app conserva su producto, sus usuarios y su base de datos. Lo que agregas es una copia pública de tus lugares, y cada registro recortado se ve así:
 
 ```json
 {
@@ -63,16 +60,28 @@ Lo que significa unirse cabe en una línea, y es la que le quitó el miedo a los
 }
 ```
 
-Un albergue. En Pereira, Centro. Activo ahora mismo. Y un enlace de vuelta a la app que lo publicó, porque ese último campo es todo el modelo de contacto: cuando alguien quiere actuar sobre el registro, el botón lo lleva al origen. Los datos de contacto nunca viajan en el feed.
+Un albergue en el centro de Pereira, activo, con un enlace a la app que lo publicó. Ese último campo es importante. Quien quiera ayudar o preguntar algo llega a la fuente, y el teléfono de contacto nunca viaja en el archivo.
 
 ---
 
-## El nombre es una decisión de gobernanza
+## Lugares, nunca personas
+
+Lo que más se discutió en el diseño fue qué dejar por fuera. La respuesta corta está en la página: la capa compartida lleva lugares y hechos, *"nunca personas: sin nombres, sin teléfonos, sin contacto personal. Eso queda excluido por diseño, no por buenas intenciones"*.
+
+[La especificación](https://cabuya.org/developers/spec/) es más estricta que la página. Prohíbe transportar datos de personas y también que una herramienta los cruce con los de los lugares. La razón es práctica. Cuatro de las veinte apps manejaban datos de personas desaparecidas, y con familias buscando a alguien, la tentación de "ayudar con el cruce" era enorme. Un archivo público se copia, y lo que se copia ya no se puede borrar. Para buscar a una persona, el protocolo solo permite enlazar hacia los canales oficiales, como el de la Cruz Roja.
+
+Hasta el contacto se reduce a un sí o un no. El campo se llama `contact_available`: dice que existe una manera de comunicarse con ese lugar, y para saber cuál hay que ir a la fuente.
+
+Y está mi campo favorito, `last_confirmed_at`: cuándo confirmó alguien ese dato por última vez. Puede ir vacío (`null`), que significa que nadie lo ha confirmado. Lo que no se puede es omitirlo, porque el validador rechaza el registro. En [el capítulo sobre las apps](/es/blog/building-software-in-an-emergency/#la-hora-va-primero) defendí que una herramienta siempre debe mostrar la hora de sus datos. Aquí dejó de ser una opinión mía y pasó a ser un requisito.
+
+---
+
+## Por qué se llama como una cuerda
 
 <figure>
   <img
     src="/images/blog/posts/cabuya-the-fibre-that-ties/fique-plant.webp"
-    alt="Una planta de fique — un pariente del agave con hojas largas en forma de espada — creciendo en los Andes."
+    alt="Una planta de fique, un pariente del agave con hojas largas en forma de espada, que crece en los Andes."
     width="400"
     height="538"
     loading="lazy"
@@ -80,9 +89,9 @@ Un albergue. En Pereira, Centro. Activo ahora mismo. Y un enlace de vuelta a la 
   <figcaption>El origen de todo: el fique, el pariente del agave del que sale la fibra. Imagen: cabuya.org.</figcaption>
 </figure>
 
-[La cabuya es la fibra](https://cabuya.org/about/) — y la cuerda que se hace con ella — sacada de las hojas del fique, un pariente del agave que crece por los Andes y Centroamérica, [del que Colombia es el mayor cultivador del mundo](https://www.mdpi.com/2071-1050/15/1/695). Si eres colombiano la has visto: el cordel rústico amarrando un bulto, la cuerda atravesada en una portería de vereda. *"Nobody invented it, licensed it or launched it. It is cheap, ordinary and load-bearing, and it has been holding things together far longer than any of the software now attached to it"* (nadie la inventó, nadie la licenció, nadie la lanzó; es barata, corriente y sostiene carga, y lleva sosteniendo cosas mucho más tiempo que cualquier software que hoy lleve su nombre).
+La cabuya es la fibra, y la cuerda que se hace con ella, que sale de las hojas del fique. [Colombia es el primer productor del mundo](https://www.mdpi.com/2071-1050/15/1/695). Si creciste aquí la conoces: es el cordel áspero que amarra un bulto.
 
-Ese registro es el punto. La [página del nombre](https://cabuya.org/about/) dice que elegirlo fue *"a governance decision before it is a design one"* (una decisión de gobernanza antes que de diseño), y puedo confirmar que el grupo de trabajo gastó en esto más horas que en cualquier campo del esquema. Un protocolo nombrado por una empresa muere con la empresa. Un protocolo nombrado por un comité muere con el ciclo de financiación del comité. Una fibra que cualquier campesino puede convertir en cuerda no es de nadie, así que puede sobrevivirle a todos.
+El nombre salió de una lista de 47 candidatos, y el criterio pesaba más en lo político que en lo gráfico. Veinte equipos que apenas se conocían tenían que estar dispuestos a ponerlo en su propia app, así que no podía sonar a la empresa, la ciudad o la app de otro. Una cuerda que hace cualquier campesino no es de nadie.
 
 <figure>
   <img
@@ -95,24 +104,15 @@ Ese registro es el punto. La [página del nombre](https://cabuya.org/about/) dic
   <figcaption>De la hoja a la fibra. La conversión es manual, mecánica y sin dueño. Imagen: cabuya.org.</figcaption>
 </figure>
 
-Dos cosas más sobre la palabra, porque dicen mucho de cómo piensa el proyecto.
-
-La [página del nombre](https://cabuya.org/about/) dice que la Real Academia Española registra un modismo que significa retomar el hilo de un asunto: *coger la cabuya*, que su versión inglesa vierte como *"to catch the cabuya"*. Y saca la consecuencia mejor de lo que yo podría: *"A format whose verb of adoption already exists in the language of the region it starts in has one less thing to teach. Formats spread on what they do not have to explain"* (un formato cuyo verbo de adopción ya existe en el idioma de la región donde nace tiene una cosa menos que enseñar. Los formatos se difunden por lo que no tienen que explicar).
-
-Y está el segundo significado, el que una agencia de marca habría enterrado: en Colombia y Ecuador, según la página, *estar en la cabuya* significa estar en un lío del que no te sacas fácil. Está en la página, en texto plano: *"we knew about it before choosing the name, and it is on this page rather than left for somebody else to find"* (lo sabíamos antes de elegir el nombre, y está en esta página en vez de dejárselo encontrar a alguien más). Una iniciativa que revela su propia connotación peor te está diciendo, antes de que leas una línea del spec, cómo va a manejar las malas noticias después.
+La página del nombre también cuenta el lado incómodo: en Colombia y Ecuador, "estar en la cabuya" sería estar en un aprieto del que no se sale fácil. Me gusta que lo diga el propio proyecto. Y hay que corregirle algo. Atribuye ese sentido y el de *coger la cabuya* ("entender cómo va un asunto") a la Real Academia Española, y al 25 de diciembre de 2026 [el diccionario en línea](https://dle.rae.es/cabuya) solo recoge otra expresión, *dar cabuya*, que en unos países es amarrar algo y en otros, dar largas. Un proyecto que pide medir antes de afirmar tiene que aguantar que le hagan lo mismo.
 
 ---
 
-## La tesis
+## Sin nudo en el medio
 
-La página principal no lo llama lema ni declaración de misión. Lo llama **la tesis**:
+La tesis del proyecto cabe en una línea: **"Crecemos juntos: no competimos, nos alimentamos"**. Escribir eso es fácil, sobre todo cuando en la mesa había equipos que buscaban a los mismos usuarios en la misma semana. Me importa más lo que obliga el formato.
 
-> **«Crecemos juntos: no competimos, nos alimentamos.»**
-> **We grow together: we don't compete, we feed each other.**
-
-Quiero desempacar lo que representa, porque no es decoración. Este protocolo nació en una mesa de equipos que eran, en la lectura más plana, competidores — mismos usuarios, mismos donantes, misma atención, misma semana. La tesis es la apuesta de que en un ecosistema de emergencia la competencia es un espejismo y la duplicación es el enemigo; de que mi app volviéndose más fuerte porque puede leer tus datos no es una pérdida tuya, es el producto. Veinte apps que se alimentan entre ellas le ganan a una app que ganó — y el [capítulo anterior](/es/blog/what-comes-next-after-the-earthquake/) de esta serie ya argumentaba que aquí nadie gana siendo el único de pie.
-
-Ahora, un lema es barato. Cualquiera puede escribir uno. Lo que hace que este resista carga es que la mecánica del protocolo lo implementa de verdad: cada registro que viaja lleva el `publisher_id` de la app que lo publicó, así que el crédito va estructuralmente adjunto, no prometido. Los agregadores deben mostrar de dónde vinieron los datos. No hay centro — el registro *"records who exists and what was measured. Never a data path"* (registra quién existe y qué se midió; nunca una ruta de datos). Y cuando una persona actúa sobre un registro, el botón devuelve a la app que lo publicó, porque ahí es donde la relación — y la ayuda — se resuelven. Alimentarse mutuamente está cableado a nivel de esquema.
+Cada registro viaja con el `publisher_id` de la app que lo publicó, y quien lo muestre tiene que decir de dónde viene. El registro de publicadores es una lista: los datos no pasan por ahí, cada app lee directamente a las demás. Si mañana desaparece cabuya.org, los archivos siguen en el dominio de cada equipo.
 
 <figure>
   <img
@@ -125,66 +125,29 @@ Ahora, un lema es barato. Cualquiera puede escribir uno. Lo que hace que este re
   <figcaption>Una costura: hebras tejidas entre sí, sin nudo en el medio. Imagen: cabuya.org.</figcaption>
 </figure>
 
-La [página del nombre](https://cabuya.org/about/) lo comprime en el par de frases que sigo citándoles a los desarrolladores: *"Each app is a thread. The protocol is the rope"* (cada app es un hilo; el protocolo es la cuerda). Dos aplicaciones que pueden leerse *"are not rebuilt, not merged and not subordinated — the connection is the only new thing"* (no se reconstruyen, no se fusionan ni se subordinan — la conexión es lo único nuevo).
+También hay [una skill para agentes de IA](https://cabuya.org/developers/skill/), porque muchos de estos equipos ya programaban con uno. Una skill es [un paquete de instrucciones](/es/blog/the-skill-layer/) que se instala en el repositorio, y esta trae la especificación completa. Si el agente tuviera que salir a buscarla y la descarga fallara, se la inventaría sin dudar. La skill hace casi todo el trabajo sola, salvo una cosa. Cuando tiene lista la correspondencia entre tu base de datos y el formato, revisa cada columna en busca de datos personales, se detiene y pregunta. Esa decisión la toma alguien del equipo.
 
 ---
 
-## Lo que se niega a transportar
+## En qué va Cabuya
 
-Todo el esfuerzo de diseño de Cabuya fue a parar a lo que había que dejar por fuera. Los [dos hechos](https://cabuya.org/) sobre los que descansa todo: que van a existir muchas apps y que está bien, y que los datos son sensibles. *"So the shared layer carries places and facts, never people: no names, no phone numbers, no personal contact. That is excluded by design, not by good intentions"* (así que la capa compartida transporta lugares y hechos, nunca personas: sin nombres, sin teléfonos, sin contacto personal. Eso queda excluido por diseño, no por buenas intenciones).
+La regla cero del acta es no afirmar nada sin respaldo, y aquí me toca aplicarla.
 
-Vuelve a leerlo como ingeniero: no por buenas intenciones. El acta fundacional va más lejos que la página: *"Person-level data never federates — a join prohibition, not a field omission"* (los datos a nivel de persona nunca se federan — una prohibición de cruce, no una omisión de campo). Una omisión de campo es una columna que falta. Una prohibición de cruce significa que nada a nivel de persona puede viajar, en ningún campo, bajo ninguna extensión — para que nadie, nunca, pueda coser dos feeds y armar de vuelta una base de datos de seres humanos. Dado cómo fue esta emergencia — con la cifra de desaparecidos oscilando en más de cien casos de una vez y cada app tentada a «ayudar con el cruce» — esta fue la línea que más disciplina costó sostener. Encontrados.co borrando la foto después del cruce fue el listón ético de la primera semana. Cabuya escribe ese instinto en el esquema, donde no depende de la virtud de nadie.
+Al 25 de diciembre de 2026, la especificación va en la versión 0.1 y solo describe lugares. En [el registro](https://cabuya.org/es/registry/) hay cinco aplicaciones: Corag, Emergencia Colombia, Pereira Ayuda, Pereira Responde y Reporte.co. Cuatro están marcadas como *propuestas*, porque las anotamos nosotros a partir de información pública y el equipo no ha confirmado. La quinta, Emergencia Colombia, se inscribió sola. Las cinco aparecen *sin medir*. Es la misma foto de septiembre.
 
-Incluso el contacto se reduce a un hecho: el campo es `contact_available`, un booleano. *"Carries the fact, never the value"* (lleva el hecho, nunca el valor). Al albergue se puede contactar (verdadero o falso). El número de teléfono vive en la app que publica, a un salto de distancia, con quien recogió el consentimiento.
+Hay algo peor, y se comprueba en un minuto. El 25 de diciembre, ninguno de los cinco dominios devolvía un manifiesto en la dirección que pide el protocolo. Tres respondían con su propia página web, uno con un error 404, y el de Emergencia Colombia estaba caído. O sea que, en este momento, Cabuya es una especificación, un validador y una skill. Todavía no es una red. La portada lo dice así: *"todavía no ha pasado"*.
 
-Y mi campo favorito de todo el spec, porque es esta serie en miniatura: `last_confirmed_at`. Es obligatorio en cada registro. Puede ser `null` (null significa nunca confirmado), pero la llave tiene que existir, y omitirla es no-conforme. El validador rechaza el registro. Me gasté el segundo capítulo argumentando que una herramienta siempre debe mostrar cuándo fue verdadera por última vez su información, aunque el sello la avergüence. Aquí ese argumento dejó de ser opinión y se volvió una restricción de esquema. Esa es la forma más fuerte que puede tomar un argumento.
+No sé si va a pasar. La urgencia que juntó a los equipos se fue con la emergencia, y varias de las apps también. A favor tiene que no depende de que ninguna sobreviva: la especificación es de dominio público (CC0), y cualquiera en otra ciudad puede tomarla sin preguntarnos.
 
----
-
-## Medido, nunca declarado
-
-La última decisión de diseño que vale la pena explicar, porque es la que defendería en una sala tranquila: la conformancia se mide, no se declara. Hay un validador público que cualquiera puede correr. El registro muestra lo que encontró. Que el README de alguien diga «Cabuya compatible» no cuenta para nada hasta que el validador lo diga. Y el versionamiento del spec se niega a tener un alias «latest», porque *"a normative document that changes under its own address is a document nobody can cite"* (un documento normativo que cambia bajo su propia dirección es un documento que nadie puede citar).
-
-¿Y qué dice el registro? Al 16 de diciembre de 2026: cinco publicadores (Corag, Emergencia Colombia, Pereira Ayuda, Pereira Responde, Reporte.co), y todos, sin excepción, aparecen como *sin medir todavía*. La página del registro explica el porqué con una franqueza que me desarma: fue construida *"without a connection to the measurement store"* (sin conexión al almacén de mediciones). Lo publicado es real. Lo medido no ha corrido. Son hechos distintos, y la página se niega a mezclarlos.
-
-Cuatro de esas cinco entradas están marcadas como *Proposed* (propuestas): se abrieron a nombre de cada equipo a partir de información pública, y la marca se mantiene hasta que el equipo confirme. Emergencia Colombia presentó la suya. Esa era la foto en septiembre, y tres meses después no había cambiado. El razonamiento está en la página: ocultarlas *"would make the registry look emptier than the network is — and it is labelled because a team that has not answered has not agreed to anything"* (haría ver el registro más vacío de lo que es la red, y se etiquetan porque un equipo que no ha respondido no ha aceptado nada).
-
-La Regla-0 del acta fundacional es *"no unbacked claims"* (ninguna afirmación sin respaldo), y la regla obliga primero al proyecto mismo. No puedo decirte que Cabuya esté funcionando. Puedo decirte exactamente en qué estado está. Esa distinción es tan poco común que quise dejarla documentada en esta serie, en público, como el estándar al que creo que la tecnología cívica debería someterse.
-
----
-
-## La skill
-
-Una pieza más, y es la que conecta esta historia con todo lo demás que escribo. Cabuya publica una [skill para agentes](https://cabuya.org/developers/skill): un paquete instalable ([GitHub](https://github.com/Cabuya/cabuya-skill)) que le enseña a un agente de código el esquema, los niveles de conformancia, las exclusiones y los ids de verificación del validador, sin conexión. La justificación de la página de la skill es una sola frase que solo pudo escribir gente que pasó agosto en este ecosistema: *"The skill exists because most teams in this ecosystem are already working with an agent, and handing that agent the protocol is faster than handing it a link"* (la skill existe porque la mayoría de los equipos de este ecosistema ya están trabajando con un agente, y darle el protocolo a ese agente es más rápido que darle un enlace).
-
-Era verdad. Las veinte apps no las construyeron veinte agencias integradas; las construyeron equipos pequeños programando en pareja con modelos a las dos de la mañana. Si la ruta de adopción del protocolo pasa por un desarrollador, el agente del desarrollador tiene que conocer el spec — o va a improvisar uno. La página de la skill es directa sobre el modo de falla: *"An agent that has to fetch a specification will hallucinate one when the fetch fails, and it will fail confidently"* (un agente que tiene que ir a buscar una especificación va a alucinar una cuando la búsqueda falle, y va a fallar con seguridad). La solución es casi insultantemente simple: empaquetar el spec dentro del paquete, con checksums. *"A specification on disk cannot be hallucinated"* (un spec en disco no se puede alucinar).
-
-Las reglas que la skill deja en duro son las mismas que el protocolo se niega a dejar al juicio: nada de datos a nivel de persona, nunca, en ningún campo; los valores de contacto enlazan hacia afuera en vez de viajar; nada de scraping; las políticas de rastreo se respetan en el código que escribe, no en un comentario; y nunca reclamar una conformancia que el validador no haya medido: el paquete ni siquiera escribe la palabra *certified*.
-
-Y una decisión queda deliberadamente en manos de un humano. Cuando la skill mapea la base de datos de un equipo al esquema compartido, construye el cruce de campos, corre la lista de veto sobre datos personales por cada columna — y se detiene a preguntar. *"That pause is the one mandatory human decision in the whole flow"* (esa pausa es la única decisión humana obligatoria de todo el flujo). Que una columna contenga o no datos personales no es algo que el agente pueda decidir solo. He escrito mucho sobre autonomía de agentes este año, y sigo volviendo a esa pausa como el patrón: automatiza el levantamiento, reserva el juicio.
-
----
-
-## Lo que es real y lo que no
-
-Aquí va el libro honesto, en el vocabulario del propio protocolo. Mientras escribo, y este seguía siendo el panorama al 16 de diciembre de 2026: spec 0.1, un solo tipo de entidad (lugares), cinco entradas en el registro con cuatro aún marcadas como propuestas, cero conformancias medidas, y una página principal que cierra su discurso con *"none of it is achieved yet"* (nada de esto está logrado todavía). Las ambiciones vienen etiquetadas como *Ambition, not roadmap* — ambición, no hoja de ruta: una red de emergencia para que la próxima crisis *"starts with infrastructure instead of a spreadsheet"* (empiece con infraestructura en vez de con una hoja de cálculo); un esquema que *"outlives the emergency that produced it"* (le sobreviva a la emergencia que lo produjo); un ecosistema regional que puede bifurcar todo porque el spec es CC0 y *"there is nobody to ask"* (no hay a quién pedirle permiso).
-
-No sé si algo de eso pase. Ayudé a escribir el protocolo y de verdad no lo sé — igual que no sé cuál de las veinte apps seguirá corriendo en el mes siete, cuando la historia ya se fue y la familia del albergue sigue en el albergue. Lo que escribí en el capítulo anterior sigue siendo cierto: lo que sobrevive a una emergencia son los datos y las interfaces, y todo lo demás es un render. Cabuya es mi apuesta concreta a esa frase. No la app número veintiuno — la forma que permite reemplazar cualquiera de ellas sin que el conocimiento se muera con la app.
-
-De todo lo que lancé este mes, es la pieza que más me gustaría seguir manteniendo en tres años.
-
-La cabuya es la fibra con la que se atan las cosas. Un hilo solo no sostiene nada; torcidos juntos, cargan lo que ninguno pudo solo. Eso empezó como una frase de marca y terminó como la descripción honesta de lo que encontró esta serie entera: ninguna app, ningún organismo y ningún héroe cargó esta ciudad — hilos corrientes, torcidos a tiempo.
-
-A seguir construyendo.
+De todo lo que hice en esas semanas, es lo que más me gustaría seguir manteniendo en tres años. La prueba de que sirve sería modesta: que un acopio como el de la calle 43 aparezca con el mismo estado en dos aplicaciones distintas. Con dos basta para empezar.
 
 ---
 
 ## Recursos
 
-- [Cabuya — el protocolo abierto de interoperabilidad de ayuda](https://cabuya.org/)
-- [Sobre el nombre, la fibra y los modismos](https://cabuya.org/about/)
-- [La especificación del protocolo Cabuya v0.1](https://cabuya.org/developers/spec)
-- [Los esquemas JSON que exige el validador](https://cabuya.org/developers/schemas)
-- [El registro de publicadores](https://cabuya.org/registry)
-- [La skill para agentes — documentación](https://cabuya.org/developers/skill) · [cabuya-skill en GitHub](https://github.com/Cabuya/cabuya-skill)
-- [El acta fundacional (docs/context)](https://github.com/Cabuya/cabuya.org/tree/main/docs/context)
+- [Cabuya, el protocolo](https://cabuya.org/es/)
+- [La especificación v0.1](https://cabuya.org/developers/spec/) y [los esquemas JSON](https://cabuya.org/developers/schemas/)
+- [El registro de publicadores](https://cabuya.org/es/registry/)
+- [Por qué se llama así](https://cabuya.org/es/about/)
+- [La skill para agentes](https://cabuya.org/developers/skill/) y [su repositorio](https://github.com/Cabuya/cabuya-skill)
+- [El acta fundacional](https://github.com/Cabuya/cabuya.org/tree/main/docs/context), con el análisis de las veinte aplicaciones

@@ -1,59 +1,50 @@
 ---
 title: "DailyBot — XergioAleX"
-description: "CTO y Cofundador en DailyBot, una compañía de Y Combinator (S21) construyendo el futuro de la colaboración en equipos con agentes de IA y flujos de trabajo asíncronos."
-lastUpdated: 2026-03-09
+description: "DailyBot es una plataforma respaldada por Y Combinator donde equipos humanos y agentes de IA colaboran con transparencia y visibilidad en tiempo real."
+lastUpdated: 2026-12-25
 ---
 
-## Archivo de Artículos
+CTO y Cofundador — Y Combinator S21
 
-El archivo de artículos sobre DailyBot en esta página se carga progresivamente a medida que el usuario hace scroll — los primeros posts aparecen de inmediato al cargar la página y el contenido adicional se obtiene bajo demanda para una experiencia de navegación rápida y fluida.
+Construyendo el futuro de la colaboración en equipos — una plataforma que permite que equipos humanos y agentes de IA trabajen juntos sin fricciones, con transparencia unificada en equipos híbridos y flujos inteligentes.
 
----
+## La historia
 
-## Construyendo el Futuro de la Colaboración en Equipos
+DailyBot es una plataforma de colaboración moderna que permite que equipos humanos y agentes de IA trabajen juntos sin fricciones. Ofrece transparencia y visibilidad unificadas sobre el trabajo de personas y agentes de IA, con insights claros sobre todas las actividades en equipos híbridos y flujos inteligentes. DailyBot actúa como una capa de automatización potente, soportando desde standups asíncronos y reconocimiento entre pares entre humanos hasta agentes de IA reportando progreso y tomando decisiones de negocio dentro de procesos de equipo — todo dentro de plataformas de chat familiares como Slack, Microsoft Teams y Google Chat.
 
-[DailyBot](https://dailybot.com) es una plataforma que permite a equipos humanos y agentes de IA trabajar juntos de manera fluida. Proporciona transparencia unificada para equipos híbridos en Slack, Microsoft Teams y Google Chat. Incluye stand-ups asíncronos, reconocimiento, agentes de IA, flujos de trabajo y seguimiento del estado de ánimo.
+## La experiencia Y Combinator
 
----
+En 2021, DailyBot fue seleccionado para el batch de verano de Y Combinator (S21). Ser parte de YC fue una experiencia transformadora — aceleró nuestro crecimiento, agudizó nuestro enfoque en product-market fit y nos conectó con una red increíble de fundadores, mentores e inversores. La experiencia YC nos enseñó a movernos rápido, hablar con usuarios obsesivamente y construir lo que importa. Validó nuestra visión y nos dio los recursos y la confianza para escalar globalmente.
 
-## La Historia de DailyBot
+## Mi rol como CTO
 
-DailyBot nació como una idea para resolver un problema real: ¿cómo pueden los equipos trabajar más eficientemente con IA? En diciembre de 2020 comenzamos este viaje con la visión de crear una plataforma donde la inteligencia humana y la inteligencia artificial trabajaran juntas de manera fluida. Hoy, DailyBot sirve a cientos de equipos en diferentes industrias, ayudándolos a automatizar flujos de trabajo y mejorar la colaboración.
+Como CTO, lidero la visión técnica y el equipo de ingeniería detrás de DailyBot. Desde decisiones de arquitectura hasta el desarrollo de funcionalidades de IA, soy responsable de asegurar que nuestra tecnología entregue valor real a los equipos. Esto incluye diseñar sistemas escalables, integrar capacidades de IA (incluyendo LLMs) en el producto, gestionar infraestructura cloud en AWS y fomentar una cultura de excelencia en ingeniería dentro del equipo.
 
----
+## Funcionalidades de la plataforma
 
-## Viaje en Y Combinator
+### Standups y check-ins asíncronos
 
-Seleccionados para el [batch de verano 2021 de Y Combinator](https://www.ycombinator.com/companies/dailybot). La experiencia en YC transformó el crecimiento de la compañía, afinó el enfoque en product-market fit y brindó acceso a una red invaluable de fundadores e inversores. Esta experiencia moldeó nuestra visión de producto, estrategia de negocio y cómo pensamos sobre construir compañías tecnológicas sostenibles.
+Actualizaciones de equipo automatizadas que se ejecutan en tu horario, manteniendo a todos alineados sin reuniones.
 
----
+### Colaboración entre agentes IA y humanos
 
-## Mi Rol como CTO
+Permite que humanos y agentes de IA trabajen juntos sin fricciones, con agentes de IA reportando progreso y tomando decisiones dentro de procesos de equipo.
 
-Liderando la visión técnica y el equipo de ingeniería en DailyBot. Las responsabilidades incluyen:
-- Arquitectura de sistemas y estrategia técnica
-- Funcionalidades de IA e integraciones con LLMs
-- Infraestructura AWS y operaciones cloud
-- Liderazgo del equipo de ingeniería y cultura (más de 35 miembros)
-- Experiencia del desarrollador y excelencia en ingeniería
+### Kudos y reconocimiento
 
----
+Un sistema de reconocimiento entre pares que eleva la moral del equipo y celebra los logros.
 
-## Funcionalidades de la Plataforma
+### Flujos y automatizaciones
 
-- **Stand-ups y Check-ins Asíncronos** — Actualizaciones automáticas del equipo sin reuniones
-- **Agentes de IA y Colaboración Humana** — Agentes de IA que reportan y participan junto a humanos
-- **Kudos y Reconocimiento** — Apreciación del equipo y construcción de cultura
-- **Flujos de Trabajo y Automatizaciones** — Procesos automatizados personalizados para operaciones del equipo
-- **Seguimiento de Ánimo y Bienestar** — Monitoreo del sentimiento y bienestar del equipo
-- **Integración Multi-Plataforma** — Funciona en Slack, Microsoft Teams y Google Chat
+Flujos de trabajo personalizados activados por eventos o programaciones para optimizar procesos del equipo.
 
----
+### Seguimiento de estado de ánimo
 
-## Enlaces
+Rastrea el sentimiento del equipo a lo largo del tiempo para mantener una fuerza laboral saludable y comprometida.
+
+### Integración multi-plataforma
+
+Funciona con Slack, Microsoft Teams, Google Chat, Discord y muchas más herramientas.
 
 - [Visitar DailyBot](https://dailybot.com)
-- [DailyBot en Y Combinator](https://www.ycombinator.com/companies/dailybot)
-- [Mi viaje emprendedor](/es/entrepreneur)
-- [Ver mi CV](/es/cv)
-- [Ponte en contacto](/es/contact)
+- [Contacto](/es/contact/)

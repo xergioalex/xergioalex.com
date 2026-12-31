@@ -287,7 +287,8 @@ No hero image area. Just title and metadata, centered. Best for **text-only post
 
 | Image type | Recommended layout |
 |------------|-------------------|
-| Landscape/wide (16:9, 2:1) | `banner` |
+| Landscape with the title drawn inside (16:9) | `side-by-side` (shows it complete; `banner` crops to 2:1) |
+| Landscape/wide without text (16:9, 2:1) | `banner` |
 | Square (1:1) | `side-by-side` |
 | Small icon/logo | `minimal` |
 | No image | `none` |
@@ -325,6 +326,10 @@ public/images/blog/
 - If an image **cannot be converted to WebP** (e.g., BMP with unsupported channels, corrupted files, or formats sharp can't process), keep it in the best available format (JPG preferred over PNG for photos)
 - When the user provides an image (PNG, JPG, etc.), always convert it to WebP first — see [Image Optimization: Agent Conversion Workflow](./IMAGE_OPTIMIZATION.md#agent-conversion-workflow) for the exact script
 
+### Designing and generating images
+
+The look of each post comes from its theme: a technique, two or three colors and one metaphor, shared by the hero, the illustrations and the diagrams. The method, the table of visual worlds by theme, the script and the audit of all the images of the blog are in the [`blog-visuals`](../../.agents/skills/blog-visuals/SKILL.md) skill.
+
 ### Multilingual Hero Images
 
 When a hero image contains text (titles, labels, annotations) that should be localized, create a language-specific variant:
@@ -333,6 +338,7 @@ When a hero image contains text (titles, labels, annotations) that should be loc
 |------|---------|
 | `hero.webp` | Default/English hero image |
 | `hero-es.webp` | Spanish variant (only when image has localized text) |
+| `hero-en.webp` | English variant, when both have a drawn title (then there is no `hero.webp`) |
 
 **How it works:** EN and ES are separate `.md` files, each with their own `heroImage` frontmatter. By default both point to the same path. When a Spanish variant exists, the ES file points to it instead.
 

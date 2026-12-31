@@ -2,11 +2,16 @@
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
+import { getPublicImageSize } from '@/lib/public-image';
+
 interface Props {
   image: string;
 }
 
 const { image } = Astro.props;
+const size = await getPublicImageSize(image);
+const width = 480;
+const height = size ? Math.round((width * size.height) / size.width) : width;
 const isRaster = /\.(png|jpe?g)$/i.test(image);
 const basePath = image.replace(/\.(png|jpe?g)$/i, '').replace(/^\//, '');
 const publicDir = resolve(process.cwd(), 'public');
@@ -40,8 +45,8 @@ const sizes = '(max-width: 640px) 280px, (max-width: 768px) 360px, 480px';
       <img
         src={image}
         alt="Sergio Alex"
-        width={480}
-        height={480}
+        width={width}
+        height={height}
         class="max-w-full block max-w-[280px] sm:max-w-[360px] md:max-w-[480px]"
         loading="lazy"
       />
@@ -50,8 +55,8 @@ const sizes = '(max-width: 640px) 280px, (max-width: 768px) 360px, 480px';
     <img
       src={image}
       alt="Sergio Alex"
-      width={480}
-      height={480}
+      width={width}
+      height={height}
       class="max-w-full block max-w-[280px] sm:max-w-[360px] md:max-w-[480px]"
       loading="lazy"
     />

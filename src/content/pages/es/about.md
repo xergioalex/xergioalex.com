@@ -1,49 +1,56 @@
 ---
 title: "Sobre Mí — XergioAleX"
-description: "Entusiasta de la Tecnología, Emprendedor y Aprendiz Permanente. Ingeniero en Ciencias de la Computación, Maestría en Ciencia de Datos, más de 14 años construyendo productos digitales."
-lastUpdated: 2026-03-09
+description: "Conoce a Sergio Alexander Florez Galeano — CTO en DailyBot (YC S21), emprendedor, maker y entusiasta de la tecnología construyendo desde Colombia."
+lastUpdated: 2026-12-25
 ---
 
-## Ingeniero, Constructor, Líder de Comunidad
+Entusiasta de la tecnología, emprendedor y aprendiz constante
 
-Soy Sergio Florez, Ingeniero en Ciencias de la Computación con Maestría en Ciencia de Datos. Durante más de 14 años he construido productos digitales y liderado equipos de ingeniería. Actualmente CTO y Cofundador de [DailyBot](https://dailybot.com), una compañía de [Y Combinator (S21)](https://www.ycombinator.com/companies/dailybot), y Cofundador de [Pereira Tech Talks](https://pereiratech.org), una comunidad tecnológica en Colombia.
+CTO y Cofundador de DailyBot (YC S21). Ingeniero en Ciencias de la Computación, MSc en Ciencia de Datos, con más de 14 años construyendo productos y negocios digitales.
 
-Construyo tecnología que empodera equipos. En DailyBot, lidero ingeniería para una plataforma de colaboración donde equipos humanos y agentes de IA trabajan juntos de manera fluida. Mi enfoque está en estrategia de producto, arquitectura de sistemas y en construir soluciones confiables y escalables.
+## Quién soy
 
-Antes de DailyBot, pasé años construyendo productos digitales en diferentes industrias — desde startups en etapa temprana hasta sistemas en producción sirviendo a miles de usuarios. Mis intereses abarcan IA, impresión 3D, IoT, computación física y código abierto. Creo en aprender construyendo y compartiendo conocimiento con otros.
+Soy Sergio Alexander Florez Galeano, Ingeniero en Ciencias de la Computación de la Universidad Tecnológica de Pereira con una Maestría en Ciencia de Datos. Durante más de 14 años, he construido productos digitales, liderado equipos de ingeniería y cofundado emprendimientos tecnológicos. Actualmente, soy CTO y Cofundador de DailyBot, una plataforma respaldada por Y Combinator (S21) que permite que equipos humanos y agentes de IA trabajen juntos sin fricciones, con transparencia unificada en equipos híbridos y flujos inteligentes dentro de Slack, Microsoft Teams y Google Chat. Más allá de mi trabajo profesional, soy un maker de corazón — constantemente explorando nuevas tecnologías desde IA e impresión 3D hasta IoT y computación física. También soy cofundador de Pereira Tech Talks, una comunidad tech dedicada a conectar profesionales y compartir conocimiento. Creo en aprender cada día, construir cosas desde cero y compartir el camino con otros — por eso escribo este blog y doy charlas tech.
 
----
+## Lo que me mueve
 
-## Lo Que Me Mueve
+### [Tecnología e IA](/es/portfolio/)
 
-- **Construir Productos Digitales** — Desde la idea inicial hasta millones de usuarios, me encanta construir tecnología que resuelve problemas reales. Más de 113 repositorios en GitHub, desde herramientas de código abierto hasta sistemas en producción. [Ver mi portafolio](/es/portfolio)
-- **Comunidad y Charlas** — Fundé [Pereira Tech Talks](https://pereiratech.org), una comunidad tecnológica con más de 700 miembros y más de 50 eventos. Más de 30 charlas en conferencias sobre ingeniería de software, IA e innovación. [Ver mis charlas](/es/tech-talks)
-- **Aprendizaje Continuo** — Apasionado por la IA, el desarrollo web, el trading algorítmico y por empujar los límites de lo posible. Actualmente explorando GoLang e IA encarnada.
+Explorando inteligencia artificial, machine learning y tecnologías emergentes para crear soluciones innovadoras.
 
----
+### [Emprendimiento](/es/entrepreneur/)
 
-## Datos Rápidos
+Construyendo negocios digitales y transformando ideas en productos que impactan equipos en todo el mundo.
 
-- Ingeniero en Ciencias de la Computación de la Universidad Tecnológica de Pereira
-- Maestría en Ciencia de Datos
-- Más de 14 años en tecnología
-- CTO y Cofundador de [DailyBot](https://dailybot.com) ([Y Combinator S21](https://www.ycombinator.com/companies/dailybot))
-- Fundé la comunidad [Pereira Tech Talks](https://pereiratech.org) (más de 700 miembros, más de 50 eventos)
-- Contribuidor de código abierto (más de 113 repositorios en GitHub)
-- Speaker en conferencias de tecnología (más de 30 charlas)
-- Ubicado en Colombia, abierto a colaboración remota en todo el mundo
-- Gamer apasionado — fan de Legend of Zelda y Hollow Knight
-- Lector de ciencia ficción — Isaac Asimov es un autor favorito
-- Bilingüe — Español (nativo) e Inglés (profesional)
-- Filosofía: construir, lanzar, aprender, repetir
+### [Comunidad Tech](/es/tech-talks/)
 
----
+Compartiendo conocimiento a través de charlas tech, escritura, mentoría y construyendo el ecosistema tech local.
 
-## Conectemos
+### [Trading y Mercados](/es/trading/)
 
-- [Ver mi CV](/es/cv)
-- [Ponte en contacto](/es/contact)
-- [GitHub: @xergioalex](https://github.com/xergioalex)
-- [LinkedIn: @xergioalex](https://www.linkedin.com/in/xergioalex/)
-- [X/Twitter: @XergioAleX](https://x.com/XergioAleX)
-- [Instagram: @xergioalex](https://www.instagram.com/xergioalex)
+Estudiando mercados forex, desarrollando estrategias algorítmicas y entendiendo la economía global.
+
+### [Deportes y Naturaleza](/es/hobbies/)
+
+Ciclismo, running, baloncesto y senderismo de montaña me mantienen en equilibrio y lleno de energía.
+
+### [Comida y Cultura](/es/foodie/)
+
+Explorando restaurantes, creando contenido gastronómico y experimentando con la cocina en casa.
+
+## Datos rápidos
+
+- Ubicado en Colombia
+- Juegos favoritos: The Legend of Zelda y Hollow Knight
+- Lecturas favoritas: Isaac Asimov, ciencia ficción y futuros distópicos
+- Aprendiendo actualmente: Impresión 3D, IoT y IA Física
+- Idiomas: Español (nativo), Inglés (profesional)
+- 113+ repositorios en GitHub
+- Filosofía: Construir, aprender, compartir, repetir
+
+## ¿Quieres saber más?
+
+Revisa mi experiencia profesional o ponte en contacto — siempre estoy abierto a nuevas conversaciones y colaboraciones.
+
+- [Ver mi CV](/es/cv/)
+- [Contactar](/es/contact/)
